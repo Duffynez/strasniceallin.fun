@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Strasnice All In</title>
+    <meta
+      name="description"
+      content="Strasnice All In - novy web se pripravuje."
+    >
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: #101116;
+        color: #f6f3ec;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255, 202, 87, 0.2), transparent 28rem),
+          radial-gradient(circle at 80% 30%, rgba(72, 190, 255, 0.16), transparent 26rem),
+          linear-gradient(135deg, #101116 0%, #191b24 52%, #101116 100%);
+      }
+
+      main {
+        width: min(92vw, 760px);
+        padding: 48px 24px;
+        text-align: center;
+      }
+
+      .mark {
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 28px;
+        display: grid;
+        place-items: center;
+        border: 2px solid rgba(246, 243, 236, 0.24);
+        border-radius: 50%;
+        background: rgba(246, 243, 236, 0.08);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+      }
+
+      .mark span {
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(42px, 8vw, 86px);
+        line-height: 0.94;
+        letter-spacing: 0;
+      }
+
+      p {
+        max-width: 560px;
+        margin: 24px auto 0;
+        color: rgba(246, 243, 236, 0.78);
+        font-size: 20px;
+        line-height: 1.5;
+      }
+
+      .domain {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 32px;
+        padding: 10px 14px;
+        border: 1px solid rgba(246, 243, 236, 0.18);
+        border-radius: 999px;
+        color: rgba(246, 243, 236, 0.86);
+        background: rgba(16, 17, 22, 0.44);
+        font-size: 15px;
+      }
+
+      .domain::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #55d17a;
+        box-shadow: 0 0 18px rgba(85, 209, 122, 0.9);
+      }
+
+      @media (max-width: 520px) {
+        main {
+          padding: 36px 18px;
+        }
+
+        p {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark" aria-hidden="true"><span>SA</span></div>
+      <h1>Strasnice All In</h1>
+      <p>Web je pripojeny na GitHub Pages. Obsah se pripravuje.</p>
+      <div class="domain">strasniceallin.fun</div>
+    </main>
+  </body>
+</html>
