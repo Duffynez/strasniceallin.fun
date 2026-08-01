@@ -3,114 +3,270 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Strasnice All In</title>
+    <meta name="theme-color" content="#0b1913">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests"
+    >
+    <title>Strašnice All In | Domácí poker</title>
     <meta
       name="description"
-      content="Strasnice All In - novy web se pripravuje."
+      content="Strašnice All In — pravidla, herní varianty a soukromé informace k našemu domácímu pokeru."
     >
-    <style>
-      :root {
-        color-scheme: dark;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-          "Segoe UI", sans-serif;
-        background: #101116;
-        color: #f6f3ec;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        background:
-          radial-gradient(circle at 20% 20%, rgba(255, 202, 87, 0.2), transparent 28rem),
-          radial-gradient(circle at 80% 30%, rgba(72, 190, 255, 0.16), transparent 26rem),
-          linear-gradient(135deg, #101116 0%, #191b24 52%, #101116 100%);
-      }
-
-      main {
-        width: min(92vw, 760px);
-        padding: 48px 24px;
-        text-align: center;
-      }
-
-      .mark {
-        width: 96px;
-        height: 96px;
-        margin: 0 auto 28px;
-        display: grid;
-        place-items: center;
-        border: 2px solid rgba(246, 243, 236, 0.24);
-        border-radius: 50%;
-        background: rgba(246, 243, 236, 0.08);
-        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
-      }
-
-      .mark span {
-        font-size: 44px;
-        font-weight: 800;
-        letter-spacing: 0;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(42px, 8vw, 86px);
-        line-height: 0.94;
-        letter-spacing: 0;
-      }
-
-      p {
-        max-width: 560px;
-        margin: 24px auto 0;
-        color: rgba(246, 243, 236, 0.78);
-        font-size: 20px;
-        line-height: 1.5;
-      }
-
-      .domain {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 32px;
-        padding: 10px 14px;
-        border: 1px solid rgba(246, 243, 236, 0.18);
-        border-radius: 999px;
-        color: rgba(246, 243, 236, 0.86);
-        background: rgba(16, 17, 22, 0.44);
-        font-size: 15px;
-      }
-
-      .domain::before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-radius: 999px;
-        background: #55d17a;
-        box-shadow: 0 0 18px rgba(85, 209, 122, 0.9);
-      }
-
-      @media (max-width: 520px) {
-        main {
-          padding: 36px 18px;
-        }
-
-        p {
-          font-size: 18px;
-        }
-      }
-    </style>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Strašnice All In">
+    <meta property="og:description" content="Domácí poker. Texas je základ, zbytek je na domluvě.">
+    <meta property="og:url" content="https://strasniceallin.fun/">
+    <meta property="og:image" content="https://strasniceallin.fun/assets/strasnice-table.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="assets/strasnice-table.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
   </head>
   <body>
-    <main>
-      <div class="mark" aria-hidden="true"><span>SA</span></div>
-      <h1>Strasnice All In</h1>
-      <p>Web je pripojeny na GitHub Pages. Obsah se pripravuje.</p>
-      <div class="domain">strasniceallin.fun</div>
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="brand" type="button" data-view-target="domu" aria-label="Strašnice All In — domů">
+          <span class="brand-mark" aria-hidden="true">SA</span>
+          <span class="brand-copy">
+            <strong>Strašnice All In</strong>
+            <small>home game</small>
+          </span>
+        </button>
+
+        <nav class="main-nav" aria-label="Hlavní navigace">
+          <button class="nav-button is-active" type="button" data-view-target="domu" aria-current="page">Přehled</button>
+          <button class="nav-button" type="button" data-view-target="pravidla">Pravidla</button>
+          <button class="nav-button" type="button" data-view-target="varianty">Varianty</button>
+          <button class="nav-button nav-private" type="button" data-view-target="hra">
+            <span aria-hidden="true">◆</span>
+            Kdy, kde a kdo
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="obsah">
+      <section class="view is-active" id="domu" data-view="domu" aria-labelledby="domu-title">
+        <div class="hero">
+          <div class="hero-content page-width">
+            <p class="eyebrow">Praha 10 · domácí poker</p>
+            <h1 id="domu-title">Strašnice<br>All In</h1>
+            <p class="hero-lead">Texas je základ. Hrajeme fér, bez zbytečných řečí a hlavně mezi svými.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-view-target="hra">Odemknout příští hru</button>
+              <button class="button button-secondary" type="button" data-view-target="pravidla">Projít pravidla</button>
+            </div>
+          </div>
+          <div class="suit-rail" aria-hidden="true">♠ <span>♥</span> ♦ ♣</div>
+        </div>
+
+        <div class="next-game-band">
+          <div class="page-width next-game-inner">
+            <div>
+              <p class="label">Příští hra</p>
+              <p class="next-game-title">Termín a místo jsou jen pro hráče</p>
+            </div>
+            <button class="text-link" type="button" data-view-target="hra">Zobrazit detaily <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div class="page-width home-intro">
+          <div class="section-heading">
+            <p class="eyebrow">U jednoho stolu</p>
+            <h2>Jednoduchá dohoda před první kartou</h2>
+          </div>
+          <div class="principles-grid">
+            <article class="principle">
+              <span class="principle-number">01</span>
+              <h3>Texas jako výchozí hra</h3>
+              <p>Když se nedomluvíme jinak, rozdává se No-Limit Texas Hold’em.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-number">02</span>
+              <h3>Pravidla platí pro všechny</h3>
+              <p>Spornou situaci vyřešíme dřív, než začne další rozdání.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-number">03</span>
+              <h3>Hra je hlavně setkání</h3>
+              <p>Soutěžíme naplno, ale večer má skončit v dobrém.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="view page-width content-view" id="pravidla" data-view="pravidla" aria-labelledby="pravidla-title" hidden>
+        <header class="page-heading">
+          <p class="eyebrow">Veřejná část</p>
+          <h1 id="pravidla-title">Pravidla stolu</h1>
+          <p>Stručný společný základ, aby se uprostřed hry nemuselo hledat, co vlastně platí.</p>
+        </header>
+
+        <section class="rules-section" aria-labelledby="prubeh-title">
+          <div class="section-heading compact">
+            <p class="eyebrow">Texas Hold’em</p>
+            <h2 id="prubeh-title">Průběh rozdání</h2>
+          </div>
+          <ol class="street-list">
+            <li><span>01</span><div><strong>Pre-flop</strong><p>Dvě vlastní karty, sázky začínají za velkým blindem.</p></div></li>
+            <li><span>02</span><div><strong>Flop</strong><p>Na stůl přijdou první tři společné karty.</p></div></li>
+            <li><span>03</span><div><strong>Turn</strong><p>Čtvrtá společná karta a další kolo sázek.</p></div></li>
+            <li><span>04</span><div><strong>River</strong><p>Poslední společná karta a poslední sázkové kolo.</p></div></li>
+            <li><span>05</span><div><strong>Showdown</strong><p>Vyhrává nejlepší pětikaretní kombinace.</p></div></li>
+          </ol>
+        </section>
+
+        <section class="rules-section hand-ranking" aria-labelledby="kombinace-title">
+          <div class="section-heading compact">
+            <p class="eyebrow">Od nejsilnější</p>
+            <h2 id="kombinace-title">Karetní kombinace</h2>
+          </div>
+          <div class="ranking-list" role="list">
+            <div class="ranking-row" role="listitem"><span>01</span><strong>Královská postupka</strong><small>A–K–Q–J–10 v jedné barvě</small></div>
+            <div class="ranking-row" role="listitem"><span>02</span><strong>Postupka v barvě</strong><small>Pět po sobě jdoucích karet v jedné barvě</small></div>
+            <div class="ranking-row" role="listitem"><span>03</span><strong>Poker</strong><small>Čtyři karty stejné hodnoty</small></div>
+            <div class="ranking-row" role="listitem"><span>04</span><strong>Full house</strong><small>Trojice a pár</small></div>
+            <div class="ranking-row" role="listitem"><span>05</span><strong>Barva</strong><small>Pět karet stejné barvy</small></div>
+            <div class="ranking-row" role="listitem"><span>06</span><strong>Postupka</strong><small>Pět po sobě jdoucích karet</small></div>
+            <div class="ranking-row" role="listitem"><span>07</span><strong>Trojice</strong><small>Tři karty stejné hodnoty</small></div>
+            <div class="ranking-row" role="listitem"><span>08</span><strong>Dva páry</strong><small>Dvě různé dvojice</small></div>
+            <div class="ranking-row" role="listitem"><span>09</span><strong>Pár</strong><small>Dvě karty stejné hodnoty</small></div>
+            <div class="ranking-row" role="listitem"><span>10</span><strong>Vysoká karta</strong><small>Nejvyšší karta, když nic jiného nevznikne</small></div>
+          </div>
+        </section>
+
+        <section class="table-code" aria-labelledby="kodex-title">
+          <div class="section-heading compact">
+            <p class="eyebrow">Domácí etiketa</p>
+            <h2 id="kodex-title">Kodex stolu</h2>
+          </div>
+          <div class="code-grid">
+            <p><strong>Jednej až na řadě.</strong> Karty i sázky nech před sebou, dokud akce nedojde k tobě.</p>
+            <p><strong>Žetony musí být vidět.</strong> Vyšší hodnoty neschovávej za malé.</p>
+            <p><strong>Jedna jasná akce.</strong> Řekni nahlas raise a částku, nebo ji vlož jedním pohybem.</p>
+            <p><strong>Spornou handu zastav.</strong> Než se zamíchá další rozdání, dohodneme výsledek.</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="view page-width content-view" id="varianty" data-view="varianty" aria-labelledby="varianty-title" hidden>
+        <header class="page-heading">
+          <p class="eyebrow">Střídat se může</p>
+          <h1 id="varianty-title">Herní varianty</h1>
+          <p>Výchozí je Texas. Jinou variantu si vždy potvrdíme před rozdáním.</p>
+        </header>
+
+        <div class="variant-list">
+          <article class="variant-card variant-featured">
+            <div class="variant-heading">
+              <div>
+                <p class="label">Výchozí hra</p>
+                <h2>Texas Hold’em</h2>
+              </div>
+              <span class="card-pair" aria-hidden="true"><b>A♠</b><b>K♥</b></span>
+            </div>
+            <p>Každý dostane dvě vlastní karty. Nejlepší kombinaci skládá z libovolné kombinace vlastních a pěti společných karet.</p>
+            <ul class="detail-list">
+              <li>2 vlastní karty</li>
+              <li>5 společných karet</li>
+              <li>Hraje se nejlepší pětice</li>
+            </ul>
+          </article>
+
+          <article class="variant-card">
+            <div class="variant-heading">
+              <div>
+                <p class="label">Akčnější</p>
+                <h2>Omaha</h2>
+              </div>
+              <span class="four-cards" aria-hidden="true">4×</span>
+            </div>
+            <p>Každý dostane čtyři vlastní karty. Výslednou kombinaci musí složit přesně ze dvou vlastních a přesně ze tří společných.</p>
+            <ul class="detail-list">
+              <li>4 vlastní karty</li>
+              <li>Přesně 2 vlastní do kombinace</li>
+              <li>Přesně 3 společné do kombinace</li>
+            </ul>
+          </article>
+
+          <article class="variant-card variant-maverick">
+            <div class="variant-heading">
+              <div>
+                <p class="label">Domácí režim</p>
+                <h2>Maverick</h2>
+              </div>
+              <span class="maverick-mark" aria-hidden="true">M</span>
+            </div>
+            <p>Naše vlastní varianta. Přesné znění pravidel sem doplníme podle toho, jak ji hrajete u vašeho stolu.</p>
+            <p class="variant-note">Pravidla čekají na doplnění.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view private-view" id="hra" data-view="hra" aria-labelledby="hra-title" hidden>
+        <div class="private-shell page-width">
+          <div class="private-heading">
+            <p class="eyebrow">Jen pro pozvané</p>
+            <h1 id="hra-title">Kdy, kde a kdo</h1>
+          </div>
+
+          <div class="unlock-panel" id="unlock-panel">
+            <div class="lock-badge" aria-hidden="true">◆</div>
+            <h2>Detaily jsou zamčené</h2>
+            <p>Zadej společné heslo ke hře.</p>
+            <form id="unlock-form" novalidate>
+              <label for="password">Heslo</label>
+              <div class="password-row">
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <button class="button button-primary" id="unlock-button" type="submit">Odemknout</button>
+              </div>
+              <label class="show-password">
+                <input id="show-password" type="checkbox">
+                <span>Zobrazit heslo</span>
+              </label>
+              <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="event-panel" id="event-panel" hidden>
+            <div class="event-topline">
+              <p class="access-granted"><span aria-hidden="true">●</span> Odemčeno</p>
+              <button class="text-link" id="lock-button" type="button">Zamknout</button>
+            </div>
+            <div class="event-grid">
+              <section class="event-main" aria-labelledby="event-title">
+                <p class="label">Příští hra</p>
+                <h2 id="event-title"><span id="event-date"></span><small id="event-time"></small></h2>
+                <div class="address-block">
+                  <p class="label">Místo</p>
+                  <p id="event-address"></p>
+                </div>
+                <p class="event-note" id="event-note"></p>
+              </section>
+              <section class="players" aria-labelledby="players-title">
+                <div class="players-heading">
+                  <p class="label">Účast</p>
+                  <span id="players-count"></span>
+                </div>
+                <h2 id="players-title">Kdo přijde</h2>
+                <ul id="players-list"></ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-inner">
+        <p><strong>Strašnice All In</strong><span>Soukromý home game</span></p>
+        <p class="footer-suits" aria-hidden="true">♠ ♥ ♦ ♣</p>
+      </div>
+    </footer>
   </body>
 </html>
