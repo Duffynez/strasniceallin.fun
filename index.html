@@ -3,27 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b1913">
+    <meta name="theme-color" content="#08110d">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="referrer" content="no-referrer">
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests"
+      content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://hpiaqifiwunmjumfrxfv.supabase.co; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests"
     >
     <title>Strašnice All In | Domácí poker</title>
-    <meta
-      name="description"
-      content="Strašnice All In — pravidla, herní varianty a soukromé informace k našemu domácímu pokeru."
-    >
+    <meta name="description" content="Strašnice All In — domácí poker, termíny, hlasování a pravidla.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Strašnice All In">
-    <meta property="og:description" content="Domácí poker. Texas je základ, zbytek je na domluvě.">
+    <meta property="og:description" content="Domácí poker ve Strašnicích.">
     <meta property="og:url" content="https://strasniceallin.fun/">
     <meta property="og:image" content="https://strasniceallin.fun/assets/strasnice-table.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="assets/strasnice-table.webp" as="image" type="image/webp">
     <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
+    <script type="module" src="app.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
@@ -32,70 +29,26 @@
       <div class="header-inner">
         <button class="brand" type="button" data-view-target="domu" aria-label="Strašnice All In — domů">
           <span class="brand-mark" aria-hidden="true">SA</span>
-          <span class="brand-copy">
-            <strong>Strašnice All In</strong>
-            <small>home game</small>
-          </span>
+          <span class="brand-name" data-brand-name>Strašnice All In</span>
         </button>
 
         <nav class="main-nav" aria-label="Hlavní navigace">
-          <button class="nav-button is-active" type="button" data-view-target="domu" aria-current="page">Přehled</button>
+          <button class="nav-button is-active" type="button" data-view-target="domu" aria-current="page">Domů</button>
           <button class="nav-button" type="button" data-view-target="pravidla">Pravidla</button>
           <button class="nav-button" type="button" data-view-target="varianty">Varianty</button>
-          <button class="nav-button nav-private" type="button" data-view-target="hra">
-            <span aria-hidden="true">◆</span>
-            Kdy, kde a kdo
-          </button>
+          <button class="nav-button" type="button" data-view-target="hry">Hry</button>
+          <button class="nav-button nav-allin" type="button" data-view-target="allin">ALL IN</button>
         </nav>
       </div>
     </header>
 
     <main id="obsah">
-      <section class="view is-active" id="domu" data-view="domu" aria-labelledby="domu-title">
+      <section class="view is-active home-view" id="domu" data-view="domu" aria-labelledby="domu-title">
         <div class="hero">
-          <div class="hero-content page-width">
-            <p class="eyebrow">Praha 10 · domácí poker</p>
-            <h1 id="domu-title">Strašnice<br>All In</h1>
-            <p class="hero-lead">Texas je základ. Hrajeme fér, bez zbytečných řečí a hlavně mezi svými.</p>
-            <div class="hero-actions">
-              <button class="button button-primary" type="button" data-view-target="hra">Odemknout příští hru</button>
-              <button class="button button-secondary" type="button" data-view-target="pravidla">Projít pravidla</button>
-            </div>
-          </div>
-          <div class="suit-rail" aria-hidden="true">♠ <span>♥</span> ♦ ♣</div>
-        </div>
-
-        <div class="next-game-band">
-          <div class="page-width next-game-inner">
-            <div>
-              <p class="label">Příští hra</p>
-              <p class="next-game-title">Termín a místo jsou jen pro hráče</p>
-            </div>
-            <button class="text-link" type="button" data-view-target="hra">Zobrazit detaily <span aria-hidden="true">→</span></button>
-          </div>
-        </div>
-
-        <div class="page-width home-intro">
-          <div class="section-heading">
-            <p class="eyebrow">U jednoho stolu</p>
-            <h2>Jednoduchá dohoda před první kartou</h2>
-          </div>
-          <div class="principles-grid">
-            <article class="principle">
-              <span class="principle-number">01</span>
-              <h3>Texas jako výchozí hra</h3>
-              <p>Když se nedomluvíme jinak, rozdává se No-Limit Texas Hold’em.</p>
-            </article>
-            <article class="principle">
-              <span class="principle-number">02</span>
-              <h3>Pravidla platí pro všechny</h3>
-              <p>Spornou situaci vyřešíme dřív, než začne další rozdání.</p>
-            </article>
-            <article class="principle">
-              <span class="principle-number">03</span>
-              <h3>Hra je hlavně setkání</h3>
-              <p>Soutěžíme naplno, ale večer má skončit v dobrém.</p>
-            </article>
+          <h1 class="sr-only" id="domu-title" data-brand-name>Strašnice All In</h1>
+          <div class="hero-actions page-width">
+            <button class="button button-primary" type="button" data-view-target="hry">Hry a hlasování</button>
+            <button class="button button-glass" type="button" data-view-target="pravidla">Pravidla stolu</button>
           </div>
         </div>
       </section>
@@ -104,7 +57,7 @@
         <header class="page-heading">
           <p class="eyebrow">Veřejná část</p>
           <h1 id="pravidla-title">Pravidla stolu</h1>
-          <p>Stručný společný základ, aby se uprostřed hry nemuselo hledat, co vlastně platí.</p>
+          <p id="rules-intro">Stručný společný základ, aby se uprostřed hry nemuselo hledat, co vlastně platí.</p>
         </header>
 
         <section class="rules-section" aria-labelledby="prubeh-title">
@@ -121,7 +74,7 @@
           </ol>
         </section>
 
-        <section class="rules-section hand-ranking" aria-labelledby="kombinace-title">
+        <section class="rules-section" aria-labelledby="kombinace-title">
           <div class="section-heading compact">
             <p class="eyebrow">Od nejsilnější</p>
             <h2 id="kombinace-title">Karetní kombinace</h2>
@@ -145,12 +98,7 @@
             <p class="eyebrow">Domácí etiketa</p>
             <h2 id="kodex-title">Kodex stolu</h2>
           </div>
-          <div class="code-grid">
-            <p><strong>Jednej až na řadě.</strong> Karty i sázky nech před sebou, dokud akce nedojde k tobě.</p>
-            <p><strong>Žetony musí být vidět.</strong> Vyšší hodnoty neschovávej za malé.</p>
-            <p><strong>Jedna jasná akce.</strong> Řekni nahlas raise a částku, nebo ji vlož jedním pohybem.</p>
-            <p><strong>Spornou handu zastav.</strong> Než se zamíchá další rozdání, dohodneme výsledek.</p>
-          </div>
+          <div class="code-grid" id="etiquette-list"></div>
         </section>
       </section>
 
@@ -158,105 +106,212 @@
         <header class="page-heading">
           <p class="eyebrow">Střídat se může</p>
           <h1 id="varianty-title">Herní varianty</h1>
-          <p>Výchozí je Texas. Jinou variantu si vždy potvrdíme před rozdáním.</p>
+          <p id="variants-intro">Výchozí je Texas. Jinou variantu si vždy potvrdíme před rozdáním.</p>
         </header>
+        <div class="variant-list" id="variant-list"></div>
+      </section>
 
-        <div class="variant-list">
-          <article class="variant-card variant-featured">
-            <div class="variant-heading">
-              <div>
-                <p class="label">Výchozí hra</p>
-                <h2>Texas Hold’em</h2>
-              </div>
-              <span class="card-pair" aria-hidden="true"><b>A♠</b><b>K♥</b></span>
-            </div>
-            <p>Každý dostane dvě vlastní karty. Nejlepší kombinaci skládá z libovolné kombinace vlastních a pěti společných karet.</p>
-            <ul class="detail-list">
-              <li>2 vlastní karty</li>
-              <li>5 společných karet</li>
-              <li>Hraje se nejlepší pětice</li>
-            </ul>
-          </article>
+      <section class="view games-view" id="hry" data-view="hry" aria-labelledby="games-title" hidden>
+        <div class="page-width games-shell">
+          <header class="page-heading games-heading">
+            <p class="eyebrow">Jen pro hráče</p>
+            <h1 id="games-title">Hry</h1>
+          </header>
 
-          <article class="variant-card">
-            <div class="variant-heading">
-              <div>
-                <p class="label">Akčnější</p>
-                <h2>Omaha</h2>
+          <section class="access-panel" id="player-gate" aria-labelledby="player-gate-title">
+            <span class="access-mark" aria-hidden="true">◆</span>
+            <h2 id="player-gate-title">Vstup ke stolu</h2>
+            <p>Zadej společné heslo.</p>
+            <form id="player-access-form">
+              <label for="player-code">Heslo</label>
+              <div class="inline-form">
+                <input id="player-code" type="password" autocomplete="current-password" required>
+                <button class="button button-primary" type="submit">Vstoupit</button>
               </div>
-              <span class="four-cards" aria-hidden="true">4×</span>
-            </div>
-            <p>Každý dostane čtyři vlastní karty. Výslednou kombinaci musí složit přesně ze dvou vlastních a přesně ze tří společných.</p>
-            <ul class="detail-list">
-              <li>4 vlastní karty</li>
-              <li>Přesně 2 vlastní do kombinace</li>
-              <li>Přesně 3 společné do kombinace</li>
-            </ul>
-          </article>
+              <p class="form-message" id="player-access-message" role="alert" aria-live="polite"></p>
+            </form>
+          </section>
 
-          <article class="variant-card variant-maverick">
-            <div class="variant-heading">
-              <div>
-                <p class="label">Domácí režim</p>
-                <h2>Maverick</h2>
-              </div>
-              <span class="maverick-mark" aria-hidden="true">M</span>
+          <div class="player-app" id="player-app" hidden>
+            <div class="player-toolbar">
+              <label class="nickname-field" for="player-nickname">
+                <span>Přezdívka</span>
+                <input id="player-nickname" type="text" maxlength="40" autocomplete="nickname" placeholder="Jak ti říkáme">
+              </label>
+              <button class="text-button" id="player-lock-button" type="button">Zamknout</button>
             </div>
-            <p>Naše vlastní varianta. Přesné znění pravidel sem doplníme podle toho, jak ji hrajete u vašeho stolu.</p>
-            <p class="variant-note">Pravidla čekají na doplnění.</p>
-          </article>
+
+            <div class="segmented-control" role="tablist" aria-label="Hry">
+              <button class="segment is-active" type="button" role="tab" aria-selected="true" data-player-tab="polls">Hlasování</button>
+              <button class="segment" type="button" role="tab" aria-selected="false" data-player-tab="calendar">Kalendář</button>
+            </div>
+
+            <section class="player-panel" id="polls-panel" data-player-panel="polls">
+              <div id="polls-list" class="polls-list"></div>
+            </section>
+
+            <section class="player-panel" id="calendar-panel" data-player-panel="calendar" hidden>
+              <div class="calendar-toolbar">
+                <button class="icon-button" id="calendar-prev" type="button" aria-label="Předchozí měsíc">‹</button>
+                <h2 id="calendar-title"></h2>
+                <button class="icon-button" id="calendar-next" type="button" aria-label="Další měsíc">›</button>
+              </div>
+              <div class="calendar" id="calendar-grid" aria-labelledby="calendar-title"></div>
+              <div class="upcoming-list" id="upcoming-games"></div>
+            </section>
+          </div>
         </div>
       </section>
 
-      <section class="view private-view" id="hra" data-view="hra" aria-labelledby="hra-title" hidden>
-        <div class="private-shell page-width">
-          <div class="private-heading">
-            <p class="eyebrow">Jen pro pozvané</p>
-            <h1 id="hra-title">Kdy, kde a kdo</h1>
-          </div>
+      <section class="view admin-view" id="allin" data-view="allin" aria-labelledby="admin-title" hidden>
+        <div class="page-width admin-shell">
+          <header class="admin-heading">
+            <div>
+              <p class="eyebrow">Správa webu</p>
+              <h1 id="admin-title">ALL IN</h1>
+            </div>
+            <button class="text-button" id="admin-signout" type="button" hidden>Odhlásit</button>
+          </header>
 
-          <div class="unlock-panel" id="unlock-panel">
-            <div class="lock-badge" aria-hidden="true">◆</div>
-            <h2>Detaily jsou zamčené</h2>
-            <p>Zadej společné heslo ke hře.</p>
-            <form id="unlock-form" novalidate>
-              <label for="password">Heslo</label>
-              <div class="password-row">
-                <input id="password" name="password" type="password" autocomplete="current-password" required>
-                <button class="button button-primary" id="unlock-button" type="submit">Odemknout</button>
-              </div>
-              <label class="show-password">
-                <input id="show-password" type="checkbox">
-                <span>Zobrazit heslo</span>
-              </label>
-              <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
+          <section class="access-panel admin-login" id="admin-login-panel" aria-labelledby="admin-login-title">
+            <span class="access-mark red" aria-hidden="true">A</span>
+            <h2 id="admin-login-title">Přihlášení správce</h2>
+            <form id="admin-login-form">
+              <label for="admin-email">E-mail</label>
+              <input id="admin-email" type="email" autocomplete="username" required>
+              <label for="admin-password">Heslo</label>
+              <input id="admin-password" type="password" autocomplete="current-password" required>
+              <button class="button button-primary full-button" type="submit">Přihlásit do ALL IN</button>
+              <p class="form-message" id="admin-login-message" role="alert" aria-live="polite"></p>
             </form>
-          </div>
+          </section>
 
-          <div class="event-panel" id="event-panel" hidden>
-            <div class="event-topline">
-              <p class="access-granted"><span aria-hidden="true">●</span> Odemčeno</p>
-              <button class="text-link" id="lock-button" type="button">Zamknout</button>
-            </div>
-            <div class="event-grid">
-              <section class="event-main" aria-labelledby="event-title">
-                <p class="label">Příští hra</p>
-                <h2 id="event-title"><span id="event-date"></span><small id="event-time"></small></h2>
-                <div class="address-block">
-                  <p class="label">Místo</p>
-                  <p id="event-address"></p>
+          <div class="admin-dashboard" id="admin-dashboard" hidden>
+            <nav class="admin-tabs" aria-label="ALL IN nástroje">
+              <button class="admin-tab is-active" type="button" data-admin-tab="polls">Ankety</button>
+              <button class="admin-tab" type="button" data-admin-tab="games">Hry</button>
+              <button class="admin-tab" type="button" data-admin-tab="content">Obsah</button>
+              <button class="admin-tab" type="button" data-admin-tab="access">Přístup</button>
+            </nav>
+
+            <section class="admin-panel" data-admin-panel="polls">
+              <div class="admin-grid">
+                <form class="admin-form" id="poll-form">
+                  <div class="form-heading">
+                    <p class="eyebrow">Nová anketa</p>
+                    <h2>Vybrat termín</h2>
+                  </div>
+                  <label for="poll-title">Název</label>
+                  <input id="poll-title" type="text" maxlength="100" value="Kdy se sejdeme?" required>
+                  <label for="poll-note">Poznámka</label>
+                  <textarea id="poll-note" rows="3" maxlength="500"></textarea>
+                  <label for="poll-closes">Konec hlasování</label>
+                  <input id="poll-closes" type="datetime-local">
+                  <label class="check-row">
+                    <input id="poll-multiple" type="checkbox" checked>
+                    <span>Hráč může označit více termínů</span>
+                  </label>
+                  <div class="repeat-heading">
+                    <span>Navržené termíny</span>
+                    <button class="small-button" id="add-poll-option" type="button">Přidat termín</button>
+                  </div>
+                  <div class="repeat-list" id="poll-options-editor"></div>
+                  <button class="button button-primary full-button" type="submit">Vyhlásit anketu</button>
+                  <p class="form-message" id="poll-form-message" role="status" aria-live="polite"></p>
+                </form>
+                <div class="admin-list-column">
+                  <div class="form-heading">
+                    <p class="eyebrow">Přehled</p>
+                    <h2>Aktivní a minulé</h2>
+                  </div>
+                  <div class="admin-records" id="admin-polls-list"></div>
                 </div>
-                <p class="event-note" id="event-note"></p>
-              </section>
-              <section class="players" aria-labelledby="players-title">
-                <div class="players-heading">
-                  <p class="label">Účast</p>
-                  <span id="players-count"></span>
+              </div>
+            </section>
+
+            <section class="admin-panel" data-admin-panel="games" hidden>
+              <div class="admin-grid">
+                <form class="admin-form" id="game-form">
+                  <div class="form-heading">
+                    <p class="eyebrow">Kalendář</p>
+                    <h2 id="game-form-title">Nová hra</h2>
+                  </div>
+                  <input id="game-id" type="hidden">
+                  <label for="game-title">Název</label>
+                  <input id="game-title" type="text" maxlength="100" value="Poker" required>
+                  <label for="game-starts">Začátek</label>
+                  <input id="game-starts" type="datetime-local" required>
+                  <label for="game-ends">Konec</label>
+                  <input id="game-ends" type="datetime-local">
+                  <label for="game-address">Adresa</label>
+                  <input id="game-address" type="text" maxlength="200">
+                  <label for="game-note">Poznámka</label>
+                  <textarea id="game-note" rows="4" maxlength="1000"></textarea>
+                  <label for="game-status">Stav</label>
+                  <select id="game-status">
+                    <option value="scheduled">Platí</option>
+                    <option value="cancelled">Zrušeno</option>
+                  </select>
+                  <div class="form-actions">
+                    <button class="button button-primary" type="submit">Uložit hru</button>
+                    <button class="button button-quiet" id="game-form-reset" type="button">Vyčistit</button>
+                  </div>
+                  <p class="form-message" id="game-form-message" role="status" aria-live="polite"></p>
+                </form>
+                <div class="admin-list-column">
+                  <div class="form-heading">
+                    <p class="eyebrow">Přehled</p>
+                    <h2>Naplánované hry</h2>
+                  </div>
+                  <div class="admin-records" id="admin-games-list"></div>
                 </div>
-                <h2 id="players-title">Kdo přijde</h2>
-                <ul id="players-list"></ul>
-              </section>
-            </div>
+              </div>
+            </section>
+
+            <section class="admin-panel" data-admin-panel="content" hidden>
+              <form class="admin-form wide-form" id="content-form">
+                <div class="form-heading">
+                  <p class="eyebrow">Veřejná část</p>
+                  <h2>Texty webu</h2>
+                </div>
+                <label for="content-brand">Název webu</label>
+                <input id="content-brand" type="text" maxlength="80" required>
+                <label for="content-rules-intro">Úvod pravidel</label>
+                <textarea id="content-rules-intro" rows="3" maxlength="500"></textarea>
+
+                <div class="repeat-heading">
+                  <span>Kodex stolu</span>
+                  <button class="small-button" id="add-etiquette" type="button">Přidat bod</button>
+                </div>
+                <div class="repeat-list" id="etiquette-editor"></div>
+
+                <label for="content-variants-intro">Úvod variant</label>
+                <textarea id="content-variants-intro" rows="3" maxlength="500"></textarea>
+                <div class="repeat-heading">
+                  <span>Herní varianty</span>
+                  <button class="small-button" id="add-variant" type="button">Přidat variantu</button>
+                </div>
+                <div class="repeat-list" id="variants-editor"></div>
+                <button class="button button-primary" type="submit">Uložit všechny texty</button>
+                <p class="form-message" id="content-form-message" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <section class="admin-panel" data-admin-panel="access" hidden>
+              <form class="admin-form narrow-form" id="access-code-form">
+                <div class="form-heading">
+                  <p class="eyebrow">Hráčská část</p>
+                  <h2>Společné heslo</h2>
+                </div>
+                <p class="form-copy">Tímto heslem se hráči dostanou k anketám, adrese a kalendáři. ALL IN účet se nemění.</p>
+                <label for="new-player-code">Nové heslo</label>
+                <input id="new-player-code" type="password" minlength="8" autocomplete="new-password" required>
+                <label for="confirm-player-code">Potvrdit heslo</label>
+                <input id="confirm-player-code" type="password" minlength="8" autocomplete="new-password" required>
+                <button class="button button-primary" type="submit">Změnit hráčské heslo</button>
+                <p class="form-message" id="access-code-message" role="status" aria-live="polite"></p>
+              </form>
+            </section>
           </div>
         </div>
       </section>
@@ -264,9 +319,11 @@
 
     <footer class="site-footer">
       <div class="page-width footer-inner">
-        <p><strong>Strašnice All In</strong><span>Soukromý home game</span></p>
-        <p class="footer-suits" aria-hidden="true">♠ ♥ ♦ ♣</p>
+        <p data-brand-name>Strašnice All In</p>
+        <p aria-hidden="true">♠ <span>♥</span> ♦ ♣</p>
       </div>
     </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </body>
 </html>

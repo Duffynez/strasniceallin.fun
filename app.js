@@ -1,28 +1,118 @@
 "use strict";
 
-if (window.location.protocol === "http:" && window.location.hostname !== "localhost") {
-  window.location.replace(`https://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}`);
-}
+import { api } from "./api.js";
 
-const protectedPayload = {
-  version: 1,
-  iterations: 310000,
-  salt: "DW7ECfS83xyrnwhVOf2qIQ==",
-  iv: "Exmg0xhaEqzM0p+L",
-  ciphertext: "YHOktXSXvp6J6qRdT5DpxnttOUON8MLWo13q6aZ/M0DL2/ZySVKaT3nX8FtdujvJIJAkiMONdiCF9qhCEEWE8DxjrABnk+ojs2CjKVo9jO2qMwY006sA8u+ojPLzuaKGkIYJErEYTk+yK5PpkiaWukOhY7NNr2OvgGOWW5+QD0pChBgCxs0Nd/PG4d/Opqs14f2LyMnft3stxTrFk8PX1XKt7QC8eDaU18l/FIQ9sH+9OETEkI7kXkNtENipY72vlOo3uVWiNjR9jEc7owqwu92CSxFHRNMJaZ6zf38V8wpgVwSbE3M1GVtMunIvwg9DnjtPMqm0Br7P77CJwyxEzz6Jq7/ztg==",
+const defaultContent = {
+  brand: { name: "Strašnice All In" },
+  rules: {
+    intro: "Stručný společný základ, aby se uprostřed hry nemuselo hledat, co vlastně platí.",
+    etiquette: [
+      { title: "Jednej až na řadě", body: "Karty i sázky nech před sebou, dokud akce nedojde k tobě." },
+      { title: "Žetony musí být vidět", body: "Vyšší hodnoty neschovávej za malé." },
+      { title: "Jedna jasná akce", body: "Řekni nahlas raise a částku, nebo ji vlož jedním pohybem." },
+      { title: "Spornou handu zastav", body: "Než se zamíchá další rozdání, dohodneme výsledek." },
+    ],
+  },
+  variants: {
+    intro: "Výchozí je Texas. Jinou variantu si vždy potvrdíme před rozdáním.",
+    items: [
+      {
+        name: "Texas Hold’em",
+        label: "Výchozí hra",
+        description: "Každý dostane dvě vlastní karty. Nejlepší kombinaci skládá z libovolné kombinace vlastních a pěti společných karet.",
+        details: ["2 vlastní karty", "5 společných karet", "Hraje se nejlepší pětice"],
+      },
+      {
+        name: "Omaha",
+        label: "Akčnější",
+        description: "Každý dostane čtyři vlastní karty. Výslednou kombinaci musí složit přesně ze dvou vlastních a přesně ze tří společných.",
+        details: ["4 vlastní karty", "Přesně 2 vlastní", "Přesně 3 společné"],
+      },
+      {
+        name: "Maverick",
+        label: "Domácí režim",
+        description: "Naše vlastní varianta. Přesná pravidla doplníme v ALL IN správě.",
+        details: [],
+      },
+    ],
+  },
+};
+
+const PLAYER_TOKEN_KEY = "sai_player_token";
+const PLAYER_NICKNAME_KEY = "sai_player_nickname";
+const VOTE_STORAGE_PREFIX = "sai_vote_";
+
+const state = {
+  content: structuredClone(defaultContent),
+  playerCode: "",
+  playerData: { polls: [], games: [] },
+  adminData: null,
+  adminLoading: false,
+  calendarCursor: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
 };
 
 const views = Array.from(document.querySelectorAll("[data-view]"));
 const viewButtons = Array.from(document.querySelectorAll("[data-view-target]"));
 const navButtons = Array.from(document.querySelectorAll(".nav-button"));
-const unlockPanel = document.querySelector("#unlock-panel");
-const eventPanel = document.querySelector("#event-panel");
-const unlockForm = document.querySelector("#unlock-form");
-const passwordInput = document.querySelector("#password");
-const unlockButton = document.querySelector("#unlock-button");
-const showPassword = document.querySelector("#show-password");
-const formMessage = document.querySelector("#form-message");
-const lockButton = document.querySelector("#lock-button");
+const toast = document.querySelector("#toast");
+let toastTimer;
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function storageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function storageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Browser storage is only a convenience; database state remains authoritative.
+  }
+}
+
+function playerToken() {
+  let token = storageGet(PLAYER_TOKEN_KEY);
+  if (!token) {
+    token = crypto.randomUUID();
+    storageSet(PLAYER_TOKEN_KEY, token);
+  }
+  return token;
+}
+
+function showToast(message) {
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.hidden = false;
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 3200);
+}
+
+function setMessage(element, message, success = false) {
+  element.textContent = message;
+  element.classList.toggle("is-success", success);
+}
+
+function setButtonBusy(button, busy, busyText) {
+  if (busy) {
+    button.dataset.label = button.textContent;
+    button.textContent = busyText;
+    button.disabled = true;
+  } else {
+    button.textContent = button.dataset.label || button.textContent;
+    button.disabled = false;
+  }
+}
 
 function normalizeView(value) {
   return views.some((view) => view.dataset.view === value) ? value : "domu";
@@ -32,175 +122,851 @@ function showView(requestedView, updateHash = true) {
   const nextView = normalizeView(requestedView);
 
   for (const view of views) {
-    const isActive = view.dataset.view === nextView;
-    view.hidden = !isActive;
-    view.classList.toggle("is-active", isActive);
+    const active = view.dataset.view === nextView;
+    view.hidden = !active;
+    view.classList.toggle("is-active", active);
   }
 
   for (const button of navButtons) {
-    const isActive = button.dataset.viewTarget === nextView;
-    button.classList.toggle("is-active", isActive);
-    if (isActive) {
-      button.setAttribute("aria-current", "page");
-    } else {
-      button.removeAttribute("aria-current");
-    }
+    const active = button.dataset.viewTarget === nextView;
+    button.classList.toggle("is-active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   }
 
-  if (updateHash) {
-    history.replaceState(null, "", `#${nextView}`);
-  }
-
+  if (updateHash) history.replaceState(null, "", `#${nextView}`);
   window.scrollTo({ top: 0, behavior: "smooth" });
 
-  if (nextView === "hra" && !eventPanel.hidden) {
-    lockButton.focus({ preventScroll: true });
-  } else if (nextView === "hra") {
-    passwordInput.focus({ preventScroll: true });
-  }
-}
-
-function base64ToBytes(value) {
-  const binary = atob(value);
-  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
-}
-
-async function decryptPayload(password) {
-  if (!window.crypto?.subtle) {
-    throw new Error("secure-context-required");
+  if (nextView === "hry" && !state.playerCode) {
+    document.querySelector("#player-code").focus({ preventScroll: true });
   }
 
-  const encoder = new TextEncoder();
-  const sourceKey = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveKey"],
-  );
-  const key = await crypto.subtle.deriveKey(
-    {
-      name: "PBKDF2",
-      salt: base64ToBytes(protectedPayload.salt),
-      iterations: protectedPayload.iterations,
-      hash: "SHA-256",
-    },
-    sourceKey,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["decrypt"],
-  );
-  const plaintext = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: base64ToBytes(protectedPayload.iv) },
-    key,
-    base64ToBytes(protectedPayload.ciphertext),
-  );
-
-  return JSON.parse(new TextDecoder().decode(plaintext));
-}
-
-function initials(name) {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toLocaleUpperCase("cs"))
-    .join("");
-}
-
-function playerCountLabel(count) {
-  if (count === 1) return "1 hráč";
-  if (count >= 2 && count <= 4) return `${count} hráči`;
-  return `${count} hráčů`;
-}
-
-function renderEvent(data) {
-  document.querySelector("#event-date").textContent = data.date;
-  document.querySelector("#event-time").textContent = data.time;
-  document.querySelector("#event-address").textContent = data.address;
-  document.querySelector("#event-note").textContent = data.note;
-  document.querySelector("#players-count").textContent = playerCountLabel(data.players.length);
-
-  const playersList = document.querySelector("#players-list");
-  playersList.replaceChildren();
-
-  for (const player of data.players) {
-    const item = document.createElement("li");
-    const avatar = document.createElement("span");
-    const name = document.createElement("span");
-    const status = document.createElement("span");
-
-    avatar.className = "player-avatar";
-    avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = initials(player.nickname);
-    name.className = "player-name";
-    name.textContent = player.nickname;
-    status.className = "player-status";
-    status.textContent = player.status;
-    item.append(avatar, name, status);
-    playersList.append(item);
-  }
-}
-
-function lockEvent() {
-  eventPanel.hidden = true;
-  unlockPanel.hidden = false;
-  unlockForm.reset();
-  passwordInput.type = "password";
-  formMessage.textContent = "";
-  document.querySelector("#event-date").textContent = "";
-  document.querySelector("#event-time").textContent = "";
-  document.querySelector("#event-address").textContent = "";
-  document.querySelector("#event-note").textContent = "";
-  document.querySelector("#players-list").replaceChildren();
-  passwordInput.focus();
+  if (nextView === "allin") initializeAdminView();
 }
 
 for (const button of viewButtons) {
   button.addEventListener("click", () => showView(button.dataset.viewTarget));
 }
 
-window.addEventListener("hashchange", () => {
-  showView(window.location.hash.slice(1), false);
-});
+window.addEventListener("hashchange", () => showView(window.location.hash.slice(1), false));
 
-showPassword.addEventListener("change", () => {
-  passwordInput.type = showPassword.checked ? "text" : "password";
-});
+if (window.location.protocol === "http:" && window.location.hostname !== "localhost") {
+  window.location.replace(`https://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}`);
+}
 
-unlockForm.addEventListener("submit", async (event) => {
+function renderPublicContent() {
+  document.querySelectorAll("[data-brand-name]").forEach((element) => {
+    element.textContent = state.content.brand.name;
+  });
+  document.title = `${state.content.brand.name} | Domácí poker`;
+  document.querySelector("#rules-intro").textContent = state.content.rules.intro;
+  document.querySelector("#variants-intro").textContent = state.content.variants.intro;
+
+  const etiquetteList = document.querySelector("#etiquette-list");
+  etiquetteList.replaceChildren();
+  for (const item of state.content.rules.etiquette) {
+    const article = createElement("article");
+    article.append(
+      createElement("h3", "", item.title),
+      createElement("p", "", item.body),
+    );
+    etiquetteList.append(article);
+  }
+
+  const variantList = document.querySelector("#variant-list");
+  variantList.replaceChildren();
+  for (const item of state.content.variants.items) {
+    const article = createElement("article", "variant-card");
+    article.append(
+      createElement("p", "variant-label", item.label),
+      createElement("h2", "", item.name),
+      createElement("p", "", item.description),
+    );
+    if (item.details?.length) {
+      const details = createElement("ul", "detail-list");
+      for (const detail of item.details) details.append(createElement("li", "", detail));
+      article.append(details);
+    }
+    variantList.append(article);
+  }
+}
+
+async function loadPublicContent() {
+  try {
+    const content = await api.loadPublicContent();
+    if (content) state.content = content;
+  } catch {
+    // The public facts remain available while the new database is being initialized.
+  }
+  renderPublicContent();
+}
+
+const playerGate = document.querySelector("#player-gate");
+const playerApp = document.querySelector("#player-app");
+const playerAccessForm = document.querySelector("#player-access-form");
+const playerAccessMessage = document.querySelector("#player-access-message");
+const nicknameInput = document.querySelector("#player-nickname");
+
+nicknameInput.value = storageGet(PLAYER_NICKNAME_KEY) || "";
+nicknameInput.addEventListener("input", () => storageSet(PLAYER_NICKNAME_KEY, nicknameInput.value.trim()));
+
+function playerErrorMessage(error) {
+  if (error.message === "invalid_access_code") return "Heslo nesedí.";
+  if (error.message === "no_option_selected") return "Vyber alespoň jeden termín.";
+  if (error.message === "poll_not_open") return "Tahle anketa už není otevřená.";
+  return "Databáze se ještě připravuje. Zkus to za chvíli znovu.";
+}
+
+playerAccessForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  formMessage.textContent = "";
+  const button = playerAccessForm.querySelector("button[type='submit']");
+  const accessCode = document.querySelector("#player-code").value;
+  setMessage(playerAccessMessage, "");
+  setButtonBusy(button, true, "Ověřuji…");
 
-  if (!passwordInput.value) {
-    formMessage.textContent = "Zadej heslo.";
-    passwordInput.focus();
+  try {
+    state.playerData = await api.unlockPlayer(accessCode);
+    state.playerCode = accessCode;
+    document.querySelector("#player-code").value = "";
+    playerGate.hidden = true;
+    playerApp.hidden = false;
+    renderPlayerData();
+    nicknameInput.focus();
+  } catch (error) {
+    setMessage(playerAccessMessage, playerErrorMessage(error));
+  } finally {
+    setButtonBusy(button, false);
+  }
+});
+
+document.querySelector("#player-lock-button").addEventListener("click", () => {
+  state.playerCode = "";
+  state.playerData = { polls: [], games: [] };
+  playerApp.hidden = true;
+  playerGate.hidden = false;
+  setMessage(playerAccessMessage, "");
+  document.querySelector("#player-code").focus();
+});
+
+for (const button of document.querySelectorAll("[data-player-tab]")) {
+  button.addEventListener("click", () => {
+    const tab = button.dataset.playerTab;
+    document.querySelectorAll("[data-player-tab]").forEach((item) => {
+      const active = item.dataset.playerTab === tab;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll("[data-player-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.playerPanel !== tab;
+    });
+  });
+}
+
+function parseStoredVote(pollId) {
+  try {
+    return JSON.parse(storageGet(`${VOTE_STORAGE_PREFIX}${pollId}`) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+const dateLong = new Intl.DateTimeFormat("cs-CZ", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+const dateShort = new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric" });
+const monthTitle = new Intl.DateTimeFormat("cs-CZ", { month: "long", year: "numeric" });
+const timeOnly = new Intl.DateTimeFormat("cs-CZ", { hour: "2-digit", minute: "2-digit" });
+
+function capitalize(value) {
+  return value ? value.charAt(0).toLocaleUpperCase("cs") + value.slice(1) : value;
+}
+
+function renderPolls() {
+  const list = document.querySelector("#polls-list");
+  list.replaceChildren();
+
+  if (!state.playerData.polls.length) {
+    const empty = createElement("div", "empty-state");
+    empty.append(
+      createElement("strong", "", "Žádná otevřená anketa"),
+      document.createTextNode("Až ALL IN vyhlásí termíny, objeví se tady."),
+    );
+    list.append(empty);
     return;
   }
 
-  unlockButton.disabled = true;
-  unlockButton.textContent = "Ověřuji…";
+  for (const poll of state.playerData.polls) {
+    const card = createElement("article", "poll-card");
+    const copy = createElement("div", "poll-copy");
+    copy.append(
+      createElement("p", "eyebrow", "Hlasování"),
+      createElement("h2", "", poll.title),
+    );
+    if (poll.note) copy.append(createElement("p", "", poll.note));
+    if (poll.closes_at) {
+      copy.append(createElement("p", "", `Hlasování končí ${capitalize(dateLong.format(new Date(poll.closes_at)))}`));
+    }
 
+    const voters = createElement("div", "poll-voters");
+    voters.append(createElement("span", "", `${poll.voters.length} hlasujících`));
+    if (poll.voters.length) {
+      voters.append(createElement("p", "", poll.voters.map((voter) => voter.nickname).join(", ")));
+    }
+    copy.append(voters);
+
+    const formArea = createElement("form", "poll-form-area");
+    formArea.dataset.pollId = poll.id;
+    const options = createElement("div", "poll-options");
+    const storedVote = parseStoredVote(poll.id);
+
+    for (const option of poll.options) {
+      const label = createElement("label", "poll-option");
+      const input = document.createElement("input");
+      input.type = poll.allow_multiple ? "checkbox" : "radio";
+      input.name = `poll-${poll.id}`;
+      input.value = option.id;
+      input.checked = storedVote.includes(option.id);
+      const date = createElement("span", "poll-option-date");
+      date.append(
+        createElement("strong", "", capitalize(dateLong.format(new Date(option.starts_at)))),
+        createElement("span", "", option.label || "Navržený termín"),
+      );
+      label.append(input, date, createElement("span", "vote-count", String(option.vote_count)));
+      options.append(label);
+    }
+
+    const submitRow = createElement("div", "poll-submit-row");
+    submitRow.append(
+      createElement("small", "", poll.allow_multiple ? "Můžeš vybrat více termínů." : "Vyber jeden termín."),
+    );
+    const submit = createElement("button", "button button-primary", storedVote.length ? "Upravit hlas" : "Odeslat hlas");
+    submit.type = "submit";
+    submitRow.append(submit);
+    formArea.append(options, submitRow);
+
+    formArea.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const nickname = nicknameInput.value.trim();
+      if (!nickname) {
+        showToast("Nejdřív napiš přezdívku.");
+        nicknameInput.focus();
+        return;
+      }
+      const selected = Array.from(formArea.querySelectorAll("input:checked"), (input) => input.value);
+      if (!selected.length) {
+        showToast("Vyber alespoň jeden termín.");
+        return;
+      }
+      setButtonBusy(submit, true, "Ukládám…");
+      try {
+        state.playerData = await api.submitVote(state.playerCode, poll.id, nickname, playerToken(), selected);
+        storageSet(`${VOTE_STORAGE_PREFIX}${poll.id}`, JSON.stringify(selected));
+        storageSet(PLAYER_NICKNAME_KEY, nickname);
+        renderPlayerData();
+        showToast("Hlas je uložený.");
+      } catch (error) {
+        showToast(playerErrorMessage(error));
+        setButtonBusy(submit, false);
+      }
+    });
+
+    card.append(copy, formArea);
+    list.append(card);
+  }
+}
+
+function dateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function responseSummary(responses) {
+  const yes = responses.filter((item) => item.status === "yes").map((item) => item.nickname);
+  const maybe = responses.filter((item) => item.status === "maybe").map((item) => item.nickname);
+  const parts = [];
+  if (yes.length) parts.push(`Přijdou: ${yes.join(", ")}`);
+  if (maybe.length) parts.push(`Možná: ${maybe.join(", ")}`);
+  return parts.join(" · ") || "Zatím nikdo neodpověděl.";
+}
+
+async function respondToGame(gameId, status, button) {
+  const nickname = nicknameInput.value.trim();
+  if (!nickname) {
+    showToast("Nejdřív napiš přezdívku.");
+    nicknameInput.focus();
+    return;
+  }
+  setButtonBusy(button, true, "Ukládám…");
   try {
-    const data = await decryptPayload(passwordInput.value);
-    renderEvent(data);
-    passwordInput.value = "";
-    showPassword.checked = false;
-    passwordInput.type = "password";
-    unlockPanel.hidden = true;
-    eventPanel.hidden = false;
-    lockButton.focus();
+    state.playerData = await api.setGameResponse(state.playerCode, gameId, nickname, playerToken(), status);
+    storageSet(PLAYER_NICKNAME_KEY, nickname);
+    renderPlayerData();
+    showToast("Účast je uložená.");
   } catch (error) {
-    formMessage.textContent = error.message === "secure-context-required"
-      ? "Odemknutí funguje pouze přes zabezpečené HTTPS."
-      : "Heslo nesedí. Zkus to ještě jednou.";
-    passwordInput.select();
+    showToast(playerErrorMessage(error));
+    setButtonBusy(button, false);
+  }
+}
+
+function renderGameCard(game) {
+  const card = createElement("article", "game-card");
+  card.dataset.gameId = game.id;
+  const starts = new Date(game.starts_at);
+  const date = createElement("div", "game-date");
+  date.append(
+    createElement("strong", "", dateShort.format(starts)),
+    createElement("span", "", timeOnly.format(starts)),
+  );
+  const info = createElement("div", "game-info");
+  info.append(createElement("h3", "", game.title));
+  if (game.address) info.append(createElement("p", "game-address", game.address));
+  if (game.note) info.append(createElement("p", "", game.note));
+  if (game.status === "cancelled") info.append(createElement("p", "", "Tato hra byla zrušena."));
+
+  if (game.status === "scheduled") {
+    const row = createElement("div", "response-row");
+    for (const [status, label] of [["yes", "Přijdu"], ["maybe", "Možná"], ["no", "Nepřijdu"]]) {
+      const button = createElement("button", "response-button", label);
+      button.type = "button";
+      button.addEventListener("click", () => respondToGame(game.id, status, button));
+      row.append(button);
+    }
+    info.append(row);
+  }
+  info.append(createElement("p", "attendee-summary", responseSummary(game.responses)));
+  card.append(date, info);
+  return card;
+}
+
+function renderCalendar() {
+  const cursor = state.calendarCursor;
+  document.querySelector("#calendar-title").textContent = capitalize(monthTitle.format(cursor));
+  const grid = document.querySelector("#calendar-grid");
+  grid.replaceChildren();
+  for (const name of ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"]) {
+    grid.append(createElement("div", "calendar-weekday", name));
+  }
+
+  const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+  const mondayOffset = (first.getDay() + 6) % 7;
+  const start = new Date(first.getFullYear(), first.getMonth(), 1 - mondayOffset);
+  const today = dateKey(new Date());
+  const gamesByDay = new Map();
+  const proposalsByDay = new Map();
+
+  for (const game of state.playerData.games) {
+    const key = dateKey(new Date(game.starts_at));
+    if (!gamesByDay.has(key)) gamesByDay.set(key, []);
+    gamesByDay.get(key).push(game);
+  }
+  for (const poll of state.playerData.polls) {
+    for (const option of poll.options) {
+      const key = dateKey(new Date(option.starts_at));
+      if (!proposalsByDay.has(key)) proposalsByDay.set(key, []);
+      proposalsByDay.get(key).push(option);
+    }
+  }
+
+  for (let index = 0; index < 42; index += 1) {
+    const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
+    const key = dateKey(date);
+    const day = createElement("div", "calendar-day");
+    day.classList.toggle("is-outside", date.getMonth() !== cursor.getMonth());
+    day.classList.toggle("is-today", key === today);
+    day.append(createElement("span", "day-number", String(date.getDate())));
+
+    for (const game of gamesByDay.get(key) || []) {
+      const button = createElement("button", "calendar-event", `${timeOnly.format(new Date(game.starts_at))} ${game.title}`);
+      button.type = "button";
+      button.addEventListener("click", () => {
+        const target = document.querySelector(`[data-game-id="${game.id}"]`);
+        target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      day.append(button);
+    }
+    const proposals = proposalsByDay.get(key) || [];
+    if (proposals.length) day.append(createElement("div", "calendar-proposal", `${proposals.length}× návrh`));
+    grid.append(day);
+  }
+
+  const upcoming = document.querySelector("#upcoming-games");
+  upcoming.replaceChildren();
+  const games = [...state.playerData.games].sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
+  if (!games.length) {
+    const empty = createElement("div", "empty-state");
+    empty.append(createElement("strong", "", "Kalendář je zatím prázdný"), document.createTextNode("Potvrzené hry se objeví tady."));
+    upcoming.append(empty);
+  } else {
+    for (const game of games) upcoming.append(renderGameCard(game));
+  }
+}
+
+function renderPlayerData() {
+  renderPolls();
+  renderCalendar();
+}
+
+document.querySelector("#calendar-prev").addEventListener("click", () => {
+  state.calendarCursor = new Date(state.calendarCursor.getFullYear(), state.calendarCursor.getMonth() - 1, 1);
+  renderCalendar();
+});
+
+document.querySelector("#calendar-next").addEventListener("click", () => {
+  state.calendarCursor = new Date(state.calendarCursor.getFullYear(), state.calendarCursor.getMonth() + 1, 1);
+  renderCalendar();
+});
+
+const adminLoginPanel = document.querySelector("#admin-login-panel");
+const adminDashboard = document.querySelector("#admin-dashboard");
+const adminSignout = document.querySelector("#admin-signout");
+
+function showAdminLogin() {
+  adminLoginPanel.hidden = false;
+  adminDashboard.hidden = true;
+  adminSignout.hidden = true;
+  state.adminData = null;
+}
+
+async function initializeAdminView() {
+  if (!api.getAdminSession()) {
+    showAdminLogin();
+    return;
+  }
+  if (state.adminData || state.adminLoading) return;
+  state.adminLoading = true;
+  try {
+    await refreshAdminData();
+    adminLoginPanel.hidden = true;
+    adminDashboard.hidden = false;
+    adminSignout.hidden = false;
+  } catch {
+    await api.signOutAdmin().catch(() => {});
+    showAdminLogin();
   } finally {
-    unlockButton.disabled = false;
-    unlockButton.textContent = "Odemknout";
+    state.adminLoading = false;
+  }
+}
+
+document.querySelector("#admin-login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button[type='submit']");
+  const message = document.querySelector("#admin-login-message");
+  setMessage(message, "");
+  setButtonBusy(button, true, "Přihlašuji…");
+  try {
+    await api.signInAdmin(
+      document.querySelector("#admin-email").value,
+      document.querySelector("#admin-password").value,
+    );
+    form.reset();
+    await refreshAdminData();
+    adminLoginPanel.hidden = true;
+    adminDashboard.hidden = false;
+    adminSignout.hidden = false;
+  } catch (error) {
+    setMessage(message, error.message === "admin_required" ? "Tento účet nemá ALL IN oprávnění." : "E-mail nebo heslo nesedí.");
+  } finally {
+    setButtonBusy(button, false);
   }
 });
 
-lockButton.addEventListener("click", lockEvent);
+adminSignout.addEventListener("click", async () => {
+  await api.signOutAdmin().catch(() => {});
+  showAdminLogin();
+});
 
+for (const button of document.querySelectorAll("[data-admin-tab]")) {
+  button.addEventListener("click", () => selectAdminTab(button.dataset.adminTab));
+}
+
+function selectAdminTab(tab) {
+  document.querySelectorAll("[data-admin-tab]").forEach((button) => {
+    button.classList.toggle("is-active", button.dataset.adminTab === tab);
+  });
+  document.querySelectorAll("[data-admin-panel]").forEach((panel) => {
+    panel.hidden = panel.dataset.adminPanel !== tab;
+  });
+}
+
+async function refreshAdminData() {
+  state.adminData = await api.adminSnapshot();
+  if (state.adminData.content) {
+    state.content = state.adminData.content;
+    renderPublicContent();
+  }
+  renderAdminPolls();
+  renderAdminGames();
+  fillContentForm();
+}
+
+function removeButton(onRemove) {
+  const button = createElement("button", "remove-row", "×");
+  button.type = "button";
+  button.setAttribute("aria-label", "Odstranit");
+  button.addEventListener("click", onRemove);
+  return button;
+}
+
+function addPollOptionRow(value = {}) {
+  const editor = document.querySelector("#poll-options-editor");
+  const row = createElement("div", "repeat-row");
+  const dateInput = document.createElement("input");
+  dateInput.type = "datetime-local";
+  dateInput.required = true;
+  dateInput.className = "poll-option-time";
+  dateInput.value = value.starts_at ? toLocalInput(value.starts_at) : "";
+  const labelInput = document.createElement("input");
+  labelInput.type = "text";
+  labelInput.maxLength = 100;
+  labelInput.placeholder = "Poznámka k termínu";
+  labelInput.className = "poll-option-label";
+  labelInput.value = value.label || "";
+  row.append(dateInput, labelInput, removeButton(() => row.remove()));
+  editor.append(row);
+}
+
+document.querySelector("#add-poll-option").addEventListener("click", () => addPollOptionRow());
+
+function resetPollForm() {
+  document.querySelector("#poll-form").reset();
+  document.querySelector("#poll-title").value = "Kdy se sejdeme?";
+  document.querySelector("#poll-multiple").checked = true;
+  document.querySelector("#poll-options-editor").replaceChildren();
+  addPollOptionRow();
+  addPollOptionRow();
+}
+
+document.querySelector("#poll-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button[type='submit']");
+  const message = document.querySelector("#poll-form-message");
+  const rows = Array.from(document.querySelectorAll("#poll-options-editor .repeat-row"));
+  if (rows.length < 2) {
+    setMessage(message, "Přidej alespoň dva termíny.");
+    return;
+  }
+  const options = rows.map((row) => ({
+    starts_at: new Date(row.querySelector(".poll-option-time").value).toISOString(),
+    label: row.querySelector(".poll-option-label").value.trim(),
+  }));
+  const closesValue = document.querySelector("#poll-closes").value;
+  setButtonBusy(button, true, "Vytvářím…");
+  setMessage(message, "");
+  try {
+    await api.createPoll({
+      title: document.querySelector("#poll-title").value.trim(),
+      note: document.querySelector("#poll-note").value.trim(),
+      status: "open",
+      allow_multiple: document.querySelector("#poll-multiple").checked,
+      closes_at: closesValue ? new Date(closesValue).toISOString() : null,
+    }, options);
+    resetPollForm();
+    await refreshAdminData();
+    setMessage(message, "Anketa je zveřejněná.", true);
+  } catch {
+    setMessage(message, "Anketu se nepodařilo vytvořit.");
+  } finally {
+    setButtonBusy(button, false);
+  }
+});
+
+function pollStatusLabel(status) {
+  return ({ open: "Otevřená", closed: "Uzavřená", draft: "Koncept" })[status] || status;
+}
+
+function renderAdminPolls() {
+  const list = document.querySelector("#admin-polls-list");
+  list.replaceChildren();
+  if (!state.adminData?.polls.length) {
+    list.append(createElement("div", "empty-state", "Zatím žádná anketa."));
+    return;
+  }
+
+  for (const poll of state.adminData.polls) {
+    const record = createElement("article", "admin-record");
+    const top = createElement("div", "record-topline");
+    top.append(
+      createElement("h3", "", poll.title),
+      createElement("span", `status-chip ${poll.status}`, pollStatusLabel(poll.status)),
+    );
+    record.append(top);
+    if (poll.note) record.append(createElement("p", "", poll.note));
+    const options = state.adminData.options.filter((option) => option.poll_id === poll.id);
+    const optionList = createElement("div", "record-options");
+    for (const option of options) {
+      const votes = state.adminData.votes.filter((vote) => vote.option_id === option.id).length;
+      const line = createElement("div", "record-option");
+      line.append(
+        createElement("span", "", capitalize(dateLong.format(new Date(option.starts_at)))),
+        createElement("strong", "", `${votes} hlasů`),
+      );
+      optionList.append(line);
+    }
+    record.append(optionList);
+    const actions = createElement("div", "record-actions");
+    const toggle = createElement("button", "record-action", poll.status === "open" ? "Uzavřít" : "Znovu otevřít");
+    toggle.type = "button";
+    toggle.addEventListener("click", async () => {
+      await api.updatePoll(poll.id, { status: poll.status === "open" ? "closed" : "open" });
+      await refreshAdminData();
+    });
+    actions.append(toggle);
+    for (const option of options) {
+      const schedule = createElement("button", "record-action", `Hra ${dateShort.format(new Date(option.starts_at))}`);
+      schedule.type = "button";
+      schedule.addEventListener("click", () => prefillGame(option.starts_at, poll.title));
+      actions.append(schedule);
+    }
+    const remove = createElement("button", "record-action danger", "Smazat");
+    remove.type = "button";
+    remove.addEventListener("click", async () => {
+      if (!window.confirm("Smazat anketu včetně všech hlasů?")) return;
+      await api.deletePoll(poll.id);
+      await refreshAdminData();
+    });
+    actions.append(remove);
+    record.append(actions);
+    list.append(record);
+  }
+}
+
+function toLocalInput(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+  return local.toISOString().slice(0, 16);
+}
+
+function resetGameForm() {
+  document.querySelector("#game-form").reset();
+  document.querySelector("#game-id").value = "";
+  document.querySelector("#game-title").value = "Poker";
+  document.querySelector("#game-status").value = "scheduled";
+  document.querySelector("#game-form-title").textContent = "Nová hra";
+  setMessage(document.querySelector("#game-form-message"), "");
+}
+
+function prefillGame(startsAt, title = "Poker") {
+  resetGameForm();
+  document.querySelector("#game-title").value = title.replace(/^Kdy\s+/i, "") || "Poker";
+  document.querySelector("#game-starts").value = toLocalInput(startsAt);
+  selectAdminTab("games");
+  document.querySelector("#game-address").focus();
+}
+
+document.querySelector("#game-form-reset").addEventListener("click", resetGameForm);
+
+document.querySelector("#game-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button[type='submit']");
+  const message = document.querySelector("#game-form-message");
+  const id = document.querySelector("#game-id").value;
+  const ends = document.querySelector("#game-ends").value;
+  const game = {
+    title: document.querySelector("#game-title").value.trim(),
+    starts_at: new Date(document.querySelector("#game-starts").value).toISOString(),
+    ends_at: ends ? new Date(ends).toISOString() : null,
+    address: document.querySelector("#game-address").value.trim(),
+    note: document.querySelector("#game-note").value.trim(),
+    status: document.querySelector("#game-status").value,
+  };
+  setButtonBusy(button, true, "Ukládám…");
+  setMessage(message, "");
+  try {
+    if (id) await api.updateGame(id, game);
+    else await api.createGame(game);
+    resetGameForm();
+    await refreshAdminData();
+    setMessage(message, "Hra je uložená.", true);
+  } catch {
+    setMessage(message, "Hru se nepodařilo uložit.");
+  } finally {
+    setButtonBusy(button, false);
+  }
+});
+
+function fillGameForm(game) {
+  document.querySelector("#game-id").value = game.id;
+  document.querySelector("#game-title").value = game.title;
+  document.querySelector("#game-starts").value = toLocalInput(game.starts_at);
+  document.querySelector("#game-ends").value = toLocalInput(game.ends_at);
+  document.querySelector("#game-address").value = game.address;
+  document.querySelector("#game-note").value = game.note;
+  document.querySelector("#game-status").value = game.status;
+  document.querySelector("#game-form-title").textContent = "Upravit hru";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderAdminGames() {
+  const list = document.querySelector("#admin-games-list");
+  list.replaceChildren();
+  if (!state.adminData?.games.length) {
+    list.append(createElement("div", "empty-state", "Kalendář je zatím prázdný."));
+    return;
+  }
+  for (const game of state.adminData.games) {
+    const record = createElement("article", "admin-record");
+    const top = createElement("div", "record-topline");
+    top.append(
+      createElement("h3", "", game.title),
+      createElement("span", `status-chip ${game.status}`, game.status === "scheduled" ? "Platí" : "Zrušeno"),
+    );
+    record.append(top, createElement("p", "", capitalize(dateLong.format(new Date(game.starts_at)))));
+    if (game.address) record.append(createElement("p", "", game.address));
+    const responses = state.adminData.responses.filter((item) => item.game_id === game.id);
+    record.append(createElement("p", "", responseSummary(responses)));
+    const actions = createElement("div", "record-actions");
+    const edit = createElement("button", "record-action", "Upravit");
+    edit.type = "button";
+    edit.addEventListener("click", () => fillGameForm(game));
+    const remove = createElement("button", "record-action danger", "Smazat");
+    remove.type = "button";
+    remove.addEventListener("click", async () => {
+      if (!window.confirm("Smazat tuto hru i odpovědi hráčů?")) return;
+      await api.deleteGame(game.id);
+      await refreshAdminData();
+    });
+    actions.append(edit, remove);
+    record.append(actions);
+    list.append(record);
+  }
+}
+
+function addEtiquetteEditorRow(item = { title: "", body: "" }) {
+  const editor = document.querySelector("#etiquette-editor");
+  const row = createElement("div", "repeat-row is-stacked etiquette-editor-row");
+  const title = document.createElement("input");
+  title.type = "text";
+  title.placeholder = "Nadpis";
+  title.className = "item-title";
+  title.value = item.title;
+  const body = document.createElement("textarea");
+  body.rows = 2;
+  body.placeholder = "Vysvětlení";
+  body.className = "item-body";
+  body.value = item.body;
+  row.append(title, body, removeButton(() => row.remove()));
+  editor.append(row);
+}
+
+function addVariantEditorRow(item = { name: "", label: "", description: "", details: [] }) {
+  const editor = document.querySelector("#variants-editor");
+  const row = createElement("div", "repeat-row is-stacked variant-editor-row");
+  const name = document.createElement("input");
+  name.type = "text";
+  name.placeholder = "Název varianty";
+  name.className = "variant-name";
+  name.value = item.name;
+  const label = document.createElement("input");
+  label.type = "text";
+  label.placeholder = "Krátký štítek";
+  label.className = "variant-label-input wide-input";
+  label.value = item.label;
+  const description = document.createElement("textarea");
+  description.rows = 3;
+  description.placeholder = "Pravidla varianty";
+  description.className = "variant-description";
+  description.value = item.description;
+  const details = document.createElement("input");
+  details.type = "text";
+  details.placeholder = "Detaily oddělené čárkou";
+  details.className = "variant-details wide-input";
+  details.value = (item.details || []).join(", ");
+  row.append(name, label, description, details, removeButton(() => row.remove()));
+  editor.append(row);
+}
+
+document.querySelector("#add-etiquette").addEventListener("click", () => addEtiquetteEditorRow());
+document.querySelector("#add-variant").addEventListener("click", () => addVariantEditorRow());
+
+function fillContentForm() {
+  document.querySelector("#content-brand").value = state.content.brand.name;
+  document.querySelector("#content-rules-intro").value = state.content.rules.intro;
+  document.querySelector("#content-variants-intro").value = state.content.variants.intro;
+  const etiquette = document.querySelector("#etiquette-editor");
+  etiquette.replaceChildren();
+  state.content.rules.etiquette.forEach(addEtiquetteEditorRow);
+  const variants = document.querySelector("#variants-editor");
+  variants.replaceChildren();
+  state.content.variants.items.forEach(addVariantEditorRow);
+}
+
+document.querySelector("#content-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.currentTarget.querySelector("button[type='submit']");
+  const message = document.querySelector("#content-form-message");
+  const etiquette = Array.from(document.querySelectorAll(".etiquette-editor-row"), (row) => ({
+    title: row.querySelector(".item-title").value.trim(),
+    body: row.querySelector(".item-body").value.trim(),
+  })).filter((item) => item.title && item.body);
+  const variants = Array.from(document.querySelectorAll(".variant-editor-row"), (row) => ({
+    name: row.querySelector(".variant-name").value.trim(),
+    label: row.querySelector(".variant-label-input").value.trim(),
+    description: row.querySelector(".variant-description").value.trim(),
+    details: row.querySelector(".variant-details").value.split(",").map((item) => item.trim()).filter(Boolean),
+  })).filter((item) => item.name);
+  const content = {
+    brand: { name: document.querySelector("#content-brand").value.trim() },
+    rules: {
+      intro: document.querySelector("#content-rules-intro").value.trim(),
+      etiquette,
+    },
+    variants: {
+      intro: document.querySelector("#content-variants-intro").value.trim(),
+      items: variants,
+    },
+  };
+  setButtonBusy(button, true, "Ukládám…");
+  try {
+    await api.updateSiteContent(content);
+    state.content = content;
+    renderPublicContent();
+    setMessage(message, "Texty jsou uložené.", true);
+  } catch {
+    setMessage(message, "Texty se nepodařilo uložit.");
+  } finally {
+    setButtonBusy(button, false);
+  }
+});
+
+document.querySelector("#access-code-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button[type='submit']");
+  const message = document.querySelector("#access-code-message");
+  const code = document.querySelector("#new-player-code").value;
+  const confirmCode = document.querySelector("#confirm-player-code").value;
+  if (code !== confirmCode) {
+    setMessage(message, "Hesla nejsou stejná.");
+    return;
+  }
+  if (code.length < 8) {
+    setMessage(message, "Heslo musí mít alespoň 8 znaků.");
+    return;
+  }
+  setButtonBusy(button, true, "Měním…");
+  try {
+    await api.setPlayerAccessCode(code);
+    form.reset();
+    setMessage(message, "Hráčské heslo je změněné.", true);
+  } catch {
+    setMessage(message, "Heslo se nepodařilo změnit.");
+  } finally {
+    setButtonBusy(button, false);
+  }
+});
+
+resetPollForm();
+resetGameForm();
+renderPublicContent();
+loadPublicContent();
 showView(window.location.hash.slice(1), false);
