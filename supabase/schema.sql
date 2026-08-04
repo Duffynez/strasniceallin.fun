@@ -104,15 +104,15 @@ values (
         {"title": "Spornou handu zastav", "body": "Než se zamíchá další rozdání, dohodneme výsledek."}
       ],
       "houseCode": [
-        {"title": "Hra má přednost", "body": "Sleduji dění u stolu, vím, kdy jsem na řadě, a zbytečně nezdržuji ostatní."},
-        {"title": "Zahrada není stadion", "body": "Zejména večer se bavíme bez křiku a respektujeme sousedy i noční klid."},
-        {"title": "Křoví není toaleta", "body": "Potřebu řeším výhradně na WC, které používám ohleduplně a nechávám po sobě v pořádku."},
-        {"title": "Cesta k lednici je týmová", "body": "Když jdu pro pivo, zeptám se ostatních, jestli jim mám také něco přinést."},
-        {"title": "Johnyho pořádek se respektuje", "body": "Když je uklizeno, před cestou dovnitř a na toaletu se zouvám."},
-        {"title": "Pití zůstává mimo pokerový stůl", "body": "Sklenice ani lahve nedržím nad stolem. Odkládací stolek si připravím z dřevěného špalku."},
-        {"title": "Uklízím i o krok navíc", "body": "Při odchodu dám svůj nepořádek do pytle a vezmu s sebou i to, co zůstalo ležet kolem."},
-        {"title": "Odchod bez divadla", "body": "Odcházím potichu, bez pokřikování a s ohledem na celý dům i okolí."},
-        {"title": "Třistametrové ochranné pásmo", "body": "Případnou venkovní zastávku řeším nejdříve 300 metrů od domu; toaleta před odchodem je lepší volba."}
+        "Během hry dáváme pozor, sledujeme, kdo je na řadě, a zbytečně nezdržujeme.",
+        "Na zahradě nekřičíme, hlavně večer. Bereme ohled na sousedy a noční klid.",
+        "Do křoví už se nechodí. Používáme toaletu a necháváme ji po sobě čistou.",
+        "Když jde někdo pro pivo, zeptá se ostatních, jestli jim má také něco přinést.",
+        "Když má Johny uklizeno, před vstupem dovnitř a cestou na toaletu se zouváme.",
+        "Nápoje nedržíme nad pokerovým stolem. Každý si připraví vlastní odkládací stolek z dřevěného špalku.",
+        "Při odchodu po sobě uklidíme odpadky do pytle. Když poblíž zůstal nepořádek po někom jiném, uklidíme i ten.",
+        "Při odchodu nekřičíme a nerušíme okolí, ani když jsme už něco vypili.",
+        "Pokud se někdo po odchodu potřebuje venku vyčůrat, udělá to nejméně 300 metrů od domu."
       ]
     },
     "variants": {

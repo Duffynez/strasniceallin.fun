@@ -13,15 +13,15 @@ const defaultContent = {
       { title: "Spornou handu zastav", body: "Než se zamíchá další rozdání, dohodneme výsledek." },
     ],
     houseCode: [
-      { title: "Hra má přednost", body: "Sleduji dění u stolu, vím, kdy jsem na řadě, a zbytečně nezdržuji ostatní." },
-      { title: "Zahrada není stadion", body: "Zejména večer se bavíme bez křiku a respektujeme sousedy i noční klid." },
-      { title: "Křoví není toaleta", body: "Potřebu řeším výhradně na WC, které používám ohleduplně a nechávám po sobě v pořádku." },
-      { title: "Cesta k lednici je týmová", body: "Když jdu pro pivo, zeptám se ostatních, jestli jim mám také něco přinést." },
-      { title: "Johnyho pořádek se respektuje", body: "Když je uklizeno, před cestou dovnitř a na toaletu se zouvám." },
-      { title: "Pití zůstává mimo pokerový stůl", body: "Sklenice ani lahve nedržím nad stolem. Odkládací stolek si připravím z dřevěného špalku." },
-      { title: "Uklízím i o krok navíc", body: "Při odchodu dám svůj nepořádek do pytle a vezmu s sebou i to, co zůstalo ležet kolem." },
-      { title: "Odchod bez divadla", body: "Odcházím potichu, bez pokřikování a s ohledem na celý dům i okolí." },
-      { title: "Třistametrové ochranné pásmo", body: "Případnou venkovní zastávku řeším nejdříve 300 metrů od domu; toaleta před odchodem je lepší volba." },
+      "Během hry dáváme pozor, sledujeme, kdo je na řadě, a zbytečně nezdržujeme.",
+      "Na zahradě nekřičíme, hlavně večer. Bereme ohled na sousedy a noční klid.",
+      "Do křoví už se nechodí. Používáme toaletu a necháváme ji po sobě čistou.",
+      "Když jde někdo pro pivo, zeptá se ostatních, jestli jim má také něco přinést.",
+      "Když má Johny uklizeno, před vstupem dovnitř a cestou na toaletu se zouváme.",
+      "Nápoje nedržíme nad pokerovým stolem. Každý si připraví vlastní odkládací stolek z dřevěného špalku.",
+      "Při odchodu po sobě uklidíme odpadky do pytle. Když poblíž zůstal nepořádek po někom jiném, uklidíme i ten.",
+      "Při odchodu nekřičíme a nerušíme okolí, ani když jsme už něco vypili.",
+      "Pokud se někdo po odchodu potřebuje venku vyčůrat, udělá to nejméně 300 metrů od domu.",
     ],
   },
   variants: {
@@ -84,7 +84,9 @@ function normalizeContent(content = {}) {
     rules: {
       intro: rules.intro ?? defaultContent.rules.intro,
       etiquette: Array.isArray(rules.etiquette) ? rules.etiquette : structuredClone(defaultContent.rules.etiquette),
-      houseCode: Array.isArray(rules.houseCode) ? rules.houseCode : structuredClone(defaultContent.rules.houseCode),
+      houseCode: Array.isArray(rules.houseCode) && rules.houseCode.every((item) => typeof item === "string")
+        ? rules.houseCode.filter(Boolean)
+        : structuredClone(defaultContent.rules.houseCode),
     },
     variants: {
       intro: variants.intro ?? defaultContent.variants.intro,
@@ -204,13 +206,9 @@ function renderPublicContent() {
 
   const houseCodeList = document.querySelector("#house-code-list");
   houseCodeList.replaceChildren();
-  state.content.rules.houseCode.forEach((item, index) => {
+  state.content.rules.houseCode.forEach((item) => {
     const row = document.createElement("li");
-    row.append(
-      createElement("span", "", String(index + 1).padStart(2, "0")),
-      createElement("strong", "", item.title),
-      createElement("p", "", item.body),
-    );
+    row.append(createElement("p", "", item));
     houseCodeList.append(row);
   });
 
@@ -1144,20 +1142,15 @@ function addEtiquetteEditorRow(item = { title: "", body: "" }) {
   editor.append(row);
 }
 
-function addHouseCodeEditorRow(item = { title: "", body: "" }) {
+function addHouseCodeEditorRow(item = "") {
   const editor = document.querySelector("#house-code-editor");
   const row = createElement("div", "repeat-row is-stacked house-code-editor-row");
-  const title = document.createElement("input");
-  title.type = "text";
-  title.placeholder = "Nadpis zásady";
-  title.className = "item-title";
-  title.value = item.title;
   const body = document.createElement("textarea");
   body.rows = 2;
-  body.placeholder = "Vysvětlení";
+  body.placeholder = "Text pravidla";
   body.className = "item-body";
-  body.value = item.body;
-  row.append(title, body, removeButton(() => row.remove()));
+  body.value = typeof item === "string" ? item : item?.body || "";
+  row.append(body, removeButton(() => row.remove()));
   editor.append(row);
 }
 
@@ -1215,10 +1208,10 @@ document.querySelector("#content-form").addEventListener("submit", async (event)
     title: row.querySelector(".item-title").value.trim(),
     body: row.querySelector(".item-body").value.trim(),
   })).filter((item) => item.title && item.body);
-  const houseCode = Array.from(document.querySelectorAll(".house-code-editor-row"), (row) => ({
-    title: row.querySelector(".item-title").value.trim(),
-    body: row.querySelector(".item-body").value.trim(),
-  })).filter((item) => item.title && item.body);
+  const houseCode = Array.from(
+    document.querySelectorAll(".house-code-editor-row"),
+    (row) => row.querySelector(".item-body").value.trim(),
+  ).filter(Boolean);
   const variants = Array.from(document.querySelectorAll(".variant-editor-row"), (row) => ({
     name: row.querySelector(".variant-name").value.trim(),
     label: row.querySelector(".variant-label-input").value.trim(),

@@ -508,36 +508,21 @@ label {
 }
 
 .house-code-list {
-  margin: 0;
+  margin: 68px 0 0;
   padding: 0;
   border-top: 1px solid var(--line);
   list-style: none;
 }
 
 .house-code-list li {
-  min-height: 76px;
-  display: grid;
-  grid-template-columns: 42px minmax(190px, 0.72fr) minmax(260px, 1.28fr);
-  align-items: center;
-  gap: 16px;
-  padding: 14px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--line);
-}
-
-.house-code-list li > span {
-  color: var(--red);
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.house-code-list strong {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
 }
 
 .house-code-list p {
   margin: 0;
   color: var(--ink-soft);
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -1642,14 +1627,6 @@ label {
     grid-template-columns: 1fr;
   }
 
-  .house-code-list li {
-    grid-template-columns: 30px 1fr;
-    gap: 8px 12px;
-  }
-
-  .house-code-list p {
-    grid-column: 2;
-  }
 
   .variant-card:first-child {
     grid-column: auto;
