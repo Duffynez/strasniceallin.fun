@@ -46,6 +46,7 @@ create table if not exists public.poll_voters (
   poll_id uuid not null references public.polls(id) on delete cascade,
   voter_token uuid not null,
   nickname text not null check (char_length(nickname) between 1 and 40),
+  created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (poll_id, voter_token)
 );
@@ -75,6 +76,7 @@ create table if not exists public.game_responses (
   voter_token uuid not null,
   nickname text not null check (char_length(nickname) between 1 and 40),
   status text not null check (status in ('yes', 'maybe', 'no')),
+  created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (game_id, voter_token)
 );
@@ -201,7 +203,10 @@ begin
         'voters', coalesce((
           select jsonb_agg(
             jsonb_build_object(
+              'id', v.id,
               'nickname', v.nickname,
+              'created_at', v.created_at,
+              'updated_at', v.updated_at,
               'option_ids', coalesce((
                 select jsonb_agg(pv.option_id)
                 from public.poll_votes pv
@@ -234,8 +239,11 @@ begin
         'responses', coalesce((
           select jsonb_agg(
             jsonb_build_object(
+              'id', r.id,
               'nickname', r.nickname,
-              'status', r.status
+              'status', r.status,
+              'created_at', r.created_at,
+              'updated_at', r.updated_at
             ) order by lower(r.nickname)
           )
           from public.game_responses r
@@ -359,6 +367,90 @@ begin
   values (p_game_id, p_voter_token, trim(p_nickname), p_status)
   on conflict (game_id, voter_token)
   do update set nickname = excluded.nickname, status = excluded.status, updated_at = now();
+
+  return public.guest_snapshot(p_access_code);
+end;
+$$;
+
+create or replace function public.manage_poll_voter(
+  p_access_code text,
+  p_poll_id uuid,
+  p_voter_id uuid,
+  p_nickname text,
+  p_delete boolean
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.verify_player_code(p_access_code) then
+    raise exception using errcode = 'P0001', message = 'invalid_access_code';
+  end if;
+
+  if not exists (
+    select 1
+    from public.poll_voters
+    where id = p_voter_id and poll_id = p_poll_id
+  ) then
+    raise exception using errcode = 'P0001', message = 'participant_not_found';
+  end if;
+
+  if p_delete then
+    delete from public.poll_voters
+    where id = p_voter_id and poll_id = p_poll_id;
+  else
+    if char_length(trim(p_nickname)) not between 1 and 40 then
+      raise exception using errcode = 'P0001', message = 'invalid_nickname';
+    end if;
+
+    update public.poll_voters
+    set nickname = trim(p_nickname), updated_at = now()
+    where id = p_voter_id and poll_id = p_poll_id;
+  end if;
+
+  return public.guest_snapshot(p_access_code);
+end;
+$$;
+
+create or replace function public.manage_game_response(
+  p_access_code text,
+  p_game_id uuid,
+  p_response_id uuid,
+  p_nickname text,
+  p_delete boolean
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.verify_player_code(p_access_code) then
+    raise exception using errcode = 'P0001', message = 'invalid_access_code';
+  end if;
+
+  if not exists (
+    select 1
+    from public.game_responses
+    where id = p_response_id and game_id = p_game_id
+  ) then
+    raise exception using errcode = 'P0001', message = 'participant_not_found';
+  end if;
+
+  if p_delete then
+    delete from public.game_responses
+    where id = p_response_id and game_id = p_game_id;
+  else
+    if char_length(trim(p_nickname)) not between 1 and 40 then
+      raise exception using errcode = 'P0001', message = 'invalid_nickname';
+    end if;
+
+    update public.game_responses
+    set nickname = trim(p_nickname), updated_at = now()
+    where id = p_response_id and game_id = p_game_id;
+  end if;
 
   return public.guest_snapshot(p_access_code);
 end;
@@ -505,6 +597,8 @@ revoke all on function public.verify_player_code(text) from public;
 revoke all on function public.guest_snapshot(text) from public;
 revoke all on function public.submit_vote(text, uuid, text, uuid, uuid[]) from public;
 revoke all on function public.set_game_response(text, uuid, text, uuid, text) from public;
+revoke all on function public.manage_poll_voter(text, uuid, uuid, text, boolean) from public;
+revoke all on function public.manage_game_response(text, uuid, uuid, text, boolean) from public;
 revoke all on function public.set_player_access_code(text) from public;
 revoke all on function public.promote_admin_by_email(text) from public;
 
@@ -512,6 +606,8 @@ grant execute on function public.is_admin() to authenticated;
 grant execute on function public.guest_snapshot(text) to anon, authenticated;
 grant execute on function public.submit_vote(text, uuid, text, uuid, uuid[]) to anon, authenticated;
 grant execute on function public.set_game_response(text, uuid, text, uuid, text) to anon, authenticated;
+grant execute on function public.manage_poll_voter(text, uuid, uuid, text, boolean) to anon, authenticated;
+grant execute on function public.manage_game_response(text, uuid, uuid, text, boolean) to anon, authenticated;
 grant execute on function public.set_player_access_code(text) to authenticated;
 
 commit;

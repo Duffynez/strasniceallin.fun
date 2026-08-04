@@ -138,7 +138,10 @@
                 <span>Přezdívka</span>
                 <input id="player-nickname" type="text" maxlength="40" autocomplete="nickname" placeholder="Jak ti říkáme">
               </label>
-              <button class="text-button" id="player-lock-button" type="button">Zamknout</button>
+              <div class="player-toolbar-actions">
+                <button class="text-button" id="player-refresh-button" type="button">Obnovit</button>
+                <button class="text-button" id="player-lock-button" type="button">Zamknout</button>
+              </div>
             </div>
 
             <div class="segmented-control" role="tablist" aria-label="Hry">
@@ -157,6 +160,7 @@
                 <button class="icon-button" id="calendar-next" type="button" aria-label="Další měsíc">›</button>
               </div>
               <div class="calendar" id="calendar-grid" aria-labelledby="calendar-title"></div>
+              <h2 class="calendar-list-title">Termíny a účast</h2>
               <div class="upcoming-list" id="upcoming-games"></div>
             </section>
           </div>

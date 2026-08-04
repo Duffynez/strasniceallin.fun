@@ -126,6 +126,32 @@ export const api = {
     });
   },
 
+  async managePollVoter(accessCode, pollId, voterId, nickname, shouldDelete = false) {
+    return request("/rest/v1/rpc/manage_poll_voter", {
+      method: "POST",
+      body: {
+        p_access_code: accessCode,
+        p_poll_id: pollId,
+        p_voter_id: voterId,
+        p_nickname: nickname,
+        p_delete: shouldDelete,
+      },
+    });
+  },
+
+  async manageGameResponse(accessCode, gameId, responseId, nickname, shouldDelete = false) {
+    return request("/rest/v1/rpc/manage_game_response", {
+      method: "POST",
+      body: {
+        p_access_code: accessCode,
+        p_game_id: gameId,
+        p_response_id: responseId,
+        p_nickname: nickname,
+        p_delete: shouldDelete,
+      },
+    });
+  },
+
   getAdminSession() {
     return readSession();
   },

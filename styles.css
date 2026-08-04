@@ -672,6 +672,12 @@ label {
   min-height: 40px;
 }
 
+.player-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
 .segmented-control {
   width: fit-content;
   display: grid;
@@ -776,6 +782,13 @@ label {
   gap: 8px;
 }
 
+.poll-option-block {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #0a120e;
+}
+
 .poll-option {
   min-height: 70px;
   display: grid;
@@ -783,13 +796,13 @@ label {
   align-items: center;
   gap: 13px;
   padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #0a120e;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   cursor: pointer;
 }
 
-.poll-option:hover {
+.poll-option-block:hover {
   border-color: var(--brass);
 }
 
@@ -826,6 +839,112 @@ label {
   background: var(--felt);
   font-size: 13px;
   font-weight: 900;
+}
+
+.option-participants,
+.attendee-list {
+  display: grid;
+}
+
+.option-participants {
+  padding: 4px 14px 9px 49px;
+  border-top: 1px solid var(--line);
+  background: rgba(5, 11, 8, 0.35);
+}
+
+.participant-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.participant-row:last-child {
+  border-bottom: 0;
+}
+
+.participant-identity {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+}
+
+.participant-identity strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.participant-identity small {
+  flex-basis: 100%;
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.participant-status {
+  color: var(--brass);
+  font-size: 10px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.participant-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 4px;
+}
+
+.participant-action {
+  min-height: 29px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.participant-action:hover {
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.participant-action.is-danger:hover {
+  border-color: var(--red);
+  color: #ffaaa4;
+}
+
+.participant-action.is-save {
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.participant-editor {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) auto auto;
+  align-items: center;
+  gap: 5px;
+}
+
+.participant-editor input {
+  min-height: 34px;
+  padding: 0 9px;
+  font-size: 13px;
+}
+
+.participant-empty {
+  margin: 0;
+  padding: 11px 0;
+  color: var(--ink-soft);
+  font-size: 12px;
 }
 
 .poll-submit-row {
@@ -913,17 +1032,53 @@ label {
   text-align: left;
 }
 
+.calendar-event strong,
+.calendar-event span,
+.calendar-proposal strong,
+.calendar-proposal span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-event span {
+  margin-top: 3px;
+  color: #f2d7c2;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .calendar-proposal {
+  width: 100%;
   margin-top: 7px;
+  padding: 4px 1px;
+  border: 0;
+  background: transparent;
   color: var(--brass);
+  cursor: pointer;
   font-size: 10px;
   font-weight: 800;
+  text-align: left;
+}
+
+.calendar-proposal span {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.calendar-list-title {
+  margin: 38px 0 15px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
 }
 
 .upcoming-list {
   display: grid;
   gap: 12px;
-  margin-top: 38px;
 }
 
 .game-card {
@@ -1006,6 +1161,20 @@ label {
   padding-top: 15px;
   border-top: 1px solid var(--line);
   font-size: 13px;
+}
+
+.attendee-list {
+  margin-top: 18px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+
+.proposal-card .game-date {
+  background: var(--brass);
+}
+
+.proposal-card .game-info > .eyebrow {
+  margin: 0 0 7px;
 }
 
 .admin-view {
@@ -1467,6 +1636,11 @@ label {
     width: 100%;
   }
 
+  .player-toolbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
   .segmented-control {
     width: 100%;
   }
@@ -1479,6 +1653,32 @@ label {
   .poll-submit-row {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .option-participants {
+    padding-left: 14px;
+  }
+
+  .participant-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .participant-actions {
+    width: 100%;
+  }
+
+  .participant-action {
+    flex: 1 1 0;
+  }
+
+  .participant-editor {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .participant-editor input {
+    grid-column: 1 / -1;
   }
 
   .calendar-day {
