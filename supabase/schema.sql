@@ -102,6 +102,17 @@ values (
         {"title": "Žetony musí být vidět", "body": "Vyšší hodnoty neschovávej za malé."},
         {"title": "Jedna jasná akce", "body": "Řekni nahlas raise a částku, nebo ji vlož jedním pohybem."},
         {"title": "Spornou handu zastav", "body": "Než se zamíchá další rozdání, dohodneme výsledek."}
+      ],
+      "houseCode": [
+        {"title": "Hra má přednost", "body": "Sleduji dění u stolu, vím, kdy jsem na řadě, a zbytečně nezdržuji ostatní."},
+        {"title": "Zahrada není stadion", "body": "Zejména večer se bavíme bez křiku a respektujeme sousedy i noční klid."},
+        {"title": "Křoví není toaleta", "body": "Potřebu řeším výhradně na WC, které používám ohleduplně a nechávám po sobě v pořádku."},
+        {"title": "Cesta k lednici je týmová", "body": "Když jdu pro pivo, zeptám se ostatních, jestli jim mám také něco přinést."},
+        {"title": "Johnyho pořádek se respektuje", "body": "Když je uklizeno, před cestou dovnitř a na toaletu se zouvám."},
+        {"title": "Pití zůstává mimo pokerový stůl", "body": "Sklenice ani lahve nedržím nad stolem. Odkládací stolek si připravím z dřevěného špalku."},
+        {"title": "Uklízím i o krok navíc", "body": "Při odchodu dám svůj nepořádek do pytle a vezmu s sebou i to, co zůstalo ležet kolem."},
+        {"title": "Odchod bez divadla", "body": "Odcházím potichu, bez pokřikování a s ohledem na celý dům i okolí."},
+        {"title": "Třistametrové ochranné pásmo", "body": "Případnou venkovní zastávku řeším nejdříve 300 metrů od domu; toaleta před odchodem je lepší volba."}
       ]
     },
     "variants": {

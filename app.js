@@ -12,6 +12,17 @@ const defaultContent = {
       { title: "Jedna jasná akce", body: "Řekni nahlas raise a částku, nebo ji vlož jedním pohybem." },
       { title: "Spornou handu zastav", body: "Než se zamíchá další rozdání, dohodneme výsledek." },
     ],
+    houseCode: [
+      { title: "Hra má přednost", body: "Sleduji dění u stolu, vím, kdy jsem na řadě, a zbytečně nezdržuji ostatní." },
+      { title: "Zahrada není stadion", body: "Zejména večer se bavíme bez křiku a respektujeme sousedy i noční klid." },
+      { title: "Křoví není toaleta", body: "Potřebu řeším výhradně na WC, které používám ohleduplně a nechávám po sobě v pořádku." },
+      { title: "Cesta k lednici je týmová", body: "Když jdu pro pivo, zeptám se ostatních, jestli jim mám také něco přinést." },
+      { title: "Johnyho pořádek se respektuje", body: "Když je uklizeno, před cestou dovnitř a na toaletu se zouvám." },
+      { title: "Pití zůstává mimo pokerový stůl", body: "Sklenice ani lahve nedržím nad stolem. Odkládací stolek si připravím z dřevěného špalku." },
+      { title: "Uklízím i o krok navíc", body: "Při odchodu dám svůj nepořádek do pytle a vezmu s sebou i to, co zůstalo ležet kolem." },
+      { title: "Odchod bez divadla", body: "Odcházím potichu, bez pokřikování a s ohledem na celý dům i okolí." },
+      { title: "Třistametrové ochranné pásmo", body: "Případnou venkovní zastávku řeším nejdříve 300 metrů od domu; toaleta před odchodem je lepší volba." },
+    ],
   },
   variants: {
     intro: "Výchozí je Texas. Jinou variantu si vždy potvrdíme před rozdáním.",
@@ -63,6 +74,23 @@ function createElement(tag, className, text) {
   if (className) element.className = className;
   if (text !== undefined) element.textContent = text;
   return element;
+}
+
+function normalizeContent(content = {}) {
+  const rules = content.rules || {};
+  const variants = content.variants || {};
+  return {
+    brand: { name: content.brand?.name ?? defaultContent.brand.name },
+    rules: {
+      intro: rules.intro ?? defaultContent.rules.intro,
+      etiquette: Array.isArray(rules.etiquette) ? rules.etiquette : structuredClone(defaultContent.rules.etiquette),
+      houseCode: Array.isArray(rules.houseCode) ? rules.houseCode : structuredClone(defaultContent.rules.houseCode),
+    },
+    variants: {
+      intro: variants.intro ?? defaultContent.variants.intro,
+      items: Array.isArray(variants.items) ? variants.items : structuredClone(defaultContent.variants.items),
+    },
+  };
 }
 
 function storageGet(key) {
@@ -174,6 +202,18 @@ function renderPublicContent() {
     etiquetteList.append(article);
   }
 
+  const houseCodeList = document.querySelector("#house-code-list");
+  houseCodeList.replaceChildren();
+  state.content.rules.houseCode.forEach((item, index) => {
+    const row = document.createElement("li");
+    row.append(
+      createElement("span", "", String(index + 1).padStart(2, "0")),
+      createElement("strong", "", item.title),
+      createElement("p", "", item.body),
+    );
+    houseCodeList.append(row);
+  });
+
   const variantList = document.querySelector("#variant-list");
   variantList.replaceChildren();
   for (const item of state.content.variants.items) {
@@ -195,7 +235,7 @@ function renderPublicContent() {
 async function loadPublicContent() {
   try {
     const content = await api.loadPublicContent();
-    if (content) state.content = content;
+    if (content) state.content = normalizeContent(content);
   } catch {
     // The public facts remain available while the new database is being initialized.
   }
@@ -844,7 +884,7 @@ function selectAdminTab(tab) {
 async function refreshAdminData() {
   state.adminData = await api.adminSnapshot();
   if (state.adminData.content) {
-    state.content = state.adminData.content;
+    state.content = normalizeContent(state.adminData.content);
     renderPublicContent();
   }
   renderAdminPolls();
@@ -1104,6 +1144,23 @@ function addEtiquetteEditorRow(item = { title: "", body: "" }) {
   editor.append(row);
 }
 
+function addHouseCodeEditorRow(item = { title: "", body: "" }) {
+  const editor = document.querySelector("#house-code-editor");
+  const row = createElement("div", "repeat-row is-stacked house-code-editor-row");
+  const title = document.createElement("input");
+  title.type = "text";
+  title.placeholder = "Nadpis zásady";
+  title.className = "item-title";
+  title.value = item.title;
+  const body = document.createElement("textarea");
+  body.rows = 2;
+  body.placeholder = "Vysvětlení";
+  body.className = "item-body";
+  body.value = item.body;
+  row.append(title, body, removeButton(() => row.remove()));
+  editor.append(row);
+}
+
 function addVariantEditorRow(item = { name: "", label: "", description: "", details: [] }) {
   const editor = document.querySelector("#variants-editor");
   const row = createElement("div", "repeat-row is-stacked variant-editor-row");
@@ -1132,6 +1189,7 @@ function addVariantEditorRow(item = { name: "", label: "", description: "", deta
 }
 
 document.querySelector("#add-etiquette").addEventListener("click", () => addEtiquetteEditorRow());
+document.querySelector("#add-house-code").addEventListener("click", () => addHouseCodeEditorRow());
 document.querySelector("#add-variant").addEventListener("click", () => addVariantEditorRow());
 
 function fillContentForm() {
@@ -1141,6 +1199,9 @@ function fillContentForm() {
   const etiquette = document.querySelector("#etiquette-editor");
   etiquette.replaceChildren();
   state.content.rules.etiquette.forEach(addEtiquetteEditorRow);
+  const houseCode = document.querySelector("#house-code-editor");
+  houseCode.replaceChildren();
+  state.content.rules.houseCode.forEach(addHouseCodeEditorRow);
   const variants = document.querySelector("#variants-editor");
   variants.replaceChildren();
   state.content.variants.items.forEach(addVariantEditorRow);
@@ -1151,6 +1212,10 @@ document.querySelector("#content-form").addEventListener("submit", async (event)
   const button = event.currentTarget.querySelector("button[type='submit']");
   const message = document.querySelector("#content-form-message");
   const etiquette = Array.from(document.querySelectorAll(".etiquette-editor-row"), (row) => ({
+    title: row.querySelector(".item-title").value.trim(),
+    body: row.querySelector(".item-body").value.trim(),
+  })).filter((item) => item.title && item.body);
+  const houseCode = Array.from(document.querySelectorAll(".house-code-editor-row"), (row) => ({
     title: row.querySelector(".item-title").value.trim(),
     body: row.querySelector(".item-body").value.trim(),
   })).filter((item) => item.title && item.body);
@@ -1165,6 +1230,7 @@ document.querySelector("#content-form").addEventListener("submit", async (event)
     rules: {
       intro: document.querySelector("#content-rules-intro").value.trim(),
       etiquette,
+      houseCode,
     },
     variants: {
       intro: document.querySelector("#content-variants-intro").value.trim(),
