@@ -6,22 +6,16 @@ const defaultContent = {
   brand: { name: "Strašnice All In" },
   rules: {
     intro: "Stručný společný základ, aby se uprostřed hry nemuselo hledat, co vlastně platí.",
-    etiquette: [
-      { title: "Jednej až na řadě", body: "Karty i sázky nech před sebou, dokud akce nedojde k tobě." },
-      { title: "Žetony musí být vidět", body: "Vyšší hodnoty neschovávej za malé." },
-      { title: "Jedna jasná akce", body: "Řekni nahlas raise a částku, nebo ji vlož jedním pohybem." },
-      { title: "Spornou handu zastav", body: "Než se zamíchá další rozdání, dohodneme výsledek." },
-    ],
     houseCode: [
       "Během hry dáváme pozor, sledujeme, kdo je na řadě, a zbytečně nezdržujeme.",
       "Na zahradě nekřičíme, hlavně večer. Bereme ohled na sousedy a noční klid.",
-      "Do křoví už se nechodí. Používáme toaletu a necháváme ji po sobě čistou.",
+      "Do křoví už se nechodí. Používáme záchod a necháváme ho po sobě čistý.",
       "Když jde někdo pro pivo, zeptá se ostatních, jestli jim má také něco přinést.",
-      "Když má Johny uklizeno, před vstupem dovnitř a cestou na toaletu se zouváme.",
+      "Když má Johny uklizeno, před vstupem dovnitř a cestou na záchod se zouváme.",
       "Nápoje nedržíme nad pokerovým stolem. Každý si připraví vlastní odkládací stolek z dřevěného špalku.",
       "Při odchodu po sobě uklidíme odpadky do pytle. Když poblíž zůstal nepořádek po někom jiném, uklidíme i ten.",
       "Při odchodu nekřičíme a nerušíme okolí, ani když jsme už něco vypili.",
-      "Pokud se někdo po odchodu potřebuje venku vyčůrat, udělá to nejméně 300 metrů od domu.",
+      "Pokud se někdo po odchodu potřebuje venku vymočit, udělá to nejméně 300 metrů od domu.",
     ],
   },
   variants: {
@@ -83,9 +77,14 @@ function normalizeContent(content = {}) {
     brand: { name: content.brand?.name ?? defaultContent.brand.name },
     rules: {
       intro: rules.intro ?? defaultContent.rules.intro,
-      etiquette: Array.isArray(rules.etiquette) ? rules.etiquette : structuredClone(defaultContent.rules.etiquette),
       houseCode: Array.isArray(rules.houseCode) && rules.houseCode.every((item) => typeof item === "string")
-        ? rules.houseCode.filter(Boolean)
+        ? rules.houseCode.filter(Boolean).map((item) => item
+          .replace(
+            "Do křoví už se nechodí. Používáme toaletu a necháváme ji po sobě čistou.",
+            "Do křoví už se nechodí. Používáme záchod a necháváme ho po sobě čistý.",
+          )
+          .replace("cestou na toaletu", "cestou na záchod")
+          .replace("venku vyčůrat", "venku vymočit"))
         : structuredClone(defaultContent.rules.houseCode),
     },
     variants: {
@@ -192,17 +191,6 @@ function renderPublicContent() {
   document.title = `${state.content.brand.name} | Domácí poker`;
   document.querySelector("#rules-intro").textContent = state.content.rules.intro;
   document.querySelector("#variants-intro").textContent = state.content.variants.intro;
-
-  const etiquetteList = document.querySelector("#etiquette-list");
-  etiquetteList.replaceChildren();
-  for (const item of state.content.rules.etiquette) {
-    const article = createElement("article");
-    article.append(
-      createElement("h3", "", item.title),
-      createElement("p", "", item.body),
-    );
-    etiquetteList.append(article);
-  }
 
   const houseCodeList = document.querySelector("#house-code-list");
   houseCodeList.replaceChildren();
@@ -1125,23 +1113,6 @@ function renderAdminGames() {
   }
 }
 
-function addEtiquetteEditorRow(item = { title: "", body: "" }) {
-  const editor = document.querySelector("#etiquette-editor");
-  const row = createElement("div", "repeat-row is-stacked etiquette-editor-row");
-  const title = document.createElement("input");
-  title.type = "text";
-  title.placeholder = "Nadpis";
-  title.className = "item-title";
-  title.value = item.title;
-  const body = document.createElement("textarea");
-  body.rows = 2;
-  body.placeholder = "Vysvětlení";
-  body.className = "item-body";
-  body.value = item.body;
-  row.append(title, body, removeButton(() => row.remove()));
-  editor.append(row);
-}
-
 function addHouseCodeEditorRow(item = "") {
   const editor = document.querySelector("#house-code-editor");
   const row = createElement("div", "repeat-row is-stacked house-code-editor-row");
@@ -1181,7 +1152,6 @@ function addVariantEditorRow(item = { name: "", label: "", description: "", deta
   editor.append(row);
 }
 
-document.querySelector("#add-etiquette").addEventListener("click", () => addEtiquetteEditorRow());
 document.querySelector("#add-house-code").addEventListener("click", () => addHouseCodeEditorRow());
 document.querySelector("#add-variant").addEventListener("click", () => addVariantEditorRow());
 
@@ -1189,9 +1159,6 @@ function fillContentForm() {
   document.querySelector("#content-brand").value = state.content.brand.name;
   document.querySelector("#content-rules-intro").value = state.content.rules.intro;
   document.querySelector("#content-variants-intro").value = state.content.variants.intro;
-  const etiquette = document.querySelector("#etiquette-editor");
-  etiquette.replaceChildren();
-  state.content.rules.etiquette.forEach(addEtiquetteEditorRow);
   const houseCode = document.querySelector("#house-code-editor");
   houseCode.replaceChildren();
   state.content.rules.houseCode.forEach(addHouseCodeEditorRow);
@@ -1204,10 +1171,6 @@ document.querySelector("#content-form").addEventListener("submit", async (event)
   event.preventDefault();
   const button = event.currentTarget.querySelector("button[type='submit']");
   const message = document.querySelector("#content-form-message");
-  const etiquette = Array.from(document.querySelectorAll(".etiquette-editor-row"), (row) => ({
-    title: row.querySelector(".item-title").value.trim(),
-    body: row.querySelector(".item-body").value.trim(),
-  })).filter((item) => item.title && item.body);
   const houseCode = Array.from(
     document.querySelectorAll(".house-code-editor-row"),
     (row) => row.querySelector(".item-body").value.trim(),
@@ -1222,7 +1185,6 @@ document.querySelector("#content-form").addEventListener("submit", async (event)
     brand: { name: document.querySelector("#content-brand").value.trim() },
     rules: {
       intro: document.querySelector("#content-rules-intro").value.trim(),
-      etiquette,
       houseCode,
     },
     variants: {

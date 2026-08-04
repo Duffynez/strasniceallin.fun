@@ -97,22 +97,16 @@ values (
     },
     "rules": {
       "intro": "Stručný společný základ, aby se uprostřed hry nemuselo hledat, co vlastně platí.",
-      "etiquette": [
-        {"title": "Jednej až na řadě", "body": "Karty i sázky nech před sebou, dokud akce nedojde k tobě."},
-        {"title": "Žetony musí být vidět", "body": "Vyšší hodnoty neschovávej za malé."},
-        {"title": "Jedna jasná akce", "body": "Řekni nahlas raise a částku, nebo ji vlož jedním pohybem."},
-        {"title": "Spornou handu zastav", "body": "Než se zamíchá další rozdání, dohodneme výsledek."}
-      ],
       "houseCode": [
         "Během hry dáváme pozor, sledujeme, kdo je na řadě, a zbytečně nezdržujeme.",
         "Na zahradě nekřičíme, hlavně večer. Bereme ohled na sousedy a noční klid.",
-        "Do křoví už se nechodí. Používáme toaletu a necháváme ji po sobě čistou.",
+        "Do křoví už se nechodí. Používáme záchod a necháváme ho po sobě čistý.",
         "Když jde někdo pro pivo, zeptá se ostatních, jestli jim má také něco přinést.",
-        "Když má Johny uklizeno, před vstupem dovnitř a cestou na toaletu se zouváme.",
+        "Když má Johny uklizeno, před vstupem dovnitř a cestou na záchod se zouváme.",
         "Nápoje nedržíme nad pokerovým stolem. Každý si připraví vlastní odkládací stolek z dřevěného špalku.",
         "Při odchodu po sobě uklidíme odpadky do pytle. Když poblíž zůstal nepořádek po někom jiném, uklidíme i ten.",
         "Při odchodu nekřičíme a nerušíme okolí, ani když jsme už něco vypili.",
-        "Pokud se někdo po odchodu potřebuje venku vyčůrat, udělá to nejméně 300 metrů od domu."
+        "Pokud se někdo po odchodu potřebuje venku vymočit, udělá to nejméně 300 metrů od domu."
       ]
     },
     "variants": {

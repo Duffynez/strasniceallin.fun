@@ -53,7 +53,7 @@
         </div>
       </section>
 
-      <section class="view page-width content-view" id="pravidla" data-view="pravidla" aria-labelledby="pravidla-title" hidden>
+      <section class="view page-width content-view rules-view" id="pravidla" data-view="pravidla" aria-labelledby="pravidla-title" hidden>
         <header class="page-heading">
           <p class="eyebrow">Veřejná část</p>
           <h1 id="pravidla-title">Pravidla stolu</h1>
@@ -63,14 +63,13 @@
         <section class="rules-section" aria-labelledby="prubeh-title">
           <div class="section-heading compact">
             <p class="eyebrow">Texas Hold’em</p>
-            <h2 id="prubeh-title">Průběh rozdání</h2>
+            <h2 id="prubeh-title">Průběh hry</h2>
           </div>
           <ol class="street-list">
             <li><span>01</span><div><strong>Pre-flop</strong><p>Dvě vlastní karty, sázky začínají za velkým blindem.</p></div></li>
             <li><span>02</span><div><strong>Flop</strong><p>Na stůl přijdou první tři společné karty.</p></div></li>
             <li><span>03</span><div><strong>Turn</strong><p>Čtvrtá společná karta a další kolo sázek.</p></div></li>
             <li><span>04</span><div><strong>River</strong><p>Poslední společná karta a poslední sázkové kolo.</p></div></li>
-            <li><span>05</span><div><strong>Showdown</strong><p>Vyhrává nejlepší pětikaretní kombinace.</p></div></li>
           </ol>
         </section>
 
@@ -91,14 +90,6 @@
             <div class="ranking-row" role="listitem"><span>09</span><strong>Pár</strong><small>Dvě karty stejné hodnoty</small></div>
             <div class="ranking-row" role="listitem"><span>10</span><strong>Vysoká karta</strong><small>Nejvyšší karta, když nic jiného nevznikne</small></div>
           </div>
-        </section>
-
-        <section class="table-code" aria-labelledby="kodex-title">
-          <div class="section-heading compact">
-            <p class="eyebrow">Domácí etiketa</p>
-            <h2 id="kodex-title">Kodex stolu</h2>
-          </div>
-          <div class="code-grid" id="etiquette-list"></div>
         </section>
 
         <section class="house-code" aria-label="Etický kodex domácí hry">
@@ -286,12 +277,6 @@
                 <input id="content-brand" type="text" maxlength="80" required>
                 <label for="content-rules-intro">Úvod pravidel</label>
                 <textarea id="content-rules-intro" rows="3" maxlength="500"></textarea>
-
-                <div class="repeat-heading">
-                  <span>Kodex stolu</span>
-                  <button class="small-button" id="add-etiquette" type="button">Přidat bod</button>
-                </div>
-                <div class="repeat-list" id="etiquette-editor"></div>
 
                 <div class="repeat-heading">
                   <span>Etický kodex domácí hry</span>

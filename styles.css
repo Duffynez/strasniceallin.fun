@@ -401,60 +401,87 @@ label {
   letter-spacing: 0;
 }
 
+.rules-view {
+  padding-top: 52px;
+  padding-bottom: 72px;
+}
+
+.rules-view .page-heading {
+  padding-bottom: 32px;
+}
+
+.rules-view .page-heading h1 {
+  font-size: clamp(44px, 7vw, 72px);
+}
+
+.rules-view .page-heading > p:last-child {
+  margin-top: 16px;
+  font-size: 16px;
+}
+
 .rules-section {
   display: grid;
-  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
-  gap: 64px;
-  padding: 68px 0;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 30px;
+  padding: 36px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .street-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   list-style: none;
 }
 
 .street-list li {
   display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 14px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: 27px minmax(0, 1fr);
+  gap: 7px;
+  padding: 11px 12px;
+  border-left: 1px solid var(--line);
 }
 
 .street-list li:first-child {
-  padding-top: 0;
-  border-top: 0;
+  border-left: 0;
 }
 
 .street-list > li > span {
   color: var(--red);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 900;
 }
 
 .street-list strong {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 21px;
+  font-size: 17px;
 }
 
 .street-list p {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: var(--ink-soft);
+  font-size: 12px;
   line-height: 1.55;
 }
 
 .ranking-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
 .ranking-row {
-  min-height: 58px;
+  min-height: 76px;
   display: grid;
-  grid-template-columns: 36px minmax(180px, 0.8fr) minmax(220px, 1.2fr);
-  align-items: center;
-  gap: 14px;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-content: center;
+  gap: 3px 5px;
+  padding: 9px;
+  border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
@@ -466,63 +493,33 @@ label {
 
 .ranking-row strong {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
+  font-size: 15px;
+  line-height: 1.2;
 }
 
 .ranking-row small {
+  grid-column: 2;
   color: var(--ink-soft);
-  font-size: 14px;
-}
-
-.table-code {
-  padding-top: 68px;
-}
-
-.code-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin-top: 32px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--line);
-}
-
-.code-grid article {
-  min-height: 145px;
-  padding: 24px;
-  background: var(--night-soft);
-}
-
-.code-grid h3 {
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 20px;
-}
-
-.code-grid p {
-  margin: 9px 0 0;
-  color: var(--ink-soft);
-  line-height: 1.6;
+  font-size: 10px;
+  line-height: 1.35;
 }
 
 .house-code-list {
-  margin: 68px 0 0;
+  margin: 32px 0 0;
   padding: 0;
   border-top: 1px solid var(--line);
   list-style: none;
 }
 
 .house-code-list li {
-  padding: 18px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .house-code-list p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -1555,6 +1552,14 @@ label {
     grid-template-columns: 1fr;
   }
 
+  .rules-section {
+    gap: 18px;
+  }
+
+  .ranking-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .poll-copy {
     border-right: 0;
     border-bottom: 1px solid var(--line);
@@ -1608,21 +1613,15 @@ label {
   }
 
   .rules-section {
-    gap: 34px;
-    padding: 50px 0;
+    gap: 16px;
+    padding: 28px 0;
   }
 
-  .ranking-row {
-    grid-template-columns: 30px 1fr;
-    padding: 13px 0;
+  .street-list,
+  .ranking-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ranking-row small {
-    grid-column: 2;
-    margin-top: -7px;
-  }
-
-  .code-grid,
   .variant-list {
     grid-template-columns: 1fr;
   }
