@@ -90,3 +90,37 @@ footer.foot { max-width: 1400px; margin: 0 auto; padding: 18px 16px 40px; font-s
 /* tabulka v posuvném kontejneru: sticky se vztahuje ke kontejneru -> bez odsazení */
 .scroll { overflow-x: auto }
 .scroll table.grid th { top: 0 }
+
+/* výběr sloupců na Přehledu (⚙ Sloupce) */
+table.grid th .colx { display: none; margin-left: 4px; padding: 0 3px; border-radius: 3px; color: var(--muted); font-weight: 700 }
+table.grid th:hover .colx { display: inline }
+table.grid th .colx:hover { background: var(--down); color: #fff }
+table.grid th.nosort { cursor: default }
+@media (hover: none) { table.grid th:hover .colx { display: none } }
+.colpanel { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px }
+.colpanel .colbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.colpanel .colbar input { flex: 1 1 200px; min-width: 0 }
+.colpanel .colbar button { padding: 4px 10px }
+.colpanel #colclose { margin-left: auto }
+.colpanel h3 { font-size: 13px; margin: 12px 0 6px }
+.colcols { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 0 20px }
+ol.colvis { list-style: none; margin: 0; padding: 0 }
+ol.colvis li { display: flex; align-items: center; gap: 4px; padding: 3px 4px; border-bottom: 1px solid var(--line); background: var(--bg) }
+ol.colvis li[draggable] { cursor: grab }
+ol.colvis li .grip { width: 14px; color: var(--muted); font-size: 11px }
+ol.colvis li .lab { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+ol.colvis li button { padding: 2px 7px; min-width: 30px }
+ol.colvis li button.off { opacity: .35 }
+.colgrp { columns: 250px; column-gap: 8px }
+#colbody { max-height: 70vh; overflow: auto; overscroll-behavior: contain }
+.colgrp fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 8px; padding: 4px 8px 6px; background: var(--bg); break-inside: avoid; min-width: 0 }
+.colgrp legend { font-size: 12px; font-weight: 600; color: var(--muted) }
+.colgrp label { display: block; padding: 3px 0; cursor: pointer; line-height: 1.3 }
+.colgrp label input { margin: 0 6px 0 0; vertical-align: -2px }
+.colgrp label .muted { display: block; margin-left: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+@media (max-width: 760px) {
+  .colpanel { padding: 8px; margin-left: -2px; margin-right: -2px }
+  .colcols { grid-template-columns: 1fr }
+  ol.colvis li button { min-width: 36px; padding: 5px 8px }
+  #colbody { max-height: none }
+}
