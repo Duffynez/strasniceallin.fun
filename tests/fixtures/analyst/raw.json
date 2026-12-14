@@ -1,0 +1,44 @@
+{
+ "CEZ.PR": {
+  "info": {"currentPrice": 1322.0, "currency": "CZK", "financialCurrency": "CZK", "marketCap": 711500000000,
+   "sharesOutstanding": 538200000, "trailingPE": 19.1, "forwardPE": 17.4, "trailingEps": 69.2, "forwardEps": 76.0,
+   "priceToBook": 2.86, "bookValue": 462.3, "dividendRate": 42.0, "dividendYield": 3.18,
+   "trailingAnnualDividendRate": 42.0, "trailingAnnualDividendYield": 0.0318, "payoutRatio": 0.61,
+   "returnOnEquity": 0.148, "industry": "Utilities - Regulated Electric", "sector": "Utilities",
+   "numberOfAnalystOpinions": 9, "recommendationKey": "hold", "mostRecentQuarter": 1759190400,
+   "quoteType": "EQUITY", "website": "https://www.cez.cz"},
+  "targets": {"current": 1322.0, "high": 1550.0, "low": 1050.0, "mean": 1310.5, "median": 1300.0},
+  "rec": [{"period": "0m", "strongBuy": 1, "buy": 2, "hold": 5, "sell": 1, "strongSell": 0},
+          {"period": "-1m", "strongBuy": 1, "buy": 2, "hold": 5, "sell": 1, "strongSell": 0},
+          {"period": "-2m", "strongBuy": 1, "buy": 1, "hold": 6, "sell": 1, "strongSell": 0},
+          {"period": "-3m", "strongBuy": 1, "buy": 1, "hold": 6, "sell": 1, "strongSell": 0}],
+  "eps_trend": {"0q": {"current": 15.1, "7daysAgo": 15.1, "30daysAgo": 15.3, "60daysAgo": 15.6, "90daysAgo": 15.6},
+                "0y": {"current": 70.4, "7daysAgo": 70.4, "30daysAgo": 70.1, "60daysAgo": 69.0, "90daysAgo": 68.9},
+                "+1y": {"current": 76.0, "7daysAgo": 76.0, "30daysAgo": 75.2, "60daysAgo": 74.0, "90daysAgo": 72.5}},
+  "eps_rev": {"+1y": {"upLast7days": 0, "upLast30days": 2, "downLast30days": 0, "downLast7Days": 0}}
+ },
+ "KOMB.PR": {
+  "info": {"currentPrice": 945.0, "currency": "CZK", "financialCurrency": "CZK", "marketCap": 179600000000,
+   "sharesOutstanding": 190050000, "trailingPE": 11.2, "trailingEps": 84.4, "priceToBook": 1.41, "bookValue": 670.0,
+   "dividendRate": 95.6, "dividendYield": 10.12, "payoutRatio": 1.13, "industry": "Banks - Regional",
+   "sector": "Financial Services", "numberOfAnalystOpinions": 6, "lastFiscalYearEnd": 1735603200, "quoteType": "EQUITY",
+   "website": "https://www.kb.cz"},
+  "targets": {"current": 945.0, "high": 1100.0, "low": 820.0, "mean": 960.0, "median": 955.0},
+  "rec": [{"period": "0m", "strongBuy": 0, "buy": 2, "hold": 3, "sell": 1, "strongSell": 0}],
+  "eps_trend": {},
+  "eps_rev": {},
+  "fin": {"net_income": 16100000000, "equity": 127300000000, "fy": "2025-12-31"}
+ },
+ "AAPL": {
+  "info": {"currentPrice": 344.78, "currency": "USD", "financialCurrency": "USD", "marketCap": 5120000000000,
+   "sharesOutstanding": 14840000000, "trailingPE": 45.9, "trailingEps": 7.51, "priceToBook": 70.2,
+   "bookValue": 4.91, "dividendRate": 1.08, "dividendYield": 0.31, "payoutRatio": 0.14, "returnOnEquity": 1.52,
+   "industry": "Consumer Electronics", "numberOfAnalystOpinions": 41, "quoteType": "EQUITY"},
+  "targets": {"current": 344.78, "high": 420.0, "low": 240.0, "mean": 352.4, "median": 360.0},
+  "rec": [{"period": "0m", "strongBuy": 6, "buy": 22, "hold": 15, "sell": 1, "strongSell": 2},
+          {"period": "-3m", "strongBuy": 5, "buy": 21, "hold": 16, "sell": 2, "strongSell": 2}],
+  "eps_trend": {"0y": {"current": 8.21, "7daysAgo": 8.2, "30daysAgo": 8.15, "60daysAgo": 8.0, "90daysAgo": 7.95},
+                "+1y": {"current": 9.02, "7daysAgo": 9.0, "30daysAgo": 8.9, "60daysAgo": 8.7, "90daysAgo": 8.61}},
+  "eps_rev": {"+1y": {"upLast7days": 3, "upLast30days": 18, "downLast30days": 2, "downLast7Days": 0}}
+ }
+}

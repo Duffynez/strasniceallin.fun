@@ -1,0 +1,30 @@
+name: "➕ Přidat / odebrat ticker"
+description: Napiš cokoli (název, ticker, ISIN) – workflow najde správný Yahoo symbol, upraví watchlist a spustí aktualizaci (jen pro majitele repa).
+title: "ticker: "
+labels: ["ticker"]
+body:
+  - type: input
+    id: query
+    attributes:
+      label: Co přidat / odebrat
+      description: "Cokoli: název firmy (i bez diakritiky), ticker bez přípony, ISIN nebo Yahoo symbol. Např. komercni banka · vwce · IE00BK5BQT80 · nvidia · bitcoin"
+      placeholder: vwce
+    validations: {required: true}
+  - type: dropdown
+    id: action
+    attributes:
+      label: Akce
+      options: ["přidat", "odebrat"]
+      default: 0
+  - type: input
+    id: group
+    attributes:
+      label: Skupina (nepovinné)
+      description: Když nevyplníš, navrhne se sama (ETF / USA / Praha / Evropa / Krypto / Ostatní).
+  - type: input
+    id: target
+    attributes:
+      label: Cílová váha v portfoliu v % (nepovinné)
+  - type: markdown
+    attributes:
+      value: "Když dotaz sedí na víc instrumentů, bot odpoví očíslovanou nabídkou – stačí odpovědět komentářem s číslem nebo symbolem."

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1014">
+<title>Moje tickery</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">📈 Moje tickery</a>
+  <nav id="nav">
+    <a href="#/" data-r="">Přehled</a>
+    <a href="#/portfolio" data-r="portfolio">Portfolio</a>
+    <a href="#/kalendar" data-r="kalendar">Kalendář</a>
+    <a href="#/makro" data-r="makro">Makro</a>
+    <a href="#/nastaveni" data-r="nastaveni">⚙</a>
+  </nav>
+  <div class="right">
+    <span class="fxbar" id="fxbar"></span>
+    <button id="blur" title="Skrýt částky (např. při sdílení obrazovky)">👁</button>
+  </div>
+</header>
+<main id="app"><p class="muted">Načítám…</p></main>
+<footer class="foot">
+  Data: Yahoo Finance (přes yfinance, zpožděná / EOD), SEC EDGAR, kurzy ČNB, FRED, Google News RSS; záložně pse.cz, Coinbase/Binance; složení a profil ETF iShares, Vanguard, Xtrackers, Amundi; ECB, Eurostat, ČSÚ, US Treasury, Shiller; oznámení emitentů, Patria a E15 RSS; Coin Metrics, alternative.me, mempool.space; živé krypto Binance.
+  Jen pro osobní informaci – <b>není to investiční ani daňové doporučení</b>, data mohou být chybná.
+  Grafy: TradingView Lightweight Charts™ © TradingView, Inc. (<a href="https://www.tradingview.com/" rel="noopener">tradingview.com</a>).
+  <span id="gen"></span>
+</footer>
+<script src="vendor/lightweight-charts.js" defer></script>
+<script src="app.js" defer></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

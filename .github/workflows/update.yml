@@ -1,0 +1,90 @@
+# Stáhne data, přegeneruje stránku a nasadí ji na GitHub Pages.
+# Spouští se: 3× denně v pracovní dny (po zavření Prahy, po otevření a po zavření USA),
+# 1× o víkendu (krypto), po každé změně configu a ručně tlačítkem "Run workflow".
+name: Aktualizace dat
+
+on:
+  schedule:
+    - cron: "17 16 * * 1-5"   # ~17:17 SEČ  – po zavření Prahy/Xetry
+    - cron: "47 15 * * 1-5"   # ~16:47 SEČ  – hodinu po otevření USA (zpožděná data)
+    - cron: "23 21 * * 1-5"   # ~22:23 SEČ  – po zavření USA
+    - cron: "41 10 * * 6"     # sobota – krypto + týdenní údržba
+  push:
+    branches: [main]
+    paths: ["config/**", "site/**", "pipeline/**", ".github/workflows/update.yml"]
+  workflow_dispatch:
+    inputs:
+      fast:
+        description: "Rychlý běh (bez zpráv a SEC)"
+        type: boolean
+        default: false
+      weekly:
+        description: "Poslat týdenní souhrn hned (force = i když už tento týden odešel)"
+        type: choice
+        options: ["", "1", "force"]
+        default: ""
+
+permissions:
+  contents: write      # commit dat (historie cen, stav alertů)
+  pages: write
+  id-token: write
+  issues: write        # alerty jako Issue (volitelné)
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Testy
+        run: python -m pytest -q tests
+
+      - name: Dohledat nové položky watchlistu (volný text / ISIN → Yahoo symbol)
+        continue-on-error: true
+        run: python -m pipeline.resolve --apply
+
+      - name: Stáhnout data a vygenerovat stránku
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # "jmeno-dashboard tvuj@email.cz" (SEC to vyžaduje)
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}           # nepovinné – push notifikace
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PORTFOLIO_PASSWORD: ${{ secrets.PORTFOLIO_PASSWORD }} # nepovinné – portfolio v týdenním souhrnu
+          EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}           # nepovinné – další záložní zdroj cen
+          WEEKLY_REPORT: ${{ inputs.weekly }}                   # prázdné = souhrn jen o víkendu
+          SITE_URL: ${{ vars.SITE_URL }}                        # nepovinné
+        run: python -m pipeline.build ${{ inputs.fast && '--fast' || '' }}
+
+      - name: Commit dat (jen když se změnila)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data config/watchlist.yml
+          if ! git diff --cached --quiet; then
+            git commit -m "data: $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase && git push
+          fi
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,93 @@
+{
+ "markets": [
+  {
+   "ticker": "KXFEDDECISION-27JAN-H0",
+   "event_ticker": "KXFEDDECISION-27JAN",
+   "title": "x",
+   "subtitle": "Hold",
+   "yes_sub_title": "Hold",
+   "yes_bid_dollars": "0.8000",
+   "yes_ask_dollars": "0.8200",
+   "last_price_dollars": "0.8100",
+   "close_time": "2027-01-27T18:59:00Z"
+  },
+  {
+   "ticker": "KXFEDDECISION-27JAN-C25",
+   "event_ticker": "KXFEDDECISION-27JAN",
+   "title": "x",
+   "subtitle": "Cut 25bps",
+   "yes_sub_title": "Cut 25bps",
+   "yes_bid_dollars": "0.1400",
+   "yes_ask_dollars": "0.1600",
+   "last_price_dollars": "0.1500",
+   "close_time": "2027-01-27T18:59:00Z"
+  },
+  {
+   "ticker": "KXFEDDECISION-27JAN-C26",
+   "event_ticker": "KXFEDDECISION-27JAN",
+   "title": "x",
+   "subtitle": "Cut >25bps",
+   "yes_sub_title": "Cut >25bps",
+   "yes_bid_dollars": "0.0100",
+   "yes_ask_dollars": "0.0300",
+   "last_price_dollars": "0.0200",
+   "close_time": "2027-01-27T18:59:00Z"
+  },
+  {
+   "ticker": "KXFEDDECISION-27JAN-H25",
+   "event_ticker": "KXFEDDECISION-27JAN",
+   "title": "x",
+   "subtitle": "Hike 25bps",
+   "yes_sub_title": "Hike 25bps",
+   "yes_bid_dollars": "0.0100",
+   "yes_ask_dollars": "0.0200",
+   "last_price_dollars": "0.0150",
+   "close_time": "2027-01-27T18:59:00Z"
+  },
+  {
+   "ticker": "KXFEDDECISION-27JAN-H26",
+   "event_ticker": "KXFEDDECISION-27JAN",
+   "title": "x",
+   "subtitle": "Hike >25bps",
+   "yes_sub_title": "Hike >25bps",
+   "yes_bid_dollars": "0.0000",
+   "yes_ask_dollars": "0.0100",
+   "last_price_dollars": "0.0050",
+   "close_time": "2027-01-27T18:59:00Z"
+  },
+  {
+   "ticker": "KXFEDDECISION-28JAN-H0",
+   "event_ticker": "KXFEDDECISION-28JAN",
+   "title": "x",
+   "subtitle": "Hold",
+   "yes_sub_title": "Hold",
+   "yes_bid_dollars": "0.4000",
+   "yes_ask_dollars": "0.5000",
+   "last_price_dollars": "0.4500",
+   "close_time": "2028-01-26T18:59:00Z"
+  },
+  {
+   "ticker": "KXFEDDECISION-28JAN-C25",
+   "event_ticker": "KXFEDDECISION-28JAN",
+   "title": "x",
+   "subtitle": "Cut 25bps",
+   "yes_sub_title": "Cut 25bps",
+   "yes_bid_dollars": "0.3000",
+   "yes_ask_dollars": "0.4000",
+   "last_price_dollars": "0.3500",
+   "close_time": "2028-01-26T18:59:00Z"
+  },
+  {
+   "ticker": "KXFEDDECISION-28JAN-H25",
+   "event_ticker": "KXFEDDECISION-28JAN",
+   "title": "x",
+   "subtitle": "Hike 25bps",
+   "yes_sub_title": "Hike 25bps",
+   "yes_bid_dollars": "0.0800",
+   "yes_ask_dollars": "0.1900",
+   "last_price_dollars": "0.1350",
+   "close_time": "2028-01-26T18:59:00Z"
+  }
+ ],
+ "cursor": ""
+}

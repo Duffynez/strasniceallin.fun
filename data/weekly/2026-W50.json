@@ -1,0 +1,70 @@
+{
+ "week": "2026-W50",
+ "generated_at": "2026-12-10T16:46:58+00:00",
+ "from": "2026-12-07",
+ "to": "2026-12-10",
+ "best": [
+  {
+   "symbol": "KO",
+   "name": "The Coca-Cola Company",
+   "ret_1w": -0.00511334
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "ret_1w": -0.00565086
+  },
+  {
+   "symbol": "CEZ.PR",
+   "name": "ČEZ",
+   "ret_1w": -0.0178306
+  }
+ ],
+ "worst": [
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corporation",
+   "ret_1w": -0.155874
+  },
+  {
+   "symbol": "BTC-USD",
+   "name": "Bitcoin",
+   "ret_1w": -0.0980215
+  },
+  {
+   "symbol": "EIMI.L",
+   "name": "iShares Core MSCI EM IMI (Acc)",
+   "ret_1w": -0.0449728
+  }
+ ],
+ "benchmark": {
+  "symbol": "VWCE.DE",
+  "ret_1w": -0.0316196
+ },
+ "fx": {
+  "USD": {
+   "czk": 22.546,
+   "chg_1w": 0.00298056
+  },
+  "EUR": {
+   "czk": 24.47,
+   "chg_1w": 0.00554757
+  }
+ },
+ "upcoming": [
+  {
+   "date": "2026-12-15",
+   "symbol": "KO",
+   "kind": "div_pay",
+   "label": "výplata dividendy"
+  }
+ ],
+ "upcoming_range": [
+  "2026-12-11",
+  "2026-12-17"
+ ],
+ "insider_buys": [],
+ "alerts": [],
+ "macro": "S&P 500 za týden −2,6 %, VIX 23,6 (zvýšená nervozita).",
+ "url": null
+}

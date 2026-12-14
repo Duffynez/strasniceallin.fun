@@ -1,0 +1,53 @@
+# =====================================================================
+#  ALERTY – vyhodnocují se po každé aktualizaci dat (GitHub Actions).
+#  Alert zazvoní jen při PŘECHODU (podmínka začala platit) a pak má cooldown,
+#  takže tě nebude spamovat každý den tím samým.
+#
+#  Kanály (zapni a nastav Secrets v repu: Settings → Secrets → Actions):
+#    ntfy:          secret NTFY_TOPIC = dlouhé náhodné jméno (funguje jako heslo!)
+#                   a v appce ntfy (Android/iOS) si to téma odebíráš.
+#    github_issue:  vytvoří Issue s labelem "alert" → GitHub ti pošle e-mail / push
+#                   do mobilní appky GitHub. Bez další služby. POZOR: v public repu
+#                   jsou issues veřejné (stejně jako watchlist).
+# =====================================================================
+
+notify:
+  ntfy: true
+  github_issue: false
+  cooldown_days: 3
+
+rules:
+  # pro všechny tickery z watchlistu
+  - {type: move_sigma, sigma: 2.5, min_pct: 3}   # pohyb ≥ 2,5× typická denní volatilita (60 dní) a zároveň ≥ 3 %
+  - {type: move, pct: 10}            # pojistka: denní pohyb o ±10 % a víc
+  - {type: drawdown, pct: 20}        # propad od historického maxima přes 20 %
+  - {type: new_high_52w}             # nové 52týdenní maximum
+  - {type: sma200_cross}             # cena protla 200denní průměr
+  - {type: earnings_soon, days: 2}   # výsledky do 2 dnů
+  - {type: ex_div_soon, days: 2}     # ex-dividend do 2 dnů
+  - {type: insider_buy}              # insider koupil akcie na trhu (US, Form 4)
+  - {type: targets, near_pct: 3}     # cenové cíle z watchlist.yml (buy_below / sell_above);
+                                     # near_pct = upozorni už při přiblížení na 3 % (0 = vypnout),
+                                     # u tickeru lze přepsat polem alert_pct_from_target.
+                                     # Vypnutí cílů: {type: targets, enabled: false}
+
+  # rozšíření (každé pravidlo jde vypnout smazáním řádku nebo enabled: false)
+  - {type: risk_zone, zone: stres}               # teploměr rizika vstoupil do zóny stres
+  - {type: dividend_change, min_pct: 1, days: 30, grace_days: 21}  # dividenda zvýšena / snížena / mimořádná / vynechaná
+  - {type: sec_warning, days: 7}                 # varovné podání SEC (pozdní zpráva, oprava výkazů, změna auditora, CEO/CFO, insolvence, 13D)
+  - {type: earnings_result, days: 3}             # firma vyhlásila výsledky: EPS vs. odhad
+  - {type: eps_revision, pct: 10}                # analytici za 90 dní změnili odhad EPS o ±10 % a víc
+  - {type: fund_13f, changes: [new, sold]}       # známý fond (13F) nově koupil / zcela prodal akcii z watchlistu
+  - {type: cz_announcement}                      # oznámení ČEZ/KB: dividenda, výsledky, vnitřní informace, akcionáři
+  - {type: cb_rate_change, days: 7}              # ČNB / ECB / Fed změnila sazbu
+  - {type: etf_profile, min_aum_eur: 100000000}  # změna TER fondu, malý fond (riziko zrušení)
+  - {type: bond_window, days_before_start: 3, days_before_end: 3}  # Dluhopisy Republiky: upisování začíná / končí
+  - {type: btc_extreme}                          # BTC: MVRV < 1 nebo > 3,5; Fear & Greed ≤ 10 nebo ≥ 90
+
+  # konkrétní tickery
+  # price_below / price_above fungují dál a jsou totéž co buy_below / sell_above ve watchlistu
+  # (stejný klíč → stejný cíl na obou místech se ohlásí jen jednou). Nové cíle raději piš
+  # do watchlist.yml k tickeru – uvidíš je pak i v grafu. Volitelně přidej near_pct: 3.
+  - {type: price_below, symbol: NVDA, value: 120}
+  - {type: price_above, symbol: BTC-USD, value: 150000}
+  - {type: drawdown, symbol: VWCE.DE, pct: 10}   # „nakupovací příležitost“
