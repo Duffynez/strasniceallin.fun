@@ -30,6 +30,7 @@ SEC_CACHE = DATA / "sec_cache.json"
 EXTENSIONS: list[str] = ["lookthrough", "dividends", "tax", "risk", "marketcal",
                          "secwarn", "fundhist", "czcorp", "czmacro", "smartalerts", "etfprofile", "heatmap",
                          "analyst", "newsbtc", "gold", "weekly",
+                         "cols_perf", "cols_fund", "cols_events",  # sloupce Přehledu – až po zdrojích, které čtou
                          "calendar"]  # calendar musí být poslední (sbírá ctx["cal_events"] ostatních)
 
 

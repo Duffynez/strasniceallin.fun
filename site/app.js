@@ -7,7 +7,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safe = s => s.replace(/[^A-Za-z0-9.\-]/g, '_');
-const LS = { tx: 'inv.tx', blur: 'inv.blur', group: 'inv.group', sort: 'inv.sort' };
+const LS = { tx: 'inv.tx', blur: 'inv.blur', group: 'inv.group', sort: 'inv.sort', cols: 'inv.cols', colsSeen: 'inv.cols.seen', colsMob: 'inv.cols.m' };
 
 // ---------- formátování ----------
 const nf = (d = 2) => new Intl.NumberFormat('cs-CZ', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -58,7 +58,14 @@ async function route() {
 // Každé rozšíření je samostatný soubor v site/ext/, registruje se přes window.INV.
 // Seznam aktivních je v EXT; pro test lze přidat ?ext=jmeno,jmeno2 do URL.
 const EXT = ['search', 'live', 'notes', 'perf', 'realret', 'lookthrough', 'dividends', 'tax', 'risk', 'weekly',
-  'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes'];
+  'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes',
+  'cols_perf', 'cols_fund', 'cols_events', 'cols_portfolio'];
+// ---------- registr sloupců tabulky na Přehledu (INV.addColumn) ----------
+const COLGROUPS = ['Základ', 'Výkonnost', 'Riziko a technika', 'Ocenění', 'Fundamenty', 'Dividendy', 'Události a zprávy', 'Analytici', 'ETF', 'Portfolio', 'Ostatní'];
+const COLTYPES = ['pct', 'pct_plain', 'num', 'px', 'czk', 'big', 'date', 'days', 'text', 'html'];
+const COLMAP = new Map();   // key → definice sloupce
+let listRedraw = null, listRedrawT = 0;
+function colsSorted() { return [...COLMAP.values()].sort((a, b) => a.order - b.order || a.key.localeCompare(b.key)); }
 const INV = window.INV = {
   tickerSections: [], portfolioSections: [], chartHooks: [], listHooks: [], macroSections: [], initHooks: [],
   /** Nová stránka #/key, volitelně odkaz v menu (před ⚙). fn(app, arg) */
@@ -81,6 +88,22 @@ const INV = window.INV = {
   addChartHook(fn) { this.chartHooks.push(fn); },
   /** Po načtení summary.json (před prvním vykreslením): fn(S) */
   onInit(fn) { this.initHooks.push(fn); },
+  /** Sloupec tabulky na Přehledu (výběr „⚙ Sloupce“): {key, label, title, group, type, digits, get(t,S), html(t,S), def, order, mobile}.
+   *  Navíc volitelně: cls(t,S) → třída buňky, tip(t,S) → tooltip buňky, sort:false = podle sloupce nejde třídit. */
+  addColumn(def) {
+    if (!def || !/^[a-z0-9_]+$/.test(def.key || '')) { console.warn('addColumn: neplatný key', def?.key); return; }
+    if (COLMAP.has(def.key)) console.warn('addColumn: sloupec už existuje, přepisuji:', def.key);
+    const dflt = { label: def.key, title: '', group: 'Ostatní', type: 'text', def: false, order: 50, mobile: false };
+    for (const k in dflt) if (def[k] == null) def[k] = dflt[k];   // mutujeme objekt (zachová případné gettery, např. title)
+    if (!COLGROUPS.includes(def.group)) def.group = 'Ostatní';
+    if (!COLTYPES.includes(def.type)) def.type = 'text';
+    COLMAP.set(def.key, def);
+    if (listRedraw) { clearTimeout(listRedrawT); listRedrawT = setTimeout(() => listRedraw?.(), 0); }   // registrace po vykreslení
+  },
+  /** Všechny registrované sloupce (seřazené podle výchozího pořadí) */
+  get columns() { return colsSorted(); },
+  /** Předvolby výběru sloupců: název → seznam klíčů (neznámé klíče se ignorují); rozšíření mohou přidat vlastní */
+  colPresets: {},
   get S() { return S; },
   util: {}
 };
@@ -131,80 +154,248 @@ function staleBanner() {
 }
 
 // =============== PŘEHLED (watchlist) ===============
-const COLS = [
-  ['symbol', 'Ticker', t => t.symbol],
-  ['price', 'Cena', t => t.m.price],
-  ['chg_1d', '1D', t => t.m.chg_1d],
-  ['ret_1m', '1M', t => t.m.ret_1m, 'hide-m'],
-  ['ret_ytd', 'YTD', t => t.m.ret_ytd],
-  ['ret_1y', '1R', t => t.m.ret_1y, 'hide-m'],
-  ['ret_1y_czk', '1R v Kč', t => t.m.ret_1y_czk, 'hide-m'],
-  ['cagr_5y', '5R p.a.', t => t.m.cagr_5y, 'hide-m'],
-  ['dd', 'Od max.', t => t.m.dd_from_ath, 'hide-m'],
-  ['pos', '52T rozpětí', t => t.m.pos_52w, 'hide-m'],
-  ['spark', '1 rok', t => t.m.ret_1y, 'hide-m'],
-  ['pe', 'P/E', t => t.pe, 'hide-m'],
-  ['ev', 'Události', t => t.events?.earnings || t.events?.ex_div || '9999', 'hide-m'],
-];
+// Sloupce tabulky jsou v registru (INV.addColumn výše); uživatel je vybírá v panelu „⚙ Sloupce“.
+// localStorage: inv.cols = viditelné klíče v pořadí (chybí = výchozí sloupce def:true podle order),
+//   inv.cols.seen = klíče, které už tento prohlížeč viděl (nový sloupec s def:true se zapne jen jednou, pak ho lze skrýt),
+//   inv.cols.m = ruční volba „ukazovat i na mobilu“ {key: true|false}.
+// Mobil (< 760 px): sloupec dostane hide-m, pokud nemá mobile:true – ledaže ho uživatel zapnul zaškrtnutím přímo
+// na úzkém displeji (pak se uloží „i na mobilu“). Ručně jde přepnout ikonou 📱 v panelu. Ticker je vždy první a vždy vidět.
+const COL_NUM = new Set(['pct', 'pct_plain', 'num', 'px', 'czk', 'big', 'days']);
+const lsJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const colVal = (c, t) => { try { const v = c.get ? c.get(t, S) : null; return v == null || (typeof v === 'number' && isNaN(v)) ? null : v; } catch { return null; } };
+function colFmt(c, v) {
+  if (v == null) return '–';
+  const d = c.digits;
+  switch (c.type) {
+    case 'pct': case 'pct_plain': return pct(v, d ?? 1, c.type === 'pct');
+    case 'px': return fmtPx(v);
+    case 'czk': return czk(v, d ?? 0);
+    case 'big': return big(v);
+    case 'date': return dcz(v);
+    case 'days': return fmt(v, d ?? 0) + ' d';
+    case 'num': return fmt(v, d ?? 2);
+    default: return esc(v);
+  }
+}
+function colTd(c, t, mob) {
+  const v = colVal(c, t), k = [COL_NUM.has(c.type) ? 'num' : '', mob ? '' : 'hide-m'];
+  let inner, tip = '';
+  try { inner = c.html ? c.html(t, S) : colFmt(c, v); } catch (e) { inner = '–'; console.error('sloupec', c.key, e); }
+  if (c.type === 'pct' && !c.html) k.push(cls(v));
+  try { if (c.cls) k.push(c.cls(t, S) || ''); if (c.tip) tip = c.tip(t, S) || ''; } catch { }
+  return `<td class="${k.join(' ').trim()}"${tip ? ` title="${esc(tip)}"` : ''}>${inner ?? '–'}</td>`;
+}
+function evBadges(t) {
+  const ev = t.events || {}, today = new Date().toISOString().slice(0, 10), evs = [];
+  if (ev.earnings) evs.push(`<span class="badge" title="výsledky">📊 ${dcz(ev.earnings)}</span>`);
+  if (ev.ex_div && ev.ex_div >= today) evs.push(`<span class="badge" title="ex-dividend">💰 ${dcz(ev.ex_div)}</span>`);
+  if (t.insider?.buys) evs.push(`<span class="badge b-up" title="insider nákupy za 120 dní">👤 ${t.insider.buys}× nákup</span>`);
+  if (t.warn?.length) evs.push(`<span class="badge warn" title="${esc(t.warn.join('; '))}">⚠</span>`);
+  return evs.join('');
+}
+// základní sloupce (výchozí tabulka)
+[
+  { key: 'symbol', label: 'Ticker', title: 'Ticker a název (vždy zobrazen)', group: 'Základ', type: 'text', get: t => t.symbol,
+    html: t => `<span class="sym">${esc(t.symbol)}</span><div class="nm">${esc(t.name)}</div>`, def: true, order: 0, mobile: true },
+  { key: 'price', label: 'Cena', title: 'Poslední cena v měně titulu', group: 'Základ', type: 'px', get: t => t.m.price,
+    html: t => `${fmtPx(t.m.price)} <span class="muted small">${esc(t.currency || '')}</span>`, def: true, order: 10, mobile: true },
+  { key: 'chg_1d', label: '1D', title: 'Změna za poslední obchodní den', group: 'Výkonnost', type: 'pct', digits: 2, get: t => t.m.chg_1d, def: true, order: 20, mobile: true },
+  { key: 'ret_1m', label: '1M', title: 'Výnos za 1 měsíc (vč. dividend)', group: 'Výkonnost', type: 'pct', get: t => t.m.ret_1m, def: true, order: 30 },
+  { key: 'ret_ytd', label: 'YTD', title: 'Výnos od začátku roku (vč. dividend)', group: 'Výkonnost', type: 'pct', get: t => t.m.ret_ytd, def: true, order: 40, mobile: true },
+  { key: 'ret_1y', label: '1R', title: 'Výnos za 1 rok (vč. dividend)', group: 'Výkonnost', type: 'pct', get: t => t.m.ret_1y, def: true, order: 50 },
+  { key: 'ret_1y_czk', label: '1R v Kč', title: 'Výnos za 1 rok v Kč – zahrnuje i vliv kurzu (ČNB)', group: 'Výkonnost', type: 'pct', get: t => t.m.ret_1y_czk, def: true, order: 60 },
+  { key: 'cagr_5y', label: '5R p.a.', title: 'Průměrný roční výnos za 5 let (vč. dividend)', group: 'Výkonnost', type: 'pct', get: t => t.m.cagr_5y, def: true, order: 70 },
+  { key: 'dd', label: 'Od max.', title: 'Propad od historického maxima', group: 'Riziko a technika', type: 'pct_plain', digits: 0, get: t => t.m.dd_from_ath,
+    cls: t => t.m.dd_from_ath < -0.2 ? 'down' : '', def: true, order: 80 },
+  { key: 'pos', label: '52T rozpětí', title: 'Kde je cena v rozpětí 52 týdnů (vlevo minimum, vpravo maximum)', group: 'Riziko a technika', type: 'num', get: t => t.m.pos_52w,
+    html: t => `<span class="bar52"><i style="left:calc(${(t.m.pos_52w ?? 0) * 100}% - 1px)"></i></span>`, tip: t => `52T: ${fmtPx(t.m.lo_52w)} – ${fmtPx(t.m.hi_52w)}`, def: true, order: 90 },
+  { key: 'spark', label: '1 rok', title: 'Minigraf ceny za 1 rok', group: 'Výkonnost', type: 'html', get: t => t.m.ret_1y, html: t => spark(t.m.spark), sort: false, def: true, order: 100 },
+  { key: 'pe', label: 'P/E', title: 'Poměr cena / zisk', group: 'Ocenění', type: 'num', digits: 1, get: t => t.pe || null, def: true, order: 110 },
+  { key: 'ev', label: 'Události', title: 'Nejbližší výsledky 📊, ex-dividend 💰, nákupy insiderů 👤, varování ⚠', group: 'Události a zprávy', type: 'html',
+    get: t => t.events?.earnings || t.events?.ex_div || '9999', html: evBadges, def: true, order: 120 },
+].forEach(c => INV.addColumn(c));
+Object.assign(INV.colPresets, {   // klíče ze sloupců rozšíření cols_*; chybějící se ignorují
+  'Základ': ['symbol', 'price', 'chg_1d', 'ret_ytd', 'ret_1y', 'spark', 'ev'],
+  'Výkonnost': ['symbol', 'price', 'chg_1d', 'ret_1w', 'ret_1m', 'ret_3m', 'ret_6m', 'ret_ytd', 'ret_1y', 'ret_1y_czk', 'cagr_3y', 'cagr_5y', 'cagr_10y', 'spark'],
+  'Riziko': ['symbol', 'price', 'chg_1d', 'vol_1y', 'sharpe_1y', 'mdd', 'dd', 'beta_3y', 'rsi14', 'dist_sma200', 'pos'],
+  'Ocenění': ['symbol', 'price', 'f_mcap', 'pe', 'f_pe_fwd', 'f_peg', 'f_ps', 'f_pb', 'f_ev_ebitda', 'f_fcf_yield', 'a_up', 'dd'],
+  'Dividendy': ['symbol', 'price', 'dv_yld', 'dv_fwd_yld', 'dv_ttm', 'dv_g1', 'dv_g5', 'dv_streak', 'dv_freq', 'dv_ex', 'dv_pay', 'dv_wht', 'cz_dps_yld'],
+  'Portfolio': ['symbol', 'price', 'chg_1d', 'pf_qty', 'pf_value', 'pf_weight', 'pf_target', 'pf_pl', 'pf_pl_pct', 'pf_today'],
+});
+const colsDefault = () => colsSorted().filter(c => c.def).map(c => c.key);
+function colInsert(list, key) {   // vloží klíč podle výchozího pořadí (za poslední sloupec s menším/stejným order)
+  const o = COLMAP.get(key).order; let i = list.length;
+  while (i > 1 && (COLMAP.get(list[i - 1])?.order ?? -1e9) > o) i--;
+  list.splice(i, 0, key); return list;
+}
+/** Viditelné sloupce (klíče v pořadí, jen registrované); Ticker vždy první. Doplní nové výchozí sloupce rozšíření. */
+function colsVisible() {
+  const saved = lsJSON(LS.cols, null);
+  let vis;
+  if (!Array.isArray(saved)) vis = colsDefault();
+  else {
+    const seen = new Set(lsJSON(LS.colsSeen, []));
+    vis = saved.filter(k => COLMAP.has(k));
+    const fresh = colsSorted().filter(c => !seen.has(c.key));
+    if (fresh.length) { fresh.forEach(c => { if (c.def && !vis.includes(c.key)) colInsert(vis, c.key); }); colsSave(vis); }
+  }
+  return ['symbol', ...vis.filter((k, i) => k !== 'symbol' && vis.indexOf(k) === i)];
+}
+function colsSave(vis) {   // klíče rozšíření, které teď nejsou načtené, v uloženém seznamu zůstanou
+  const saved = lsJSON(LS.cols, []);
+  const absent = Array.isArray(saved) ? saved.filter(k => !COLMAP.has(k)) : [];
+  localStorage.setItem(LS.cols, JSON.stringify([...new Set(['symbol', ...vis, ...absent])]));
+  localStorage.setItem(LS.colsSeen, JSON.stringify([...new Set([...lsJSON(LS.colsSeen, []), ...COLMAP.keys()])]));
+}
+const colMob = c => c.key === 'symbol' || (lsJSON(LS.colsMob, {})[c.key] ?? !!c.mobile);
+const narrow = () => matchMedia('(max-width: 760px)').matches;
 
 function viewList(app) {
   const groups = [...new Set(S.tickers.map(t => t.group || 'Ostatní'))];
   let g = localStorage.getItem(LS.group) || 'Vše';
   if (g !== 'Vše' && !groups.includes(g)) g = 'Vše';
   let [sk, sd] = (localStorage.getItem(LS.sort) || 'group:1').split(':');
+  sd = +sd < 0 ? -1 : 1;
+  let panelOpen = false;
+  const syncChips = () => $('#chips').querySelectorAll('.chip').forEach(c => c.classList.toggle('active',
+    c.dataset.g === g || (c.id === 'bygroup' && sk === 'group') || (c.id === 'colbtn' && panelOpen)));
   const draw = () => {
+    const vis = colsVisible().map(k => COLMAP.get(k));
+    const mob = new Map(vis.map(c => [c.key, colMob(c)]));
+    if (sk !== 'group' && !vis.some(c => c.key === sk && c.sort !== false)) {   // třídicí sloupec je skrytý → podle skupin
+      sk = 'group'; sd = 1; localStorage.setItem(LS.sort, 'group:1'); syncChips();
+    }
     let rows = S.tickers.filter(t => g === 'Vše' || t.group === g);
     const gi = t => groups.indexOf(t.group || 'Ostatní');   // pořadí skupin jako ve watchlistu
-    const col = sk === 'group' ? ['group', '', t => gi(t) * 1000 + S.tickers.indexOf(t)] : COLS.find(c => c[0] === sk);
-    if (col) rows = [...rows].sort((a, b) => { const x = col[2](a), y = col[2](b); return (x == null) - (y == null) || (typeof x === 'string' ? x.localeCompare(y, 'cs') : x - y) * sd; });
-    const today = new Date().toISOString().slice(0, 10);
+    const sc = COLMAP.get(sk), key = new Map(rows.map(t => [t, sk === 'group' ? gi(t) * 1000 + S.tickers.indexOf(t) : colVal(sc, t)]));
+    rows = [...rows].sort((a, b) => {
+      const x = key.get(a), y = key.get(b);
+      return (x == null) - (y == null) || (x == null ? 0 : (typeof x === 'string' || typeof y === 'string' ? String(x).localeCompare(String(y), 'cs') : x - y) * sd);
+    });
     const body = [];
     let lastG = null;
     for (const t of rows) {
-      if (sk === 'group' && g === 'Vše' && t.group !== lastG) { body.push(`<tr class="grp"><td colspan="${COLS.length}">${esc(t.group)}</td></tr>`); lastG = t.group; }
-      const m = t.m, ev = t.events || {};
-      const evs = [];
-      if (ev.earnings) evs.push(`<span class="badge" title="výsledky">📊 ${dcz(ev.earnings)}</span>`);
-      if (ev.ex_div && ev.ex_div >= today) evs.push(`<span class="badge" title="ex-dividend">💰 ${dcz(ev.ex_div)}</span>`);
-      if (t.insider?.buys) evs.push(`<span class="badge b-up" title="insider nákupy za 120 dní">👤 ${t.insider.buys}× nákup</span>`);
-      if (t.warn?.length) evs.push(`<span class="badge warn" title="${esc(t.warn.join('; '))}">⚠</span>`);
-      body.push(`<tr class="click" data-s="${esc(t.symbol)}">
-        <td><span class="sym">${esc(t.symbol)}</span><div class="nm">${esc(t.name)}</div></td>
-        <td class="num">${fmtPx(m.price)} <span class="muted small">${esc(t.currency || '')}</span></td>
-        ${pctTd(m.chg_1d, 2)}${pctTd(m.ret_1m, 1, 'hide-m')}${pctTd(m.ret_ytd)}${pctTd(m.ret_1y, 1, 'hide-m')}${pctTd(m.ret_1y_czk)}
-        ${pctTd(m.cagr_5y, 1, 'hide-m')}
-        <td class="num hide-m ${m.dd_from_ath < -0.2 ? 'down' : ''}">${pct(m.dd_from_ath, 0, false)}</td>
-        <td class="num hide-m" title="52T: ${fmtPx(m.lo_52w)} – ${fmtPx(m.hi_52w)}"><span class="bar52"><i style="left:calc(${(m.pos_52w ?? 0) * 100}% - 1px)"></i></span></td>
-        <td class="hide-m">${spark(m.spark)}</td>
-        <td class="num hide-m">${t.pe ? fmt(t.pe, 1) : '–'}</td>
-        <td class="hide-m">${evs.join('')}</td></tr>`);
+      if (sk === 'group' && g === 'Vše' && t.group !== lastG) { body.push(`<tr class="grp"><td colspan="${vis.length}">${esc(t.group)}</td></tr>`); lastG = t.group; }
+      body.push(`<tr class="click" data-s="${esc(t.symbol)}">${vis.map(c => colTd(c, t, mob.get(c.key))).join('')}</tr>`);
     }
-    $('#tbl').innerHTML = `<thead><tr>${COLS.map(c => `<th data-k="${c[0]}" class="${c[3] || ''} ${sk === c[0] ? 'sorted' + (sd > 0 ? ' asc' : '') : ''}">${c[1]}</th>`).join('')}</tr></thead><tbody>${body.join('')}</tbody>`;
-    $('#tbl').querySelectorAll('th').forEach(th => th.onclick = () => {
-      const k = th.dataset.k; if (k === 'spark') return;
-      if (sk === k) sd = -sd; else { sk = k; sd = k === 'symbol' ? 1 : -1; }
-      localStorage.setItem(LS.sort, `${sk}:${sd}`); draw();
-    });
-    $('#tbl').querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = '#/t/' + encodeURIComponent(tr.dataset.s));
+    const tbl = $('#tbl');
+    tbl.innerHTML = `<thead><tr>${vis.map(c => `<th data-k="${c.key}" class="${mob.get(c.key) ? '' : 'hide-m'} ${sk === c.key ? 'sorted' + (sd > 0 ? ' asc' : '') : ''} ${c.sort === false ? 'nosort' : ''}" title="${esc(c.title)}">${esc(c.label)}${c.key === 'symbol' ? '' : '<span class="colx" title="Skrýt sloupec">×</span>'}</th>`).join('')}</tr></thead><tbody>${body.join('')}</tbody>`;
+    tbl.tHead.onclick = e => {
+      const th = e.target.closest('th'), k = th?.dataset.k, c = COLMAP.get(k); if (!c) return;
+      if (e.target.classList.contains('colx')) { setVis(colsVisible().filter(x => x !== k)); return; }
+      if (c.sort === false) return;
+      if (sk === k) sd = -sd; else { sk = k; sd = k === 'symbol' || c.type === 'text' ? 1 : -1; }
+      localStorage.setItem(LS.sort, `${sk}:${sd}`); syncChips(); draw();
+    };
+    tbl.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = '#/t/' + encodeURIComponent(tr.dataset.s));
+    $('#colnote').innerHTML = `Výnosy jsou celkové (vč. dividend) v měně titulu${vis.some(c => c.key === 'ret_1y_czk') ? '; „1R v Kč“ zahrnuje i vliv kurzu (ČNB)' : ''}.
+      Klikni na řádek pro detail, na záhlaví pro třídění; sloupce vybereš v „⚙ Sloupce“ (popis sloupce ukáže najetí myší na záhlaví). Ticker přidáš v ⚙ Nastavení.`;
+  };
+  const setVis = keys => { colsSave(keys.filter(k => k !== 'symbol')); draw(); panel(); };
+  // ---------- panel výběru sloupců ----------
+  const panel = () => {
+    const el = $('#colpanel'); if (!el) return;
+    el.hidden = !panelOpen; if (!panelOpen) return;
+    if (!el.firstChild) {
+      el.innerHTML = `<div class="colbar"><input id="colq" type="search" placeholder="Hledat sloupec…" aria-label="Hledat sloupec">
+        <span class="small muted">Předvolby:</span> <button data-preset="" title="Výchozí sloupce">Výchozí</button>
+        ${Object.keys(INV.colPresets).map(n => `<button data-preset="${esc(n)}">${esc(n)}</button>`).join('')}
+        <button id="colclose" class="primary">Hotovo</button></div><div id="colbody"></div>`;
+      $('#colq', el).oninput = panel;
+      el.onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.id === 'colclose') { panelOpen = false; syncChips(); panel(); return; }
+        if (b.dataset.preset === '') { [LS.cols, LS.colsSeen, LS.colsMob].forEach(k => localStorage.removeItem(k)); draw(); panel(); return; }
+        if (b.dataset.preset) { setVis((INV.colPresets[b.dataset.preset] || []).filter(k => COLMAP.has(k))); return; }
+        const k = b.dataset.k, vis = colsVisible(), i = vis.indexOf(k);
+        if (b.dataset.act === 'rm') setVis(vis.filter(x => x !== k));
+        else if (b.dataset.act === 'up' && i > 1) { vis.splice(i, 1); vis.splice(i - 1, 0, k); setVis(vis); }
+        else if (b.dataset.act === 'down' && i > 0 && i < vis.length - 1) { vis.splice(i, 1); vis.splice(i + 1, 0, k); setVis(vis); }
+        else if (b.dataset.act === 'mob') { const o = lsJSON(LS.colsMob, {}); o[k] = !colMob(COLMAP.get(k)); localStorage.setItem(LS.colsMob, JSON.stringify(o)); draw(); panel(); }
+      };
+      el.onchange = e => {
+        const k = e.target.dataset?.k; if (!k || e.target.type !== 'checkbox') return;
+        const vis = colsVisible().filter(x => x !== k);
+        if (e.target.checked && narrow()) { const o = lsJSON(LS.colsMob, {}); o[k] = true; localStorage.setItem(LS.colsMob, JSON.stringify(o)); }
+        setVis(e.target.checked ? colInsert(vis, k) : vis);
+      };
+      let drag = null;   // přetažení v seznamu zobrazených (desktop)
+      el.ondragstart = e => { drag = e.target.closest('li[data-k]')?.dataset.k; e.dataTransfer.effectAllowed = 'move'; };
+      el.ondragover = e => { if (drag && e.target.closest('li[data-k]')) e.preventDefault(); };
+      el.ondrop = e => {
+        const li = e.target.closest('li[data-k]'); if (!drag || !li) return; e.preventDefault();
+        const vis = colsVisible().filter(x => x !== drag), r = li.getBoundingClientRect();
+        let i = vis.indexOf(li.dataset.k); if (i < 0) i = vis.length - 1;
+        if (e.clientY > r.top + r.height / 2) i++;
+        vis.splice(Math.max(1, i), 0, drag); drag = null; setVis(vis);
+      };
+    }
+    const vis = colsVisible(), q = $('#colq', el).value.trim().toLowerCase();
+    const all = colsSorted().filter(c => !q || `${c.key} ${c.label} ${c.title} ${c.group}`.toLowerCase().includes(q));
+    const li = (c, i) => `<li data-k="${c.key}" ${i ? 'draggable="true"' : 'class="fixed"'}><span class="grip" aria-hidden="true">${i ? '≡' : ''}</span>
+      <span class="lab" title="${esc(c.title)}">${esc(c.label)} <span class="muted small">${esc(c.group)}</span></span>
+      ${i ? `<button data-act="up" data-k="${c.key}" title="Posunout doleva" ${i < 2 ? 'disabled' : ''}>↑</button><button data-act="down" data-k="${c.key}" title="Posunout doprava" ${i === vis.length - 1 ? 'disabled' : ''}>↓</button>
+      <button data-act="mob" data-k="${c.key}" class="${colMob(c) ? 'on' : 'off'}" title="${colMob(c) ? 'Ukazuje se i na mobilu – kliknutím skrýt na úzkém displeji' : 'Na mobilu skrytý – kliknutím ukazovat i na mobilu'}">📱</button>
+      <button data-act="rm" data-k="${c.key}" title="Skrýt sloupec">✕</button>` : '<span class="small muted">vždy</span>'}</li>`;
+    $('#colbody', el).innerHTML = `<div class="colcols"><div><h3>Zobrazené (${vis.length}) – pořadí zleva doprava</h3><ol class="colvis">${vis.map((k, i) => li(COLMAP.get(k), i)).join('')}</ol></div>
+      <div><h3>Všechny sloupce (${COLMAP.size})</h3><div class="colgrp">${COLGROUPS.map(gr => {
+        const cs = all.filter(c => c.group === gr); if (!cs.length) return '';
+        return `<fieldset><legend>${esc(gr)}</legend>${cs.map(c => `<label title="${esc(c.title)}"><input type="checkbox" data-k="${c.key}" ${vis.includes(c.key) ? 'checked' : ''} ${c.key === 'symbol' ? 'disabled' : ''}>
+          <b>${esc(c.label)}</b> <span class="muted small">${esc(c.title)}</span></label>`).join('')}</fieldset>`;
+      }).join('') || '<p class="muted">Nic nenalezeno.</p>'}</div></div></div>`;
   };
   const movers = [...S.tickers].filter(t => t.m.chg_1d != null).sort((a, b) => Math.abs(b.m.chg_1d) - Math.abs(a.m.chg_1d)).slice(0, 4);
   app.innerHTML = staleBanner() + `
     <div class="cards">${movers.map(t => `<a class="card" href="#/t/${encodeURIComponent(t.symbol)}"><div class="k">${esc(t.symbol)} · dnes</div><div class="v ${cls(t.m.chg_1d)}">${pct(t.m.chg_1d, 2)}</div><div class="small muted">${fmtPx(t.m.price)} ${esc(t.currency || '')}</div></a>`).join('')}
       ${S.macro.slice(0, 2).map(x => `<a class="card" href="#/makro"><div class="k">${esc(x.name)}</div><div class="v">${fmt(x.value, x.unit === '%' ? 2 : 0)}${x.unit === '%' ? ' %' : ''}</div><div class="small ${cls(x.chg)}">${x.unit === '%' ? fmt(x.chg, 2) + ' p.b.' : pct(x.chg, 2)}</div></a>`).join('')}</div>
     <div class="chips" id="chips">${['Vše', ...groups].map(x => `<span class="chip ${x === g ? 'active' : ''}" data-g="${esc(x)}">${esc(x)}</span>`).join('')}
-      <span class="chip ${sk === 'group' ? 'active' : ''}" id="bygroup" title="seskupit podle skupin">⇅ skupiny</span></div>
+      <span class="chip ${sk === 'group' ? 'active' : ''}" id="bygroup" title="seskupit podle skupin">⇅ skupiny</span>
+      <span class="chip" id="colbtn" title="vybrat a seřadit sloupce tabulky">⚙ Sloupce</span></div>
+    <div class="colpanel" id="colpanel" hidden></div>
     <div class="scroll"><table class="grid" id="tbl"></table></div>
-    <p class="small muted">Výnosy jsou celkové (vč. dividend) v měně titulu; „1R v Kč“ zahrnuje i vliv kurzu (ČNB). Klikni na řádek pro detail.
-    Ticker přidáš v ⚙ Nastavení.</p>`;
+    <p class="small muted" id="colnote"></p>`;
   $('#chips').onclick = e => {
+    if (e.target.id === 'colbtn') { panelOpen = !panelOpen; syncChips(); panel(); if (panelOpen) $('#colq')?.focus({ preventScroll: true }); return; }
     if (e.target.id === 'bygroup') { sk = 'group'; sd = 1; localStorage.setItem(LS.sort, 'group:1'); }
     else if (e.target.dataset.g) { g = e.target.dataset.g; localStorage.setItem(LS.group, g); }
     else return;
-    $('#chips').querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.g === g || (c.id === 'bygroup' && sk === 'group')));
+    syncChips();
     draw();
   };
+  listRedraw = () => { if ($('#tbl') && $('#colpanel')) { draw(); panel(); } };
   draw();
 }
+
+/** Samotest registru sloupců (konzole: INV.columnsSelfTest()) → {ok, fails}. localStorage vrátí do původního stavu. */
+INV.columnsSelfTest = () => {
+  const fails = [], keep = [LS.cols, LS.colsSeen, LS.colsMob].map(k => [k, localStorage.getItem(k)]);
+  const eq = (a, b, m) => { if (JSON.stringify(a) !== JSON.stringify(b)) fails.push(`${m}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`); };
+  const lr = listRedraw; listRedraw = null;
+  try {
+    keep.forEach(([k]) => localStorage.removeItem(k));
+    const d = colsDefault();
+    eq(colsVisible(), d, 'výchozí');
+    const base = ['symbol', 'price', 'chg_1d', 'ret_1m', 'ret_ytd', 'ret_1y', 'ret_1y_czk', 'cagr_5y', 'dd', 'pos', 'spark', 'pe', 'ev'];
+    eq(d.filter(k => base.includes(k)), base, 'pořadí základních');
+    colsSave(['pe', 'price', 'nezname_x']);
+    eq(colsVisible(), ['symbol', 'pe', 'price'], 'uložené pořadí, Ticker první');
+    eq(lsJSON(LS.cols).includes('nezname_x'), true, 'neznámý klíč zůstane uložen');
+    INV.addColumn({ key: 'zz_selftest', label: 'T', def: true, order: 105, get: () => 1 });
+    eq(colsVisible(), ['symbol', 'pe', 'price', 'zz_selftest'], 'nový výchozí sloupec rozšíření se zapne');
+    colsSave(['pe', 'price']);
+    eq(colsVisible(), ['symbol', 'pe', 'price'], 'skrytý zůstane skrytý');
+    INV.addColumn({ key: 'zz_selftest2', label: 'T2', def: false, get: () => 1 });
+    eq(colsVisible().includes('zz_selftest2'), false, 'nový nevýchozí sloupec skrytý');
+    eq(colFmt({ type: 'pct' }, 0.05), '+5,0 %', 'pct'); eq(colFmt({ type: 'pct_plain' }, 0.13), '13,0 %', 'pct_plain');
+    eq(colFmt({ type: 'big' }, 2e9), '2,0 mld.', 'big'); eq(colFmt({ type: 'num' }, null), '–', 'null'); eq(colFmt({ type: 'text' }, '<b>'), '&lt;b&gt;', 'escape');
+    eq(colVal({ get: () => { throw new Error('x'); } }, {}), null, 'get s chybou');
+  } catch (e) { fails.push('výjimka: ' + e.message); }
+  finally {
+    COLMAP.delete('zz_selftest'); COLMAP.delete('zz_selftest2'); listRedraw = lr;
+    keep.forEach(([k, v]) => v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v));
+  }
+  return { ok: !fails.length, fails };
+};
 
 // =============== DETAIL TICKERU ===============
 let chart = null;
@@ -650,7 +841,7 @@ function viewSettings(app) {
     <h2>Tento prohlížeč</h2>
     <p><button id="reset">Vymazat uložené preference</button></p>
     <p class="small muted">Instalace jako aplikace: v mobilu „Přidat na plochu“, v Chrome/Edge ikona instalace v adresním řádku.</p>`;
-  $('#reset').onclick = () => { [LS.group, LS.sort, LS.blur].forEach(k => localStorage.removeItem(k)); alert('Hotovo'); };
+  $('#reset').onclick = () => { [LS.group, LS.sort, LS.blur, LS.cols, LS.colsSeen, LS.colsMob].forEach(k => localStorage.removeItem(k)); alert('Hotovo'); };
 }
 
 init();
