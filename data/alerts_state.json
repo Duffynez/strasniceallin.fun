@@ -52,6 +52,426 @@
   "fired": "2026-12-14"
  },
  "sec_warning:NVDA:0001045810-26-000100:5.02": {
+  "active": false,
+  "fired": "2026-12-14"
+ },
+ "drawdown:NFLX:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:RKLB:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:ORCL:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:CRWV:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:QTUP:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:QPUX:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:^ICESEMI:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:UDOW:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:SOXL:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:MSTX:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:EURL:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:CSG.AS:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:RHM.DE:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:SP5Y.L:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:MAG7.L:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:SOXL.L:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:UBR3.L:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:AMA:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:NKE:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:IREN:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:HPE:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:DELL:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:TSM:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:SPOT:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:MC.PA:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:NVO:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:GOOG:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:DIS:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:SMCI:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:TSLA:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:AMD:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:INTC:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:SOXX:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:TECL:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:UPRO:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:TQQQ:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:LABD:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:LABU:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "new_high_52w:CZK=X:": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:NFLX::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:RKLB::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:ORCL::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:CRWV::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:QPUX::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^ICESEMI::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:UDOW::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:SOXL::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:MSTX::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:EURL::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:CSG.AS::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:RHM.DE::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:EUDF.DE::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^N100::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:XLE::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:SP5Y.L::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:MAG7.L::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:SOXL.L::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:UBR3.L::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:IBM::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:NKE::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:IREN::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:HPE::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:DELL::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:TSM::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:SPOT::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:SIE.DE::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:MC.PA::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:NVO::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:GOOG::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:DIS::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:BA.L::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:META::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:SMCI::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:TSLA::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:AMD::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:INTC::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:EURUSD=X::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:EURCZK=X::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:CZK=X::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:ES=F::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^GSPC::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:SPY::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:SXR8.DE::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:QDVE.DE::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:SOXX::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:TECL::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:UPRO::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:QQQ::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:TQQQ::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:LABD::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:LABU::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "earnings_soon:ORCL::2026-12-14": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "ex_div_soon:DIS::2026-12-16": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "ex_div_soon:META::2026-12-14": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "insider_buy:TSM::2026-12-07": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:SPY:10": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "dividend_change:HPE:raise:2026-12-09": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "dividend_change:TSM:cut:2026-12-10": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:CRWV:+1y:up": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:CSG.AS:+1y:down": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:RHM.DE:+1y:down": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:NKE:+1y:down": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:HPE:+1y:up": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:DELL:+1y:up": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:SIE.DE:+1y:down": {
   "active": true,
   "fired": "2026-12-14"
  }

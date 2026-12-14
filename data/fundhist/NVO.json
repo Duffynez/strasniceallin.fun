@@ -1,0 +1,25 @@
+{
+ "name": "NOVO NORDISK A/S",
+ "years": [],
+ "fy_end": [],
+ "s": {
+  "revenue": [],
+  "net_income": [],
+  "eps": [],
+  "fcf": [],
+  "dps": [],
+  "div_paid": [],
+  "buyback": [],
+  "shares_dil": []
+ },
+ "dps_est": false,
+ "ttm": {
+  "div_paid": null,
+  "buyback": null,
+  "issuance": null
+ },
+ "ttm_end": null,
+ "shares": [],
+ "updated": "2026-12-14",
+ "cik": "0000353278"
+}
