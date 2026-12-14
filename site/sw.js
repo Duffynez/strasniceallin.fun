@@ -1,8 +1,8 @@
 // Service worker: kostra stránky cache-first, data network-first (offline = poslední známá data).
-const V = 'shell-v5';  // při změně app.js / ext/*.js zvedni verzi
+const V = 'shell-v6';  // při změně app.js / ext/*.js zvedni verzi
 const SHELL = ['./', 'index.html', 'app.js', 'style.css', 'vendor/lightweight-charts.js', 'manifest.webmanifest', 'icon.svg',
   ...['search', 'live', 'notes', 'perf', 'realret', 'lookthrough', 'dividends', 'tax', 'risk', 'weekly',
-    'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes', 'cols_perf', 'cols_fund', 'cols_events', 'cols_portfolio'].map(n => `ext/${n}.js`)];
+    'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes', 'cols_perf', 'cols_fund', 'cols_events', 'cols_portfolio', 'variants'].map(n => `ext/${n}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'data').map(k => caches.delete(k)))).then(() => self.clients.claim())));

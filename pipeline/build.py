@@ -74,12 +74,113 @@ def _ratios(f: dict, price: float) -> dict:
     return m
 
 
+# ---------------------------------------------------------------- pákové varianty
+VARIANT_FIELDS = ("variant_of", "tracks", "leverage", "underlying_name")
+# typy, u kterých nemá smysl stahovat zprávy (titulky by byly šum)
+NO_NEWS_TYPES = {"CURRENCY", "FUTURE"}
+
+
+def underlyings(tick: list[dict]) -> set[str]:
+    """Symboly podkladů z watchlistu (variant_of / tracks)."""
+    return {t.get("variant_of") or t.get("tracks") for t in tick if t.get("variant_of") or t.get("tracks")}
+
+
+def link_variants(rows: list[dict], tick: list[dict], meta: dict | None = None) -> None:
+    """Doplní do řádků pole z watchlistu (variant_of, tracks, leverage, underlying_name) a vazby:
+    firma → `variants: [{symbol, leverage, name}]` (z variant_of), index/ETF → `tracked_by: [...]`
+    (z tracks). Seznamy jsou jen u řádků, které nějakou variantu mají; seřazeno od nejvyšší páky."""
+    by = {r["symbol"]: r for r in rows}
+    wl = {t["symbol"]: t for t in tick}
+    for r in rows:
+        t = wl.get(r["symbol"]) or {}
+        for k in VARIANT_FIELDS:
+            if t.get(k) not in (None, ""):
+                r[k] = t[k]
+        und = r.get("variant_of") or r.get("tracks")
+        if und and not r.get("underlying_name"):
+            r["underlying_name"] = ((wl.get(und) or {}).get("name") or (by.get(und) or {}).get("name")
+                                    or ((meta or {}).get(und) or {}).get("name") or und)
+    for r in rows:
+        for fld, lst in (("variant_of", "variants"), ("tracks", "tracked_by")):
+            u = by.get(r.get(fld))
+            if u is not None and u is not r:
+                u.setdefault(lst, []).append({"symbol": r["symbol"], "leverage": r.get("leverage"),
+                                              "name": r.get("name")})
+    for r in rows:
+        for lst in ("variants", "tracked_by"):
+            if r.get(lst):
+                r[lst].sort(key=lambda v: (-abs(float(v["leverage"])) if isinstance(v.get("leverage"), (int, float))
+                                           else 0, v["symbol"]))
+
+
+VARIANT_KEYS = ("price", "chg_1d", "ret_1m", "ret_ytd", "ret_1y", "vol_1y", "mdd", "dd_from_ath", "last_date")
+
+
+def _vm(m: dict | None, currency: str | None) -> dict | None:
+    if not m:
+        return None
+    return {"currency": currency, **{k: m.get(k) for k in VARIANT_KEYS}}
+
+
+def build_variants(rows: list[dict], load=None, stamp: str | None = None) -> dict:
+    """site/data/x_variants.json: podklad → jeho pákové produkty s klíčovými metrikami a odhadem
+    „rozpadu“ (decay) za 1 rok: skutečný výnos vs. páka × výnos podkladu (viz metrics.leverage_decay)."""
+    load = load or prices.load
+    by = {r["symbol"]: r for r in rows}
+    out: dict[str, dict] = {}
+    for r in rows:
+        und = r.get("variant_of") or r.get("tracks")
+        if not und:
+            continue
+        u = by.get(und)
+        udf = load(und)
+        e = out.get(und)
+        if e is None:
+            um, ucur = (u or {}).get("m"), (u or {}).get("currency")
+            if u is None and udf is not None:          # podklad mimo watchlist – metriky dopočítat
+                try:
+                    um = metrics.compute(udf)
+                except Exception as ex:
+                    log(f"varianty {und}: {ex}")
+            e = out[und] = {"symbol": und, "name": (u or {}).get("name") or r.get("underlying_name") or und,
+                            "type": (u or {}).get("type"), "in_watchlist": u is not None,
+                            "m": _vm(um, ucur), "variants": []}
+        lev = r.get("leverage")
+        try:
+            lev = float(lev) if lev is not None else None
+        except (TypeError, ValueError):
+            lev = None
+        dec = None
+        vdf = load(r["symbol"])
+        if lev and vdf is not None and udf is not None:
+            try:
+                dec = metrics.leverage_decay(vdf["adj_close"], udf["adj_close"], lev)
+            except Exception as ex:
+                log(f"decay {r['symbol']}: {ex}")
+        if dec:
+            vc = fx.to_czk_factor(r.get("currency"))[0] if r.get("currency") else None
+            uc = fx.to_czk_factor((u or {}).get("currency"))[0] if (u or {}).get("currency") else None
+            dec["fx_mismatch"] = bool(vc and uc and vc != uc)
+        e["variants"].append({"symbol": r["symbol"], "name": r.get("name"), "leverage": r.get("leverage"),
+                              "kind": "variant" if r.get("variant_of") else "tracks", "type": r.get("type"),
+                              "m": _vm(r.get("m"), r.get("currency")), "decay": dec})
+    for e in out.values():
+        e["variants"].sort(key=lambda v: (-abs(v["leverage"]) if isinstance(v.get("leverage"), (int, float)) else 0,
+                                          v["symbol"]))
+    return {"generated_at": stamp or now_iso(), "src": "Yahoo (yfinance), vlastní výpočet",
+            "note": "decay = skutečný výnos − páka × výnos podkladu za 1 rok; vol_drag = denně rebalancovaná "
+                    "páka − naivní páka; tracking = skutečnost − denně rebalancovaná páka (poplatky, financování, "
+                    "měna, zavírací časy). Jen informace, ne doporučení.",
+            "underlyings": out}
+
+
 def run_sec(symbols: list[str], meta: dict, max_age_h: float = 20) -> dict:
     cache = read_json(SEC_CACHE, {}) or {}
     now = pd.Timestamp.now(tz="UTC")
     for s in symbols:
         qt = (meta.get(s) or {}).get("quote_type", "")
-        if "." in s or "-" in s and not s.startswith("BRK") or (qt and qt.upper() != "EQUITY"):
+        if "." in s or "-" in s and not s.startswith("BRK") or s[:1] == "^" or "=" in s \
+                or (qt and qt.upper() != "EQUITY"):
             continue
         c = cache.get(s)
         if c and (now - pd.Timestamp(c["updated"])).total_seconds() < max_age_h * 3600:
@@ -122,6 +223,10 @@ def main(argv=None) -> int:
 
     # 1) ceny ---------------------------------------------------------------
     all_syms = syms + ([bench_sym] if bench_sym and bench_sym not in syms else [])
+    # podklady pákových produktů, které nejsou ve watchlistu (jen pro výpočet decay v x_variants.json)
+    all_syms += sorted(u for u in underlyings(tick) if u not in all_syms)
+    variant_syms = {t["symbol"] for t in tick if t.get("variant_of")}
+    core_syms = [s for s in syms if s not in variant_syms]   # SEC/události/zprávy jen pro „skutečné“ tickery
     pstat = prices.update(all_syms, years=years)
     failed = [s for s in syms if not pstat.get(s, {}).get("ok")]
     fb_used = {s: v["src"] for s, v in pstat.items() if v.get("src") not in (None, "yahoo")}
@@ -132,6 +237,8 @@ def main(argv=None) -> int:
         log(f"Selhalo {len(failed)}/{len(syms)} tickerů – končím bez zápisu.")
         return 2
     meta = prices.update_meta(all_syms)
+    # měna/typ odhadnuté ze symbolu, kde Yahoo meta chybí (indexy ^, futures =F, kurzy =X, krypto -USD)
+    meta = prices.with_guesses(meta, all_syms)
 
     # 2) kurzy ČNB ----------------------------------------------------------
     try:
@@ -147,12 +254,12 @@ def main(argv=None) -> int:
     if not args.fast:
         if st.get("fundamentals", True) or st.get("insiders", True):
             try:
-                sec_cache = run_sec(syms, meta)
+                sec_cache = run_sec(core_syms, meta)
                 sources["sec"] = {"ok": True, "src": "SEC EDGAR"}
             except Exception as e:
                 sources["sec"] = {"ok": False, "err": str(e)}
         try:
-            ev_cache = events.update(syms, meta)
+            ev_cache = events.update(core_syms, meta)
             sources["events"] = {"ok": True, "src": "Yahoo (yfinance)"}
         except Exception as e:
             sources["events"] = {"ok": False, "err": str(e)}
@@ -165,6 +272,7 @@ def main(argv=None) -> int:
 
     # 4) per-ticker výstup --------------------------------------------------
     rows = []
+    details: list[tuple[dict, dict]] = []      # (řádek, část detailu) – zapisuje se až po propojení variant
     (OUT / "t").mkdir(parents=True, exist_ok=True)
     for t in tick:
         s = t["symbol"]
@@ -173,9 +281,12 @@ def main(argv=None) -> int:
             continue
         mt = meta.get(s, {})
         cur = mt.get("currency")
+        qtype = (mt.get("quote_type") or "").upper() or None
         m = metrics.compute(df, bench if s != bench_sym else None)
-        # přepočet do CZK (kurz ČNB)
+        # přepočet do CZK (kurz ČNB); neznámá měna → raději nic než špatně (to_czk_factor(None) = CZK)
         try:
+            if not cur:
+                raise KeyError("neznámá měna kotace")
             k = fx.series_czk(fxdf, cur, df.index)
             czk = df["adj_close"] * k
             m["price_czk"] = float(df["close"].iloc[-1] * k.iloc[-1])
@@ -192,7 +303,7 @@ def main(argv=None) -> int:
                     "last_10x": secd["fundamentals"].get("last_10x"),
                     "m": _ratios(secd["fundamentals"], m["price"])}
         news_items = []
-        if n_news and not args.fast:
+        if n_news and not args.fast and s in core_syms and qtype not in NO_NEWS_TYPES:
             try:
                 news_items = news.fetch(s, t.get("name") or mt.get("short_name") or mt.get("name"), n_news)
             except Exception as e:
@@ -202,7 +313,7 @@ def main(argv=None) -> int:
         splits = df[(df["split"] > 0) & (df["split"] != 1)]["split"]
         row = {"symbol": s, "name": name, "group": t.get("group"), "isin": t.get("isin"),
                "note": t.get("note"), "target_weight": t.get("target_weight"),
-               "currency": cur, "type": mt.get("quote_type"), "exchange": mt.get("exchange"),
+               "currency": cur, "type": qtype, "exchange": mt.get("exchange"),
                "sector": mt.get("sector"), "m": m, "src": pstat.get(s, {}).get("src", "yahoo"), "warn": pstat.get(s, {}).get("warn", []),
                "events": {k: ev.get(k) for k in ("earnings", "ex_div", "div_pay") if ev.get(k)},
                "insider": {k: secd["insiders"][k] for k in ("buys", "sells", "buy_usd", "sell_usd")}
@@ -210,8 +321,13 @@ def main(argv=None) -> int:
                "pe": (fund or {}).get("m", {}).get("pe"),
                "targets": {k: t[k] for k in ("buy_below", "sell_above", "alert_pct_from_target")
                            if isinstance(t.get(k), (int, float))} or None}
+        if mt.get("currency_guess"):
+            row["currency_guess"] = True
+            row["warn"] = [*row["warn"], f"měna {cur} odhadnuta ze symbolu (Yahoo meta chybí)"]
+        elif not cur:
+            row["warn"] = [*row["warn"], "neznámá měna kotace – bez přepočtu do CZK"]
         rows.append(row)
-        detail = {**row, "profile": {k: mt.get(k) for k in ("summary", "industry", "country", "website",
+        detail = {"profile": {k: mt.get(k) for k in ("summary", "industry", "country", "website",
                                                              "fund_family", "category", "ter", "fund_aum")},
                   "ohlcv": metrics.ohlcv_compact(df),
                   "dividends": [[str(d.date()), float(v)] for d, v in divs.items()][-40:],
@@ -219,9 +335,25 @@ def main(argv=None) -> int:
                   "fundamentals": fund, "filings": secd.get("filings"),
                   "insiders": secd.get("insiders"), "news": news_items,
                   "surprises": ev.get("surprises"), "events_full": ev}
-        write_json(OUT / "t" / f"{safe_name(s)}.json", detail)
+        details.append((row, detail))
         # alerty potřebují i detail insiderů
         row["_ins"] = secd.get("insiders")
+
+    # 4b) pákové varianty: pole z watchlistu, vazby firma ↔ varianta, detail, x_variants.json
+    link_variants(rows, tick, meta)
+    news_by = {r["symbol"]: d.get("news") for r, d in details}
+    for row, detail in details:
+        if row.get("variant_of") and not detail.get("news") and news_by.get(row["variant_of"]):
+            detail["news"], detail["news_from"] = news_by[row["variant_of"]], row["variant_of"]
+        write_json(OUT / "t" / f"{safe_name(row['symbol'])}.json",
+                   {**{k: v for k, v in row.items() if not k.startswith("_")}, **detail})
+    try:
+        xv = build_variants(rows)
+        write_json(OUT / "x_variants.json", xv)
+        sources["variants"] = {"ok": True, "src": "Yahoo (yfinance)", "underlyings": len(xv["underlyings"])}
+    except Exception as e:
+        log(f"varianty: {e}")
+        sources["variants"] = {"ok": False, "err": str(e)}
 
     # benchmark mimo watchlist: jen graf pro porovnání
     if bench_sym and bench_sym not in syms and prices.load(bench_sym) is not None:

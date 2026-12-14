@@ -1,35 +1,4 @@
 {
- "VWCE.DE": {
-  "currency": "EUR",
-  "exchange": "GER",
-  "quote_type": "ETF",
-  "name": "Vanguard FTSE All-World UCITS ETF USD Accumulation",
-  "short_name": "Vanguard FTSE All-World U.ETF R",
-  "fund_family": "Vanguard Group (Ireland) Limited",
-  "fund_aum": 90752827392,
-  "updated": "2026-12-10T12:22:57+00:00"
- },
- "CSPX.L": {
-  "currency": "USD",
-  "exchange": "LSE",
-  "quote_type": "ETF",
-  "name": "iShares Core S&P 500 UCITS ETF USD (Acc)",
-  "short_name": "ISHARES VII PLC ISHRS CORE S&P ",
-  "fund_family": "BlackRock Asset Management Ireland - ETF",
-  "ter": 0.07,
-  "updated": "2026-12-10T12:22:57+00:00"
- },
- "EIMI.L": {
-  "currency": "USD",
-  "exchange": "LSE",
-  "quote_type": "ETF",
-  "name": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
-  "short_name": "ISHARES PLC ISHARES CORE EM IMI",
-  "fund_family": "BlackRock Asset Management Ireland - ETF",
-  "ter": 0.18,
-  "fund_aum": 42458611712,
-  "updated": "2026-12-10T12:22:57+00:00"
- },
  "AAPL": {
   "currency": "USD",
   "exchange": "NMS",
@@ -68,45 +37,6 @@
   "website": "https://www.nvidia.com",
   "summary": "NVIDIA Corporation operates as a data center scale AI infrastructure company in the United States, Taiwan, China, Hong Kong, Europe, and internationally. It operates through Compute & Networking, and Graphics segments. The Compute & Networking segment provides data center accelerated computing and networking platforms and artificial intelligence solutions and software, and automotive platforms and autonomous and electric vehicle solutions, including software. The Graphics segment offers GeForce GPUs for gaming and PCs; Quadro/NVIDIA RTX GPUs for enterprise workstation graphics. The company's products are used in gaming, professional visualization, data center, and automotive markets. It sells its products to original equipment manufacturers, original device manufacturers, system integrators and distributors, independent software vendors, cloud service providers, add-in board manufacturers, distributors, automotive manufacturers and tier-1 automotive suppliers, and other ecosystem participants. It has a collaboration with Cisco to develop Ultra-Dense Small Form Factor Pluggable (USFP), a high-density optical module pluggable transceiver. It has a collaboration with ChipAgents to develop Build-A-Chip-Bench, a benchmark for AI agents carrying chip design tasks and The Company has a strategic alliance with MediaTek to build the next generations of AI computing platforms. NVIDIA Corporation was incorporated in 1993 and is headquartered in Santa Clara, California.",
   "updated": "2026-12-10T12:22:59+00:00"
- },
- "KO": {
-  "currency": "USD",
-  "exchange": "NYQ",
-  "quote_type": "EQUITY",
-  "name": "The Coca-Cola Company",
-  "short_name": "Coca-Cola Company (The)",
-  "sector": "Consumer Defensive",
-  "industry": "Beverages - Non-Alcoholic",
-  "country": "United States",
-  "website": "https://www.coca-colacompany.com",
-  "summary": "The Coca-Cola Company, a beverage company, manufactures and sells various nonalcoholic beverages in the United States and internationally. The company provides Trademark Coca-Cola, sparkling soft drinks and flavors; water, sports, coffee, and tea; juice, value-added dairy, and plant-based beverages; and emerging beverages. It also offers beverage concentrates and syrups, as well as fountain syrups to fountain retailers comprising restaurants and convenience stores. The company sells its products under the Coca-Cola, Diet Coke/Coca-Cola Light, Coca-Cola Zero Sugar, caffeine free Diet Coke, Cherry Coke, Fanta, Sprite, Simply, Fanta Orange, Fanta Zero Orange, Fanta Zero Sugar, Fanta Apple, Sprite Zero Sugar, Simply Orange, Simply Apple, Simply Grapefruit, Fresca, Schweppes, Thums Up, Aquarius, Ayataka, BODYARMOR, Ciel, Costa, Crystal, Dasani, Fuze Tea, Georgia, glacéau smartwater, glacéau vitaminwater, Gold Peak, I LOHAS, Powerade, Topo Chico, Core Power, Del Valle, fairlife, innocent, Maaza, Minute Maid, Minute Maid Pulpy, Santa Clara, and dogadan brands. It operates through a network of independent bottling partners, distributors, wholesalers, and retailers, as well as through bottling and distribution operators. The Coca-Cola Company was founded in 1886 and is headquartered in Atlanta, Georgia.",
-  "updated": "2026-12-10T12:22:59+00:00"
- },
- "CEZ.PR": {
-  "currency": "CZK",
-  "exchange": "PRA",
-  "quote_type": "EQUITY",
-  "name": "CEZ, a. s.",
-  "short_name": "CEZ",
-  "sector": "Utilities",
-  "industry": "Utilities - Regulated Electric",
-  "country": "Czech Republic",
-  "website": "https://www.cez.cz",
-  "summary": "CEZ, a. s. engages in the generation, distribution, trade, and sale of electricity, heat, thermal energy and other commodities in Central Europe. It operates through four segments: Generation, Distribution, Sales, and Mining. The company operates hydroelectric, wind, solar, nuclear, coal, photovoltaic, and biomass power plants, and combined cycle gas turbine power plant and combined heat and power units. It is also involved in the trade and sale of natural gas; mining of coal; quarrying and processing of construction aggregates and limestones; commodity trading business; and provision of energy services, as well as consulting services. In addition, the company holds interest in the lithium ore mining project in Cínovec; and deals with security systems and acoustics for buildings. Further, the company provides services in the field of electrical installations; high speed internet connection and mobile services; and engineering services and products. CEZ, a. s. was incorporated in 1992 and is headquartered in Prague, the Czech Republic.",
-  "updated": "2026-12-10T12:23:00+00:00"
- },
- "KOMB.PR": {
-  "currency": "CZK",
-  "exchange": "PRA",
-  "quote_type": "EQUITY",
-  "name": "Komercní banka, a.s.",
-  "short_name": "KOMERCNI BANKA",
-  "sector": "Financial Services",
-  "industry": "Banks - Regional",
-  "country": "Czech Republic",
-  "website": "https://www.kb.cz",
-  "summary": "Komercní banka, a.s., together with its subsidiaries, provides various retail, corporate, and investment banking services primarily in the Czech Republic, and Central and Eastern Europe. The company operates through Retail Banking, Corporate Banking, and Investment Banking segments. It accepts various deposits, such as current, business, and savings accounts; term deposits; and building savings. The company's loan products include personal, revolving, sustainable housing, syndicated, consumer, credit card, and business loans; mortgages; home equity loans and lines of credit; and overdrafts, as well as operational, investment, pension, import and export, claim, real estate, and structured financing. It also offers debit and credit cards; travel, risk life, savings life, accident, residential real estate, household, investment life, property, capital life, solvency, and payment insurance products; bond issuance and private banking services; foreign currency and derivative products; investment solutions; securities; guarantee transactions; payments; cash pooling; and currency spot, cross currency swap, currency option and forward, and foreign exchange forward and swap services, as well as trades in financial instruments. In addition, the company internet and mobile banking, online tools for international trade, and other digital services. It serves individuals, entrepreneurs, small businesses, and corporations and institutions. The company was founded in 1990 and is headquartered in Prague, the Czech Republic. Komercní banka, a.s. is a subsidiary of Société Générale Société anonyme.",
-  "updated": "2026-12-10T12:23:00+00:00"
  },
  "BTC-USD": {
   "currency": "USD",

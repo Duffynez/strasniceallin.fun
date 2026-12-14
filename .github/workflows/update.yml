@@ -37,7 +37,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # 71 tickerů: běžný běh ~5–8 min, ale PRVNÍ plný build (10 let historie, meta, SEC, loga pro nové
+    # tickery) ~15–20 min a se zpomaleným Yahoo/SEC i víc. Zdroje mají vlastní stropy (news 4 min,
+    # SEC 8 min, analytici 2,5 min…), 40 min je rezerva, aby výpadek nezahodil už stažená data.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -47,10 +50,12 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Testy
+        timeout-minutes: 5
         run: python -m pytest -q tests
 
       - name: Dohledat nové položky watchlistu (volný text / ISIN → Yahoo symbol)
         continue-on-error: true
+        timeout-minutes: 5
         run: python -m pipeline.resolve --apply
 
       - name: Stáhnout data a vygenerovat stránku

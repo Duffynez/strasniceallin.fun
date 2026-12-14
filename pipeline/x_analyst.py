@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
+from . import scope
 from .util import http_get, log, now_iso, read_json, safe_name, write_json
 
 UA = {"User-Agent": "invest-dashboard/1.0 (personal, non-commercial)"}
@@ -29,6 +30,9 @@ DATA_DAYS = 7          # fundamenty + konsenzus
 LOGO_DAYS = 30         # úspěšně stažené logo
 LOGO_RETRY_DAYS = 7    # když logo nebylo k dispozici
 MAX_FETCH = 15         # max. tickerů za jeden běh (rozložení zátěže na Yahoo)
+TIME_CAP = 150         # s – strop pro yfinance za běh (~3–6 s/ticker); zbytek příště, nejstarší napřed
+LOGO_MAX = 20          # max. nových log za běh
+LOGO_TIME_CAP = 60     # s
 SRC = "Yahoo Finance (yfinance)"
 
 INFO_KEYS = ("currentPrice", "regularMarketPrice", "currency", "financialCurrency", "marketCap",
@@ -347,7 +351,10 @@ def run(ctx) -> dict:
     now = datetime.now(timezone.utc)
     fast = ctx.get("fast")
     meta, fx_now, sec = ctx.get("meta") or {}, ctx.get("fx_now") or {}, ctx.get("sec") or {}
-    rows = [r for r in ctx.get("rows", []) if (r.get("type") or "").upper() == "EQUITY"]
+    cfg = {t.get("symbol"): t for t in ctx.get("tickers") or []}
+    # jen akcie; páková varianta (variant_of) ukazuje konsenzus své firmy
+    rows = [r for r in ctx.get("rows", [])
+            if scope.wants_analyst(r["symbol"], cfg.get(r["symbol"]), meta.get(r["symbol"]), r.get("type") or "")]
     failed, n_fetch, n_logo = [], 0, 0
 
     # 1) obnova surových dat (nejstarší napřed, max. MAX_FETCH)
@@ -355,7 +362,10 @@ def run(ctx) -> dict:
         stale = sorted((r["symbol"] for r in rows
                         if _age_days((cache.get(r["symbol"]) or {}).get("updated"), now) >= DATA_DAYS),
                        key=lambda s: (cache.get(s) or {}).get("updated") or "")
-        for s in stale[:MAX_FETCH]:
+        budget = scope.Budget(seconds=TIME_CAP, count=MAX_FETCH)
+        for s in stale:
+            if not budget.take():
+                break
             try:
                 raw = fetch_raw(s)
                 if not raw.get("info") and not raw.get("targets"):
@@ -368,12 +378,15 @@ def run(ctx) -> dict:
 
     # 2) loga (týdně/měsíčně, i pro ETF ne – jen akcie)
     if not fast:
+        lbudget = scope.Budget(seconds=LOGO_TIME_CAP, count=LOGO_MAX)
         for r in rows:
             s = r["symbol"]
             lg = (cache.get(s) or {}).get("logo") or {}
             age = _age_days(lg.get("updated"), now)
             if age < (LOGO_DAYS if lg.get("file") else LOGO_RETRY_DAYS):
                 continue
+            if not lbudget.take():
+                break
             site = (meta.get(s) or {}).get("website") or ((cache.get(s) or {}).get("raw") or {}).get("info", {}).get("website")
             got = fetch_logo(s, site)
             ent = {"updated": now_iso()}

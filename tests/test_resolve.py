@@ -1,5 +1,6 @@
 """Testy pipeline.resolve bez sítě (yf.Search, OpenFIGI, Yahoo chart i country jsou nahrazené)."""
 import shutil
+from pathlib import Path
 
 import pytest
 import yaml
@@ -203,7 +204,7 @@ def body(query, action="přidat", group=None):
 @pytest.fixture
 def wl(tmp_path, monkeypatch):
     p = tmp_path / "watchlist.yml"
-    shutil.copy(CONFIG / "watchlist.yml", p)
+    shutil.copy(Path(__file__).parent / "fixtures" / "watchlist_old.yml", p)  # stabilni testovaci watchlist
     monkeypatch.setattr(watchlist_edit, "PATH", p)
     return p
 

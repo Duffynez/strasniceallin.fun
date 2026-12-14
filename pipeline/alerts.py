@@ -91,6 +91,12 @@ def check_move_sigma(t: dict, sigma: float, min_pct: float = 0) -> str | None:
     return txt
 
 
+# obecná pravidla (bez `symbol`), která platí i pro pákové varianty – cíle si majitelka nastavuje
+# u konkrétního tickeru sama. Ostatní (move, move_sigma, drawdown, new_high_52w, sma200_cross, …)
+# varianty přeskočí, pokud pravidlo nemá `include_variants: true`.
+PER_TICKER_ALL = {"targets"}
+
+
 def evaluate(rules: list[dict], tickers: list[dict]) -> dict[str, str]:
     """Vrátí {klíč: text} pro všechny AKTUÁLNĚ platné podmínky."""
     by = {t["symbol"]: t for t in tickers}
@@ -102,7 +108,13 @@ def evaluate(rules: list[dict], tickers: list[dict]) -> dict[str, str]:
         rules = [*rules, {"type": "targets"}]
     for r in rules:
         typ = r.get("type")
-        targets = [by[r["symbol"]]] if r.get("symbol") in by else ([] if r.get("symbol") else tickers)
+        if r.get("symbol"):
+            targets = [by[r["symbol"]]] if r["symbol"] in by else []
+        elif typ in PER_TICKER_ALL or r.get("include_variants"):
+            targets = tickers
+        else:
+            # pákové varianty firmy (variant_of) by jen zdvojily upozornění podkladu (NVDA −5 % = NVD3.L −15 %)
+            targets = [t for t in tickers if not t.get("variant_of")]
         for t in targets:
             s, m, ev = t["symbol"], t.get("m") or {}, t.get("events") or {}
             price = m.get("price")

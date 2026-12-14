@@ -168,6 +168,15 @@ def ishares_pid(isin: str, override=None) -> str | None:
         return None
 
 
+def _known_isin(sym: str) -> str | None:
+    """ISIN známých UCITS fondů podle symbolu (x_lookthrough.KNOWN_ISIN) – Yahoo meta ISIN nevrací."""
+    try:
+        from .x_lookthrough import KNOWN_ISIN
+        return KNOWN_ISIN.get(sym)
+    except Exception:
+        return None
+
+
 # ---------- sestavení profilu ----------
 def from_yahoo(meta: dict, isin: str | None, name: str | None) -> dict:
     m = meta or {}
@@ -248,7 +257,7 @@ def run(ctx) -> dict | None:
         sym, t, m = row["symbol"], cfg.get(row["symbol"], {}), meta.get(row["symbol"], {})
         if (row.get("type") or m.get("quote_type") or "").upper() != "ETF":
             continue
-        isin = row.get("isin") or t.get("isin") or m.get("isin")
+        isin = row.get("isin") or t.get("isin") or m.get("isin") or _known_isin(sym)
         layers = [("ISIN", {"domicile": domicile_of(isin)}), ("Yahoo", from_yahoo(m, isin, row.get("name") or t.get("name")))]
         c = cache.get(isin or sym) or {}
         pid = ishares_pid(isin, t.get("lookthrough")) if isin else None

@@ -59,7 +59,7 @@ async function route() {
 // Seznam aktivních je v EXT; pro test lze přidat ?ext=jmeno,jmeno2 do URL.
 const EXT = ['search', 'live', 'notes', 'perf', 'realret', 'lookthrough', 'dividends', 'tax', 'risk', 'weekly',
   'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes',
-  'cols_perf', 'cols_fund', 'cols_events', 'cols_portfolio'];
+  'cols_perf', 'cols_fund', 'cols_events', 'cols_portfolio', 'variants'];
 // ---------- registr sloupců tabulky na Přehledu (INV.addColumn) ----------
 const COLGROUPS = ['Základ', 'Výkonnost', 'Riziko a technika', 'Ocenění', 'Fundamenty', 'Dividendy', 'Události a zprávy', 'Analytici', 'ETF', 'Portfolio', 'Ostatní'];
 const COLTYPES = ['pct', 'pct_plain', 'num', 'px', 'czk', 'big', 'date', 'days', 'text', 'html'];
@@ -250,8 +250,11 @@ function colsSave(vis) {   // klíče rozšíření, které teď nejsou načten�
 const colMob = c => c.key === 'symbol' || (lsJSON(LS.colsMob, {})[c.key] ?? !!c.mobile);
 const narrow = () => matchMedia('(max-width: 760px)').matches;
 
+// Páková varianta firmy z watchlistu (variant_of) není řádkem Přehledu – ukáže se na detailu firmy (ext/variants.js).
+const isListed = t => !t.variant_of || !S.tickers.some(x => x.symbol === t.variant_of);
 function viewList(app) {
-  const groups = [...new Set(S.tickers.map(t => t.group || 'Ostatní'))];
+  const listed = S.tickers.filter(isListed);
+  const groups = [...new Set(listed.map(t => t.group || 'Ostatní'))];
   let g = localStorage.getItem(LS.group) || 'Vše';
   if (g !== 'Vše' && !groups.includes(g)) g = 'Vše';
   let [sk, sd] = (localStorage.getItem(LS.sort) || 'group:1').split(':');
@@ -265,7 +268,7 @@ function viewList(app) {
     if (sk !== 'group' && !vis.some(c => c.key === sk && c.sort !== false)) {   // třídicí sloupec je skrytý → podle skupin
       sk = 'group'; sd = 1; localStorage.setItem(LS.sort, 'group:1'); syncChips();
     }
-    let rows = S.tickers.filter(t => g === 'Vše' || t.group === g);
+    let rows = listed.filter(t => g === 'Vše' || t.group === g);
     const gi = t => groups.indexOf(t.group || 'Ostatní');   // pořadí skupin jako ve watchlistu
     const sc = COLMAP.get(sk), key = new Map(rows.map(t => [t, sk === 'group' ? gi(t) * 1000 + S.tickers.indexOf(t) : colVal(sc, t)]));
     rows = [...rows].sort((a, b) => {
@@ -344,7 +347,7 @@ function viewList(app) {
           <b>${esc(c.label)}</b> <span class="muted small">${esc(c.title)}</span></label>`).join('')}</fieldset>`;
       }).join('') || '<p class="muted">Nic nenalezeno.</p>'}</div></div></div>`;
   };
-  const movers = [...S.tickers].filter(t => t.m.chg_1d != null).sort((a, b) => Math.abs(b.m.chg_1d) - Math.abs(a.m.chg_1d)).slice(0, 4);
+  const movers = listed.filter(t => t.m.chg_1d != null).sort((a, b) => Math.abs(b.m.chg_1d) - Math.abs(a.m.chg_1d)).slice(0, 4);
   app.innerHTML = staleBanner() + `
     <div class="cards">${movers.map(t => `<a class="card" href="#/t/${encodeURIComponent(t.symbol)}"><div class="k">${esc(t.symbol)} · dnes</div><div class="v ${cls(t.m.chg_1d)}">${pct(t.m.chg_1d, 2)}</div><div class="small muted">${fmtPx(t.m.price)} ${esc(t.currency || '')}</div></a>`).join('')}
       ${S.macro.slice(0, 2).map(x => `<a class="card" href="#/makro"><div class="k">${esc(x.name)}</div><div class="v">${fmt(x.value, x.unit === '%' ? 2 : 0)}${x.unit === '%' ? ' %' : ''}</div><div class="small ${cls(x.chg)}">${x.unit === '%' ? fmt(x.chg, 2) + ' p.b.' : pct(x.chg, 2)}</div></a>`).join('')}</div>
@@ -526,10 +529,14 @@ async function drawChart(d) {
 
 // =============== PORTFOLIO (lokálně / šifrovaně) ===============
 const TX_HELP = `datum,symbol,typ,kusy,cena,mena,poplatek,kurz
-2023-03-15,VWCE.DE,BUY,10,95.20,EUR,1.00,
-2024-06-03,AAPL,BUY,5,192.10,USD,0,
-2025-02-10,AAPL,SELL,2,230.00,USD,0,
-2025-05-15,AAPL,DIV,1,3.80,USD,0,`;
+2023-03-15,SXR8.DE,BUY,2,370.00,EUR,1.00,
+2024-01-10,NVDA,BUY,20,54.35,USD,0,
+2024-03-12,MSFT,BUY,3,415.28,USD,0,
+2024-06-03,AAPL,BUY,5,194.03,USD,0,
+2024-09-16,RHM.DE,BUY,2,510.00,EUR,1.00,
+2025-02-10,AAPL,SELL,2,227.65,USD,0,
+2025-04-02,BTC-USD,BUY,0.01,82485.70,USD,0,
+2025-05-15,AAPL,DIV,3,0.26,USD,0,`;
 
 function parseCSV(text) {
   const lines = text.trim().split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#'));

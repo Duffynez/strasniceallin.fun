@@ -8,6 +8,7 @@ nejsou publikovány -> platí poslední vyhlášený kurz (forward-fill).
 """
 from __future__ import annotations
 
+import re
 from datetime import date
 
 import pandas as pd
@@ -68,6 +69,35 @@ def to_czk_factor(currency: str | None) -> tuple[str, float]:
     if c == "ZAc":
         return "ZAR", 0.01
     return c.upper(), 1.0
+
+
+# Měna kotace podle tvaru symbolu – jen ZÁLOHA, když Yahoo meta měnu nevrátí (meta má vždy přednost).
+_IDX_CUR = {"^GSPC": "USD", "^NDX": "USD", "^IXIC": "USD", "^DJI": "USD", "^RUT": "USD", "^VIX": "USD",
+            "^SOX": "USD", "^ICESEMI": "USD", "^N100": "EUR", "^STOXX50E": "EUR", "^STOXX": "EUR",
+            "^GDAXI": "EUR", "^FCHI": "EUR", "^AEX": "EUR", "^FTSE": "GBP", "^N225": "JPY", "^SSMI": "CHF"}
+_SUFFIX_CUR = {"DE": "EUR", "F": "EUR", "PA": "EUR", "AS": "EUR", "MI": "EUR", "MC": "EUR", "BR": "EUR",
+               "VI": "EUR", "LS": "EUR", "HE": "EUR", "IR": "EUR", "PR": "CZK", "SW": "CHF", "TO": "CAD",
+               "WA": "PLN", "CO": "DKK", "ST": "SEK", "OL": "NOK", "T": "JPY", "HK": "HKD", "AX": "AUD"}
+
+
+def guess_currency(symbol: str) -> str | None:
+    """Odhad měny kotace ze symbolu Yahoo. Měnové páry mají měnu KOTOVANÉ strany:
+    EURUSD=X → USD, EURCZK=X → CZK, CZK=X (= USD/CZK) → CZK. Londýn (.L) je nejednoznačný
+    (GBp / GBP / USD podle řádku produktu) → None; tam rozhoduje jen Yahoo meta."""
+    s = (symbol or "").upper()
+    if s.endswith("=X"):
+        p = s[:-2]
+        return p[-3:] if len(p) in (3, 6) and p.isalpha() else None
+    if s.endswith("=F"):
+        return "USD"                      # CME/COMEX/NYMEX futures (ES=F, GC=F, CL=F…)
+    if s.startswith("^"):
+        return _IDX_CUR.get(s)
+    m = re.match(r"^[A-Z0-9]+-([A-Z]{3})$", s)
+    if m:                                 # krypto BTC-USD, ETH-EUR
+        return m.group(1)
+    if "." in s:
+        return _SUFFIX_CUR.get(s.rsplit(".", 1)[1])
+    return "USD" if re.match(r"^[A-Z]{1,5}$", s) else None   # bez přípony = US burza
 
 
 def series_czk(fx: pd.DataFrame, currency: str | None, index: pd.DatetimeIndex) -> pd.Series:

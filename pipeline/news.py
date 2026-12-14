@@ -8,6 +8,10 @@ Archiv: data/news_archive/<SYM>.json, max 90 dní. Stejný příběh z více mé
 se slučuje do jedné položky; `outlets` = seznam médií, která o něm psala.
 Skóre důležitosti (bez ML): váha zdroje + počet médií + klíčová slova (výsledky, dividenda,
 akvizice, žaloba, CEO…) − clickbait / tržní souhrny. Používá ho x_newsbtc (Detail, Přehled) a x_weekly.
+
+Rozsah a rozpočet (71+ tickerů): indexy, kurzy, futures a pákové produkty zprávy nemají (scope.wants_news);
+za běh se stahuje nejvýš MAX_FETCH tickerů (nejstarší archiv napřed) a TIME_CAP sekund, ostatní
+se obslouží z archivu. Google 429/503 → zbytek běhu bez Google.
 """
 from __future__ import annotations
 
@@ -15,18 +19,25 @@ import math
 import re
 import time
 import unicodedata
+import urllib.error
 import urllib.parse as up
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from .util import DATA, http_get, read_json, safe_name, write_json
+from . import scope
+from .util import DATA, http_get, log, read_json, safe_name, write_json
 
 ARCHIVE = DATA / "news_archive"
 KEEP_DAYS = 90
 MAX_ITEMS = 400
 UA = "invest-dashboard/1.0 (personal, non-commercial)"
+
+# Rozpočet jednoho běhu (Google News chce ≥ 2 s mezi dotazy; 71 tickerů by bez limitu trvalo minuty):
+MAX_FETCH = 40        # max. tickerů se staženými zprávami za běh – nejstarší archiv napřed (rotace)
+TIME_CAP = 240        # s – po vyčerpání se další tickery obslouží z archivu (data/news_archive)
+MIN_AGE_H = 3         # archiv mladší než 3 h se nestahuje znovu (běhy 15:47 a 16:17 UTC, push buildy)
 
 # české RSS – stahují se 1× za běh a filtrují podle názvu firmy
 CZ_FEEDS = {"Patria": "https://www.patria.cz/rss.xml", "E15": "https://www.e15.cz/rss"}
@@ -36,6 +47,9 @@ ALIASES = {"CEZ.PR": ["cez"], "KOMB.PR": ["komercni banka", "komercni banky", "k
 
 _last = 0.0
 _cz_cache: list[dict] | None = None
+_google_off = False          # Google odpověděl 429/503 → v tomto běhu už ho nevoláme
+_plan: set[str] | None = None  # tickery, které smí tento běh stahovat (None = ještě nespočteno)
+_budget: scope.Budget | None = None
 
 
 # ---------------------------------------------------------------- stahování
@@ -59,18 +73,30 @@ def parse_rss(xml: bytes | str, default_source: str = "") -> list[dict]:
 
 
 def _rss(url: str, default_source: str = "") -> list[dict]:
-    global _last
-    if "news.google" in url:
+    global _last, _google_off
+    google = "news.google" in url
+    if google:
+        if _google_off:
+            return []
         wait = 2.0 - (time.time() - _last)
         if wait > 0:
             time.sleep(wait)
         _last = time.time()
     try:
-        hdr = {"User-Agent": UA} if "news.google" not in url and "yahoo" not in url else None
-        return parse_rss(http_get(url, headers=hdr, timeout=20, retries=2),
+        hdr = {"User-Agent": UA} if not google and "yahoo" not in url else None
+        # Google: bez opakování – 429 s Retry-After by jinak čekal až 30 s na každý ticker
+        return parse_rss(http_get(url, headers=hdr, timeout=20, retries=1 if google else 2),
                          default_source or ("Yahoo Finance" if "yahoo" in url else ""))
+    except urllib.error.HTTPError as e:
+        if google and e.code in (429, 503):
+            _google_off = True
+            log(f"Google News {e.code} – zbytek zpráv v tomto běhu z archivu")
+        return []
     except Exception:
         return []
+    finally:
+        if google:
+            _last = time.time()
 
 
 def _cz_all() -> list[dict]:
@@ -260,11 +286,98 @@ def _ignore(symbol: str, name: str | None) -> set[str]:
     return _tokens(" ".join([base, name or ""])) | {_fold(base)}
 
 
+# ---------------------------------------------------------------- rozsah a rozpočet běhu
+def _updated(symbol: str, base: Path | None = None) -> str:
+    return str((read_json(_path(symbol, base), {}) or {}).get("updated") or "")
+
+
+def make_plan(tickers: list[dict], meta: dict, base: Path | None = None, now: datetime | None = None,
+              max_fetch: int = MAX_FETCH, min_age_h: float = MIN_AGE_H) -> set[str]:
+    """Které tickery smí tento běh stahovat: jen ty se zprávami (scope.wants_news), archiv starší
+    než `min_age_h`, nejstarší napřed, nejvýš `max_fetch`. Zbytek se obslouží z archivu
+    a přijde na řadu v dalším běhu (rotace)."""
+    now = now or datetime.now(timezone.utc)
+    lim = (now - timedelta(hours=min_age_h)).isoformat()
+    cand = []
+    for t in tickers:
+        s = t.get("symbol") or ""
+        m = meta.get(s) or {}
+        if not scope.wants_news(s, t, m):
+            continue
+        u = _updated(s, base)
+        if u and u >= lim:
+            continue
+        cand.append((u, s))
+    cand.sort()  # "" (nikdy nestaženo) první, pak nejstarší
+    return {s for _, s in cand[:max_fetch]}
+
+
+_wl: tuple[dict, dict] | None = None   # (watchlist {symbol: položka}, meta) – načte se 1× za proces
+
+
+def _watchlist() -> tuple[dict, dict]:
+    global _wl
+    if _wl is None:
+        try:
+            from .util import load_config
+            cfg = {t["symbol"]: t for t in load_config()["tickers"]}
+        except Exception as e:
+            log(f"news: watchlist nejde načíst ({e}) – bez plánu")
+            cfg = {}
+        _wl = (cfg, read_json(DATA / "meta.json", {}) or {})
+    return _wl
+
+
+def _ensure_plan() -> set[str] | None:
+    """Plán z watchlistu a data/meta.json (spočte se 1× za proces). None = watchlist není k dispozici."""
+    global _plan
+    cfg, meta = _watchlist()
+    if not cfg:
+        return None
+    if _plan is None:
+        _plan = make_plan(list(cfg.values()), meta)
+    return _plan
+
+
+def reset_run() -> None:
+    """Nový běh (testy / dlouho žijící proces): zapomene plán, rozpočet a stav Google."""
+    global _plan, _budget, _google_off, _cz_cache, _wl
+    _plan, _budget, _google_off, _cz_cache, _wl = None, None, False, None, None
+
+
+def from_archive(symbol: str, n: int = 8, days: int = 10, base: Path | None = None) -> list[dict]:
+    """Zprávy z archivu (bez sítě) – pro tickery, na které v tomto běhu nezbyl rozpočet."""
+    lim = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    items = [c for c in load_archive(symbol, base) if (c.get("published") or "") >= lim]
+    items.sort(key=lambda c: c.get("published") or "", reverse=True)
+    return [{k: c.get(k) for k in ("title", "url", "source", "published", "score", "n_src")} for c in items[:n]]
+
+
+def may_fetch(symbol: str) -> bool:
+    """Smí tento ticker v tomto běhu na síť? (plán, časový strop, Google neblokuje)."""
+    global _budget
+    if _google_off:
+        return False
+    if _budget is None:
+        _budget = scope.Budget(seconds=TIME_CAP, count=MAX_FETCH)
+    plan = _ensure_plan()
+    if plan is not None and symbol not in plan:
+        return False
+    return _budget.take()
+
+
 # ---------------------------------------------------------------- veřejné API pro build.py
 def fetch(symbol: str, name: str | None, n: int = 8, days: int = 10, archive: bool = True) -> list[dict]:
-    base = symbol.split(".")[0].split("-")[0]
+    """Titulky k tickeru. Indexy, kurzy, futures a pákové produkty → [] (bez sítě).
+    Mimo plán / po vyčerpání rozpočtu běhu → poslední zprávy z archivu."""
     if symbol.endswith(".PR"):
         days = 30  # malé české firmy mají za týden 0–2 zprávy
+    cfg, meta = _watchlist()
+    if not scope.wants_news(symbol, cfg.get(symbol), meta.get(symbol), name):
+        return []
+    if not may_fetch(symbol):
+        return from_archive(symbol, n, days)
+    base = symbol.split(".")[0].split("-")[0]
     is_us = "." not in symbol and "-" not in symbol and not symbol.startswith("^")
     items = []
     # Google News: firma + ticker (u ETF stačí název)
@@ -280,7 +393,8 @@ def fetch(symbol: str, name: str | None, n: int = 8, days: int = 10, archive: bo
     if is_us:
         items += _rss(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={up.quote(symbol)}&region=US&lang=en-US")
     ign = _ignore(symbol, name)
-    if archive and items:
+    # i prázdný výsledek posune „updated“ archivu – jinak by ticker bez zpráv věčně předbíhal rotaci
+    if archive and (items or not _google_off):
         try:
             update_archive(symbol, items, ign)
         except Exception:

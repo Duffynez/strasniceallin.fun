@@ -1,5 +1,4 @@
 {
- "IE00BK5BQT80": {},
  "IE00B5BMR087": {
   "ter": 0.07,
   "ishares": {
@@ -10,19 +9,6 @@
    "domicile": "Irsko",
    "inception": "2010-05-19",
    "index": "S&P 500 Index"
-  },
-  "fetched": "2026-12-14T17:02:46+00:00"
- },
- "IE00BKM4GZ66": {
-  "ter": 0.18,
-  "ishares": {
-   "ter": 0.18,
-   "aum": 38836800000.0,
-   "dist": "acc",
-   "replication": "fyzická – plná",
-   "domicile": "Irsko",
-   "inception": "2014-05-30",
-   "index": "MSCI Emerging Markets Investable Market Index (USD) (Net)"
   },
   "fetched": "2026-12-14T17:02:46+00:00"
  }

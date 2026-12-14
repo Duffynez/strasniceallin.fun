@@ -136,3 +136,48 @@ def ohlcv_compact(df: pd.DataFrame, years: int | None = None) -> dict:
         "o": r(df["open"]), "h": r(df["high"]), "l": r(df["low"]), "c": r(df["close"]),
         "a": r(df["adj_close"]), "v": [int(x) if pd.notna(x) else 0 for x in df["volume"]],
     }
+
+
+def leverage_decay(var_adj: pd.Series, und_adj: pd.Series, leverage: float,
+                   years: float = 1, min_days: int = 60) -> dict | None:
+    """Pákový produkt vs. podklad za poslední rok (nebo kratší společnou historii, min. `min_days`).
+
+    realised    = skutečný výnos produktu (adj_close)
+    naive       = páka × výnos podkladu za období („3× víc“ – co si člověk naivně představí)
+    daily_lev   = ∏(1 + páka × denní výnos podkladu) − 1 = ideální produkt s denním rebalancem bez poplatků
+    decay       = realised − naive        (celkový rozdíl oproti naivní představě)
+    vol_drag    = daily_lev − naive       (ztráta z denního rebalancu / volatility, čistě matematická)
+    tracking    = realised − daily_lev    (poplatky, financování, swapy, měna, různé zavírací časy burz)
+    lev_realised = týdenní beta produktu k podkladu (ověření, že páka sedí)
+    """
+    if var_adj is None or und_adj is None or not leverage:
+        return None
+    var_adj, und_adj = var_adj.dropna(), und_adj.dropna()
+    var_adj, und_adj = var_adj[var_adj > 0], und_adj[und_adj > 0]
+    if len(var_adj) < 2 or len(und_adj) < 2:
+        return None
+    end = min(var_adj.index[-1], und_adj.index[-1])
+    start = max(end - pd.DateOffset(days=int(365.25 * years)), var_adj.index[0], und_adj.index[0])
+    if (end - start).days < min_days:
+        return None
+    v0, v1 = var_adj[var_adj.index <= start], var_adj[var_adj.index <= end]
+    u = und_adj[(und_adj.index <= end)]
+    u0 = u[u.index <= start]
+    if v0.empty or u0.empty:
+        return None
+    realised = float(v1.iloc[-1] / v0.iloc[-1] - 1)
+    und_ret = float(u.iloc[-1] / u0.iloc[-1] - 1)
+    ur = u[u.index >= u0.index[-1]].pct_change().dropna()
+    daily_lev = float(np.prod(np.maximum(1 + leverage * ur.to_numpy(), 0.0)) - 1)
+    naive = float(leverage * und_ret)
+    beta, corr = None, None
+    a = var_adj[(var_adj.index >= start) & (var_adj.index <= end)].resample("W-FRI").last().pct_change()
+    b = und_adj[(und_adj.index >= start) & (und_adj.index <= end)].resample("W-FRI").last().pct_change()
+    w = pd.concat([a, b], axis=1).dropna()
+    if len(w) >= 8 and w.iloc[:, 1].var() > 0:
+        beta = float(np.cov(w.iloc[:, 0], w.iloc[:, 1])[0, 1] / w.iloc[:, 1].var())
+        corr = float(w.corr().iloc[0, 1])
+    return {"from": str(v0.index[-1].date()), "to": str(end.date()), "days": int((end - start).days),
+            "leverage": leverage, "underlying_ret": und_ret, "realised": realised, "naive": naive,
+            "daily_lev": daily_lev, "decay": realised - naive, "vol_drag": daily_lev - naive,
+            "tracking": realised - daily_lev, "lev_realised": beta, "corr": corr}

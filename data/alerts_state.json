@@ -7,35 +7,11 @@
   "active": true,
   "fired": null
  },
- "sma200_cross:VWCE.DE::above": {
-  "active": true,
-  "fired": null
- },
- "sma200_cross:CSPX.L::below": {
-  "active": true,
-  "fired": null
- },
- "sma200_cross:EIMI.L::below": {
-  "active": true,
-  "fired": null
- },
  "sma200_cross:AAPL::above": {
   "active": true,
   "fired": null
  },
  "sma200_cross:NVDA::below": {
-  "active": true,
-  "fired": null
- },
- "sma200_cross:KO::above": {
-  "active": true,
-  "fired": null
- },
- "sma200_cross:CEZ.PR::above": {
-  "active": true,
-  "fired": null
- },
- "sma200_cross:KOMB.PR::below": {
   "active": true,
   "fired": null
  },
@@ -46,10 +22,6 @@
  "move:BTC-USD:5:down": {
   "active": false,
   "fired": "2026-12-10"
- },
- "move_sigma:KOMB.PR:2.5:up": {
-  "active": true,
-  "fired": "2026-12-14"
  },
  "drawdown:MSFT:20": {
   "active": true,

@@ -12,24 +12,60 @@ import gzip
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 
+from . import scope
+
 UA = os.environ.get("SEC_USER_AGENT") or "personal-invest-dashboard contact@example.com"
 _last_call = 0.0
 
+# Strop jednoho běhu pro VŠECHNY dotazy na SEC (build.run_sec + x_secwarn + x_fundhist): ~25 US akcií
+# × (submissions + companyfacts + ≤ 25 Form 4) ≈ 700 dotazů ≈ 4–5 min při prvním běhu; pak jen 1× denně.
+RUN_BUDGET_S = 480
+DEAD_AFTER = 3          # tolik síťových chyb za sebou → SEC v tomto běhu nevoláme (jinak 30 s timeout × stovky URL)
+_t0: float | None = None
+_fails = 0
+
+
+class SecUnavailable(RuntimeError):
+    """SEC v tomto běhu nevoláme (jistič nebo vyčerpaný časový strop) – zbytek příště z cache."""
+
+
+def reset_run() -> None:
+    global _t0, _fails
+    _t0, _fails = None, 0
+
 
 def _get(url: str) -> bytes:
-    global _last_call
+    global _last_call, _t0, _fails
+    if _t0 is None:
+        _t0 = time.monotonic()
+    if _fails >= DEAD_AFTER:
+        raise SecUnavailable("SEC v tomto běhu nereaguje – přeskočeno")
+    if time.monotonic() - _t0 > RUN_BUDGET_S:
+        raise SecUnavailable(f"vyčerpán časový strop SEC ({RUN_BUDGET_S} s) – zbytek v dalším běhu")
     wait = 0.16 - (time.time() - _last_call)
     if wait > 0:
         time.sleep(wait)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        raw = r.read()
-        if r.headers.get("Content-Encoding") == "gzip":
-            raw = gzip.decompress(raw)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read()
+            if r.headers.get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+    except urllib.error.HTTPError as e:
+        _last_call = time.time()
+        if e.code in (403, 429):    # SEC blokuje (chybí User-Agent / překročen limit) → dál nezkoušet
+            _fails = DEAD_AFTER
+        raise
+    except Exception:
+        _last_call = time.time()
+        _fails += 1
+        raise
+    _fails = 0
     _last_call = time.time()
     return raw
 
@@ -41,9 +77,21 @@ def get_json(url: str) -> dict:
 _TICKERS: dict[str, int] | None = None
 
 
+def _leveraged_in_watchlist(ticker: str) -> bool:
+    """Páková varianta / produkt podle watchlistu (variant_of, tracks, leverage) – SEC ji nepotřebuje."""
+    try:
+        from .util import load_config
+        t = next((x for x in load_config()["tickers"] if x["symbol"] == ticker.upper()), None)
+        return scope.cfg_leveraged(t)
+    except Exception:
+        return False
+
+
 def ticker_to_cik(ticker: str) -> str | None:
-    """None = není US emitent podávající na SEC (ETF, evropské akcie…)."""
+    """None = není US emitent podávající na SEC (ETF, evropské akcie, index, kurz, páková varianta…)."""
     global _TICKERS
+    if scope.sym_kind(ticker) in ("index", "fx", "future", "crypto") or _leveraged_in_watchlist(ticker):
+        return None
     if _TICKERS is None:
         data = get_json("https://www.sec.gov/files/company_tickers.json")
         _TICKERS = {v["ticker"].upper(): v["cik_str"] for v in data.values()}
