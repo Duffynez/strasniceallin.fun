@@ -1,0 +1,90 @@
+# =====================================================================
+#  WATCHLIST – jediný soubor, který běžně upravuješ.
+#  Uprav přímo na GitHubu (tužka ✏️) nebo v mobilní appce GitHub,
+#  commitni → za ~2 minuty se stránka sama přegeneruje.
+#
+#  Povinné je jen `symbol`. Nemusíš znát přesný Yahoo symbol – napiš klidně
+#  název, ISIN nebo ticker bez burzy ("nvidia", "cez", "IE00BK5BQT80") a workflow
+#  ho při příštím běhu sám dohledá, přepíše a doplní name/group/isin.
+#  Nebo na webu použij pole „➕ Přidat ticker…“ (otevře předvyplněný formulář).
+#  Přesné symboly Yahoo vypadají takto:
+#    USA:        AAPL, MSFT, BRK-B
+#    Xetra:      VWCE.DE, SXR8.DE, EUNL.DE        Londýn: CSPX.L (USD), SWDA.L (GBp!)
+#    Amsterdam:  IWDA.AS, VUSA.AS                 Milán:  CSSPX.MI
+#    Praha:      CEZ.PR, KOMB.PR, MONET.PR, ERBAG.PR, KOFOL.PR, COLT.PR
+#    Krypto:     BTC-USD, ETH-USD                 Kurzy:  EURCZK=X
+#  Nepovinné: name, group, isin, note, target_weight (cílová váha v %),
+#    buy_below / sell_above (cenový cíl v měně kotace → upozornění na mobil),
+#    alert_pct_from_target (upozornit už při přiblížení na X %, výchozí 3),
+#    lookthrough (u ETF zdroj složení: ishares:<id> | vanguard:<id> | xtrackers | amundi | justetf | off).
+#  POZOR: repo je veřejné – vše v tomto souboru je vidět. Soukromé poznámky piš na webu (jen v prohlížeči).
+#  Tip: symbol najdeš tak, že ho zkusíš na finance.yahoo.com/quote/<SYMBOL>.
+# =====================================================================
+
+settings:
+  base_currency: CZK          # vše se přepočítává kurzem ČNB
+  benchmark: VWCE.DE          # s čím porovnávat (beta, relativní výkon)
+  history_years: 10           # kolik let historie stáhnout při prvním běhu
+  news_per_ticker: 8          # počet titulků u tickeru (0 = vypnout zprávy)
+  fundamentals: true          # SEC fundamenty pro US akcie
+  insiders: true              # SEC Form 4 (insider nákupy/prodeje) pro US akcie
+  weekly:                     # týdenní souhrn na mobil (sobota)
+    enabled: true
+    ntfy: true                # na NTFY_TOPIC (secret)
+    github_issue: false       # i jako issue (bez portfolia; issue ve veřejném repu je veřejné)
+    include_portfolio: false  # true = i částky v Kč (téma ntfy přečte každý, kdo zná jeho název!)
+
+tickers:
+  # --- ETF ---
+  - symbol: VWCE.DE
+    name: Vanguard FTSE All-World (Acc)
+    group: ETF
+    isin: IE00BK5BQT80
+    target_weight: 60
+  - symbol: CSPX.L
+    name: iShares Core S&P 500 (Acc)
+    group: ETF
+    isin: IE00B5BMR087
+    target_weight: 20
+  - symbol: EIMI.L
+    name: iShares Core MSCI EM IMI (Acc)
+    group: ETF
+    isin: IE00BKM4GZ66
+    target_weight: 10
+
+  # --- Akcie USA ---
+  - symbol: AAPL
+    group: USA
+  - symbol: MSFT
+    group: USA
+  - symbol: NVDA
+    group: USA
+  - symbol: KO
+    group: USA
+
+  # --- Praha ---
+  - symbol: CEZ.PR
+    name: ČEZ
+    group: Praha
+    target_weight: 10
+  - symbol: KOMB.PR
+    name: Komerční banka
+    group: Praha
+
+  # --- Krypto ---
+  - symbol: BTC-USD
+    name: Bitcoin
+    group: Krypto
+
+# Makro panel (nepovinné; ve formátu Yahoo nebo fred:<ID>)
+#   Yahoo: ^GSPC (S&P 500), ^GDAXI (DAX), FPXAA.PR (PX – pozor, ^PX je jiný index!), GC=F (zlato)
+#   FRED (zdarma, bez klíče): DGS10 (US 10Y), FEDFUNDS, CPIAUCSL (CPI), BAMLH0A0HYM2 (HY spread)
+macro:
+  - {symbol: "^GSPC", name: "S&P 500"}
+  - {symbol: "^GDAXI", name: "DAX"}
+  - {symbol: "FPXAA.PR", name: "PX (Praha)"}   # Yahoo nemá historii PX – nabírá se den po dni
+  - {symbol: "^VIX", name: "VIX (strach)"}
+  - {symbol: "GC=F", name: "Zlato (USD/oz)"}
+  - {symbol: "fred:DGS10", name: "US 10Y výnos (%)", unit: "%"}
+  - {symbol: "fred:FEDFUNDS", name: "Fed funds (%)", unit: "%"}
+  - {symbol: "fred:BAMLH0A0HYM2", name: "HY spread (%)", unit: "%"}

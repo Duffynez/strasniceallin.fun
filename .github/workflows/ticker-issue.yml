@@ -1,0 +1,105 @@
+# Issue s labelem "ticker" (formulář ➕ Přidat / odebrat ticker) -> vyřešení dotazu -> úprava watchlistu -> nová data.
+#  - jasný dotaz: přidá ticker, napíše co přidal (symbol, burza, měna, ISIN) a issue zavře
+#  - nejednoznačný: napíše očíslované kandidáty a nechá issue otevřené; odpověď komentářem
+#    s číslem nebo symbolem (event issue_comment) přidání dokončí
+# Bezpečnost: provede se JEN pro majitele repa (autor issue / komentáře); vstup jde do Pythonu
+# jen přes proměnné prostředí (žádné ${{ }} uvnitř skriptů) a symbol se validuje regexem.
+name: Ticker z Issue
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: ticker-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'ticker') &&
+      github.event.issue.state == 'open' && !github.event.issue.pull_request &&
+      ((github.event_name == 'issues' &&
+        (github.event.issue.user.login == github.repository_owner || github.event.issue.author_association == 'OWNER')) ||
+       (github.event_name == 'issue_comment' &&
+        (github.event.comment.user.login == github.repository_owner || github.event.comment.author_association == 'OWNER')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Poslední nabídka kandidátů (při odpovědi komentářem)
+        if: github.event_name == 'issue_comment'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]") | .body' > "$RUNNER_TEMP/prev.md" || true
+
+      - name: Vyřešit dotaz a upravit watchlist
+        id: res
+        env:
+          EVENT: ${{ github.event_name }}
+          BODY: ${{ github.event.issue.body }}
+          COMMENT: ${{ github.event.comment.body }}
+          PREV_FILE: ${{ runner.temp }}/prev.md
+          COMMENT_FILE: ${{ runner.temp }}/comment.md
+        run: python -m pipeline.resolve --issue >> "$GITHUB_OUTPUT"
+
+      - name: Commit + spustit aktualizaci
+        if: steps.res.outputs.status == 'done'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MSG: ${{ steps.res.outputs.msg }}
+          ISSUE: ${{ github.event.issue.number }}
+          COMMENT_FILE: ${{ runner.temp }}/comment.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/watchlist.yml
+          if ! git diff --cached --quiet; then
+            git commit -m "watchlist: $MSG (#$ISSUE)"
+            git pull --rebase && git push
+            # push přes GITHUB_TOKEN nespouští jiné workflow -> spustit ručně
+            gh workflow run update.yml
+          fi
+          gh issue comment "$ISSUE" --body-file "$COMMENT_FILE"
+          gh issue close "$ISSUE"
+
+      - name: Už ve watchlistu je
+        if: steps.res.outputs.status == 'noop'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+          COMMENT_FILE: ${{ runner.temp }}/comment.md
+        run: |
+          if [ -s "$COMMENT_FILE" ]; then gh issue comment "$ISSUE" --body-file "$COMMENT_FILE"; fi
+          gh issue close "$ISSUE"
+
+      - name: Zeptat se / nahlásit problém (issue zůstává otevřené)
+        if: steps.res.outputs.status == 'ask' || steps.res.outputs.status == 'fail'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+          COMMENT_FILE: ${{ runner.temp }}/comment.md
+        run: gh issue comment "$ISSUE" --body-file "$COMMENT_FILE"
+
+      - name: Chyba
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE" --body "❌ Nepodařilo se – zkus jiný název, ISIN nebo Yahoo symbol (např. VWCE.DE) a mrkni do logu v záložce Actions."

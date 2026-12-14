@@ -1,0 +1,10 @@
+# generovaný výstup – staví se v Actions a nasazuje jako Pages artifact
+site/data/
+# NIKDY necommitovat čitelné portfolio
+*.csv.local
+transakce*.csv
+portfolio.json
+holdings.json
+.venv/
+__pycache__/
+.pytest_cache/
