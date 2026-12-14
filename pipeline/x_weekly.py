@@ -6,15 +6,11 @@ Spouští se z build.py ve fázi `post(ctx, summary)`, ale report se sestaví je
 Idempotence: data/weekly/state.json = {"sent": "2026-W50", ...} → za ISO týden max 1 zpráva.
 Dry-run (WEEKLY_DRY_RUN=1 nebo ctx["dry_run"]): nic neposílá, zprávu vypíše, stav neukládá.
 
-Výstupy (BEZ portfolia): data/weekly/<týden>.json (archiv, commituje se), site/data/x_weekly.json.
-Portfolio (secret PORTFOLIO_PASSWORD + site/portfolio.enc.json) jde JEN do textu notifikace:
-nikdy do souborů, do návratové hodnoty (→ summary.json) ani do logu.
+Výstupy: data/weekly/<týden>.json (archiv, commituje se), site/data/x_weekly.json.
+Portfolio se zatím vede mimo web, souhrn ho neobsahuje.
 """
 from __future__ import annotations
 
-import base64
-import csv
-import io
 import json
 import os
 import urllib.request
@@ -23,9 +19,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import fx, news, prices
+from . import news, prices
 from .alerts import _send_issue
-from .util import SITE, log, read_json, write_json
+from .util import log, read_json, write_json
 
 KEEP_WEEKS = 12
 EV_LABEL = {"earnings": "výsledky", "ex_div": "ex-dividend", "div_pay": "výplata dividendy"}
@@ -189,7 +185,7 @@ def _macro(ctx):
 
 
 def build_report(ctx) -> dict:
-    """Veřejná část reportu (bez portfolia) – jde do archivu i na web."""
+    """Report – jde do archivu i na web."""
     now = _now(ctx)
     today = now.date()
     best, worst = _movers(ctx.get("rows") or [])
@@ -202,7 +198,7 @@ def build_report(ctx) -> dict:
             "url": ctx.get("site_url")}
 
 
-def format_message(rep: dict, pf_lines: list[str] | None = None) -> tuple[str, str]:
+def format_message(rep: dict) -> tuple[str, str]:
     """(titulek, Markdown text). Krátké, čitelné i bez vykreslení Markdownu."""
     wk = rep["week"].split("-W")[1].lstrip("0")
     title = f"📊 Týden {wk}: {_dcz(rep['from'])}–{_dcz(rep['to'])}"
@@ -217,8 +213,6 @@ def format_message(rep: dict, pf_lines: list[str] | None = None) -> tuple[str, s
         L.append(" · ".join(extra))
     if rep.get("macro"):
         L.append(f"🌍 {rep['macro']}")
-    if pf_lines:
-        L += ["", "**💼 Portfolio**"] + pf_lines
     L += ["", "**🗓 Příští týden**"]
     L += [f"- {_dcz(e['date'])} {e['symbol']} – {e['label']}" for e in rep["upcoming"][:10]] or ["- nic v kalendáři"]
     if rep.get("news"):  # bez odkazů – Google News URL jsou dlouhé a ntfy má limit 4 kB
@@ -233,130 +227,6 @@ def format_message(rep: dict, pf_lines: list[str] | None = None) -> tuple[str, s
     if rep.get("url"):
         L += ["", f"[Otevřít dashboard]({rep['url']}#/tyden)"]
     return title, "\n".join(L)
-
-
-# ---------------------------------------------------------------- portfolio (jen do notifikace)
-def decrypt(blob: dict, password: str) -> bytes:
-    """Kompatibilní s tools/encrypt_portfolio.py i WebCrypto v app.js."""
-    from cryptography.hazmat.primitives import hashes
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
-    d = base64.b64decode
-    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=d(blob["salt"]),
-                     iterations=int(blob["iter"])).derive(password.encode("utf-8"))
-    return AESGCM(key).decrypt(d(blob["iv"]), d(blob["ct"]), None)
-
-
-def parse_csv(text: str) -> list[dict]:
-    """Stejná pravidla jako parseCSV v app.js (oddělovač , nebo ;, české i anglické hlavičky)."""
-    lines = [l for l in text.strip().splitlines() if l.strip() and not l.strip().startswith("#")]
-    if not lines:
-        return []
-    sep = ";" if ";" in lines[0] else ","
-    rows = list(csv.reader(io.StringIO("\n".join(lines)), delimiter=sep))
-    head = [h.strip().lower() for h in rows[0]]
-    idx = lambda ks: next((i for i, h in enumerate(head) if h in ks), -1)
-    I = {"d": idx(["datum", "date"]), "s": idx(["symbol", "ticker"]), "t": idx(["typ", "type"]),
-         "q": idx(["kusy", "qty", "quantity", "mnozstvi"]), "p": idx(["cena", "price"])}
-    num = lambda v: float(v.replace(" ", "").replace(",", ".")) if v and v.strip() else None
-    out = []
-    for c in rows[1:]:
-        c = [x.strip() for x in c]
-        try:
-            t = {"date": c[I["d"]], "symbol": c[I["s"]].upper(),
-                 "type": (c[I["t"]] if I["t"] >= 0 else "BUY").upper() or "BUY", "qty": num(c[I["q"]])}
-        except (IndexError, ValueError):
-            continue
-        if t["date"] and t["symbol"] and t["qty"] is not None:
-            out.append(t)
-    return sorted(out, key=lambda t: t["date"])
-
-
-def open_lots(txs: list[dict]) -> list[dict]:
-    """FIFO loty, které jsou po prodejích pořád otevřené: [{symbol, date, qty}]."""
-    by: dict[str, list[dict]] = {}
-    for t in txs:
-        lots = by.setdefault(t["symbol"], [])
-        if t["type"] == "BUY":
-            lots.append({"symbol": t["symbol"], "date": t["date"], "qty": t["qty"]})
-        elif t["type"] == "SELL":
-            left = t["qty"]
-            while left > 1e-9 and lots:
-                take = min(left, lots[0]["qty"])
-                lots[0]["qty"] -= take
-                left -= take
-                if lots[0]["qty"] <= 1e-9:
-                    lots.pop(0)
-    return [l for ls in by.values() for l in ls if l["qty"] > 1e-9]
-
-
-def _free_date(iso: str) -> date:
-    d = date.fromisoformat(iso[:10])
-    try:
-        d3 = d.replace(year=d.year + 3)
-    except ValueError:  # 29. 2.
-        d3 = d.replace(year=d.year + 3, day=28)
-    return d3 + timedelta(days=1)
-
-
-def portfolio_week(lots: list[dict], ctx, today: date) -> dict:
-    """Hodnota současných pozic v Kč teď a před týdnem (jen tržní pohyb + kurz, bez vkladů)."""
-    cur = {r["symbol"]: r.get("currency") for r in ctx.get("rows") or []}
-    meta = ctx.get("meta") or {}
-    now_v = prev_v = 0.0
-    missing = []
-    qty: dict[str, float] = {}
-    for l in lots:
-        qty[l["symbol"]] = qty.get(l["symbol"], 0) + l["qty"]
-    for s, q in qty.items():
-        df = prices.load(s)
-        c = cur.get(s) or (meta.get(s) or {}).get("currency")
-        if df is None or df.empty:
-            missing.append(s)
-            continue
-        k = fx.series_czk(ctx["fxdf"], c, df.index)
-        czk = (df["close"] * k).dropna()
-        base = czk[czk.index <= czk.index[-1] - pd.Timedelta(days=7)]
-        now_v += q * float(czk.iloc[-1])
-        prev_v += q * float((base if len(base) else czk).iloc[-1])
-    soon = []
-    for l in lots:
-        fd = _free_date(l["date"])
-        if 0 <= (fd - today).days <= 30:
-            soon.append({"symbol": l["symbol"], "bought": l["date"][:10], "free": fd.isoformat(),
-                         "days": (fd - today).days})
-    return {"value": now_v, "prev": prev_v, "chg": (now_v / prev_v - 1) if prev_v else None,
-            "missing": missing, "soon": sorted(soon, key=lambda x: x["free"])}
-
-
-def _mask(*vals):
-    """V GitHub Actions skryje hodnoty v logu (kdyby je cokoli později vypsalo)."""
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        for v in vals:
-            if v:
-                print(f"::add-mask::{v}", flush=True)
-
-
-def portfolio_lines(ctx, today: date, include_amounts: bool) -> list[str] | None:
-    """Řádky do notifikace, nebo None. Nikdy nevyhazuje výjimku s obsahem portfolia."""
-    pw = os.environ.get("PORTFOLIO_PASSWORD")
-    path = Path(ctx.get("portfolio_file") or SITE / "portfolio.enc.json")
-    if not pw or not path.exists():
-        return None
-    try:
-        txt = decrypt(json.loads(path.read_text(encoding="utf-8")), pw).decode("utf-8")
-        p = portfolio_week(open_lots(parse_csv(txt)), ctx, today)
-    except Exception as e:  # jen typ chyby – text by mohl obsahovat řádek CSV
-        log(f"weekly: portfolio nelze zpracovat ({type(e).__name__})")
-        return None
-    val, diff = _num(p["value"], 0), _num(p["value"] - p["prev"], 0)
-    _mask(val, diff, _num(p["prev"], 0), diff.lstrip("-−"))
-    L = [f"Za týden {_pct(p['chg'])}" + (f" ({diff} Kč, hodnota {val} Kč)" if include_amounts else "")]
-    for s in p["soon"][:6]:
-        L.append(f"- ⏳ {s['symbol']} (nákup {s['bought']}) splní 3letý test {_dcz(s['free'])} – za {s['days']} d")
-    if p["missing"]:
-        L.append(f"- bez ceny: {', '.join(p['missing'])}")
-    return L
 
 
 # ---------------------------------------------------------------- odeslání
@@ -387,7 +257,7 @@ def _should_run(ctx, state: dict, wk: str) -> str | None:
 
 
 def _publish(ctx, rep: dict):
-    """Archiv (data/weekly/) a web (site/data/x_weekly.json) – bez portfolia."""
+    """Archiv (data/weekly/) a web (site/data/x_weekly.json)."""
     wd = _wdir(ctx)
     write_json(wd / f"{rep['week']}.json", rep, compact=False)
     arch = []
@@ -416,13 +286,11 @@ def post(ctx, summary=None) -> dict | None:
         return {"ok": True, "skipped": why}
 
     _publish(ctx, rep)
-    pf = portfolio_lines(ctx, _now(ctx).date(), bool(st_cfg.get("include_portfolio", False)))
-    title, body = format_message(rep, pf)
+    title, body = format_message(rep)
     dry = bool(ctx.get("dry_run")) or os.environ.get("WEEKLY_DRY_RUN", "") in ("1", "true")
-    res = {"ok": True, "week": rep["week"], "portfolio": pf is not None, "sent": []}
+    res = {"ok": True, "week": rep["week"], "sent": []}
     if dry:
-        shown = body if os.environ.get("GITHUB_ACTIONS") != "true" else format_message(rep, ["[skryto]"] if pf else None)[1]
-        print(f"--- týdenní souhrn (dry-run) ---\n{title}\n{shown}\n---", flush=True)
+        print(f"--- týdenní souhrn (dry-run) ---\n{title}\n{body}\n---", flush=True)
         res["dry_run"] = True
         return res
 
@@ -435,8 +303,8 @@ def post(ctx, summary=None) -> dict | None:
         except Exception as e:
             errors.append(f"ntfy: {type(e).__name__}")
     if st_cfg.get("github_issue"):
-        try:  # issue je ve veřejném repu veřejné → NIKDY s portfoliem
-            _send_issue(title, format_message(rep, None)[1])
+        try:
+            _send_issue(title, body)
             res["sent"].append("issue")
         except Exception as e:
             errors.append(f"issue: {type(e).__name__}")

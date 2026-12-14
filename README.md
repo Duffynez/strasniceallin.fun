@@ -24,9 +24,8 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 
 - **Přehled**: tabulka s filtrem skupin, pole **➕ Přidat ticker** (napíšeš název/ISIN/ticker, dohledá se sám), živé krypto, 📝 u tickerů s poznámkou, zvýraznění blízko cenového cíle, banner při zavřené burze nebo zasedání centrální banky.
 - **Detail**: graf, metriky, fundamenty, insideři, zprávy + složení ETF, dividendy s odhadem, soukromá poznámka a cenové hladiny (čára v grafu), veřejné cíle.
-- **Portfolio** (jen v prohlížeči): hodnota, XIRR, **TWR**, **stínové portfolio** vs. benchmark, rozklad výnosu **trh vs. měna**, výkonnost po letech, **co skutečně držíš přes ETF**, dividendový příjem, časový test.
+- **Portfolio a daně** se zatím vedou mimo web – stránka ukazuje jen sledované tickery, nic o tvých pozicích.
 - **Dividendy**: kalendář příjmů na 12 měsíců v Kč (hrubě / po srážce / po české dani).
-- **Daně**: podklad k přiznání za zvolený rok (§ 10 příloha 2, dividendy příloha 4/3), denní kurz ČNB nebo jednotný kurz, export CSV, tisk.
 - **Týden**: archiv týdenních souhrnů (ten se v sobotu pošle i na mobil).
 - **Makro**: teploměr rizika + panel; **Kalendář**: události tickerů + trh.
 
@@ -42,7 +41,6 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 3. **Settings → Secrets and variables → Actions → New repository secret:**
    - `SEC_USER_AGENT` = např. `tickery-dashboard tvuj@email.cz` (SEC vyžaduje kontakt v User-Agent; bez něj funguje fallback, ale je slušnost ho dát).
    - `NTFY_TOPIC` *(nepovinné)* = dlouhé náhodné jméno, např. `tickery-8f3a1c9e2b7d`. V mobilu nainstaluj appku **ntfy** a to téma odebírej → push notifikace z alertů. Kdo zná jméno, čte zprávy – ber ho jako heslo.
-   - `PORTFOLIO_PASSWORD` *(nepovinné)* = heslo k `portfolio.enc.json` → týdenní souhrn obsahuje i změnu portfolia a blížící se časové testy (jen procenta; částky v Kč až s `settings.weekly.include_portfolio: true`). Bez něj souhrn obsahuje jen watchlist.
    - `EODHD_API_KEY` *(nepovinné)* = další záložní zdroj cen (free 20 dotazů/den). Bez něj vše funguje.
 4. **Actions → Aktualizace dat → Run workflow.** Za ~2 min je stránka na `https://<uživatel>.github.io/tickery/`.
 5. Na mobilu otevři stránku → *Přidat na plochu* (funguje jako appka, offline ukáže poslední data).
@@ -58,13 +56,12 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 | skupiny, cílové váhy, benchmark, makro panel | `config/watchlist.yml` |
 | upozornění | `config/alerts.yml` (pohyb ±X %, propad od maxima, 52T max, SMA200, výsledky/ex-div za N dní, insider nákup, cenové hranice) |
 | data hned | Actions → Aktualizace dat → Run workflow |
-| portfolio | stránka **Portfolio** → vložit CSV transakcí (zůstává jen v prohlížeči) → *Stáhnout šifrovaně* → nahrát `portfolio.enc.json` do `site/` → otevřeš heslem kdekoli |
 | kalendář do mobilu | **Kalendář** → odebírat `.../data/calendar.ics` v Google/Apple kalendáři |
 
 ## Soukromí – důležité
 
 - Repo i stránka jsou **veřejné** (Pages zdarma = public). Veřejný je tedy **watchlist** (tickery), ceny a stav alertů. Klidně do watchlistu dej víc tickerů, než držíš.
-- **Kusy a nákupy nejsou nikde v repu čitelně.** Portfolio žije v `localStorage` prohlížeče, nebo jako `portfolio.enc.json` (AES-256-GCM, PBKDF2 600k). Použij silné heslo – šifrovaný soubor si může kdokoli stáhnout.
+- **Kusy a nákupy na webu ani v repu nejsou** – portfolio se zatím vede mimo web.
 - Stránka má `noindex`, ale to není zabezpečení.
 - Kdyby vadil i veřejný watchlist: Cloudflare Pages + Access (zdarma do 50 uživatelů) – viz `../research/09-github-infra-soukromi.md`.
 
@@ -86,7 +83,6 @@ config/alerts.yml         ← pravidla upozornění
 pipeline/                 ← Python: prices, fx (ČNB), sec, news, events (+.ics), macro, metrics, alerts, build
 data/                     ← commitovaná historie cen (CSV), kurzy ČNB, cache SEC/kalendáře, stav alertů
 site/                     ← statický web (index.html, app.js, style.css, PWA); site/data/ generuje build
-tools/encrypt_portfolio.py← šifrování/odšifrování portfolia v Pythonu (kompatibilní s webem)
 .github/workflows/        ← update.yml (cron + deploy), ticker-issue.yml (ticker z Issue)
 ```
 

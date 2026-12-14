@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from pipeline import alerts, events, fx, metrics, watchlist_edit
+from pipeline import util
 from pipeline.util import CONFIG, load_config, safe_name
 
 
@@ -83,6 +84,65 @@ def test_watchlist_edit(tmp_path, monkeypatch):
     body = "### Akce\n\npřidat\n\n### Symbol (formát Yahoo)\n\nvwce.de\n\n### Skupina\n\n_No response_\n"
     assert watchlist_edit.parse_issue(body) == {"action": "přidat", "symbol": "vwce.de"}
     assert not watchlist_edit.SYM_RE.match("AAPL; rm -rf /")
+
+
+def test_watchlist_groups():
+    """Skupiny: indexy zvlášť, varianty u firmy, žádná skupina s jediným tickerem, odkazy míří na existující symbol."""
+    tick = load_config()["tickers"]
+    by = {t["symbol"]: t for t in tick}
+    assert all(t.get("group") for t in tick)
+    for s in ("^GSPC", "^N100", "^ICESEMI", "^DJI", "^IXIC", "^NDX", "^RUT", "^VIX",
+              "^STOXX50E", "^GDAXI", "^FTSE", "^N225", "^HSI"):
+        assert by[s]["group"] == "Indexy" and by[s].get("name"), s
+    assert all(t["group"] == "Indexy" for t in tick if t["symbol"].startswith("^"))
+    assert all(t["symbol"].startswith("^") for t in tick if t["group"] == "Indexy")
+    for t in tick:
+        for k in ("variant_of", "tracks"):
+            if t.get(k):
+                assert t[k] in by and t[k] != t["symbol"], (t["symbol"], k)
+        if t.get("variant_of"):
+            assert t["group"] == by[t["variant_of"]]["group"], t["symbol"]
+    assert by["SOXL"]["tracks"] == by["SOXL.L"]["tracks"] == "^ICESEMI"
+    counts = {}
+    for t in tick:
+        counts[t["group"]] = counts.get(t["group"], 0) + 1
+    assert min(counts.values()) >= 2, counts
+    assert 6 <= len(counts) <= 10
+    assert not {"Další", "Leverege NYSE", "Europe", "LEV", "Firmy", "Money", "S and P", "My List"} & set(counts)
+    assert b"\r\n" in (CONFIG / "watchlist.yml").read_bytes()
+
+
+def test_load_config_default_group(tmp_path, monkeypatch):
+    (tmp_path / "watchlist.yml").write_text(
+        "tickers:\n  - AAPL\n  - {symbol: '^dji'}\n  - {symbol: x, group: '  '}\n  - {symbol: AAPL, group: Dup}\n"
+        "  - {symbol: Y, variant_of: nope}\n  - {name: bez symbolu}\n", encoding="utf-8")
+    monkeypatch.setattr(util, "CONFIG", tmp_path)
+    tick = util.load_config()["tickers"]
+    assert [(t["symbol"], t["group"]) for t in tick] == [("AAPL", "Ostatní"), ("^DJI", "Indexy"),
+                                                       ("X", "Ostatní"), ("Y", "Ostatní")]
+    assert tick[-1]["variant_of"] == "NOPE"  # jen varování v logu, build nespadne
+    assert util.default_group("^GSPC") == "Indexy" and util.default_group("FOO", "INDEX") == "Indexy"
+
+
+def test_watchlist_edit_auto_group(tmp_path, monkeypatch):
+    p = tmp_path / "watchlist.yml"
+    shutil.copy(CONFIG / "watchlist.yml", p)
+    monkeypatch.setattr(watchlist_edit, "PATH", p)
+    assert "Indexy" in watchlist_edit.add("^OMX", None, "OMX Stockholm 30")
+    assert "Ostatní" in watchlist_edit.add("KO")
+    assert "Polovodiče a AI" in watchlist_edit.add("ASML", "polovodiče a ai")  # převezme zápis existující skupiny
+    raw = p.read_bytes()
+    assert b"\r\n" in raw and b"\n" not in raw.replace(b"\r\n", b"")  # CRLF zůstane
+    tick = yaml.safe_load(raw.decode("utf-8"))["tickers"]
+    syms = [t["symbol"] for t in tick]
+    by = {t["symbol"]: t for t in tick}
+    assert by["^OMX"]["group"] == "Indexy" and syms.index("^OMX") == syms.index("^VIX") + 1
+    assert by["ASML"]["group"] == "Polovodiče a AI" and syms[syms.index("ASML") - 1] == "SOXL.L"
+    assert by["KO"]["group"] == "Ostatní" and syms[-1] == "KO" and b"# === Ostatn" in raw
+    assert "odebrán" in watchlist_edit.remove("ASML")
+    assert "ASML" not in [t["symbol"] for t in yaml.safe_load(p.read_text(encoding="utf-8"))["tickers"]]
+    body = "### Akce\n\npřidat\n\n### Co přidat / odebrat\n\nko\n\n### Skupina (nepovinné)\n\nautomaticky\n"
+    assert watchlist_edit.parse_issue(body) == {"action": "přidat", "query": "ko"}
 
 
 def test_safe_name():

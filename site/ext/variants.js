@@ -17,6 +17,38 @@
   const isNum = v => typeof v === 'number' && isFinite(v);
   const num = v => (isNum(v) ? v : null);
 
+  // ---------- výběr období (INV.util.periodPicker; bez něj původní tlačítka) ----------
+  const PER = (() => {
+    const iso = d => d.toISOString().slice(0, 10);
+    /** ISO datum začátku období (null = od začátku dat); `last` = poslední datum dat */
+    const start = (r, last) => {
+      if (!r || r.key === 'Max') return null;
+      if (r.key === 'custom') return r.from || null;
+      const d = new Date((last || iso(new Date())).slice(0, 10) + 'T00:00:00Z');
+      if (r.key === 'YTD') return `${d.getUTCFullYear() - 1}-12-31`;
+      const m = /^(\d+)([MR])$/.exec(r.key || '');
+      if (!m) return r.from || null;
+      if (m[2] === 'R') d.setUTCFullYear(d.getUTCFullYear() - +m[1]); else d.setUTCMonth(d.getUTCMonth() - +m[1]);
+      return iso(d);
+    };
+    const end = r => (r && r.key === 'custom' && r.to) || null;
+    const dcz = x => (U().dcz ? U().dcz(x) : x);
+    const label = r => (r && r.key === 'custom' ? `${r.from ? dcz(r.from) : 'od začátku'} – ${r.to ? dcz(r.to) : 'dnes'}` : (r && r.key) || '');
+    const picker = (el, o) => {
+      const P = U().periodPicker;
+      if (typeof P === 'function') { try { return P(el, o); } catch (e) { console.error(e); } }
+      let cur = o.value;
+      const paint = () => { el.innerHTML = o.presets.map(k => `<button type="button" data-r="${k}"${k === cur ? ' class="on"' : ''}>${k}</button>`).join(''); };
+      paint();
+      el.onclick = e => { const b = e.target.closest('button[data-r]'); if (!b) return; cur = b.dataset.r; paint(); o.onChange({ key: cur, from: null, to: null }); };
+      o.onChange({ key: cur, from: null, to: null });
+    };
+    /** index základního bodu: poslední datum <= from (jinak první bod) */
+    const i0Of = (t, from) => { if (!from) return 0; let k = -1; for (let i = 0; i < t.length && t[i] <= from; i++) k = i; return Math.max(k, 0); };
+    const i1Of = (t, to) => { if (!to) return t.length - 1; let k = -1; for (let i = 0; i < t.length && t[i] <= to; i++) k = i; return k; };
+    return { start, end, label, picker, i0Of, i1Of };
+  })();
+
   document.head.insertAdjacentHTML('beforeend', `<style id="x-var-css">
     .x-var-badge{display:inline-block;margin-left:6px;padding:0 5px;border-radius:6px;font-size:11px;line-height:16px;font-weight:600;
       background:var(--chip);color:var(--acc);border:1px solid var(--line);vertical-align:1px;white-space:nowrap}
@@ -29,6 +61,7 @@
     .x-var-lev{font-weight:700;white-space:nowrap}
     .x-var-lev.short{color:var(--down)}
     .x-var-tb{display:flex;gap:6px;align-items:center;margin:10px 0 4px;flex-wrap:wrap}
+    .x-var-per{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
     .x-var-tb button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
     .x-var-chart{height:260px;position:relative}
     .x-var-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:4px}
@@ -151,17 +184,22 @@
     const el = box.querySelector('.x-var-chart'), leg = box.querySelector('.x-var-legend'), tb = box.querySelector('.x-var-tb');
     if (!el) return;
     const syms = [base, ...list.map(v => v.symbol)];
-    let range = '3M', data = null;
+    let range = { key: '3M', from: null, to: null }, data = null, dataP = null, seq = 0;
+    const cells = box.querySelectorAll('td.x-var-p'), pth = box.querySelector('th.x-var-pth');
     const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     const draw = async () => {
-      if (!data) data = await Promise.all(syms.map(series));
-      if (!el.isConnected) return;
+      const my = ++seq;
+      if (!data) data = await (dataP = dataP || Promise.all(syms.map(series)));
+      if (!el.isConnected || my !== seq) return;
       const L = window.LightweightCharts;
       const ok = syms.map((s, i) => [s, data[i], i]).filter(x => x[1]);
-      if (!L || ok.length < 2) { el.innerHTML = '<p class="muted small">Graf není k dispozici (chybí cenová historie variant).</p>'; el.style.height = 'auto'; tb.hidden = true; return; }
-      const last = ok.map(x => x[1].t.at(-1)).sort().at(-1), dt = new Date(last);
-      if (range === '1R') dt.setFullYear(dt.getFullYear() - 1); else dt.setMonth(dt.getMonth() - (range === '1M' ? 1 : 3));
-      const from = dt.toISOString().slice(0, 10);
+      if (!L || ok.length < 2) {
+        el.innerHTML = '<p class="muted small">Graf není k dispozici (chybí cenová historie variant).</p>'; el.style.height = 'auto'; tb.hidden = true;
+        if (pth) pth.hidden = true; cells.forEach(c => { c.hidden = true; }); return;
+      }
+      const last = ok.map(x => x[1].t.at(-1)).sort().at(-1);
+      const from = PER.start(range, last), to = PER.end(range);
+      const per = {};
       if (chart) { try { chart.remove(); } catch { } }
       chart = L.createChart(el, {
         autoSize: true,
@@ -171,23 +209,34 @@
       });
       const items = [];
       for (const [s, d, i] of ok) {
-        let i0 = d.t.findIndex(x => x >= from); if (i0 < 0) continue;
+        const i0 = PER.i0Of(d.t, from), i1 = PER.i1Of(d.t, to);
+        if (i1 <= i0 || (to && d.t[i0] > to)) continue;   // v období nejsou aspoň 2 body
         const b = d.v[i0], col = i === 0 ? css('--acc') : COLORS[(i - 1) % COLORS.length];
         const v = list.find(x => x.symbol === s);
         const ser = chart.addSeries(L.LineSeries, { color: col, lineWidth: i === 0 ? 2.5 : 1.5, priceLineVisible: false,
           priceFormat: { type: 'custom', formatter: x => (U().fmt ? U().fmt(x, 1) : x.toFixed(1)) + ' %' }, title: s });
-        ser.setData(d.t.slice(i0).map((t, j) => ({ time: t, value: (d.v[i0 + j] / b - 1) * 100 })));
-        const chg = d.v.at(-1) / b - 1;
+        ser.setData(d.t.slice(i0, i1 + 1).map((t, j) => ({ time: t, value: (d.v[i0 + j] / b - 1) * 100 })));
+        const chg = d.v[i1] / b - 1;
+        per[s] = { chg, from: d.t[i0], to: d.t[i1] };
         items.push(`<span><i style="background:${col}"></i>${esc(s)}${v ? ' ' + levTxt(v.leverage) : ''} <b class="${cls(chg)}">${pct(chg, 1)}</b></span>`);
       }
       chart.timeScale().fitContent();
-      leg.innerHTML = items.join('');
+      leg.innerHTML = items.length ? items.join('') : '<span class="muted">Ve zvoleném období nejsou data.</span>';
+      // sloupec „Zvolené období“ v tabulce: skutečný výnos a naivní páka × podklad
+      if (pth) pth.textContent = PER.label(range);
+      const bp = per[base] && per[base].chg;
+      cells.forEach(c => {
+        const p = per[c.dataset.s], v = list.find(x => x.symbol === c.dataset.s);
+        c.className = 'num x-var-p ' + (p ? cls(p.chg) : '');
+        c.innerHTML = p ? pct(p.chg, 1) : '–';
+        const naive = v && isNum(v.leverage) && isNum(bp) ? v.leverage * bp : null;
+        c.title = p ? `${U().dcz ? U().dcz(p.from) : p.from} – ${U().dcz ? U().dcz(p.to) : p.to}` +
+          (naive != null ? `; naivně ${levTxt(v.leverage)} × ${base}: ${pct(naive, 1)}, rozdíl ${pct(p.chg - naive, 1)}` : '') : 'bez dat v tomto období';
+      });
     };
-    tb.onclick = e => {
-      const b = e.target.closest('button[data-r]'); if (!b) return;
-      range = b.dataset.r; tb.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); draw();
-    };
-    draw();
+    const slot = tb.querySelector('.x-var-per');
+    PER.picker(slot, { presets: ['1M', '3M', 'YTD', '1R', '3R', '5R', 'Max'], value: '3M', key: 'inv.per.variants',
+      onChange: r => { range = r || range; draw(); } });
   }
 
   function section(d) {
@@ -206,18 +255,20 @@
       return `<tr><td class="sym"><a href="#/t/${encodeURIComponent(v.symbol)}">${esc(v.symbol)}</a><div class="nm">${esc(v.name)}</div></td>
         <td>${lev(v.leverage)}</td><td class="num">${fmtPx(v.price)} <span class="muted small">${esc(v.currency)}</span></td>
         ${td(v.chg_1d, 2)}${td(v.ret_1m)}${td(v.ret_ytd)}${td(v.ret_1y)}
-        <td class="num muted hide-m">${pct(v.naive_1y)}</td><td class="num ${cls(v.decay_1y)}" title="${esc(tip)}">${pct(v.decay_1y)}</td></tr>`;
+        <td class="num muted hide-m">${pct(v.naive_1y)}</td><td class="num ${cls(v.decay_1y)}" title="${esc(tip)}">${pct(v.decay_1y)}</td>
+        <td class="num x-var-p" data-s="${esc(v.symbol)}">…</td></tr>`;
     }).join('');
     const html = `<section class="x-var-sec"><h2>${title} <span class="small muted">${list.length} ${list.length === 1 ? 'produkt' : list.length < 5 ? 'produkty' : 'produktů'} · srovnání s ${esc(sym)} (×1)</span></h2>
       <div class="scroll"><table class="grid small">
         <tr><th>Ticker</th><th>Páka</th><th>Cena</th><th>1D</th><th>1M</th><th>YTD</th><th>1R</th>
-          <th class="hide-m" title="páka × výnos podkladu za 1 rok">Naivně 1R</th><th title="skutečný výnos 1R minus naivní páka × podklad (záporné = varianta zaostala)">Rozdíl (decay)</th></tr>
+          <th class="hide-m" title="páka × výnos podkladu za 1 rok">Naivně 1R</th><th title="skutečný výnos 1R minus naivní páka × podklad (záporné = varianta zaostala)">Rozdíl (decay)</th>
+          <th class="x-var-pth" title="Výnos za období zvolené u grafu níže (najeď myší na číslo: naivní páka × podklad a rozdíl)">Období</th></tr>
         <tr class="base"><td class="sym">${esc(sym)}<div class="nm">${esc(d.name || '')}</div></td><td>${lev(1)}</td>
           <td class="num">${fmtPx(bm.price)} <span class="muted small">${esc(d.currency || '')}</span></td>
-          ${td(bm.chg_1d, 2)}${td(bm.ret_1m)}${td(bm.ret_ytd)}${td(bm.ret_1y)}<td class="num muted hide-m">–</td><td class="num">–</td></tr>
+          ${td(bm.chg_1d, 2)}${td(bm.ret_1m)}${td(bm.ret_ytd)}${td(bm.ret_1y)}<td class="num muted hide-m">–</td><td class="num">–</td>
+          <td class="num x-var-p" data-s="${esc(sym)}">…</td></tr>
         ${rows}</table></div>
-      <div class="x-var-tb"><span class="small muted">Vývoj v % od začátku období:</span>
-        ${['1M', '3M', '1R'].map(r => `<button data-r="${r}" ${r === '3M' ? 'class="on"' : ''}>${r}</button>`).join('')}</div>
+      <div class="x-var-tb"><span class="small muted">Vývoj v % od začátku období:</span><span class="x-var-per"></span></div>
       <div class="x-var-chart"></div><div class="x-var-legend"></div>
       <details><summary class="small">Proč ×3 produkt za rok neudělá ×3 výnosu podkladu?</summary><p class="small muted">
         Pákové ETP/ETF se <b>rebalancují denně</b>: páka platí pro změnu za jeden den, ne za delší období. Za týdny a měsíce se
