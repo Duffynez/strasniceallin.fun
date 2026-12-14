@@ -38,7 +38,7 @@ rules:
   - {type: earnings_result, days: 3}             # firma vyhlásila výsledky: EPS vs. odhad
   - {type: eps_revision, pct: 10}                # analytici za 90 dní změnili odhad EPS o ±10 % a víc
   - {type: fund_13f, changes: [new, sold]}       # známý fond (13F) nově koupil / zcela prodal akcii z watchlistu
-  - {type: cz_announcement}                      # oznámení ČEZ/KB: dividenda, výsledky, vnitřní informace, akcionáři
+  - {type: cz_announcement}                      # oznámení pražských firem (*.PR ve watchlistu): dividenda, výsledky, vnitřní informace, akcionáři
   - {type: cb_rate_change, days: 7}              # ČNB / ECB / Fed změnila sazbu
   - {type: etf_profile, min_aum_eur: 100000000}  # změna TER fondu, malý fond (riziko zrušení)
   - {type: bond_window, days_before_start: 3, days_before_end: 3}  # Dluhopisy Republiky: upisování začíná / končí
@@ -49,5 +49,5 @@ rules:
   # (stejný klíč → stejný cíl na obou místech se ohlásí jen jednou). Nové cíle raději piš
   # do watchlist.yml k tickeru – uvidíš je pak i v grafu. Volitelně přidej near_pct: 3.
   - {type: price_below, symbol: NVDA, value: 120}
-  - {type: price_above, symbol: BTC-USD, value: 150000}
-  - {type: drawdown, symbol: VWCE.DE, pct: 10}   # „nakupovací příležitost“
+  - {type: price_above, symbol: BTC-USD, value: 150000}   # 12/2026 je BTC ~47 000 USD – cíl je daleko, uprav si ho
+  - {type: drawdown, symbol: SPY, pct: 10}       # „nakupovací příležitost“ – S&P 500 (benchmark) 10 % pod maximem

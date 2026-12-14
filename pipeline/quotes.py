@@ -75,6 +75,17 @@ def compute(daily: dict[str, pd.Series], intraday: dict[str, pd.Series]) -> dict
     return res
 
 
+def symbols(cfg: dict) -> list[str]:
+    """Všechny tickery watchlistu včetně pákových variant (variant_of / tracks) – i ty mají vlastní
+    detail a na detailu firmy se ukazuje jejich průběžná cena. Bez duplicit, v pořadí watchlistu."""
+    out: list[str] = []
+    for t in cfg.get("tickers") or []:
+        s = str(t.get("symbol") or "").strip()
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
 def fetch(symbols: list[str]) -> dict[str, dict]:
     import yfinance as yf
     kw = dict(group_by="ticker", auto_adjust=False, progress=False, threads=True)
@@ -91,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     out = argv[0] if argv else "quotes.json"
     cfg = load_config()
-    syms = [t["symbol"] for t in cfg.get("tickers", []) if t.get("symbol")]
+    syms = symbols(cfg)
     q = fetch(syms)
     payload = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "source": "Yahoo Finance (yfinance), zpožděno dle burzy", "quotes": q}

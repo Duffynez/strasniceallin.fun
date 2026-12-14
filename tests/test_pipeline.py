@@ -77,9 +77,9 @@ def test_watchlist_edit(tmp_path, monkeypatch):
     assert cfg["tickers"][-1]["symbol"] == "SAP.DE" and cfg["macro"]
     assert "už" in watchlist_edit.add("SAP.DE")
     assert "odebrán" in watchlist_edit.remove("SAP.DE")
-    assert "odebrán" in watchlist_edit.remove("KO")
+    assert "odebrán" in watchlist_edit.remove("NVDA")
     syms = [t["symbol"] for t in yaml.safe_load(p.read_text(encoding="utf-8"))["tickers"]]
-    assert "KO" not in syms and "SAP.DE" not in syms and "AAPL" in syms
+    assert "NVDA" not in syms and "SAP.DE" not in syms and "AAPL" in syms
     body = "### Akce\n\npřidat\n\n### Symbol (formát Yahoo)\n\nvwce.de\n\n### Skupina\n\n_No response_\n"
     assert watchlist_edit.parse_issue(body) == {"action": "přidat", "symbol": "vwce.de"}
     assert not watchlist_edit.SYM_RE.match("AAPL; rm -rf /")

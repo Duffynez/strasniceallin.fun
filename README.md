@@ -94,7 +94,7 @@ tools/encrypt_portfolio.py← šifrování/odšifrování portfolia v Pythonu (k
 
 - Yahoo API je neoficiální; může začít blokovat IP GitHub Actions (pak workflow selže → GitHub pošle e-mail a web ukáže varování; stará data zůstanou). Záložní zdroj s klíčem: EODHD free (EU + Praha, 20 req/den) – viz `research/01-ceny-api.md`.
 - Ceny jsou EOD / zpožděné ~15–20 min, žádný real-time.
-- Fundamenty jen pro US firmy (SEC). Pro ČEZ/KB a evropské akcie zdarma strojově nic spolehlivého není.
+- Fundamenty jen pro US firmy (SEC). Pro pražské a evropské akcie zdarma strojově nic spolehlivého není.
 - Index PX nemá na Yahoo historii – nabírá se den po dni.
 - Licenčně: Yahoo data jsou „pro osobní použití“. Pro osobní nekomerční dashboard je to běžná praxe, ale stránka je veřejná – nedělej z ní službu pro ostatní.
 - Plánované workflow ve veřejném repu GitHub vypne po 60 dnech bez aktivity; commity dat by se měly počítat jako aktivita, ale kdyby ne, web ukáže banner „data jsou stará“ → stačí v Actions kliknout *Enable workflow*.

@@ -26,6 +26,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
+from . import scope
 from .util import BROWSER_UA, http_get, log, read_json, safe_name, write_json
 
 CACHE_DAYS = 7
@@ -34,8 +35,20 @@ TOP_N = 200
 # Ověřená ID fondů (ISIN → ID u emitenta). Další doplň sem nebo přes `lookthrough:` ve watchlistu.
 ISHARES = {"IE00B4L5Y983": "251882",   # SWDA / IWDA / EUNL – Core MSCI World
            "IE00B5BMR087": "253743",   # CSPX / SXR8 – Core S&P 500
+           "IE00B3WJKG14": "280510",   # IUIT / QDVE – S&P 500 Information Technology Sector
            "IE00BKM4GZ66": "264659"}   # EIMI / IS3N – Core MSCI EM IMI
 VANGUARD = {"IE00BK5BQT80": "9679"}    # VWCE / VWRA – FTSE All-World Acc
+# Symbol → ISIN pro známé UCITS fondy, když ISIN není ve watchlistu (Yahoo meta ISIN nevrací).
+# US ETF (SPY, QQQ, XLE, SOXX…) zdroj složení nemají (iShares US / SSGA tu nejsou) → bez look-through.
+KNOWN_ISIN = {"SXR8.DE": "IE00B5BMR087", "CSPX.L": "IE00B5BMR087", "CSPX.AS": "IE00B5BMR087",
+              "QDVE.DE": "IE00B3WJKG14", "IUIT.L": "IE00B3WJKG14",
+              "EUNL.DE": "IE00B4L5Y983", "IWDA.AS": "IE00B4L5Y983", "SWDA.L": "IE00B4L5Y983",
+              "IS3N.DE": "IE00BKM4GZ66", "EIMI.L": "IE00BKM4GZ66",
+              "VWCE.DE": "IE00BK5BQT80", "VWRA.L": "IE00BK5BQT80"}
+
+
+def isin_of(sym: str, row: dict | None = None, t: dict | None = None, meta: dict | None = None) -> str | None:
+    return (row or {}).get("isin") or (t or {}).get("isin") or (meta or {}).get("isin") or KNOWN_ISIN.get(sym)
 
 ISH_URL = ("https://www.ishares.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data"
            "?appSubType=ISHARES&appType=PRODUCT_PAGE&component=holdings.all&locale=en_GB&portfolioId={pid}"
@@ -490,8 +503,10 @@ def run(ctx) -> dict | None:
     for row in ctx.get("rows", []):
         sym, t, m = row["symbol"], cfg.get(row["symbol"], {}), meta.get(row["symbol"], {})
         typ = (row.get("type") or m.get("quote_type") or "").upper()
-        if typ == "ETF":
-            isin = row.get("isin") or t.get("isin") or m.get("isin")
+        if typ == "ETF" and scope.is_leveraged(sym, t, m, row.get("name")):
+            other[sym] = "Pákový produkt"   # složení = swapy/futures, look-through by klamal; nic nestahujeme
+        elif typ == "ETF":
+            isin = isin_of(sym, row, t, m)
             if not isin:
                 other[sym] = "Unknown"
                 continue

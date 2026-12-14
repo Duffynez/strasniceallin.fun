@@ -365,8 +365,9 @@ def _hours_since(iso: str | None) -> float:
 # --------------------------------------------------------------------------- run
 def run(ctx: dict) -> dict:
     comps = companies(ctx)
-    if not comps:
-        return {"ok": True, "src": "–", "n": 0}
+    if not comps:   # žádný pražský ticker: bez sítě a bez cache, jen prázdný výstup (ať web nečte starý soubor)
+        write_json(ctx["out"] / "x_czcorp.json", build_output({}, {}, {}, date.today()))
+        return {"ok": True, "src": "–", "n": 0, "skipped": "žádné tickery *.PR"}
     ddir = ctx["data"] / "czcorp"
     st = read_json(ddir / "state.json", {}) or {}
     arch_all = read_json(ddir / "announcements.json", {}) or {}

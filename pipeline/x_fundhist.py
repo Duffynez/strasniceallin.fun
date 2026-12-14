@@ -19,10 +19,12 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 
-from . import sec
+from . import scope, sec
 from .util import log, now_iso, read_json, safe_name, write_json
 
 REFRESH_DAYS = 7
+MAX_FETCH = 12      # companyfacts za běh (velké JSONy, 1–3 s/ks); ~25 US akcií → první plnění za 2–3 běhy
+TIME_CAP = 120      # s – strop stahování companyfacts za běh
 YEARS = 11  # 11 bodů = 10 let změny (CAGR 10R)
 ANNUAL_FORMS = {"10-K", "10-K/A", "10-KT", "20-F", "40-F"}
 
@@ -391,14 +393,18 @@ def run(ctx: dict) -> dict:
     cusips = {k.upper(): v for k, v in (st.get("cusips") or {}).items()}
     out, errs, fetched = {}, [], 0
 
-    # a+b) companyfacts → roční řady (1× týdně)
-    for sym, sc in secc.items():
+    # a+b) companyfacts → roční řady (1× týdně; za běh max. MAX_FETCH / TIME_CAP, nejstarší napřed)
+    budget = scope.Budget(seconds=TIME_CAP, count=MAX_FETCH)
+    cached = {sym: read_json(cache_dir / f"{safe_name(sym)}.json") for sym in secc}
+    order = sorted(secc, key=lambda s: (cached.get(s) or {}).get("updated") or "")
+    for sym in order:
+        sc = secc[sym]
         if sym not in rows or not sc.get("cik"):
             continue
         p = cache_dir / f"{safe_name(sym)}.json"
-        c = read_json(p)
+        c = cached.get(sym)
         stale = not c or (_d(today) - _d(c.get("updated", "2000-01-01"))).days >= REFRESH_DAYS
-        if stale and not ctx.get("fast"):
+        if stale and not ctx.get("fast") and budget.take():
             try:
                 facts = sec.get_json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{sc['cik']}.json")
                 c = {**extract(facts, _splits(sym)), "updated": today, "cik": sc["cik"]}
@@ -416,6 +422,8 @@ def run(ctx: dict) -> dict:
             out[sym]["cik"] = sc["cik"]
         except Exception as e:
             errs.append(f"{sym} enrich: {e}")
+
+    out = {s: out[s] for s in secc if s in out}   # pořadí jako v SEC cache (watchlist)
 
     # c) 13F známých fondů
     funds_cfg = st.get("funds") or FUNDS

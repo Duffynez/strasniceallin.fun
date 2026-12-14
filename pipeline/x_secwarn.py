@@ -18,7 +18,7 @@ import html as _html
 import re
 from datetime import date, datetime, timedelta, timezone
 
-from . import sec
+from . import scope, sec
 from .util import log, now_iso, read_json, write_json
 
 SRC = "SEC EDGAR (data.sec.gov)"
@@ -27,6 +27,7 @@ KEEP_DAYS = 400         # v cache držíme ~13 měsíců
 SHOW_DAYS = 365         # na webu posledních 12 měsíců
 BADGE_DAYS = 30         # ⚠ v přehledu
 MAX_DOCS = 8            # max. stažených textů 8-K (5.02) za jeden běh
+TIME_CAP = 90           # s – strop sítě za běh (~25 US akcií × submissions ≈ 10 s; navíc globální strop v sec.py)
 
 # položka 8-K -> (popis, závažnost 3 = vysoká, 2 = střední, 1 = nízká)
 ITEMS = {
@@ -207,12 +208,11 @@ def result_text(sym: str, r: dict) -> str:
 
 # ---------------- hlavní běh ----------------
 def _us_symbols(ctx: dict) -> dict[str, str | None]:
-    """{symbol: cik|None} – stejné podmínky jako build.run_sec (US akcie bez přípony burzy)."""
+    """{symbol: cik|None} – US akcie bez přípony burzy (scope.wants_sec; build.run_sec má stejné podmínky)."""
     out = {}
     for t in ctx.get("tickers") or []:
         s = t.get("symbol") or ""
-        qt = ((ctx.get("meta") or {}).get(s) or {}).get("quote_type", "")
-        if "." in s or ("-" in s and not s.startswith("BRK")) or (qt and qt.upper() != "EQUITY"):
+        if not scope.wants_sec(s, t, (ctx.get("meta") or {}).get(s)):   # ETF, index, kurz, páka, ne-US
             continue
         out[s] = ((ctx.get("sec") or {}).get(s) or {}).get("cik")
     return out
@@ -229,9 +229,13 @@ def refresh(ctx: dict, cache: dict, now: datetime, today: date) -> list[str]:
     """Stáhne submissions (1× denně) a texty 8-K 5.02. Vrací seznam chyb."""
     errs = []
     subs, docs = cache.setdefault("subs", {}), cache.setdefault("docs", {})
-    for s, cik in _us_symbols(ctx).items():
-        if _fresh(subs.get(s), now):
-            continue
+    budget = scope.Budget(seconds=TIME_CAP)
+    todo = [(s, cik) for s, cik in _us_symbols(ctx).items() if not _fresh(subs.get(s), now)]
+    todo.sort(key=lambda x: (subs.get(x[0]) or {}).get("updated") or "")   # nejstarší napřed
+    for s, cik in todo:
+        if not budget.take():
+            errs.append(f"časový strop {TIME_CAP} s – {len(todo) - budget.used} tickerů příště")
+            break
         try:
             cik = cik or sec.ticker_to_cik(s)
             if not cik:
@@ -242,12 +246,12 @@ def refresh(ctx: dict, cache: dict, now: datetime, today: date) -> list[str]:
         except Exception as e:
             errs.append(f"{s}: {e}")
     # texty 8-K 5.02 – jen jednou za accession, max MAX_DOCS za běh
-    budget = MAX_DOCS
+    n_docs = MAX_DOCS
     for s, e in subs.items():
         for r in e.get("rows", []):
-            if budget <= 0 or "5.02" not in r["items"] or r["acc"] in docs:
+            if n_docs <= 0 or not budget.left() or "5.02" not in r["items"] or r["acc"] in docs:
                 continue
-            budget -= 1
+            n_docs -= 1
             try:
                 txt = html_text(sec._get(url_of(e["cik"], r["acc"], r["doc"])))
                 docs[r["acc"]] = {**ceo_cfo_change(txt), "checked": today.isoformat()}

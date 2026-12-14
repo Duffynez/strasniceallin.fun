@@ -250,7 +250,7 @@
     const U = INV.util;
     if (!txs?.length) return '';
     if (!document.getElementById('x-perf-css')) { const st = document.createElement('style'); st.id = 'x-perf-css'; st.textContent = css; document.head.appendChild(st); }
-    const opts = [...new Set([S.benchmark || 'VWCE.DE', ...S.tickers.map(t => t.symbol)])];
+    const opts = [...new Set([S.benchmark || 'SPY', ...S.tickers.map(t => t.symbol)])];
     let bench = localStorage.getItem(LSB); if (!opts.includes(bench)) bench = opts[0];
     return {
       html: `<div class="x-perf"><h2>Výkonnost</h2>

@@ -16,6 +16,10 @@
 #  Nepovinné: name, group, isin, note, target_weight (cílová váha v %),
 #    buy_below / sell_above (cenový cíl v měně kotace → upozornění na mobil),
 #    alert_pct_from_target (upozornit už při přiblížení na X %, výchozí 3),
+#    variant_of: <SYMBOL> + leverage: 3  = páková/násobená varianta firmy – nezobrazí se jako
+#      řádek Přehledu, ale na detailu firmy v sekci „Pákové varianty“ (záporná páka = short),
+#    tracks: <SYMBOL> + leverage  = pákový produkt na index/ETF – zůstává řádkem a ukáže se i na detailu podkladu,
+#    leverage bez variant_of/tracks + underlying_name = pákový produkt, jehož podklad ve watchlistu není (např. LABD −3× S&P Biotech),
 #    lookthrough (u ETF zdroj složení: ishares:<id> | vanguard:<id> | xtrackers | amundi | off; justetf jen výslovně – šedá zóna podmínek justETF).
 #  POZOR: repo je veřejné – vše v tomto souboru je vidět. Soukromé poznámky piš na webu (jen v prohlížeči).
 #  Tip: symbol najdeš tak, že ho zkusíš na finance.yahoo.com/quote/<SYMBOL>.
@@ -23,7 +27,7 @@
 
 settings:
   base_currency: CZK          # vše se přepočítává kurzem ČNB
-  benchmark: VWCE.DE          # s čím porovnávat (beta, relativní výkon)
+  benchmark: SPY              # s čím porovnávat (beta, relativní výkon)
   history_years: 10           # kolik let historie stáhnout při prvním běhu
   news_per_ticker: 8          # počet titulků u tickeru (0 = vypnout zprávy)
   fundamentals: true          # SEC fundamenty pro US akcie
@@ -35,46 +39,312 @@ settings:
     include_portfolio: false  # true = i částky v Kč (téma ntfy přečte každý, kdo zná jeho název!)
 
 tickers:
-  # --- ETF ---
-  - symbol: VWCE.DE
-    name: Vanguard FTSE All-World (Acc)
-    group: ETF
-    isin: IE00BK5BQT80
-    target_weight: 60
-  - symbol: CSPX.L
-    name: iShares Core S&P 500 (Acc)
-    group: ETF
-    isin: IE00B5BMR087
-    target_weight: 20
-  - symbol: EIMI.L
-    name: iShares Core MSCI EM IMI (Acc)
-    group: ETF
-    isin: IE00BKM4GZ66
-    target_weight: 10
+  # --- Další ---
+  - symbol: NFLX
+    name: Netflix
+    group: Další
+  - symbol: 3LNF.L
+    name: "GraniteShares 3× Long Netflix (USD)"
+    group: Další
+    isin: XS2856106302
+    variant_of: NFLX
+    leverage: 3
+  - symbol: RKLB
+    name: Rocket Lab
+    group: Další
+  - symbol: RKL3.L
+    name: "Leverage Shares 3× Long Rocket Lab (USD)"
+    group: Další
+    isin: XS3299470768
+    variant_of: RKLB
+    leverage: 3
+  - symbol: ORCL
+    name: Oracle
+    group: Další
+  - symbol: ORCU
+    name: "Direxion 2× ORCL Bull"
+    group: Další
+    variant_of: ORCL
+    leverage: 2
+  - symbol: CRWV
+    name: CoreWeave
+    group: Další
+  - symbol: CRW3.L
+    name: "Leverage Shares 3× Long CoreWeave (USD)"
+    group: Další
+    isin: XS3299464282
+    variant_of: CRWV
+    leverage: 3
 
-  # --- Akcie USA ---
+  # --- Leverege NYSE ---
+  - symbol: QTUP
+    name: "Defiance Pure Quantum ETF"
+    group: Leverege NYSE
+  - symbol: QPUX
+    name: "Defiance 2× Long Pure Quantum"
+    group: Leverege NYSE
+    isin: US88636W1302
+    leverage: 2
+    underlying_name: "koš kvantových firem (Defiance Pure Quantum)"
+  - symbol: "^ICESEMI"
+    name: "NYSE Semiconductor Index"
+    group: Leverege NYSE
+  - symbol: UDOW
+    name: "ProShares UltraPro Dow30 (3× Dow)"
+    group: Leverege NYSE
+    isin: US74347X8231
+    leverage: 3
+    underlying_name: "Dow Jones Industrial Average"
+  - symbol: NVDU
+    name: "Direxion 2× NVDA Bull"
+    group: Leverege NYSE
+    variant_of: NVDA
+    leverage: 2
+  - symbol: SOXL
+    name: "Direxion 3× Semiconductor Bull"
+    group: Leverege NYSE
+    tracks: "^ICESEMI"            # NYSE (ICE) Semiconductor Index – stejný index sleduje i SOXX
+    leverage: 3
+  - symbol: MSTX
+    name: "Defiance 2× Long MSTR"
+    group: Leverege NYSE
+    leverage: 2
+    underlying_name: "Strategy (MSTR)"
+  - symbol: INTW
+    name: "GraniteShares 2× Long INTC"
+    group: Leverege NYSE
+    variant_of: INTC
+    leverage: 2
+  - symbol: EURL
+    name: "Direxion 3× FTSE Europe Bull"
+    group: Leverege NYSE
+    leverage: 3
+    underlying_name: "FTSE Developed Europe All Cap"
+  - symbol: SMCL
+    name: "GraniteShares 2× Long SMCI"
+    group: Leverege NYSE
+    variant_of: SMCI
+    leverage: 2
+
+  # --- Europe ---
+  - symbol: CSG.AS
+    name: "CSG (Czechoslovak Group)"
+    group: Europe
+  - symbol: RHM.DE
+    name: Rheinmetall
+    group: Europe
+  - symbol: EUDF.DE
+    name: "WisdomTree Europe Defence ETF"
+    group: Europe
+    isin: IE0002Y8CX98
+  - symbol: "^N100"
+    name: "Euronext 100"
+    group: Další
+  - symbol: XLE
+    name: "Energy Select Sector SPDR"
+    group: Další
+    isin: US81369Y5069
+
+  # --- LEV ---
+  - symbol: RHM3.L
+    name: "Leverage Shares 3× Long Rheinmetall (USD)"
+    group: LEV
+    isin: XS3447535397
+    variant_of: RHM.DE
+    leverage: 3
+  - symbol: MSF3.L
+    name: "Leverage Shares 3× Microsoft (USD)"
+    group: LEV
+    isin: IE00BK5BZV36
+    variant_of: MSFT
+    leverage: 3
+  - symbol: SP5Y.L
+    name: "Leverage Shares 5× Long S&P 500 (USD)"
+    group: LEV
+    isin: XS2399364582
+    tracks: SPY
+    leverage: 5
+  - symbol: MAG7.L
+    name: "Leverage Shares 5× Long Magnificent 7 (USD)"
+    group: LEV
+    isin: XS2779861249
+    leverage: 5
+    underlying_name: "Solactive Magnificent 7"
+  - symbol: SOXL.L
+    name: "Leverage Shares 4× Long Semiconductors (USD)"
+    group: LEV
+    isin: XS2779861082
+    tracks: "^ICESEMI"            # pozor: 4×, ne 3× (NYSE Semiconductor Leverage 4x)
+    leverage: 4
+  - symbol: GOO3.L
+    name: "Leverage Shares 3× Alphabet (USD)"
+    group: LEV
+    isin: IE00BK5BZX59
+    variant_of: GOOG             # index iSTOXX Leveraged 3x GOOG = třída C
+    leverage: 3
+  - symbol: AMD2.L
+    name: "Leverage Shares 2× AMD (USD)"
+    group: LEV
+    isin: IE00BKT6ZG93
+    variant_of: AMD
+    leverage: 2
+  - symbol: UBR3.L
+    name: "Leverage Shares 3× Uber (USD)"
+    group: LEV
+    isin: XS2337092550
+    leverage: 3
+    underlying_name: "Uber (UBER)"
+  - symbol: TSL3.L
+    name: "Leverage Shares 3× Tesla (USD)"
+    group: LEV
+    isin: XS2757381400
+    variant_of: TSLA
+    leverage: 3
+  - symbol: NVD3.L
+    name: "Leverage Shares 3× NVIDIA (USD)"
+    group: LEV
+    isin: XS2820604770
+    variant_of: NVDA
+    leverage: 3
+
+  # --- Firmy ---
+  - symbol: AMA
+    name: "Defiance 2× Long AMAT"
+    group: Firmy
+    leverage: 2
+    underlying_name: "Applied Materials (AMAT)"
+  - symbol: IBM
+    name: IBM
+    group: Firmy
+  - symbol: NKE
+    name: Nike
+    group: Firmy
+  - symbol: IREN
+    name: IREN
+    group: Firmy
+  - symbol: HPE
+    name: "Hewlett Packard Enterprise"
+    group: Firmy
+  - symbol: DELL
+    name: Dell
+    group: Firmy
+  - symbol: TSM
+    name: "TSMC (ADR)"
+    group: Firmy
+  - symbol: SPOT
+    name: Spotify
+    group: Firmy
+  - symbol: SIE.DE
+    name: Siemens
+    group: Firmy
+  - symbol: MC.PA
+    name: LVMH
+    group: Firmy
+  - symbol: NVO
+    name: "Novo Nordisk (ADR)"
+    group: Firmy
+  - symbol: GOOG
+    name: "Alphabet (C)"
+    group: Firmy
+  - symbol: DIS
+    name: Disney
+    group: Firmy
+  - symbol: BA.L
+    name: "BAE Systems"
+    group: Firmy
+  - symbol: META
+    name: Meta
+    group: Firmy
   - symbol: AAPL
-    group: USA
+    name: Apple
+    group: Firmy
+  - symbol: SMCI
+    name: "Super Micro Computer"
+    group: Firmy
+  - symbol: TSLA
+    name: Tesla
+    group: Firmy
+  - symbol: AMD
+    name: AMD
+    group: Firmy
   - symbol: MSFT
-    group: USA
+    name: Microsoft
+    group: Firmy
   - symbol: NVDA
-    group: USA
-  - symbol: KO
-    group: USA
+    name: NVIDIA
+    group: Firmy
+  - symbol: INTC
+    name: Intel
+    group: Firmy
 
-  # --- Praha ---
-  - symbol: CEZ.PR
-    name: ČEZ
-    group: Praha
-    target_weight: 10
-  - symbol: KOMB.PR
-    name: Komerční banka
-    group: Praha
-
-  # --- Krypto ---
+  # --- Money ---
+  - symbol: "EURUSD=X"
+    name: "EUR/USD"
+    group: Money
+  - symbol: "EURCZK=X"
+    name: "EUR/CZK"
+    group: Money
+  - symbol: "CZK=X"
+    name: "USD/CZK"
+    group: Money
   - symbol: BTC-USD
     name: Bitcoin
-    group: Krypto
+    group: Money
+
+  # --- S and P ---
+  - symbol: "ES=F"
+    name: "S&P 500 E-mini futures"
+    group: S and P
+  - symbol: "^GSPC"
+    name: "S&P 500 (index)"
+    group: S and P
+  - symbol: SPY
+    name: "SPDR S&P 500 ETF"
+    group: S and P
+    isin: US78462F1030
+  - symbol: SXR8.DE
+    name: "iShares Core S&P 500 (Acc)"
+    group: S and P
+    isin: IE00B5BMR087
+  - symbol: QDVE.DE
+    name: "iShares S&P 500 IT Sector"
+    group: S and P
+    isin: IE00B3WJKG14
+
+  # --- My List ---
+  - symbol: SOXX
+    name: "iShares Semiconductor ETF"
+    group: My List
+    isin: US4642875235
+  - symbol: TECL
+    name: "Direxion 3× Technology Bull"
+    group: My List
+    leverage: 3
+    underlying_name: "Technology Select Sector Index"
+  - symbol: UPRO
+    name: "ProShares UltraPro S&P 500 (3×)"
+    group: My List
+    tracks: SPY
+    leverage: 3
+  - symbol: QQQ
+    name: "Invesco QQQ (Nasdaq-100)"
+    group: My List
+    isin: US46090E1038
+  - symbol: TQQQ
+    name: "ProShares UltraPro QQQ (3×)"
+    group: My List
+    tracks: QQQ
+    leverage: 3
+  - symbol: LABD
+    name: "Direxion 3× S&P Biotech Bear"
+    group: My List
+    leverage: -3
+    underlying_name: "S&P Biotechnology Select Industry"
+  - symbol: LABU
+    name: "Direxion 3× S&P Biotech Bull"
+    group: My List
+    leverage: 3
+    underlying_name: "S&P Biotechnology Select Industry"
 
 # Makro panel (nepovinné; ve formátu Yahoo nebo fred:<ID>)
 #   Yahoo: ^GSPC (S&P 500), ^GDAXI (DAX), FPXAA.PR (PX – pozor, ^PX je jiný index!), GC=F (zlato)

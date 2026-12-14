@@ -10,8 +10,10 @@ Coinbase/Binance, EODHD…); takové řádky jsou v data/fallback.json a Yahoo j
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from .util import DATA, log, read_json, safe_name, write_json, now_iso
@@ -65,10 +67,70 @@ def _download(symbols: list[str], period: str) -> dict[str, pd.DataFrame]:
         try:
             sub = raw[s] if isinstance(raw.columns, pd.MultiIndex) else raw
             df = _normalize(sub.dropna(how="all"))
+            if s.upper().endswith(".L"):
+                df = fix_pence(df)
             if len(df):
                 out[s] = df
         except KeyError:
             pass
+    return out
+
+
+def fix_pence(df: pd.DataFrame) -> pd.DataFrame:
+    """Londýn: Yahoo občas kotuje některé dny v librách místo pencí (GBp) nebo naopak → skok ~100×.
+
+    Najde denní skoky blízké 100× / 0,01× a přepočítá dotčené úseky na jednotku VĚTŠINY řádků
+    (jednotka posledního dne může být sama chybná). Skutečný pád o 98 % za den je u ETP prakticky
+    jen ukončení produktu, proto je hranice ±0,35 řádu kolem 100×.
+    """
+    if df is None or len(df) < 2:
+        return df
+    lg = np.log10(df["close"].astype(float))
+    d = lg.diff().fillna(0)
+    step = np.where((d - 2).abs() < 0.35, -2, np.where((d + 2).abs() < 0.35, 2, 0))
+    if not step.any():
+        return df
+    cum = pd.Series(step, index=df.index).cumsum()
+    cum = cum - cum.mode().iloc[0]
+    if not (cum != 0).any():
+        return df
+    f = 10.0 ** cum
+    df = df.copy()
+    for c in ("open", "high", "low", "close", "adj_close", "dividend"):
+        if c in df:
+            df[c] = df[c] * f
+    return df
+
+
+# Typ a měna podle tvaru symbolu – jen když Yahoo meta chybí (bez sítě, nový ticker, výpadek).
+def guess_type(symbol: str) -> str | None:
+    s = (symbol or "").upper()
+    if s.startswith("^"):
+        return "INDEX"
+    if s.endswith("=F"):
+        return "FUTURE"
+    if s.endswith("=X"):
+        return "CURRENCY"
+    if re.match(r"^[A-Z0-9]+-(USD|EUR|USDT|BTC|GBP|CZK)$", s):
+        return "CRYPTOCURRENCY"
+    return None
+
+
+def with_guesses(meta: dict, symbols: list[str]) -> dict:
+    """Kopie meta doplněná o odhad `currency` / `quote_type` tam, kde Yahoo nic nevrátilo.
+    Odhadnutá měna má příznak `currency_guess: True`; quote_type je vždy VELKÝMI písmeny
+    (EQUITY, ETF, INDEX, FUTURE, CURRENCY, CRYPTOCURRENCY, MUTUALFUND)."""
+    from .fx import guess_currency
+    out = {k: dict(v) for k, v in (meta or {}).items()}
+    for s in symbols:
+        m = out.setdefault(s, {})
+        if not m.get("currency"):
+            g = guess_currency(s)
+            if g:
+                m["currency"], m["currency_guess"] = g, True
+        qt = m.get("quote_type") or guess_type(s)
+        if qt:
+            m["quote_type"] = str(qt).upper()
     return out
 
 
