@@ -12,8 +12,8 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 | Termíny výsledků, dividend, odhady EPS a překvapení | Yahoo | 1× za 3 dny |
 | Titulky zpráv | Google News RSS (EN + CS pro Prahu), Yahoo RSS | při každém běhu |
 | Makro (S&P, DAX, PX, VIX, zlato, US 10Y, Fed, HY spread) | Yahoo + FRED | 3× denně |
-| Záložní ceny, když Yahoo selže (+ křížová kontrola) | pse.cz (Praha), justETF (ETF), Coinbase/Binance (krypto), volitelně EODHD | při výpadku |
-| Složení ETF (firmy, země, sektory, měny) | iShares, Vanguard, Xtrackers, Amundi, justETF | 1× týdně |
+| Záložní ceny, když Yahoo selže (+ křížová kontrola) | pse.cz (Praha), Coinbase/Binance (krypto), volitelně EODHD (justETF vypnut – podmínky zakazují automatické dotazy) | při výpadku |
+| Složení ETF (firmy, země, sektory, měny) | iShares, Vanguard, Xtrackers, Amundi | 1× týdně |
 | Dividendy: frekvence, růst, odhad 12 měsíců, srážková daň | z historie Yahoo | 3× denně |
 | Jednotný kurz GFŘ (ověřeno proti pokynům 2023–2025) | výpočet z ČNB | denně |
 | Teploměr rizika (VIX, kredit, křivka, NFCI, propad S&P) | FRED + Yahoo | 1× denně |

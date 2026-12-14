@@ -1,7 +1,8 @@
 // Service worker: kostra stránky cache-first, data network-first (offline = poslední známá data).
-const V = 'shell-v2';  // při změně app.js / ext/*.js zvedni verzi
+const V = 'shell-v3';  // při změně app.js / ext/*.js zvedni verzi
 const SHELL = ['./', 'index.html', 'app.js', 'style.css', 'vendor/lightweight-charts.js', 'manifest.webmanifest', 'icon.svg',
-  ...['search', 'live', 'notes', 'perf', 'lookthrough', 'dividends', 'tax', 'risk', 'weekly'].map(n => `ext/${n}.js`)];
+  ...['search', 'live', 'notes', 'perf', 'realret', 'lookthrough', 'dividends', 'tax', 'risk', 'weekly',
+    'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc'].map(n => `ext/${n}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'data').map(k => caches.delete(k)))).then(() => self.clients.claim())));

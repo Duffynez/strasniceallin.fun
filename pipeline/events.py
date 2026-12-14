@@ -6,6 +6,8 @@ DTSTAMP = den vygenerování dat, ne aktuální čas -> soubor se nemění zbyte
 """
 from __future__ import annotations
 
+import hashlib
+import re
 from datetime import date, datetime, timedelta
 
 import pandas as pd
@@ -100,9 +102,15 @@ def _fold(line: str) -> str:
     return "\r\n ".join(parts)
 
 
-def to_ics(events: dict, names: dict, stamp: str) -> str:
+def _uid_part(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9.-]", "", s.replace(" ", "-")) or "x"
+
+
+def to_ics(events: dict, names: dict, stamp: str, extra: list[dict] | None = None) -> str:
+    """extra = obecné celodenní události {date, title, symbol?, kind, url?, note?, uid?} (splity,
+    Dluhopisy Republiky, události z dalších rozšíření; sloučí je x_calendar)."""
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//invest-dashboard//CS", "CALSCALE:GREGORIAN",
-             "METHOD:PUBLISH", "X-WR-CALNAME:Moje tickery – výsledky a dividendy",
+             "METHOD:PUBLISH", "X-WR-CALNAME:Moje tickery – výsledky\\, dividendy\\, splity a další",
              "X-PUBLISHED-TTL:PT12H", "REFRESH-INTERVAL;VALUE=DURATION:PT12H"]
     dtstamp = stamp.replace("-", "").replace(":", "")[:15] + "Z"
     kinds = {"earnings": "📊 výsledky", "ex_div": "💰 ex-dividenda", "div_pay": "💵 výplata dividendy"}
@@ -121,5 +129,18 @@ def to_ics(events: dict, names: dict, stamp: str) -> str:
                       f"DTSTART;VALUE=DATE:{dd:%Y%m%d}", f"DTEND;VALUE=DATE:{dd + timedelta(days=1):%Y%m%d}",
                       _fold(f"SUMMARY:{_esc(summ)}"), _fold(f"DESCRIPTION:{_esc(desc)}"),
                       "TRANSP:TRANSPARENT", "END:VEVENT"]
+    for e in extra or []:
+        dd = datetime.strptime(e["date"], "%Y-%m-%d")
+        uid = e.get("uid") or "-".join([_uid_part(e.get("kind") or "ev"), _uid_part(e.get("symbol") or "x"), f"{dd:%Y%m%d}",
+                                        hashlib.sha1(e["title"].encode("utf-8")).hexdigest()[:8]])
+        desc = " – ".join(x for x in (e.get("note"), e.get("url")) if x)
+        lines += ["BEGIN:VEVENT", f"UID:{_uid_part(uid)}@invest-dashboard", f"DTSTAMP:{dtstamp}",
+                  f"DTSTART;VALUE=DATE:{dd:%Y%m%d}", f"DTEND;VALUE=DATE:{dd + timedelta(days=1):%Y%m%d}",
+                  _fold(f"SUMMARY:{_esc(e['title'])}")]
+        if desc:
+            lines.append(_fold(f"DESCRIPTION:{_esc(desc)}"))
+        if e.get("url"):
+            lines.append(_fold(f"URL:{e['url']}"))
+        lines += ["TRANSP:TRANSPARENT", "END:VEVENT"]
     lines.append("END:VCALENDAR")
     return "\r\n".join(lines) + "\r\n"

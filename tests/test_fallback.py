@@ -17,11 +17,9 @@ PSE_HTML = """<div class="detail-chart-info-item-content-title">Datum a čas</di
 <tr><td>Celkový objem v ks</td><td>64 711 ks</td></tr></table>
 <th><a class="js-history-data no-filter">Otevírací cena</a></th>"""
 
-JUSTETF = json.loads("""{"latestQuote": {"raw": 165.38}, "latestQuoteDate": "2026-12-10", "series": [
-{"date": "2026-12-03", "value": {"raw": 170.59}}, {"date": "2026-12-04", "value": {"raw": 168.85}},
-{"date": "2026-12-05", "value": {"raw": 168.85}}, {"date": "2026-12-06", "value": {"raw": 168.85}},
-{"date": "2026-12-07", "value": {"raw": 166.43}}, {"date": "2026-12-08", "value": {"raw": 167.31}},
-{"date": "2026-12-09", "value": {"raw": 167.09}}, {"date": "2026-12-10", "value": {"raw": 165.38}}]}""")
+# denní řada ve tvaru, jaký vrací záložní zdroj (pracovní dny 3.–10. 12.)
+SERIES = [{"date": d, "close": c} for d, c in [("2026-12-03", 170.59), ("2026-12-04", 168.85),
+          ("2026-12-07", 166.43), ("2026-12-08", 167.31), ("2026-12-09", 167.09), ("2026-12-10", 165.38)]]
 
 COINBASE = [[1796860800, 47133.03, 50437.22, 50437.22, 47550.85, 11828.61],
             [1796774400, 46801.84, 51081.43, 47283.62, 50438.99, 24959.43],
@@ -51,11 +49,10 @@ def test_parse_pse():
     assert fb.parse_pse("<html>ALTCHA</html>").empty
 
 
-def test_parse_justetf_drops_weekends_and_scales():
-    df = fb.parse_justetf(JUSTETF)
-    assert "2026-12-05" not in df.index.strftime("%Y-%m-%d")
-    assert len(df) == 6 and df["close"].iloc[-1] == 165.38
-    assert fb.parse_justetf(JUSTETF, 100)["close"].iloc[-1] == pytest.approx(16538)
+def test_justetf_removed():
+    """justETF podmínky (čl. 3.1) zakazují automatické dotazy na ceny -> žádný justETF fetcher."""
+    assert "justetf" not in fb.FETCHERS and not hasattr(fb, "fetch_justetf")
+    assert all("justetf" not in fb.candidates(s, {"isin": "IE00BK5BQT80"}) for s in ("VWCE.DE", "CSPX.L"))
 
 
 def test_parse_crypto_and_eodhd():
@@ -72,12 +69,13 @@ def test_parse_crypto_and_eodhd():
 def test_candidates(monkeypatch):
     monkeypatch.delenv("EODHD_API_KEY", raising=False)
     assert fb.candidates("CEZ.PR", {}) == ["pse"]
-    assert fb.candidates("VWCE.DE", {"isin": "IE00BK5BQT80"}) == ["justetf"]
+    assert fb.candidates("VWCE.DE", {"isin": "IE00BK5BQT80"}) == []
     assert fb.candidates("SAP.DE", {}) == []
     assert fb.candidates("BTC-USD", {}) == ["coinbase", "binance"]
     assert fb.candidates("AAPL", {}) == [] and fb.candidates("^GSPC", {}) == []
     monkeypatch.setenv("EODHD_API_KEY", "x")
     assert fb.candidates("AAPL", {}) == ["eodhd"]
+    assert fb.candidates("VWCE.DE", {"isin": "IE00BK5BQT80"}) == ["eodhd"]
     assert fb.candidates("CEZ.PR", {}) == ["pse", "eodhd"]
     assert fb.eodhd_symbol("VWCE.DE") == "VWCE.XETRA" and fb.eodhd_symbol("CSPX.L") == "CSPX.LSE"
     assert fb.eodhd_symbol("BTC-USD") == "BTC-USD.CC" and fb.eodhd_symbol("^GSPC") is None
@@ -95,7 +93,7 @@ def test_fetch_falls_through_errors():
 # ------------------------------------------------------------------ napojení adj_close
 def test_splice_continues_adj_close():
     old = _old()                                         # adj/close = 0.95
-    new = fb.parse_justetf(JUSTETF)
+    new = fb._frame(SERIES)
     merged, added = fb.splice(old, new, set())
     assert added == ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"]
     assert merged.loc["2026-12-10", "adj_close"] == pytest.approx(165.38 * 0.95)

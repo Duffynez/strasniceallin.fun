@@ -177,3 +177,25 @@ def test_dry_run_v_actions_skryje_portfolio(ctx, monkeypatch, capsys):
     o = capsys.readouterr().out
     assert "[skryto]" in o and "3letý" not in o
     assert not (ctx["data"] / "weekly" / "state.json").exists()   # dry-run neuloží stav
+
+
+def test_zpravy_tydne(ctx):
+    """Zprávy týdne z archivu news.py: max 2 na ticker, jen skóre ≥ 2, jen posledních 7 dní."""
+    arch = ctx["data"] / "news_archive"
+    arch.mkdir()
+    it = lambda t, d, out: {"title": t, "url": "https://x/" + t[:5], "source": out[0], "published": d, "outlets": out}
+    (arch / "AAA.json").write_text(json.dumps({"items": [
+        it("AAA raises quarterly dividend by 10%", "2026-12-10T10:00:00+00:00", ["Reuters", "CNBC", "WSJ"]),
+        it("AAA CEO steps down", "2026-12-09T10:00:00+00:00", ["Reuters"]),
+        it("AAA faces antitrust lawsuit", "2026-12-08T10:00:00+00:00", ["Reuters"]),     # 3. na tickeru → ven
+        it("AAA acquisition of ZZZ completed", "2026-11-20T10:00:00+00:00", ["Reuters"]),  # starší než týden
+        it("Is AAA a buy now? price prediction", "2026-12-10T10:00:00+00:00", ["Motley Fool"])]}), encoding="utf-8")
+    r = w.build_report(ctx)
+    assert [x["title"] for x in r["news"]] == ["AAA raises quarterly dividend by 10%", "AAA faces antitrust lawsuit"]
+    assert r["news"][0]["n_src"] == 3
+    _, body = w.format_message(r)
+    assert "Zprávy týdne" in body and "AAA: AAA raises quarterly dividend by 10% (3 médií)" in body
+
+
+def test_alert_text_btc():
+    assert w.alert_text("btc_extreme:BTC-USD:fng_low") == "BTC-USD: Fear & Greed – extrémní strach"

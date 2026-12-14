@@ -81,6 +81,15 @@ def compute(df: pd.DataFrame, bench_adj: pd.Series | None = None) -> dict:
         if m.get("ret_1y") is not None and m["vol_1y"]:
             m["sharpe_1y"] = float(m["ret_1y"] / m["vol_1y"])  # bez bezrizikové sazby (zjednodušení)
 
+    # typická DENNÍ volatilita (směrodatná odchylka denních výnosů za 60 obchodních dní PŘED dneškem –
+    # dnešní pohyb se nezapočítá, aby se sám „neschoval“); pro alert move_sigma
+    rc = close.pct_change().dropna()
+    if len(rc) >= 21:
+        prev = rc.iloc[-61:-1]
+        m["vol_60d"] = float(prev.std())
+        if m["vol_60d"] and "chg_1d" in m:
+            m["chg_1d_sigma"] = float(m["chg_1d"] / m["vol_60d"])
+
     m["mdd"], m["mdd_peak"], m["mdd_trough"] = max_drawdown(adj)
     ath = adj.max()
     m["dd_from_ath"] = float(adj.iloc[-1] / ath - 1)

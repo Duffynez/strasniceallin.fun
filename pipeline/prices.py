@@ -6,7 +6,7 @@ Ukládá data/prices/<SYMBOL>.csv se sloupci:
 (total return). Když se v novém okně objeví split nebo dividenda, stáhne se celá
 historie znovu, protože Yahoo zpětně přepočítá i starší řádky.
 Když Yahoo selže nebo je pozadu, doplní poslední dny pipeline/fallback.py (pse.cz,
-justETF, Coinbase…); takové řádky jsou v data/fallback.json a Yahoo je později přepíše.
+Coinbase/Binance, EODHD…); takové řádky jsou v data/fallback.json a Yahoo je později přepíše.
 """
 from __future__ import annotations
 

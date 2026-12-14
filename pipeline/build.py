@@ -27,7 +27,10 @@ SEC_CACHE = DATA / "sec_cache.json"
 #                            zapisovat do ctx["out"]/ctx["data"], přidat klíče do ctx["extra"] → summary.json)
 #   post(ctx, summary) -> dict|None   po zápisu summary.json (např. týdenní report)
 # Vrácený dict se uloží do summary["sources"][jmeno]; výjimka rozšíření nikdy neshodí build.
-EXTENSIONS: list[str] = ["lookthrough", "dividends", "tax", "risk", "marketcal", "weekly"]
+EXTENSIONS: list[str] = ["lookthrough", "dividends", "tax", "risk", "marketcal",
+                         "secwarn", "fundhist", "czcorp", "czmacro", "smartalerts", "etfprofile", "heatmap",
+                         "analyst", "newsbtc", "gold", "weekly",
+                         "calendar"]  # calendar musí být poslední (sbírá ctx["cal_events"] ostatních)
 
 
 def run_ext(phase: str, ctx: dict, *args) -> None:

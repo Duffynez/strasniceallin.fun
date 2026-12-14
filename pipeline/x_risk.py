@@ -186,6 +186,30 @@ def score(ind: list[dict]) -> dict:
     return {"score": int(5 * round(sc / 5)), "zone": zone(sc), "n": len(used)}
 
 
+ZONE_ORDER = [z for _, z in ZONES]
+
+
+def risk_alert(sc: dict, rule_cfg: dict | None = "load") -> dict[str, str]:
+    """Upozornění {klíč: text}, když teploměr dosáhne zóny z pravidla `{type: risk_zone, zone: stres}`.
+
+    Klíč je stabilní (`risk_zone:<prah>`), edge-trigger a cooldown zařídí alerts.run – zpráva tedy
+    přijde při VSTUPU do zóny, ne každý den, kdy v ní trh je.
+    """
+    if rule_cfg == "load":
+        from .alerts import load_rules, rule
+        rule_cfg = rule(load_rules(), "risk_zone")
+    if not rule_cfg or sc.get("zone") not in ZONE_ORDER:
+        return {}
+    thr = str(rule_cfg.get("zone", "stres"))
+    if thr not in ZONE_ORDER:
+        log(f"risk alert: neznámá zóna {thr!r} (povolené: {', '.join(ZONE_ORDER)})")
+        return {}
+    if ZONE_ORDER.index(sc["zone"]) < ZONE_ORDER.index(thr):
+        return {}
+    return {f"risk_zone:{thr}": (f"Teploměr rizika: {sc['zone'].upper()} (skóre {sc['score']}/100) – trh je napjatější "
+                                 f"než obvykle. Jen informace, ne signál k nákupu/prodeji.")}
+
+
 def run(ctx: dict) -> dict:
     cache_dir = ctx["data"] / "marketcal"
     meta_p = cache_dir / "fred_meta.json"
@@ -228,6 +252,10 @@ def run(ctx: dict) -> dict:
                   "text": sentence("breadth", now_v, "", 50)}
         ind.append(it)
     sc = score(ind)
+    try:
+        ctx.setdefault("alerts", {}).update(risk_alert(sc))
+    except Exception as e:  # alert nikdy neshodí teploměr
+        log(f"risk alert: {e}")
     out = {"generated": now_iso(), **sc, "indicators": ind, "zones": [[0, 25, "klid"], [25, 75, "normál"],
            [75, 90, "napětí"], [90, 100, "stres"]], "disclaimer": DISCLAIMER,
            "method": ("Percentil = kolik procent dní v historii (od 2006, S&P 500 10 let) mělo nižší hodnotu. "

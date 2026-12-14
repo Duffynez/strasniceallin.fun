@@ -18,7 +18,8 @@ notify:
 
 rules:
   # pro všechny tickery z watchlistu
-  - {type: move, pct: 5}             # denní pohyb o ±5 % a víc
+  - {type: move_sigma, sigma: 2.5, min_pct: 3}   # pohyb ≥ 2,5× typická denní volatilita (60 dní) a zároveň ≥ 3 %
+  - {type: move, pct: 10}            # pojistka: denní pohyb o ±10 % a víc
   - {type: drawdown, pct: 20}        # propad od historického maxima přes 20 %
   - {type: new_high_52w}             # nové 52týdenní maximum
   - {type: sma200_cross}             # cena protla 200denní průměr
@@ -29,6 +30,19 @@ rules:
                                      # near_pct = upozorni už při přiblížení na 3 % (0 = vypnout),
                                      # u tickeru lze přepsat polem alert_pct_from_target.
                                      # Vypnutí cílů: {type: targets, enabled: false}
+
+  # rozšíření (každé pravidlo jde vypnout smazáním řádku nebo enabled: false)
+  - {type: risk_zone, zone: stres}               # teploměr rizika vstoupil do zóny stres
+  - {type: dividend_change, min_pct: 1, days: 30, grace_days: 21}  # dividenda zvýšena / snížena / mimořádná / vynechaná
+  - {type: sec_warning, days: 7}                 # varovné podání SEC (pozdní zpráva, oprava výkazů, změna auditora, CEO/CFO, insolvence, 13D)
+  - {type: earnings_result, days: 3}             # firma vyhlásila výsledky: EPS vs. odhad
+  - {type: eps_revision, pct: 10}                # analytici za 90 dní změnili odhad EPS o ±10 % a víc
+  - {type: fund_13f, changes: [new, sold]}       # známý fond (13F) nově koupil / zcela prodal akcii z watchlistu
+  - {type: cz_announcement}                      # oznámení ČEZ/KB: dividenda, výsledky, vnitřní informace, akcionáři
+  - {type: cb_rate_change, days: 7}              # ČNB / ECB / Fed změnila sazbu
+  - {type: etf_profile, min_aum_eur: 100000000}  # změna TER fondu, malý fond (riziko zrušení)
+  - {type: bond_window, days_before_start: 3, days_before_end: 3}  # Dluhopisy Republiky: upisování začíná / končí
+  - {type: btc_extreme}                          # BTC: MVRV < 1 nebo > 3,5; Fear & Greed ≤ 10 nebo ≥ 90
 
   # konkrétní tickery
   # price_below / price_above fungují dál a jsou totéž co buy_below / sell_above ve watchlistu

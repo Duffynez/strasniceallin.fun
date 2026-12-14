@@ -61,6 +61,36 @@ def check_target(sym: str, price: float | None, kind: str, value: float, near_pc
     return {}
 
 
+def _kc(x: float) -> str:
+    """Částka v Kč se znaménkem: +1 234 Kč / −12,50 Kč."""
+    sign = "+" if x > 0 else "−" if x < 0 else ""
+    return f"{sign}{_num(abs(x))} Kč"
+
+
+def check_move_sigma(t: dict, sigma: float, min_pct: float = 0) -> str | None:
+    """Pohyb vůči TYPICKÉ volatilitě tickeru: |chg_1d| ≥ sigma × vol_60d a zároveň ≥ min_pct %.
+
+    BTC s denní volatilitou ~3 % tak nezvoní při každém 5% dni, zatímco u KO (~1 %) se 3% pád ohlásí.
+    """
+    m = t.get("m") or {}
+    chg, vol = m.get("chg_1d"), m.get("vol_60d")
+    if chg is None or not vol or abs(chg) * 100 < min_pct:
+        return None
+    z = chg / vol
+    if abs(z) < sigma:
+        return None
+    s, cur = t["symbol"], t.get("currency") or ""
+    pc_txt = f"{chg * 100:+.1f} %".replace(".", ",").replace("-", "−")
+    txt = (f"{s} dnes {pc_txt} ({_num1(abs(z))}× typický denní pohyb ±{_num1(vol * 100)} %)"
+           f" → {_num(m['price'])} {cur}".rstrip())
+    pc = m.get("price_czk")
+    if pc and cur != "CZK":
+        txt += f"; {_kc(pc * chg / (1 + chg))}/ks"
+    elif cur == "CZK" and m.get("price"):
+        txt += f"; {_kc(m['price'] * chg / (1 + chg))}/ks"
+    return txt
+
+
 def evaluate(rules: list[dict], tickers: list[dict]) -> dict[str, str]:
     """Vrátí {klíč: text} pro všechny AKTUÁLNĚ platné podmínky."""
     by = {t["symbol"]: t for t in tickers}
@@ -80,6 +110,11 @@ def evaluate(rules: list[dict], tickers: list[dict]) -> dict[str, str]:
             if typ == "move" and m.get("chg_1d") is not None and abs(m["chg_1d"]) * 100 >= r["pct"]:
                 key += ":up" if m["chg_1d"] > 0 else ":down"
                 active[key] = f"{s} dnes {_pct(m['chg_1d'])} → {price:,.2f} {t.get('currency', '')}"
+            elif typ == "move_sigma":
+                txt = check_move_sigma(t, float(r.get("sigma", 2.5)), float(r.get("min_pct", 0)))
+                if txt:
+                    key = f"move_sigma:{s}:{r.get('sigma', 2.5)}:" + ("up" if m["chg_1d"] > 0 else "down")
+                    active[key] = txt
             elif typ == "drawdown" and m.get("dd_from_ath") is not None and -m["dd_from_ath"] * 100 >= r["pct"]:
                 active[key] = f"{s} je {_pct(m['dd_from_ath'])} pod maximem ({m.get('ath_date')})"
             elif typ == "new_high_52w" and price and m.get("hi_52w") and price >= m["hi_52w"] * 0.9999:

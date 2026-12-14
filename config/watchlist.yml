@@ -16,7 +16,7 @@
 #  Nepovinné: name, group, isin, note, target_weight (cílová váha v %),
 #    buy_below / sell_above (cenový cíl v měně kotace → upozornění na mobil),
 #    alert_pct_from_target (upozornit už při přiblížení na X %, výchozí 3),
-#    lookthrough (u ETF zdroj složení: ishares:<id> | vanguard:<id> | xtrackers | amundi | justetf | off).
+#    lookthrough (u ETF zdroj složení: ishares:<id> | vanguard:<id> | xtrackers | amundi | off; justetf jen výslovně – šedá zóna podmínek justETF).
 #  POZOR: repo je veřejné – vše v tomto souboru je vidět. Soukromé poznámky piš na webu (jen v prohlížeči).
 #  Tip: symbol najdeš tak, že ho zkusíš na finance.yahoo.com/quote/<SYMBOL>.
 # =====================================================================

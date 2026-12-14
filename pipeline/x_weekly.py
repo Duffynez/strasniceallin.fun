@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import fx, prices
+from . import fx, news, prices
 from .alerts import _send_issue
 from .util import SITE, log, read_json, write_json
 
@@ -143,7 +143,10 @@ def alert_text(key: str) -> str:
          "sma200_cross": f"{'nad' if suf == 'above' else 'pod'} 200denním průměrem",
          "price_below": f"cena pod {par}", "price_above": f"cena nad {par}",
          "earnings_soon": f"blíží se výsledky ({suf})", "ex_div_soon": f"blíží se ex-dividend ({suf})",
-         "insider_buy": "insider nákup"}.get(typ, typ)
+         "insider_buy": "insider nákup",
+         "btc_extreme": {"mvrv_low": "MVRV pod 1", "mvrv_high": "MVRV v přehřátém pásmu",
+                         "fng_low": "Fear & Greed – extrémní strach",
+                         "fng_high": "Fear & Greed – extrémní chamtivost"}.get(par, "extrém ukazatele")}.get(typ, typ)
     return f"{sym}: {t}" if sym else t
 
 
@@ -153,6 +156,22 @@ def _alerts(ctx, today: date):
     hits = sorted(((v.get("fired"), k) for k, v in st.items()
                    if isinstance(v, dict) and (v.get("fired") or "") >= since), reverse=True)
     return [{"date": d, "text": alert_text(k)} for d, k in hits][:12]
+
+
+def _news_week(ctx, today: date, per_ticker: int = 2, n: int = 10, min_score: float = 2.0):
+    """Zprávy týdne bez LLM: u každého tickeru max 2 příběhy s nejvyšším skóre (archiv news.py)."""
+    since = (today - timedelta(days=7)).isoformat()
+    base = Path(ctx["data"]) / "news_archive"
+    out = []
+    for r in ctx.get("rows") or []:
+        try:
+            top = news.top_stories(news.load_archive(r["symbol"], base), since, per_ticker, min_score)
+        except Exception:
+            continue
+        out += [{"symbol": r["symbol"], "title": x["title"], "url": x["url"], "source": x["source"],
+                 "date": (x.get("published") or "")[:10] or None, "score": x["score"], "n_src": x["n_src"]}
+                for x in top]
+    return sorted(out, key=lambda x: (-x["score"], x["symbol"]))[:n]
 
 
 def _macro(ctx):
@@ -179,7 +198,8 @@ def build_report(ctx) -> dict:
             "from": (today - timedelta(days=today.weekday())).isoformat(), "to": today.isoformat(),
             "best": best, "worst": worst, "benchmark": _bench(ctx), "fx": _fx(ctx),
             "upcoming": up, "upcoming_range": [lo, hi], "insider_buys": _insider_buys(ctx, today),
-            "alerts": _alerts(ctx, today), "macro": _macro(ctx), "url": ctx.get("site_url")}
+            "alerts": _alerts(ctx, today), "macro": _macro(ctx), "news": _news_week(ctx, today),
+            "url": ctx.get("site_url")}
 
 
 def format_message(rep: dict, pf_lines: list[str] | None = None) -> tuple[str, str]:
@@ -201,6 +221,10 @@ def format_message(rep: dict, pf_lines: list[str] | None = None) -> tuple[str, s
         L += ["", "**💼 Portfolio**"] + pf_lines
     L += ["", "**🗓 Příští týden**"]
     L += [f"- {_dcz(e['date'])} {e['symbol']} – {e['label']}" for e in rep["upcoming"][:10]] or ["- nic v kalendáři"]
+    if rep.get("news"):  # bez odkazů – Google News URL jsou dlouhé a ntfy má limit 4 kB
+        L += ["", "**📰 Zprávy týdne**"]
+        L += [f"- {x['symbol']}: {x['title'][:110]}" + (f" ({x['n_src']} médií)" if x.get("n_src", 1) > 1 else "")
+              for x in rep["news"][:6]]
     if rep["insider_buys"]:
         L += ["", "**🕴 Insider nákupy**"]
         L += [f"- {x['symbol']} {x['owner'] or ''} ${x['usd']:,.0f}".replace(",", " ") for x in rep["insider_buys"][:5]]

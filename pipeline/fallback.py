@@ -2,7 +2,8 @@
 
 Podle typu tickeru (ověřeno živě 2026-12-10, bez klíčů):
     .PR (Praha)          -> pse.cz detail podle ISIN (HTML, jen poslední den; /api/ je v robots.txt zakázané)
-    UCITS ETF (má ISIN)  -> justETF performance-chart JSON podle ISIN (denní řada, zvolená měna)
+    UCITS ETF (.DE/.L/…) -> jen EODHD s klíčem (justETF NE: obchodní podmínky čl. 3.1 zakazují
+                            „automated price inquiries“; odstraněno 2026-12-14)
     US akcie             -> jen EODHD s klíčem (Nasdaq API: robots.txt Disallow + 403 z Pythonu -> ne)
     krypto (XXX-USD)     -> Coinbase Exchange candles, záloha Binance data-api (USDT)
     cokoli               -> EODHD, jen když je env EODHD_API_KEY (free 20 req/den)
@@ -36,8 +37,7 @@ PSE_ISIN = {
 # Yahoo sufix -> EODHD burza
 EOD_EXCH = {"": "US", ".DE": "XETRA", ".F": "F", ".L": "LSE", ".AS": "AS", ".PA": "PA",
             ".MI": "MI", ".SW": "SW", ".PR": "PR", ".VI": "VI", ".WA": "WAR"}
-NAMES = {"yahoo": "Yahoo", "pse": "pse.cz", "justetf": "justETF",
-         "coinbase": "Coinbase", "binance": "Binance", "eodhd": "EODHD"}
+NAMES = {"yahoo": "Yahoo", "pse": "pse.cz", "coinbase": "Coinbase", "binance": "Binance", "eodhd": "EODHD"}
 
 
 # --------------------------------------------------------------------------- parsery
@@ -82,19 +82,6 @@ def parse_pse(html: str) -> pd.DataFrame:
                     "volume": _cz_num(vol.group(1)) if vol else 0}])
 
 
-def parse_justetf(js: dict, scale: float = 1.0) -> pd.DataFrame:
-    """justETF performance-chart: řada vč. víkendů (dopředu vyplněné) -> jen pracovní dny."""
-    rows = [{"date": x["date"], "close": float(x["value"]["raw"]) * scale}
-            for x in js.get("series", []) if x.get("value")]
-    df = _frame(rows)
-    df = df[df.index.day_of_week < 5]
-    # svátek = stejná hodnota jako předchozí den -> pryč (kromě posledního řádku)
-    same = df["close"].eq(df["close"].shift())
-    if len(df):
-        same.iloc[-1] = False
-    return df[~same]
-
-
 def parse_coinbase(js: list) -> pd.DataFrame:
     """[[time, low, high, open, close, volume], ...] – denní svíčky UTC."""
     return _frame([{"date": pd.Timestamp(r[0], unit="s"), "low": r[1], "high": r[2], "open": r[3],
@@ -122,18 +109,6 @@ def fetch_pse(sym: str, info: dict, since: date) -> pd.DataFrame:
     if not isin:
         return _frame([])
     return parse_pse(_get(f"https://www.pse.cz/detail/{isin}").decode("utf-8", "replace"))
-
-
-def fetch_justetf(sym: str, info: dict, since: date) -> pd.DataFrame:
-    isin, ccy = info.get("isin"), (info.get("currency") or "")
-    if not isin or not ccy:
-        return _frame([])
-    scale = 100.0 if ccy in ("GBp", "GBX") else 1.0       # pence
-    ccy = "GBP" if scale != 1 else ccy.upper()
-    url = (f"https://www.justetf.com/api/etfs/{isin}/performance-chart?locale=en&currency={ccy}"
-           f"&valuesType=MARKET_VALUE&reduceData=false&includeDividends=false"
-           f"&dateFrom={since:%Y-%m-%d}&dateTo={date.today():%Y-%m-%d}")
-    return parse_justetf(json.loads(_get(url, Accept="application/json")), scale)
 
 
 def fetch_coinbase(sym: str, info: dict, since: date) -> pd.DataFrame:
@@ -167,7 +142,10 @@ def fetch_eodhd(sym: str, info: dict, since: date) -> pd.DataFrame:
     return parse_eodhd(json.loads(_get(url)))   # LSE v GBp jako Yahoo (odhad, bez klíče neověřeno)
 
 
-FETCHERS = {"pse": fetch_pse, "justetf": fetch_justetf,
+# justETF performance-chart tu dřív byl jako záloha pro UCITS ETF. Jeho obchodní podmínky
+# (čl. 3.1, justETF.com/documents/justETF_general_terms_and_conditions.pdf) ale výslovně zakazují
+# „using programs to carry out automated price inquiries“ -> odstraněno, ETF mají zálohu jen přes EODHD.
+FETCHERS = {"pse": fetch_pse,
             "coinbase": fetch_coinbase, "binance": fetch_binance, "eodhd": fetch_eodhd}
 
 
@@ -186,7 +164,7 @@ def kind(sym: str, info: dict) -> str:
 def candidates(sym: str, info: dict) -> list[str]:
     """Pořadí záložních zdrojů pro ticker (bez sítě)."""
     k = kind(sym, info)
-    src = {"pr": ["pse"], "crypto": ["coinbase", "binance"], "eu_etf": ["justetf"],
+    src = {"pr": ["pse"], "crypto": ["coinbase", "binance"], "eu_etf": [],
            "us": [], "eu": [], "other": []}[k]
     if k != "other" and os.environ.get("EODHD_API_KEY"):
         src.append("eodhd")
@@ -241,8 +219,7 @@ def splice(old: pd.DataFrame, new: pd.DataFrame, fb_dates: set[str]) -> tuple[pd
 def crosscheck(yahoo: pd.DataFrame, other: pd.DataFrame, src: str, tol: float = WARN_PCT) -> tuple[str | None, dict | None]:
     """Porovná poslední close záložního zdroje se stejným dnem z Yahoo. Vrací (varování|None, detail).
 
-    Jen poslední den: starší body justETF řady nejsou přesně závěr burzy (odchylky až ~4 %),
-    poslední hodnota ale odpovídá latestQuote = Xetra.
+    Jen poslední den: starší body záložních řad nemusí přesně odpovídat závěru burzy.
     """
     if yahoo is None or other is None or not len(other) or other.index[-1] not in yahoo.index:
         return None, None

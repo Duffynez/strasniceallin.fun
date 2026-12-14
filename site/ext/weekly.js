@@ -37,6 +37,8 @@
           <h2>🕴 Insider nákupy</h2>${r.insider_buys?.length ? `<ul>${r.insider_buys.map(x => `<li>${sym(x.symbol)} ${esc(x.owner || '')} <span class="muted small">${esc(x.title || '')}</span> – $${fmt(x.usd, 0)} <span class="small muted">${dcz(x.date)}</span></li>`).join('')}</ul>` : '<p class="muted">Žádné (jen US akcie, SEC Form 4).</p>'}
         </div>
       </div>
+      ${r.news?.length ? `<h2>📰 Zprávy týdne</h2><ul class="wk-news">${r.news.map(x => `<li>${sym(x.symbol)} <a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a> <span class="small muted">${esc(x.source || '')}${x.n_src > 1 ? ` · píše o tom ${x.n_src} médií` : ''}${x.date ? ' · ' + dcz(x.date) : ''}</span></li>`).join('')}</ul>
+        <p class="small muted">Výběr bez AI: počet médií, klíčová slova (výsledky, dividenda, akvizice, žaloba…) a váha zdroje.</p>` : ''}
       <p class="small muted">Souhrn se tvoří v sobotu dopoledne a posílá na mobil (ntfy). Vygenerováno ${new Date(r.generated_at).toLocaleString('cs-CZ')}. Hodnota portfolia se sem nikdy neukládá.</p>
     </div>`;
   }

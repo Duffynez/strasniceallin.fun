@@ -57,7 +57,8 @@ async function route() {
 // ---------- rozšíření (site/ext/*.js) ----------
 // Každé rozšíření je samostatný soubor v site/ext/, registruje se přes window.INV.
 // Seznam aktivních je v EXT; pro test lze přidat ?ext=jmeno,jmeno2 do URL.
-const EXT = ['search', 'live', 'notes', 'perf', 'lookthrough', 'dividends', 'tax', 'risk', 'weekly'];
+const EXT = ['search', 'live', 'notes', 'perf', 'realret', 'lookthrough', 'dividends', 'tax', 'risk', 'weekly',
+  'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc'];
 const INV = window.INV = {
   tickerSections: [], portfolioSections: [], chartHooks: [], listHooks: [], macroSections: [], initHooks: [],
   /** Nová stránka #/key, volitelně odkaz v menu (před ⚙). fn(app, arg) */
@@ -113,7 +114,7 @@ async function init() {
   $('#gen').textContent = `Aktualizováno ${new Date(S.generated_at).toLocaleString('cs-CZ')} (${ago(S.generated_at)}).`;
   document.body.classList.toggle('blur', localStorage.getItem(LS.blur) === '1');
   $('#blur').onclick = () => { const b = document.body.classList.toggle('blur'); localStorage.setItem(LS.blur, b ? '1' : '0'); };
-  Object.assign(INV.util, { $, esc, safe, fmt, fmtPx, pct, cls, pctTd, czk, big, ago, dcz, spark, getJSON, repo, route, fxAt, xirr, addYears, addDays, download, computePortfolio, loadTx, staleBanner, LS, encryptText, decryptBlob });
+  Object.assign(INV.util, { $, esc, safe, fmt, fmtPx, pct, cls, pctTd, czk, big, ago, dcz, spark, getJSON, repo, route, fxAt, xirr, addYears, addDays, download, computePortfolio, splitAdjust, loadTx, staleBanner, LS, encryptText, decryptBlob });
   await loadExt();
   for (const f of INV.initHooks) { try { await f(S); } catch (e) { console.error(e); } }
   window.addEventListener('hashchange', route);
@@ -384,8 +385,35 @@ function addYears(iso, y) { // 29. 2. + 1 rok = 28. 2. (ne 1. 3.)
 }
 function addDays(iso, n) { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 
+// Splity: ceny z Yahoo jsou zpětně upravené o splity, proto se BUY/SELL zadané před splitem přepočítají
+// na dnešní kusy (kusy × poměr, cena / poměr; náklad v Kč se nemění). Zdroj: x_calendar.json, jinak data/t/<SYM>.json.
+async function loadSplits(syms) {
+  let all = null; try { all = (await getJSON('data/x_calendar.json')).splits || null; } catch { }
+  const out = {};
+  for (const s of syms) {
+    if (all) out[s] = all[s] || [];
+    else if (S.tickers.some(x => x.symbol === s)) { try { out[s] = (await getJSON(`data/t/${safe(s)}.json`)).splits || []; } catch { out[s] = []; } }
+  }
+  return out;
+}
+function splitAdjust(txs, splits) { // čistá funkce -> {txs, notes}; DIV (částka celkem) se nemění
+  const notes = {};
+  const out = txs.map(t => {
+    if (t.type !== 'BUY' && t.type !== 'SELL') return t;
+    const sp = (splits[t.symbol] || []).filter(([d, r]) => t.date < d && r > 0 && r !== 1);
+    if (!sp.length) return t;
+    const f = sp.reduce((a, [, r]) => a * r, 1);
+    (notes[t.symbol] ??= { n: 0, sp: sp.map(([d, r]) => `${r >= 1 ? fmt(r, 0) + ':1' : '1:' + fmt(1 / r, 0)} (${dcz(d)})`) }).n++;
+    return { ...t, qty: t.qty * f, price: t.price / f, qty0: t.qty, price0: t.price, splitF: f };
+  });
+  return { txs: out, notes };
+}
+
 async function computePortfolio(txs) {
   const bySym = {}, flows = [], sales = [], divs = [], warn = [];
+  const adj = splitAdjust(txs, await loadSplits([...new Set(txs.map(t => t.symbol))]));
+  txs = adj.txs;
+  for (const [s, n] of Object.entries(adj.notes)) warn.push(`${s}: transakce před splitem (${n.n}×) ${n.sp.join(', ')} přepočteno na dnešní kusy (ceny jsou zpětně upravené o split)`);
   const year = new Date().getFullYear().toString();
   for (const t of txs) {
     const tick = S.tickers.find(x => x.symbol === t.symbol);
@@ -432,7 +460,7 @@ async function computePortfolio(txs) {
     return { symbol: p.symbol, ...l, free, days: Math.ceil((new Date(free) - new Date(today)) / 864e5), val, gain: val != null ? val - l.costCzk : null };
   })).sort((a, b) => a.free.localeCompare(b.free));
   const yrSales = sales.filter(s => s.date.startsWith(year));
-  return { pos, total, cost, xirr: xirr(allFlows), lots, sales, divs, warn, yr: { proceeds: yrSales.reduce((s, x) => s + x.gross, 0), gainTaxable: yrSales.reduce((s, x) => s + x.taxGain, 0), divs: divs.filter(x => x.date.startsWith(year)).reduce((s, x) => s + x.czk, 0) } };
+  return { pos, total, cost, xirr: xirr(allFlows), lots, sales, divs, warn, txsAdj: txs, yr: { proceeds: yrSales.reduce((s, x) => s + x.gross, 0), gainTaxable: yrSales.reduce((s, x) => s + x.taxGain, 0), divs: divs.filter(x => x.date.startsWith(year)).reduce((s, x) => s + x.czk, 0) } };
 }
 
 async function loadTx() {
@@ -554,20 +582,35 @@ async function viewPortfolio(app) {
 }
 
 // =============== KALENDÁŘ ===============
-function viewCalendar(app) {
+async function viewCalendar(app) {
   const today = new Date().toISOString().slice(0, 10);
   const ev = [];
   for (const t of S.tickers) for (const [k, lbl] of [['earnings', '📊 výsledky'], ['ex_div', '💰 ex-dividenda'], ['div_pay', '💵 výplata dividendy']])
     if (t.events?.[k] && t.events[k] >= today) ev.push({ d: t.events[k], t, lbl });
+  // sloučené události (splity, Dluhopisy Republiky, další rozšíření) – pipeline/x_calendar.py
+  let X = null; try { X = await getJSON('data/x_calendar.json'); } catch { }
+  const KIND = { split: '✂️ split', bond: '🇨🇿 Dluhopisy Republiky' };
+  for (const e of X?.events || []) if (e.date >= today) {
+    const t = S.tickers.find(x => x.symbol === e.symbol) || (e.symbol ? { symbol: e.symbol, name: '' } : null);
+    ev.push({ d: e.date, t, lbl: KIND[e.kind] || '📌 ' + esc(e.kind || 'událost'), title: e.title, note: e.note, url: e.url });
+  }
   ev.sort((a, b) => a.d.localeCompare(b.d));
+  const B = X?.bonds, ow = B?.open;
   const ics = new URL('data/calendar.ics', location.href).href;
+  const row = e => `<tr${e.t?.name !== undefined && e.t.name !== '' ? ` class="click" onclick="location.hash='#/t/${encodeURIComponent(e.t.symbol)}'"` : ''}><td>${new Date(e.d).toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' })}</td>
+    <td>${e.lbl}${e.title ? `<div class="small">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(e.title)}</a>` : esc(e.title)}</div>` : ''}</td>
+    <td class="sym">${esc(e.t?.symbol || '')}</td><td class="hide-m muted">${esc(e.t?.name || e.note || '')}</td></tr>`;
   app.innerHTML = `<h1>Kalendář</h1>
     <div class="banner">📅 Odebírej v Google / Apple kalendáři: <code>${esc(ics)}</code> <button id="cp">Kopírovat</button>
       <a class="btn" href="${esc(ics.replace(/^https?:/, 'webcal:'))}">Otevřít v kalendáři</a>
       <br><span class="small muted">Google: Další kalendáře → Přidat z URL (obnovuje se zhruba 1× denně).</span></div>
+    ${ow ? `<div class="banner">🇨🇿 <b>Dluhopisy Republiky:</b> upisovací období běží do ${dcz(ow.end)} (emise ${dcz(ow.issue)}) – ${esc((ow.products || []).join(', '))}.
+      <a href="${esc(B.info)}" target="_blank" rel="noopener">dluhopisy.gov.cz</a></div>` : ''}
     ${ev.length ? `<table class="grid"><thead><tr><th>Datum</th><th>Událost</th><th>Ticker</th><th class="hide-m">Název</th></tr></thead><tbody>
-      ${ev.map(e => `<tr class="click" onclick="location.hash='#/t/${encodeURIComponent(e.t.symbol)}'"><td>${new Date(e.d).toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' })}</td><td>${e.lbl}</td><td class="sym">${esc(e.t.symbol)}</td><td class="hide-m muted">${esc(e.t.name)}</td></tr>`).join('')}</tbody></table>`
+      ${ev.map(row).join('')}</tbody></table>`
       : '<p class="muted">Žádné známé události (u ETF a evropských titulů Yahoo termíny často nemá).</p>'}
+    ${B ? `<p class="small muted">Dluhopisy Republiky: termíny z emisních kalendářů MF ČR (ručně ověřeno ${dcz(B.verified)}${B.checked ? `, stránka kontrolována ${dcz(B.checked)}` : ''}${B.changed_at ? `, <b>změna stránky ${dcz(B.changed_at)}</b>` : ''}). Emitent může období ukončit dříve.
+      Splity: Yahoo Finance. Informace, ne doporučení.</p>` : ''}
     <div id="ext-cal"></div>`;
   $('#cp').onclick = () => navigator.clipboard.writeText(ics);
   if (INV.marketCal) INV.marketCal($('#ext-cal'), S);

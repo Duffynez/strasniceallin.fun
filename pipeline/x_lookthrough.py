@@ -5,7 +5,9 @@ Zdroje (všechny bez klíče, neoficiální, osobní nekomerční použití):
   Vanguard   – GraphQL webu vanguard.co.uk (plné holdingy; potřebuje portId)
   Xtrackers  – CSV export DWS podle ISIN
   Amundi     – JSON ProductAPI podle ISIN
-  justETF    – HTML profil podle ISIN (top 10, 5 zemí a 5 sektorů) – univerzální fallback
+  justETF    – HTML profil podle ISIN (top 10, 5 zemí a 5 sektorů) – VYPNUTO ve výchozím stavu:
+               obchodní podmínky justETF (čl. 3.1) zakazují automatické dotazy na ceny a profil ceny
+               obsahuje; zapne se jen výslovně u fondu (`lookthrough: justetf`) nebo env JUSTETF_LOOKTHROUGH=1
 
 Cache: data/lookthrough/<ISIN>.json (normalizovaný záznam, top 200 pozic), obnova 1× týdně.
 Výstup: site/data/x_lookthrough/<SYM>.json + _index.json (přímo držené akcie, modelové portfolio).
@@ -17,6 +19,7 @@ import csv
 import html
 import io
 import json
+import os
 import re
 import unicodedata
 import urllib.request
@@ -330,6 +333,11 @@ FETCH = {"ishares": lambda i, isin: fetch_ishares(i, isin), "vanguard": lambda i
          "justetf": lambda i, isin: fetch_justetf(isin)}
 
 
+def justetf_allowed(override=None) -> bool:
+    """justETF jen na výslovné přání (šedá zóna podmínek užití, čl. 3.1 – viz docstring modulu)."""
+    return str(override or "").strip().lower().startswith("justetf") or os.environ.get("JUSTETF_LOOKTHROUGH") == "1"
+
+
 def _fresh(rec: dict | None, now: datetime) -> bool:
     try:
         return now - datetime.fromisoformat(rec["fetched"]) < timedelta(days=CACHE_DAYS)
@@ -489,6 +497,8 @@ def run(ctx) -> dict | None:
                 continue
             steps = plan(isin, m.get("fund_family") or "", f"{m.get('name') or ''} {row.get('name') or ''}",
                          t.get("lookthrough"))
+            if not justetf_allowed(t.get("lookthrough")):
+                steps = [st for st in steps if st[0] != "justetf"]
             rec, err = load_fund(cache_dir, isin, steps, bool(ctx.get("fast")), now)
             if err:
                 failed.append(sym)
