@@ -13,7 +13,7 @@ Zdroje (vše bez klíče):
 - Kalshi KXFEDDECISION (veřejné API bez klíče) – zobrazí se jen při věrohodných cenách
 
 Cache: data/czmacro/*.csv + meta.json (každý zdroj max. 1× denně, CAPE 1× týdně). Při chybě se použije cache.
-Výstup: site/data/x_czmacro.json. Klíče `cpi_cz` a `deposit_rate_cz` jsou kontrakt pro rozšíření „realret“.
+Výstup: site/data/x_czmacro.json.
 """
 from __future__ import annotations
 
@@ -444,7 +444,7 @@ def run(ctx: dict) -> dict:
     cz10 = st.series("cz10y", lambda: _fred("IRLTLT01CZM156N", "2010-01-01"))
     add("cz10y", "Výnos 10Y dluhopisu ČR", cz10, "FRED IRLTLT01CZM156N (OECD, měsíční průměr)", "M")
 
-    # --- vklady domácností (kontrakt realret) ---
+    # --- vklady domácností ---
     dep, dep_src = empty(), None
     for key, label in MIR_KEYS:
         dep = st.series("mir_" + key.split(".")[3].lower(), lambda key=key: parse_ecb_csv(_ecb("MIR/" + key, "2015-01")).popitem()[1])

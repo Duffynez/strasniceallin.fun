@@ -16,11 +16,24 @@ body:
       label: Akce
       options: ["přidat", "odebrat"]
       default: 0
-  - type: input
+  - type: dropdown
     id: group
     attributes:
       label: Skupina (nepovinné)
-      description: Když nevyplníš, navrhne se sama (ETF / USA / Praha / Evropa / Krypto / Ostatní).
+      description: "Kam ticker na Přehledu zařadit. Když nevybereš, zařadí se sám (index ^… → Indexy). Skupinu jde později přepsat ve watchlist.yml."
+      options:
+        - "automaticky"
+        - "Polovodiče a AI"
+        - "Velké technologie"
+        - "Internet, média a nové trendy"
+        - "Obrana, průmysl a energie"
+        - "Spotřebitelé a zdraví"
+        - "Indexové ETF a futures"
+        - "Pákové indexové ETF"
+        - "Měny a krypto"
+        - "Indexy"
+        - "Ostatní"
+    validations: {required: false}
   - type: input
     id: target
     attributes:

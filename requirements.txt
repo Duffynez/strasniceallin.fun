@@ -4,5 +4,4 @@ pandas>=2.2
 numpy>=1.26
 pyyaml>=6
 pytest>=8
-cryptography>=42  # jen pro portfolio v týdenním souhrnu (PORTFOLIO_PASSWORD)
 xlrd>=2.0  # jen CAPE (Shillerův .xls)

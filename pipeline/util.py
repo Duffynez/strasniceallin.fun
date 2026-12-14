@@ -115,6 +115,20 @@ def read_json(path: Path, default=None):
         return default
 
 
+INDEX_GROUP = "Indexy"       # čisté indexy (^…) – na webu vlastní záložka „Indexy“
+DEFAULT_GROUP = "Ostatní"    # ticker bez skupiny
+
+
+def is_index(symbol: str, quote_type: str | None = None) -> bool:
+    """Čistý index = Yahoo symbol začínající ^ (nebo quoteType INDEX)."""
+    return str(symbol).startswith("^") or str(quote_type or "").upper() == "INDEX"
+
+
+def default_group(symbol: str, quote_type: str | None = None) -> str:
+    """Skupina pro ticker, u kterého ve watchlistu chybí: index → „Indexy“, jinak „Ostatní“."""
+    return INDEX_GROUP if is_index(symbol, quote_type) else DEFAULT_GROUP
+
+
 def load_config() -> dict:
     import yaml
     cfg = yaml.safe_load((CONFIG / "watchlist.yml").read_text(encoding="utf-8")) or {}
@@ -123,14 +137,27 @@ def load_config() -> dict:
     cfg.setdefault("macro", [])
     seen = set()
     out = []
-    for t in cfg["tickers"]:
+    for t in cfg["tickers"] or []:
         if isinstance(t, str):
             t = {"symbol": t}
+        if not isinstance(t, dict) or not str(t.get("symbol") or "").strip():
+            log(f"watchlist: přeskočena položka bez symbolu: {t!r}")
+            continue
         t["symbol"] = str(t["symbol"]).strip().upper()
         if t["symbol"] in seen:
+            log(f"watchlist: {t['symbol']} je tam dvakrát – beru jen první výskyt")
             continue
         seen.add(t["symbol"])
-        t.setdefault("group", "Ostatní")
+        g = str(t.get("group") or "").strip()
+        t["group"] = g or default_group(t["symbol"], t.get("type"))
+        for k in ("variant_of", "tracks"):
+            if t.get(k):
+                t[k] = str(t[k]).strip().upper()
         out.append(t)
+    # odkazy na podklad (variant_of / tracks) mají mířit na ticker ve watchlistu – jinak jen varování
+    for t in out:
+        for k in ("variant_of", "tracks"):
+            if t.get(k) and (t[k] not in seen or t[k] == t["symbol"]):
+                log(f"watchlist: {t['symbol']}: {k}: {t[k]} ve watchlistu není")
     cfg["tickers"] = out
     return cfg

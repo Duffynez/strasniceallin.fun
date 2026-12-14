@@ -171,7 +171,9 @@ def _excess(score) -> float:
 
 
 def suggest_group(quote_type: str | None, exchange: str | None, symbol: str, existing=()) -> str:
-    if quote_type == "ETF":
+    if symbol.startswith("^") or quote_type == "INDEX":
+        g = "Indexy"
+    elif quote_type == "ETF":
         g = "ETF"
     elif quote_type == "CRYPTOCURRENCY" or symbol.endswith(("-USD", "-EUR")):
         g = "Krypto"
@@ -421,7 +423,9 @@ def rewrite_entry(text: str, old: str, res: dict) -> str:
 def apply_watchlist(path=None, dry_run: bool = False) -> list[str]:
     from .util import read_json
     path = path or watchlist_edit.PATH
-    text = path.read_text(encoding="utf-8")
+    raw = path.read_bytes().decode("utf-8")
+    eol = "\r\n" if "\r\n" in raw else "\n"   # zachovat konce řádků souboru
+    text = raw.replace("\r\n", "\n")
     cfg = yaml.safe_load(text) or {}
     tickers = cfg.get("tickers") or []
     meta = read_json(DATA / "meta.json", {}) or {}
@@ -450,8 +454,8 @@ def apply_watchlist(path=None, dry_run: bool = False) -> list[str]:
         text = rewrite_entry(text, old, fill)
         present.add(res["symbol"].upper())
         msgs.append(f"✔ {old!r} → {res['symbol']} ({res['exchange']}, {res['currency']})")
-    if not dry_run and text != path.read_text(encoding="utf-8"):
-        path.write_text(text, encoding="utf-8", newline="\n")
+    if not dry_run and text != raw.replace("\r\n", "\n"):
+        path.write_bytes(text.replace("\n", eol).encode("utf-8"))
     return msgs
 
 

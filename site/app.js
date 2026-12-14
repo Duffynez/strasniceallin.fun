@@ -1,7 +1,7 @@
 /* Moje tickery – statický frontend (bez buildu, bez frameworku).
  * Data: data/summary.json, data/t/<SYMBOL>.json, data/fx.json (generuje pipeline v GitHub Actions).
- * Portfolio (kusy, nákupy) NIKDY neodchází ze zařízení: localStorage nebo šifrovaný soubor
- * portfolio.enc.json v repu (AES-GCM, heslo zná jen majitel).
+ * Stránky Portfolio a Daně byly z webu odebrány; pomocné funkce (loadTx, computePortfolio, šifrování)
+ * zůstávají v INV.util, protože je zatím používají některá rozšíření.
  */
 'use strict';
 const $ = (s, el = document) => el.querySelector(s);
@@ -29,6 +29,103 @@ function spark(vals, w = 90, h = 26) {
   return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${col}" stroke-width="1.5" points="${pts}"/></svg>`;
 }
 
+// ---------- výběr období (INV.util.periodPicker / rangeFrom) ----------
+/** 'YYYY-MM-DD' z Date nebo řetězce. Date přesně o půlnoci UTC (výstup rangeFrom) → UTC datum, jinak místní. */
+function isoDate(d) {
+  if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d)) return d.slice(0, 10);
+  const x = d instanceof Date ? d : new Date(d); if (isNaN(x)) return null;
+  if (!x.getUTCHours() && !x.getUTCMinutes() && !x.getUTCSeconds() && !x.getUTCMilliseconds()) return x.toISOString().slice(0, 10);
+  return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+}
+/** ISO datum posunuté zpět o y let, mo měsíců a dd dní (31. 3. − 1 měsíc = 28./29. 2.) */
+function isoBack(iso, y = 0, mo = 0, dd = 0) {
+  const [Y, M, D] = iso.split('-').map(Number), tm = (Y - y) * 12 + (M - 1) - mo, Y2 = Math.floor(tm / 12), M2 = tm - Y2 * 12;
+  const last = new Date(Date.UTC(Y2, M2 + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(Y2, M2, Math.min(D, last)) - dd * 864e5).toISOString().slice(0, 10);
+}
+/** Začátek předvolby ('1T','1M','3M','6M','YTD','1R','3R','5R','10R','Max'; i 1W/1Y/5D) zpět od endIso; Max → null */
+function presetFrom(k, endIso) {
+  if (!endIso || k === 'Max') return null;
+  if (k === 'YTD') return endIso.slice(0, 4) + '-01-01';
+  const m = /^(\d+)([DTWMRY])$/.exec(k || ''); if (!m) return null;
+  const n = +m[1];
+  return { D: () => isoBack(endIso, 0, 0, n), T: () => isoBack(endIso, 0, 0, 7 * n), W: () => isoBack(endIso, 0, 0, 7 * n),
+    M: () => isoBack(endIso, 0, n), R: () => isoBack(endIso, n), Y: () => isoBack(endIso, n) }[m[2]]();
+}
+const PERIOD_WORDS = { D: ['den', 'dny', 'dní'], T: ['týden', 'týdny', 'týdnů'], W: ['týden', 'týdny', 'týdnů'], M: ['měsíc', 'měsíce', 'měsíců'], R: ['rok', 'roky', 'let'], Y: ['rok', 'roky', 'let'] };
+function periodTitle(k) {
+  if (k === 'YTD') return 'Od začátku roku'; if (k === 'Max') return 'Celá historie';
+  const m = /^(\d+)([DTWMRY])$/.exec(k || ''); if (!m) return k;
+  const n = +m[1], w = PERIOD_WORDS[m[2]]; return `${n} ${n === 1 ? w[0] : n < 5 ? w[1] : w[2]}`;
+}
+/** Začátek období jako Date (půlnoc UTC). range = {key, from, to} nebo jen klíč předvolby.
+ *  Předvolby se počítají zpět od lastDate (Date|'YYYY-MM-DD', výchozí dnes), 'custom' = range.from; Max/neznámé → new Date(0). */
+function rangeFrom(range, lastDate) {
+  const k = typeof range === 'string' ? range : range?.key;
+  const iso = k === 'custom' ? range.from : presetFrom(k, isoDate(lastDate || new Date()));
+  return iso ? new Date(iso + 'T00:00:00Z') : new Date(0);
+}
+/** Volba období: předvolby + „Vlastní…“ (Od/Do). Viz INV.util.periodPicker v brief/contracts.
+ *  opt: {presets, value='1R', key (localStorage), onChange(range), min:'YYYY-MM-DD' (nejstarší datum v datech), label}
+ *  range = {key, from, to}; u předvoleb from dopočítané ke dnešku (Max → null), to = null (= dnes).
+ *  Vrací {el, get(), set(rangeOrKey, silent)}. onChange se volá hned po vykreslení a po každé změně. */
+function periodPicker(el, opt = {}) {
+  if (typeof el === 'string') el = $(el);
+  if (!el) return null;
+  const presets = opt.presets?.length ? opt.presets : ['1M', '3M', 'YTD', '1R', '3R', '5R', 'Max'];
+  const today = () => isoDate(new Date());
+  const okIso = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const norm = v => {
+    if (typeof v === 'string') v = { key: v };
+    if (!v || typeof v !== 'object') return null;
+    if (v.key === 'custom') return okIso(v.from) && (v.to == null || (okIso(v.to) && v.to > v.from)) ? { key: 'custom', from: v.from, to: v.to || null } : null;
+    return presets.includes(v.key) ? { key: v.key, from: presetFrom(v.key, today()), to: null } : null;
+  };
+  let cur = (opt.key && norm(lsJSON(opt.key, null))) || norm(opt.value) || norm(presets.includes('1R') ? '1R' : presets[0]);
+  const fmtD = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('cs-CZ') : 'dnes';
+  el.innerHTML = `<span class="pp" role="group" aria-label="Období">${opt.label ? `<span class="small muted">${esc(opt.label)}</span>` : ''}
+    ${presets.map(k => `<button type="button" data-pp="${esc(k)}" title="${esc(periodTitle(k))}">${esc(k)}</button>`).join('')}
+    <button type="button" data-pp="custom" class="pp-c" title="Zvolit vlastní období (od – do)">Vlastní…</button>
+    <span class="pp-form" hidden><label>Od <input type="date" class="pp-from" required></label><label>Do <input type="date" class="pp-to" title="prázdné = dnes"></label><button type="button" class="primary pp-ok">Použít</button><button type="button" class="pp-x" title="Zavřít" aria-label="Zavřít">✕</button><span class="pp-err small down" role="alert"></span></span></span>`;
+  const box = el.querySelector('.pp'), form = box.querySelector('.pp-form'), fIn = box.querySelector('.pp-from'), tIn = box.querySelector('.pp-to'), err = box.querySelector('.pp-err');
+  const paint = () => {
+    box.querySelectorAll('[data-pp]').forEach(b => b.classList.toggle('on', b.dataset.pp === cur.key));
+    const c = box.querySelector('.pp-c');
+    c.textContent = cur.key === 'custom' ? `${fmtD(cur.from)} – ${fmtD(cur.to)}` : 'Vlastní…';
+    c.title = cur.key === 'custom' ? 'Vlastní období – klikni pro změnu' : 'Zvolit vlastní období (od – do)';
+  };
+  const emit = silent => { paint(); if (opt.key) try { localStorage.setItem(opt.key, JSON.stringify(cur)); } catch { } if (!silent && opt.onChange) try { opt.onChange({ ...cur }); } catch (e) { console.error('periodPicker:', e); } };
+  const openForm = () => {
+    form.hidden = false; err.textContent = '';
+    fIn.max = tIn.max = today(); if (opt.min) fIn.min = tIn.min = opt.min;
+    fIn.value = cur.from || opt.min || ''; tIn.value = cur.to || '';
+    fIn.focus({ preventScroll: true });
+  };
+  const apply = () => {
+    const f = fIn.value, t = tIn.value || null;
+    if (!okIso(f)) { err.textContent = 'Vyplň datum „Od“.'; return; }
+    if (t && !okIso(t)) { err.textContent = 'Neplatné datum „Do“.'; return; }
+    if (f >= (t || today())) { err.textContent = t ? '„Od“ musí být dřív než „Do“.' : '„Od“ musí být v minulosti.'; return; }
+    cur = { key: 'custom', from: f, to: t && t < today() ? t : null }; form.hidden = true; emit();
+  };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    e.stopPropagation();
+    if (b.classList.contains('pp-ok')) return apply();
+    if (b.classList.contains('pp-x')) { form.hidden = true; return; }
+    const k = b.dataset.pp; if (!k) return;
+    if (k === 'custom') { form.hidden ? openForm() : (form.hidden = true); return; }
+    form.hidden = true; cur = norm(k); emit();
+  });
+  form.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); apply(); } else if (e.key === 'Escape') form.hidden = true; });
+  emit();
+  return {
+    el: box,
+    get: () => ({ ...cur }),
+    set(v, silent = false) { const n = norm(v); if (n) { cur = n; form.hidden = true; emit(silent); } return !!n; },
+  };
+}
+
 // ---------- data ----------
 const cache = {};
 async function getJSON(path) {
@@ -41,7 +138,7 @@ let S = null; // summary
 const repo = () => S?.repo || (location.hostname.endsWith('github.io') ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}` : null);
 
 // ---------- router ----------
-const routes = { '': viewList, t: viewTicker, portfolio: viewPortfolio, kalendar: viewCalendar, makro: viewMacro, nastaveni: viewSettings };
+const routes = { '': viewList, t: viewTicker, kalendar: viewCalendar, makro: viewMacro, nastaveni: viewSettings };
 async function route() {
   const [r, arg] = location.hash.replace(/^#\/?/, '').split('/');
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.r === r));
@@ -57,28 +154,38 @@ async function route() {
 // ---------- rozšíření (site/ext/*.js) ----------
 // Každé rozšíření je samostatný soubor v site/ext/, registruje se přes window.INV.
 // Seznam aktivních je v EXT; pro test lze přidat ?ext=jmeno,jmeno2 do URL.
-const EXT = ['search', 'live', 'notes', 'perf', 'realret', 'lookthrough', 'dividends', 'tax', 'risk', 'weekly',
+// Načítají se v tomto pořadí (async=false) – glossary_a/_b musí běžet před glossary/terms/tooltip.
+const EXT = ['search', 'live', 'notes', 'lookthrough', 'dividends', 'risk', 'weekly',
   'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes',
-  'cols_perf', 'cols_fund', 'cols_events', 'cols_portfolio', 'variants'];
+  'cols_perf', 'cols_fund', 'cols_events', 'variants',
+  'glossary_a', 'glossary_b', 'glossary', 'indices', 'cols_custom', 'terms', 'tooltip'];
+// Pořadí odkazů v menu (INV.addView vkládá podle něj); neznámé stránky jdou před Učebnici.
+const NAV_ORDER = { '': 0, indexy: 10, kalendar: 20, makro: 30, dividendy: 40, tyden: 50, ucebnice: 90, nastaveni: 100 };
 // ---------- registr sloupců tabulky na Přehledu (INV.addColumn) ----------
-const COLGROUPS = ['Základ', 'Výkonnost', 'Riziko a technika', 'Ocenění', 'Fundamenty', 'Dividendy', 'Události a zprávy', 'Analytici', 'ETF', 'Portfolio', 'Ostatní'];
+const COLGROUPS = ['Základ', 'Výkonnost', 'Riziko a technika', 'Ocenění', 'Fundamenty', 'Dividendy', 'Události a zprávy', 'Analytici', 'ETF', 'Ostatní'];
 const COLTYPES = ['pct', 'pct_plain', 'num', 'px', 'czk', 'big', 'date', 'days', 'text', 'html'];
 const COLMAP = new Map();   // key → definice sloupce
 let listRedraw = null, listRedrawT = 0;
 function colsSorted() { return [...COLMAP.values()].sort((a, b) => a.order - b.order || a.key.localeCompare(b.key)); }
 const INV = window.INV = {
   tickerSections: [], portfolioSections: [], chartHooks: [], listHooks: [], macroSections: [], initHooks: [],
-  /** Nová stránka #/key, volitelně odkaz v menu (před ⚙). fn(app, arg) */
-  addView(key, label, fn, nav = true) {
+  /** Nová stránka #/key, volitelně odkaz v menu. fn(app, arg).
+   *  Pozice v menu: pos (číslo) nebo NAV_ORDER[key], jinak 60 (za Týden, před Učebnici a ⚙). */
+  addView(key, label, fn, nav = true, pos) {
     routes[key] = fn;
     if (nav && label && !document.querySelector(`#nav a[data-r="${key}"]`)) {
+      const rank = k => NAV_ORDER[k] ?? 60;
+      if (pos != null) NAV_ORDER[key] = +pos;
       const a = document.createElement('a'); a.href = `#/${key}`; a.dataset.r = key; a.textContent = label;
-      $('#nav').insertBefore(a, $('#nav a[data-r="nastaveni"]'));
+      const next = [...document.querySelectorAll('#nav a')].find(x => rank(x.dataset.r) > rank(key));
+      $('#nav').insertBefore(a, next || null);
+      const r = location.hash.replace(/^#\/?/, '').split('/')[0];
+      a.classList.toggle('active', r === key);
     }
   },
   /** Sekce na detailu tickeru: fn(d, S) → html | {html, mount(el)} | Promise toho; vrátit '' = nic */
   addTickerSection(fn, order = 50) { this.tickerSections.push({ fn, order }); },
-  /** Sekce v portfoliu (před „Správa dat“): fn({P, txs, S}) → html | {html, mount(el)} */
+  /** Zastaralé: stránka Portfolio byla odebrána, sekce se už nikde nevykreslují (API zůstává kvůli starším rozšířením). */
   addPortfolioSection(fn, order = 50) { this.portfolioSections.push({ fn, order }); },
   /** Sekce na stránce Makro (nad dlaždicemi): fn(S) → html | {html, mount(el)} */
   addMacroSection(fn, order = 50) { this.macroSections.push({ fn, order }); },
@@ -121,7 +228,7 @@ async function renderExt(list, el, ...args) {
 function loadExt() {
   const extra = (new URLSearchParams(location.search).get('ext') || '').split(',').filter(x => /^[a-z0-9_-]+$/.test(x));
   return Promise.all([...new Set([...EXT, ...extra])].map(n => new Promise(res => {
-    const sc = document.createElement('script'); sc.src = `ext/${n}.js`; sc.onload = res;
+    const sc = document.createElement('script'); sc.src = `ext/${n}.js`; sc.async = false; sc.onload = res;   // async=false → spouští se v pořadí EXT
     sc.onerror = () => { console.warn('rozšíření nenalezeno:', n); res(); }; document.head.appendChild(sc);
   })));
 }
@@ -137,7 +244,7 @@ async function init() {
   $('#gen').textContent = `Aktualizováno ${new Date(S.generated_at).toLocaleString('cs-CZ')} (${ago(S.generated_at)}).`;
   document.body.classList.toggle('blur', localStorage.getItem(LS.blur) === '1');
   $('#blur').onclick = () => { const b = document.body.classList.toggle('blur'); localStorage.setItem(LS.blur, b ? '1' : '0'); };
-  Object.assign(INV.util, { $, esc, safe, fmt, fmtPx, pct, cls, pctTd, czk, big, ago, dcz, spark, getJSON, repo, route, fxAt, xirr, addYears, addDays, download, computePortfolio, splitAdjust, loadTx, staleBanner, LS, encryptText, decryptBlob });
+  Object.assign(INV.util, { $, esc, safe, fmt, fmtPx, pct, cls, pctTd, czk, big, ago, dcz, spark, getJSON, repo, route, fxAt, xirr, addYears, addDays, download, computePortfolio, splitAdjust, loadTx, staleBanner, LS, encryptText, decryptBlob, isIndex, periodPicker, rangeFrom, isoDate });
   await loadExt();
   for (const f of INV.initHooks) { try { await f(S); } catch (e) { console.error(e); } }
   window.addEventListener('hashchange', route);
@@ -220,7 +327,6 @@ Object.assign(INV.colPresets, {   // klíče ze sloupců rozšíření cols_*; c
   'Riziko': ['symbol', 'price', 'chg_1d', 'vol_1y', 'sharpe_1y', 'mdd', 'dd', 'beta_3y', 'rsi14', 'dist_sma200', 'pos'],
   'Ocenění': ['symbol', 'price', 'f_mcap', 'pe', 'f_pe_fwd', 'f_peg', 'f_ps', 'f_pb', 'f_ev_ebitda', 'f_fcf_yield', 'a_up', 'dd'],
   'Dividendy': ['symbol', 'price', 'dv_yld', 'dv_fwd_yld', 'dv_ttm', 'dv_g1', 'dv_g5', 'dv_streak', 'dv_freq', 'dv_ex', 'dv_pay', 'dv_wht', 'cz_dps_yld'],
-  'Portfolio': ['symbol', 'price', 'chg_1d', 'pf_qty', 'pf_value', 'pf_weight', 'pf_target', 'pf_pl', 'pf_pl_pct', 'pf_today'],
 });
 const colsDefault = () => colsSorted().filter(c => c.def).map(c => c.key);
 function colInsert(list, key) {   // vloží klíč podle výchozího pořadí (za poslední sloupec s menším/stejným order)
@@ -252,9 +358,12 @@ const narrow = () => matchMedia('(max-width: 760px)').matches;
 
 // Páková varianta firmy z watchlistu (variant_of) není řádkem Přehledu – ukáže se na detailu firmy (ext/variants.js).
 const isListed = t => !t.variant_of || !S.tickers.some(x => x.symbol === t.variant_of);
+/** Čistý index (^GSPC…, Yahoo type INDEX) – na Přehledu není, má vlastní záložku Indexy (ext/indices.js). */
+const isIndex = t => !!t && (String(t.symbol || '').startsWith('^') || String(t.type).toUpperCase() === 'INDEX');
+const grpOf = t => t.group || 'Ostatní';
 function viewList(app) {
-  const listed = S.tickers.filter(isListed);
-  const groups = [...new Set(listed.map(t => t.group || 'Ostatní'))];
+  const listed = S.tickers.filter(t => isListed(t) && !isIndex(t));
+  const groups = [...new Set(listed.map(grpOf))];   // jen skupiny, které mají na Přehledu aspoň jeden řádek
   let g = localStorage.getItem(LS.group) || 'Vše';
   if (g !== 'Vše' && !groups.includes(g)) g = 'Vše';
   let [sk, sd] = (localStorage.getItem(LS.sort) || 'group:1').split(':');
@@ -268,8 +377,8 @@ function viewList(app) {
     if (sk !== 'group' && !vis.some(c => c.key === sk && c.sort !== false)) {   // třídicí sloupec je skrytý → podle skupin
       sk = 'group'; sd = 1; localStorage.setItem(LS.sort, 'group:1'); syncChips();
     }
-    let rows = listed.filter(t => g === 'Vše' || t.group === g);
-    const gi = t => groups.indexOf(t.group || 'Ostatní');   // pořadí skupin jako ve watchlistu
+    let rows = listed.filter(t => g === 'Vše' || grpOf(t) === g);
+    const gi = t => groups.indexOf(grpOf(t));   // pořadí skupin jako ve watchlistu
     const sc = COLMAP.get(sk), key = new Map(rows.map(t => [t, sk === 'group' ? gi(t) * 1000 + S.tickers.indexOf(t) : colVal(sc, t)]));
     rows = [...rows].sort((a, b) => {
       const x = key.get(a), y = key.get(b);
@@ -278,7 +387,7 @@ function viewList(app) {
     const body = [];
     let lastG = null;
     for (const t of rows) {
-      if (sk === 'group' && g === 'Vše' && t.group !== lastG) { body.push(`<tr class="grp"><td colspan="${vis.length}">${esc(t.group)}</td></tr>`); lastG = t.group; }
+      if (sk === 'group' && g === 'Vše' && grpOf(t) !== lastG) { lastG = grpOf(t); body.push(`<tr class="grp"><td colspan="${vis.length}">${esc(lastG)}</td></tr>`); }
       body.push(`<tr class="click" data-s="${esc(t.symbol)}">${vis.map(c => colTd(c, t, mob.get(c.key))).join('')}</tr>`);
     }
     const tbl = $('#tbl');
@@ -414,12 +523,14 @@ async function viewTicker(app, sym) {
       <span class="small muted">k ${dcz(m.last_date)}${m.price_czk ? ` · ${fmt(m.price_czk, 2)} Kč` : ''}</span>
       ${(d.warn || []).map(w => `<span class="badge warn">⚠ ${esc(w)}</span>`).join('')}
       ${d.src && d.src !== 'yahoo' ? `<span class="badge" title="poslední ceny ze záložního zdroje (Yahoo nedodalo data)">zdroj: ${esc(d.src)}</span>` : ''}</div>
-    <div class="toolbar" id="rng">${['1M', '3M', 'YTD', '1R', '3R', '5R', 'Max'].map(r => `<button data-r="${r}" ${r === '1R' ? 'class="on"' : ''}>${r}</button>`).join('')}
+    <div class="toolbar" id="rng"><span id="rngp"></span>
       <span style="width:12px"></span><button id="mode">Svíčky</button><button id="cmp" title="porovnání s benchmarkem v %">vs ${esc(S.benchmark || '')}</button>
       <button id="smab" class="on">SMA 50/200</button></div>
     <div id="chart"><div id="legend"></div></div>
     <div class="two">
-      <div><h2>Výkonnost a riziko</h2>${kv([
+      <div><h2>Výkonnost a riziko</h2>
+      <div class="kv"><div class="kv-wide" title="Výnos (vč. dividend) za období zvolené nad grafem – předvolba nebo „Vlastní…“"><span>Vlastní období <span class="small" id="custdates"></span></span><span class="num" id="custret">–</span></div></div>
+      ${kv([
         ['1 týden', pct(m.ret_1w)], ['1 měsíc', pct(m.ret_1m)], ['3 měsíce', pct(m.ret_3m)], ['YTD', pct(m.ret_ytd)], ['YTD v Kč', pct(m.ret_ytd_czk)],
         ['1 rok', pct(m.ret_1y)], ['1 rok v Kč', pct(m.ret_1y_czk)], ['3 roky p.a.', pct(m.cagr_3y)], ['5 let p.a.', pct(m.cagr_5y)], ['10 let p.a.', pct(m.cagr_10y)],
         ['Volatilita 1R', pct(m.vol_1y, 1, false)], ['Sharpe 1R', fmt(m.sharpe_1y, 2)], ['Max. propad', `${pct(m.mdd, 0, false)} <span class="muted small">(${dcz(m.mdd_trough)})</span>`],
@@ -455,11 +566,33 @@ async function viewTicker(app, sym) {
       </div>
     </div>
     <div id="ext-ticker"></div>`;
-  drawChart(d);
+  // období grafu (předvolby i vlastní) → rozsah grafu + karta „Vlastní období“
+  let ctl = null;
+  const showRet = r => {
+    const el = $('#custret'), dt = $('#custdates'); if (!el) return;
+    const x = periodRet(d.ohlcv, r);
+    el.className = 'num ' + (x ? cls(x.ret) : '');
+    el.innerHTML = !x ? '–' : pct(x.ret) + (x.years >= 1.5 && x.ret > -1 ? ` <small>(${pct(Math.pow(1 + x.ret, 1 / x.years) - 1)} p.a.)</small>` : '');
+    if (dt) dt.textContent = x ? `(${dcz(x.from)} – ${dcz(x.to)})` : '';
+  };
+  const pick = periodPicker($('#rngp'), { presets: ['1M', '3M', 'YTD', '1R', '3R', '5R', 'Max'], value: '1R', key: 'inv.per.detail', min: d.ohlcv?.t?.[0],
+    onChange: r => { showRet(r); ctl?.update(); } });
+  drawChart(d, () => pick?.get() || { key: '1R' }).then(c => { ctl = c; });
   renderExt(INV.tickerSections, $('#ext-ticker'), d, S);
 }
 
-async function drawChart(d) {
+/** Výnos z ohlcv (adj. close, tj. vč. dividend) za období range; předvolby zpět od posledního data. → {ret, from, to, years} | null */
+function periodRet(o, r) {
+  const t = o?.t || [], A = o?.a?.length ? o.a : o?.c || [], n = t.length; if (n < 2 || !r) return null;
+  const last = t[n - 1];
+  const f = (r.key === 'custom' ? r.from : presetFrom(r.key, last)) || t[0], to = r.key === 'custom' && r.to && r.to < last ? r.to : last;
+  let i = t.findIndex((x, k) => x >= f && A[k] != null), j = n - 1;
+  while (j >= 0 && (t[j] > to || A[j] == null)) j--;
+  if (i < 0 || j <= i) return null;
+  return { ret: A[j] / A[i] - 1, from: t[i], to: t[j], years: (new Date(t[j]) - new Date(t[i])) / 864e5 / 365.25 };
+}
+
+async function drawChart(d, getRange = () => ({ key: '1R' })) {
   if (!window.LightweightCharts) { await new Promise(r => setTimeout(r, 100)); if (!window.LightweightCharts) return; }
   const L = LightweightCharts, el = $('#chart');
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -467,7 +600,7 @@ async function drawChart(d) {
   const bars = o.t.map((t, i) => ({ time: t, open: o.o[i], high: o.h[i], low: o.l[i], close: o.c[i] }));
   const line = o.t.map((t, i) => ({ time: t, value: o.c[i] }));
   const sma = k => o.c.map((_, i) => i < k - 1 ? null : { time: o.t[i], value: o.c.slice(i - k + 1, i + 1).reduce((a, b) => a + b, 0) / k }).filter(Boolean);
-  let mode = 'line', cmp = false, showSma = true, series = [], rangeKey = '1R';
+  let mode = 'line', cmp = false, showSma = true, series = [];
   const up = css('--up'), dn = css('--down');
   let bench = null;
   const build = async () => {
@@ -507,54 +640,25 @@ async function drawChart(d) {
       L2.textContent = !b ? '' : b.open != null ? `${p.time}  O ${fmtPx(b.open)} H ${fmtPx(b.high)} L ${fmtPx(b.low)} C ${fmtPx(b.close)}` : `${p.time}  ${fmtPx(b.value)}`;
     });
   };
-  const visibleFrom = () => {
-    const last = o.t[n - 1], dt = new Date(last);
-    const back = { '1M': [0, 1], '3M': [0, 3], '1R': [1, 0], '3R': [3, 0], '5R': [5, 0] }[rangeKey];
-    if (rangeKey === 'YTD') return last.slice(0, 4) + '-01-01';
-    if (!back) return o.t[0];
-    dt.setFullYear(dt.getFullYear() - back[0]); dt.setMonth(dt.getMonth() - back[1]);
-    return dt.toISOString().slice(0, 10);
-  };
-  const setRange = () => chart.timeScale().setVisibleRange({ from: visibleFrom() < o.t[0] ? o.t[0] : visibleFrom(), to: o.t[n - 1] });
+  // období: předvolby zpět od posledního data v grafu, vlastní = from–to (to = null → konec dat)
+  const visibleFrom = () => { const r = getRange(); const f = (r.key === 'custom' ? r.from : presetFrom(r.key, o.t[n - 1])) || o.t[0]; return f < o.t[0] ? o.t[0] : f; };
+  const visibleTo = () => { const r = getRange(), last = o.t[n - 1]; return r.key === 'custom' && r.to && r.to < last && r.to > visibleFrom() ? r.to : last; };
+  const setRange = () => { try { chart.timeScale().setVisibleRange({ from: visibleFrom(), to: visibleTo() }); } catch (e) { console.error(e); } };
   await build(); setRange();
   $('#rng').onclick = async e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.r) { rangeKey = b.dataset.r; $('#rng').querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x === b)); if (cmp) await build(); setRange(); return; }
+    if (e.target.closest('.pp')) return;   // výběr období obsluhuje periodPicker
+    const b = e.target.closest('button'); if (!b || !['mode', 'cmp', 'smab'].includes(b.id)) return;
     if (b.id === 'mode') { mode = mode === 'line' ? 'candle' : 'line'; b.textContent = mode === 'line' ? 'Svíčky' : 'Čára'; cmp = false; $('#cmp').classList.remove('on'); }
     if (b.id === 'cmp') { cmp = !cmp; b.classList.toggle('on', cmp); }
     if (b.id === 'smab') { showSma = !showSma; b.classList.toggle('on', showSma); }
     await build(); setRange();
   };
+  return { update: async () => { if (!$('#chart') || !chart) return; if (cmp) await build(); setRange(); } };
 }
 
-// =============== PORTFOLIO (lokálně / šifrovaně) ===============
-const TX_HELP = `datum,symbol,typ,kusy,cena,mena,poplatek,kurz
-2023-03-15,SXR8.DE,BUY,2,370.00,EUR,1.00,
-2024-01-10,NVDA,BUY,20,54.35,USD,0,
-2024-03-12,MSFT,BUY,3,415.28,USD,0,
-2024-06-03,AAPL,BUY,5,194.03,USD,0,
-2024-09-16,RHM.DE,BUY,2,510.00,EUR,1.00,
-2025-02-10,AAPL,SELL,2,227.65,USD,0,
-2025-04-02,BTC-USD,BUY,0.01,82485.70,USD,0,
-2025-05-15,AAPL,DIV,3,0.26,USD,0,`;
-
-function parseCSV(text) {
-  const lines = text.trim().split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#'));
-  if (!lines.length) return [];
-  const sep = lines[0].includes(';') ? ';' : ',';
-  const head = lines[0].toLowerCase().split(sep).map(s => s.trim());
-  const idx = k => head.findIndex(h => k.includes(h));
-  const I = { d: idx(['datum', 'date']), s: idx(['symbol', 'ticker']), t: idx(['typ', 'type']), q: idx(['kusy', 'qty', 'quantity', 'mnozstvi']), p: idx(['cena', 'price']),
-    c: idx(['mena', 'měna', 'currency']), f: idx(['poplatek', 'fee']), x: idx(['kurz', 'fx']) };
-  if (I.d < 0 || I.s < 0 || I.q < 0 || I.p < 0) throw new Error('CSV musí mít sloupce aspoň: datum, symbol, kusy, cena');
-  const num = v => v == null || v === '' ? null : parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
-  const iso = v => { const m = /^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/.exec(v || ''); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : v; };
-  return lines.slice(1).map(l => {
-    const c = l.split(sep).map(s => s.trim());
-    return { date: iso(c[I.d]), symbol: c[I.s].toUpperCase(), type: (I.t >= 0 ? c[I.t] : 'BUY').toUpperCase() || 'BUY', qty: num(c[I.q]), price: num(c[I.p]),
-      currency: I.c >= 0 ? c[I.c] : null, fee: I.f >= 0 ? num(c[I.f]) || 0 : 0, fx: I.x >= 0 ? num(c[I.x]) : null };
-  }).filter(t => t.date && t.symbol && t.qty != null).sort((a, b) => a.date.localeCompare(b.date));
-}
+// =============== POMOCNÉ FUNKCE (dřív stránka Portfolio) ===============
+// Stránka Portfolio/Daně je z webu odebraná. Funkce níže zůstávají v INV.util, protože je volají rozšíření
+// (dividends, etfprofile, notes – šifrování poznámek, realret/perf/tax/cols_portfolio už nejsou v EXT).
 
 async function fxAt(cur, date) {
   if (!cur || cur === 'CZK') return 1;
@@ -683,102 +787,6 @@ async function decryptBlob(blob, pw) {
 }
 function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); }
 
-async function viewPortfolio(app) {
-  let txs = await loadTx();
-  let encAvail = false;
-  try { const r = await fetch('portfolio.enc.json', { cache: 'no-cache' }); encAvail = r.ok; } catch { }
-  if (!txs) {
-    app.innerHTML = `<h1>Portfolio</h1>
-      <div class="banner">🔒 Tvé pozice se <b>nikdy neposílají na server</b> ani do veřejného repa v čitelné podobě. Ukládají se jen v tomto prohlížeči
-        (localStorage), případně jako <b>šifrovaný</b> soubor <code>portfolio.enc.json</code>, který otevřeš heslem na libovolném zařízení.</div>
-      ${encAvail ? `<h2>Odemknout šifrované portfolio</h2><p><input type="password" id="pw" placeholder="heslo" autocomplete="current-password"> <button class="primary" id="unlock">Odemknout</button> <span id="err" class="down"></span></p>` : ''}
-      <h2>Vložit transakce (CSV)</h2>
-      <p class="small muted">Sloupce: <code>datum,symbol,typ,kusy,cena,mena,poplatek,kurz</code>. Typ = BUY / SELL / DIV (u DIV: kusy=1, cena=čistá částka).
-        Kurz je nepovinný – jinak se použije kurz ČNB ke dni obchodu. Symbol musí být ve watchlistu (kvůli ceně). Oddělovač čárka nebo středník.</p>
-      <textarea id="csv" rows="10" placeholder="${esc(TX_HELP)}"></textarea>
-      <p><button class="primary" id="save">Uložit do prohlížeče</button> <label class="btn">Načíst soubor <input type="file" id="file" accept=".csv,.txt" hidden></label>
-        <button id="demo">Vyzkoušet ukázku</button> <span id="err2" class="down"></span></p>`;
-    const accept = text => { try { const t = parseCSV(text); if (!t.length) throw new Error('žádné řádky'); localStorage.setItem(LS.tx, JSON.stringify(t)); localStorage.setItem(LS.tx + '.csv', text); route(); } catch (e) { $('#err2').textContent = e.message; } };
-    $('#save').onclick = () => accept($('#csv').value);
-    $('#demo').onclick = () => accept(TX_HELP);
-    $('#file').onchange = async e => accept(await e.target.files[0].text());
-    if (encAvail) $('#unlock').onclick = async () => {
-      try { const blob = await (await fetch('portfolio.enc.json', { cache: 'no-cache' })).json(); accept(await decryptBlob(blob, $('#pw').value)); }
-      catch { $('#err').textContent = 'Špatné heslo nebo poškozený soubor.'; }
-    };
-    return;
-  }
-  const P = await computePortfolio(txs);
-  const pl = P.total - P.cost;
-  const palette = ['#2563eb', '#16a34a', '#f59e0b', '#dc2626', '#8b5cf6', '#0891b2', '#db2777', '#65a30d', '#ea580c', '#64748b'];
-  const alloc = key => { const m = {}; P.pos.forEach(p => { if (p.value) { const k = key(p) || '?'; m[k] = (m[k] || 0) + p.value; } }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
-  const allocBar = (title, arr) => `<h3>${title}</h3><div class="alloc">${arr.map(([k, v], i) => `<span style="width:${v / P.total * 100}%;background:${palette[i % 10]}" title="${esc(k)} ${pct(v / P.total, 1, false)}"></span>`).join('')}</div>
-    <div class="legend-row">${arr.map(([k, v], i) => `<span><i class="dot" style="background:${palette[i % 10]}"></i>${esc(k)} ${pct(v / P.total, 1, false)}</span>`).join('')}</div>`;
-  const withTarget = P.pos.filter(p => p.tick?.target_weight);
-  const tgtSum = withTarget.reduce((s, p) => s + p.tick.target_weight, 0);
-  const soon = P.lots.filter(l => l.days > 0 && l.days <= 90);
-  const freeNow = P.lots.filter(l => l.days <= 0);
-  const left100 = Math.max(0, 100000 - P.yr.proceeds);
-  app.innerHTML = staleBanner() + `<h1>Portfolio</h1>
-    ${P.warn.length ? `<div class="banner warn">⚠ ${P.warn.map(esc).join('<br>⚠ ')}</div>` : ''}
-    <div class="cards">
-      <div class="card"><div class="k">Hodnota</div><div class="v">${czk(P.total)}</div></div>
-      <div class="card"><div class="k">Nákupní cena (FIFO)</div><div class="v">${czk(P.cost)}</div></div>
-      <div class="card"><div class="k">Nerealizovaný zisk</div><div class="v ${cls(pl)}">${czk(pl)}</div><div class="small ${cls(pl)}">${pct(pl / P.cost)}</div></div>
-      <div class="card"><div class="k">Roční výnos (XIRR)</div><div class="v ${cls(P.xirr)}">${pct(P.xirr)}</div><div class="small muted">peněžně vážený, p.a.</div></div>
-      <div class="card"><div class="k">Dnes</div><div class="v ${cls(P.pos.reduce((s, p) => s + (p.value && p.chg1d ? p.value * p.chg1d / (1 + p.chg1d) : 0), 0))}">${czk(P.pos.reduce((s, p) => s + (p.value && p.chg1d ? p.value * p.chg1d / (1 + p.chg1d) : 0), 0))}</div></div>
-    </div>
-    <h2>Pozice</h2><div class="scroll"><table class="grid"><thead><tr><th>Ticker</th><th>Kusy</th><th>Ø nákup (Kč)</th><th>Hodnota</th><th>Zisk</th><th>%</th><th>Dnes</th><th>Váha</th><th class="hide-m">Cíl</th></tr></thead><tbody>
-      ${P.pos.filter(p => p.qty > 1e-9).sort((a, b) => (b.value || 0) - (a.value || 0)).map(p => `<tr class="click" onclick="location.hash='#/t/${encodeURIComponent(p.symbol)}'">
-        <td><span class="sym">${esc(p.symbol)}</span><div class="nm">${esc(p.tick?.name || 'není ve watchlistu!')}</div></td>
-        <td class="num money">${fmt(p.qty, p.qty % 1 ? 3 : 0)}</td><td class="num">${fmt(p.cost / p.qty, 2)}</td><td class="num">${czk(p.value)}</td>
-        <td class="num ${cls(p.pl)}">${czk(p.pl)}</td>${pctTd(p.pl / p.cost)}${pctTd(p.chg1d, 2)}
-        <td class="num">${pct(p.value / P.total, 1, false)}</td><td class="num hide-m">${p.tick?.target_weight ? p.tick.target_weight + ' %' : ''}</td></tr>`).join('')}
-    </tbody></table></div>
-    <div class="two"><div>${allocBar('Podle skupiny', alloc(p => p.tick?.group))}${allocBar('Podle měny', alloc(p => p.currency))}</div>
-    <div>${tgtSum ? `<h3>Dorovnání novým vkladem (bez prodeje)</h3>
-      <p>Vklad <input id="dep" type="number" value="10000" step="1000" style="width:110px"> Kč → <span id="rebal" class="small"></span></p>
-      <p class="small muted">Cíle (target_weight) nastavíš ve watchlist.yml. Nakupuje se jen podváženému – žádný prodej, žádná daň.</p>` : ''}</div></div>
-
-    <h2>Daně (ČR) <span class="small muted">orientačně – nejde o daňové poradenství</span></h2>
-    <div class="cards">
-      <div class="card"><div class="k">Letos prodáno (hrubý příjem)</div><div class="v">${czk(P.yr.proceeds)}</div><div class="small ${left100 > 0 ? 'up' : 'down'}">do limitu 100 000 Kč zbývá ${czk(left100)}</div></div>
-      <div class="card"><div class="k">Letos zdanitelný zisk z prodejů</div><div class="v">${czk(P.yr.proceeds <= 100000 ? 0 : Math.max(0, P.yr.gainTaxable))}</div><div class="small muted">${P.yr.proceeds <= 100000 ? 'pod limitem 100k → osvobozeno' : P.yr.gainTaxable < 0 ? `ztráta ${fmt(-P.yr.gainTaxable, 0)} Kč – započte se jen proti letošním ziskům, nepřenáší se` : 'jen loty bez splněného časového testu'}</div></div>
-      <div class="card"><div class="k">Letos dividendy (čistě)</div><div class="v">${czk(P.yr.divs)}</div><div class="small muted">US: 15 % srážka s W-8BEN</div></div>
-      <div class="card"><div class="k">Po časovém testu</div><div class="v">${czk(freeNow.reduce((s, l) => s + (l.val || 0), 0))}</div><div class="small muted">lze prodat bez daně (${freeNow.length} lotů)</div></div>
-    </div>
-    ${soon.length ? `<div class="banner">⏳ Do 90 dní splní časový test: ${soon.map(l => `<b>${esc(l.symbol)}</b> ${fmt(l.qty, 2)} ks (${dcz(l.free)}, za ${l.days} d)`).join(', ')}. Neprodávej dřív, pokud nechceš danit zisk.</div>` : ''}
-    <details><summary>Loty a časový test (${P.lots.length})</summary><table class="grid small"><thead><tr><th>Ticker</th><th>Nákup</th><th>Kusy</th><th>Nákup (Kč)</th><th>Hodnota</th><th>Zisk</th><th>Osvobozeno od</th></tr></thead><tbody>
-      ${P.lots.map(l => `<tr><td>${esc(l.symbol)}</td><td>${dcz(l.date)}</td><td class="num money">${fmt(l.qty, 2)}</td><td class="num">${czk(l.costCzk)}</td><td class="num">${czk(l.val)}</td><td class="num ${cls(l.gain)}">${czk(l.gain)}</td>
-        <td class="num ${l.days <= 0 ? 'up' : l.days <= 90 ? 'warn' : ''}">${l.days <= 0 ? '✔ ' : ''}${dcz(l.free)}${l.days > 0 ? ` (${l.days} d)` : ''}</td></tr>`).join('')}</tbody></table>
-      <p class="small muted">Časový test u cenných papírů = 3 roky mezi nabytím a prodejem (§ 4 odst. 1 písm. u) ZDP); počítáme od data obchodu, pro jistotu prodávej až pár dní po uvedeném datu (vypořádání T+2).
-      Limit 100 000 Kč (§ 4/1/t) se počítá z hrubých příjmů z prodejů za rok – zde konzervativně ze všech prodejů. Od 1. 1. 2026 už pro cenné papíry neplatí strop 40 mil. Kč. Kurz ČNB ke dni obchodu (nebo jednotný kurz GFŘ).</p></details>
-
-    <div id="ext-portfolio"></div>
-    <h2>Správa dat</h2>
-    <p><button id="edit">Upravit transakce</button> <button id="enc">Stáhnout šifrovaně (portfolio.enc.json)</button> <button id="csvdl">Stáhnout CSV</button> <button id="clear">Smazat z prohlížeče</button></p>
-    <p class="small muted">Šifrovaný soubor nahraj do kořene repa (složka <code>site/</code>) – pak portfolio otevřeš heslem z mobilu i jiného PC. Šifra AES-256-GCM, klíč z hesla PBKDF2 (600 000 iterací). Použij silné heslo – soubor je veřejně ke stažení.</p>`;
-  if (tgtSum) {
-    const rebal = () => {
-      const dep = +$('#dep').value || 0, tot = P.total + dep;
-      const needs = withTarget.map(p => ({ s: p.symbol, need: Math.max(0, p.tick.target_weight / tgtSum * tot - (p.value || 0)), px: p.tick.m.price_czk }));
-      const sumNeed = needs.reduce((s, x) => s + x.need, 0) || 1;
-      $('#rebal').innerHTML = needs.filter(x => x.need > 0).map(x => { const amt = dep * x.need / sumNeed; return `<b>${esc(x.s)}</b> ${czk(amt)} (~${fmt(amt / x.px, 2)} ks)`; }).join(' · ') || 'vše v cíli';
-    };
-    $('#dep').oninput = rebal; rebal();
-  }
-  renderExt(INV.portfolioSections, $('#ext-portfolio'), { P, txs, S });
-  $('#edit').onclick = () => { const csv = localStorage.getItem(LS.tx + '.csv') || ''; localStorage.removeItem(LS.tx); route().then(() => { $('#csv').value = csv; }); };
-  $('#clear').onclick = () => { if (confirm('Smazat portfolio z tohoto prohlížeče? (soubor portfolio.enc.json v repu zůstane)')) { localStorage.removeItem(LS.tx); localStorage.removeItem(LS.tx + '.csv'); route(); } };
-  $('#csvdl').onclick = () => download('transakce.csv', localStorage.getItem(LS.tx + '.csv') || '');
-  $('#enc').onclick = async () => {
-    const pw = prompt('Heslo pro šifrování (min. 12 znaků):'); if (!pw) return;
-    if (pw.length < 12) return alert('Heslo je moc krátké.');
-    if (prompt('Zopakuj heslo:') !== pw) return alert('Hesla se neshodují.');
-    download('portfolio.enc.json', JSON.stringify(await encryptText(localStorage.getItem(LS.tx + '.csv') || '', pw)));
-  };
-}
-
 // =============== KALENDÁŘ ===============
 async function viewCalendar(app) {
   const today = new Date().toISOString().slice(0, 10);
@@ -817,16 +825,27 @@ async function viewCalendar(app) {
 // =============== MAKRO ===============
 async function viewMacro(app) {
   const fx = await getJSON('data/fx.json');
-  const fxTiles = Object.keys(fx).filter(k => !['t', 'src'].includes(k)).map(c => {
-    const a = fx[c], last = a.at(-1), i1 = Math.max(0, a.length - 253), wk = a.slice(-260).filter((_, i) => i % 5 === 0);
-    return `<div class="card"><div class="k">${c}/CZK (ČNB)</div><div class="v">${fmt(last, 3)}</div><div class="small ${cls(last / a.at(-2) - 1)}">${pct(last / a.at(-2) - 1, 2)} · 1R ${pct(last / a[i1] - 1, 1)}</div>${spark(wk, 140, 30)}</div>`;
+  // dlaždice kurzů: denní změna + změna a minigraf za zvolené období (předvolby / vlastní)
+  const fxTiles = r => Object.keys(fx).filter(k => !['t', 'src'].includes(k) && Array.isArray(fx[k])).map(c => {
+    const a = fx[c], T = fx.t || [];
+    let j = a.length - 1; while (j > 0 && a[j] == null) j--;
+    let p = j - 1; while (p > 0 && a[p] == null) p--;
+    const last = a[j], lastD = T[j];
+    const f = (r.key === 'custom' ? r.from : presetFrom(r.key, lastD)) || T[0], to = r.key === 'custom' && r.to && r.to < lastD ? r.to : lastD;
+    let i = T.findIndex((x, k) => x >= f && a[k] != null), e = j;
+    while (e > 0 && (T[e] > to || a[e] == null)) e--;
+    const ok = i >= 0 && e > i, seg = ok ? a.slice(i, e + 1).filter(v => v != null) : [], step = Math.max(1, Math.ceil(seg.length / 80));
+    const ch = ok ? a[e] / a[i] - 1 : null, lbl = r.key === 'custom' ? 'období' : r.key;
+    return `<div class="card"><div class="k">${c}/CZK (ČNB)</div><div class="v">${fmt(last, 3)}</div><div class="small ${cls(last / a[p] - 1)}">${pct(last / a[p] - 1, 2)} · <span class="${cls(ch)}" title="${ok ? `${dcz(T[i])} – ${dcz(T[e])}` : ''}">${lbl} ${pct(ch, 1)}</span></div>${spark(seg.filter((_, k) => k % step === 0 || k === seg.length - 1), 140, 30)}</div>`;
   }).join('');
   app.innerHTML = `<h1>Makro</h1><div id="ext-macro"></div><div class="cards">${S.macro.map(x => `<div class="card"><div class="k">${esc(x.name)}</div>
     <div class="v">${fmt(x.value, x.unit === '%' ? 2 : x.value > 1000 ? 0 : 2)}${x.unit === '%' ? ' %' : ''}</div>
     <div class="small ${cls(x.chg)}">${x.unit === '%' ? (x.chg != null ? (x.chg > 0 ? '+' : '') + fmt(x.chg, 2) + ' p.b.' : '') : pct(x.chg, 2)} · 1R ${x.unit === '%' ? (x.chg_1y != null ? (x.chg_1y > 0 ? '+' : '') + fmt(x.chg_1y, 2) + ' p.b.' : '–') : pct(x.chg_1y, 1)}</div>
     ${spark(x.spark, 140, 30)}<div class="small muted">${dcz(x.date)}</div></div>`).join('')}</div>
-    <h2>Kurzy</h2><div class="cards">${fxTiles}</div>
+    <h2>Kurzy</h2><div class="toolbar" id="fxper"></div><div class="cards" id="fxcards"></div>
     <p class="small muted">Panel upravíš v <code>config/watchlist.yml → macro</code> (Yahoo symboly nebo <code>fred:ID</code> z fred.stlouisfed.org).</p>`;
+  periodPicker($('#fxper'), { presets: ['1M', '3M', 'YTD', '1R', '3R', '5R', 'Max'], value: '1R', key: 'inv.per.makro.fx', min: fx.t?.[0],
+    onChange: r => { const el = $('#fxcards'); if (el) el.innerHTML = fxTiles(r); } });
   await renderExt(INV.macroSections, $('#ext-macro'), S);
 }
 
@@ -838,7 +857,7 @@ function viewSettings(app) {
   app.innerHTML = `<h1>Nastavení a ovládání</h1>
     ${r ? '' : '<div class="banner warn">Neznám adresu repozitáře (lokální běh) – odkazy níže fungují až na GitHub Pages.</div>'}
     <div class="cards">
-      <a class="card" href="${gh('edit/main/config/watchlist.yml')}" target="_blank" rel="noopener"><div class="v">✏️ Watchlist</div><div class="small muted">upravit tickery, skupiny, cílové váhy, makro</div></a>
+      <a class="card" href="${gh('edit/main/config/watchlist.yml')}" target="_blank" rel="noopener"><div class="v">✏️ Watchlist</div><div class="small muted">upravit tickery, skupiny, makro</div></a>
       <a class="card" href="${gh('issues/new?template=ticker.yml')}" target="_blank" rel="noopener"><div class="v">➕ Přidat ticker</div><div class="small muted">formulář (Issue) – pohodlné z mobilu</div></a>
       <a class="card" href="${gh('edit/main/config/alerts.yml')}" target="_blank" rel="noopener"><div class="v">🔔 Alerty</div><div class="small muted">pravidla upozornění</div></a>
       <a class="card" href="${gh('actions/workflows/update.yml')}" target="_blank" rel="noopener"><div class="v">🔄 Aktualizovat</div><div class="small muted">Run workflow = data hned</div></a>

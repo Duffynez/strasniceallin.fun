@@ -61,6 +61,8 @@ svg.spark { display: block }
 .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 18px }
 .kv div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 4px 0; gap: 8px }
 .kv span:first-child { color: var(--muted) }
+.kv div.kv-wide { grid-column: 1 / -1 }
+#rng { align-items: flex-start }
 
 .detail-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px }
 .detail-head .price { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums }
@@ -123,4 +125,19 @@ ol.colvis li button.off { opacity: .35 }
   .colcols { grid-template-columns: 1fr }
   ol.colvis li button { min-width: 36px; padding: 5px 8px }
   #colbody { max-height: none }
+}
+
+/* výběr období (INV.util.periodPicker) */
+.pp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px }
+.pp > button { padding: 4px 9px; font-size: 13px }
+.pp .pp-c { white-space: nowrap }
+.pp-form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--card); flex-basis: 100% }
+.pp-form[hidden] { display: none }
+.pp-form label { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted) }
+.pp-form input[type=date] { padding: 4px 6px; min-width: 0; color-scheme: light dark }
+.pp-form button { padding: 4px 10px; font-size: 13px }
+.pp-err:empty { display: none }
+@media (max-width: 760px) {
+  .pp-form label { flex: 1 1 140px } .pp-form input[type=date] { flex: 1 }
 }

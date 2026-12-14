@@ -63,7 +63,6 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # "jmeno-dashboard tvuj@email.cz" (SEC to vyžaduje)
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}           # nepovinné – push notifikace
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PORTFOLIO_PASSWORD: ${{ secrets.PORTFOLIO_PASSWORD }} # nepovinné – portfolio v týdenním souhrnu
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}           # nepovinné – další záložní zdroj cen
           WEEKLY_REPORT: ${{ inputs.weekly }}                   # prázdné = souhrn jen o víkendu
           SITE_URL: ${{ vars.SITE_URL }}                        # nepovinné
