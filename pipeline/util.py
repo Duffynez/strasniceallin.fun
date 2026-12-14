@@ -37,9 +37,19 @@ def safe_name(symbol: str) -> str:
     return re.sub(r"[^A-Za-z0-9.\-]", "_", symbol)
 
 
+# Jistič: host, který v tomto běhu opakovaně nereaguje (timeout / spojení), se dál nevolá.
+# Např. FRED z IP GitHub Actions často jen čeká – bez jističe by build ztratil ~1 min na každou řadu.
+_DEAD_HOSTS: dict[str, int] = {}
+DEAD_AFTER = 2
+
+
 def http_get(url: str, headers: dict | None = None, timeout: int = 30,
              retries: int = 3, backoff: float = 2.0) -> bytes:
     """GET s retry a exponenciálním backoffem; respektuje Retry-After."""
+    from urllib.parse import urlsplit
+    host = urlsplit(url).hostname or ""
+    if _DEAD_HOSTS.get(host, 0) >= DEAD_AFTER:
+        raise TimeoutError(f"{host}: v tomto běhu nereaguje – přeskočeno")
     h = {"User-Agent": BROWSER_UA, "Accept-Encoding": "gzip"}
     h.update(headers or {})
     last = None
@@ -50,6 +60,7 @@ def http_get(url: str, headers: dict | None = None, timeout: int = 30,
                 raw = r.read()
                 if r.headers.get("Content-Encoding") == "gzip":
                     raw = gzip.decompress(raw)
+                _DEAD_HOSTS.pop(host, None)
                 return raw
         except urllib.error.HTTPError as e:
             last = e
@@ -61,6 +72,8 @@ def http_get(url: str, headers: dict | None = None, timeout: int = 30,
             wait = backoff * 2 ** attempt
         if attempt < retries - 1:
             time.sleep(min(wait, 30))
+    if not isinstance(last, urllib.error.HTTPError):
+        _DEAD_HOSTS[host] = _DEAD_HOSTS.get(host, 0) + 1
     raise last  # type: ignore[misc]
 
 
