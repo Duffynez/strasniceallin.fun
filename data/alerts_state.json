@@ -78,5 +78,9 @@
  "bond_window:open:2026-12-01": {
   "active": true,
   "fired": "2026-12-14"
+ },
+ "sec_warning:NVDA:0001045810-26-000100:5.02": {
+  "active": true,
+  "fired": "2026-12-14"
  }
 }
