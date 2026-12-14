@@ -1,0 +1,44 @@
+# Průběžné ceny: každých 5 minut v pracovní dny během obchodních hodin Prahy, Xetry, Londýna a USA.
+# Ceny jsou od Yahoo zpožděné (~15 min podle burzy). Výsledek se ukládá jako JEDINÝ commit
+# (vynucený přepis) do větve `quotes`, takže historie repa neroste; web si soubor načte sám
+# z raw.githubusercontent.com každou minutu. Plnou aktualizaci dat dál dělá update.yml.
+# Pozn.: GitHub plánované běhy nespouští častěji než po 5 minutách a při vytížení je zpožďuje.
+name: Průběžné ceny
+
+on:
+  schedule:
+    - cron: "*/5 7-21 * * 1-5"   # 8:00–22:59 SEČ (v létě o hodinu později), po–pá
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quotes
+  cancel-in-progress: true
+
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Stáhnout ceny
+        run: python -m pipeline.quotes "$RUNNER_TEMP/quotes.json"
+
+      - name: Uložit do větve quotes (jeden commit, bez historie)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan quotes-tmp
+          git rm -rq --cached .
+          cp "$RUNNER_TEMP/quotes.json" quotes.json
+          git add -f quotes.json
+          git commit -qm "ceny $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push -qf origin HEAD:refs/heads/quotes
