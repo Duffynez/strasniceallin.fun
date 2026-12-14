@@ -1,6 +1,6 @@
 {
  "AAPL": {
-  "updated": "2026-12-10T12:28:14+00:00",
+  "updated": "2026-12-14T16:48:02+00:00",
   "cik": "0000320193",
   "fundamentals": {
    "ticker": "AAPL",
@@ -151,9 +151,21 @@
    "buys": 0,
    "sells": 35,
    "buy_usd": 0,
-   "sell_usd": 168302000.0,
+   "sell_usd": 168326000.0,
    "sells_10b5_1": 31,
    "tx": [
+    {
+     "date": "2026-12-08",
+     "owner": "Newstead Jennifer",
+     "title": "SVP, GC and Government Affairs",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 2398.0,
+     "price": 350.37,
+     "after": 18006.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126047716/form4.xml"
+    },
     {
      "date": "2026-12-01",
      "owner": "Newstead Jennifer",
@@ -561,24 +573,12 @@
      "after": 41992.0,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126038307/form4.xml"
-    },
-    {
-     "date": "2026-09-22",
-     "owner": "Newstead Jennifer",
-     "title": "SVP, GC and Government Affairs",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 2399.0,
-     "price": 340.06,
-     "after": 44391.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126037584/form4.xml"
     }
    ]
   }
  },
  "MSFT": {
-  "updated": "2026-12-10T12:28:21+00:00",
+  "updated": "2026-12-14T16:48:08+00:00",
   "cik": "0000789019",
   "fundamentals": {
    "ticker": "MSFT",
@@ -727,88 +727,15 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 6,
+   "sells": 0,
    "buy_usd": 0,
-   "sell_usd": 10615900.0,
-   "sells_10b5_1": 5,
-   "tx": [
-    {
-     "date": "2026-11-10",
-     "owner": "Numoto Takeshi",
-     "title": "EVP, Chief Marketing Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 5000.0,
-     "price": 531.0,
-     "after": 54412.2,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000234/form4.xml"
-    },
-    {
-     "date": "2026-11-09",
-     "owner": "Hood Amy",
-     "title": "EVP, Chief Financial Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 5912.0,
-     "price": 544.236,
-     "after": 549484.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000232/form4.xml"
-    },
-    {
-     "date": "2026-11-09",
-     "owner": "Hood Amy",
-     "title": "EVP, Chief Financial Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 1393.0,
-     "price": 544.947,
-     "after": 548091.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000232/form4.xml"
-    },
-    {
-     "date": "2026-10-13",
-     "owner": "Hood Amy",
-     "title": "EVP, Chief Financial Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 3387.0,
-     "price": 544.8,
-     "after": 559314.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000226/form4.xml"
-    },
-    {
-     "date": "2026-10-13",
-     "owner": "Hood Amy",
-     "title": "EVP, Chief Financial Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 2927.0,
-     "price": 545.772,
-     "after": 556387.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000226/form4.xml"
-    },
-    {
-     "date": "2026-10-13",
-     "owner": "Hood Amy",
-     "title": "EVP, Chief Financial Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 991.0,
-     "price": 546.508,
-     "after": 555396.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000226/form4.xml"
-    }
-   ]
+   "sell_usd": 0,
+   "sells_10b5_1": 0,
+   "tx": []
   }
  },
  "NVDA": {
-  "updated": "2026-12-10T12:28:27+00:00",
+  "updated": "2026-12-14T16:48:14+00:00",
   "cik": "0001045810",
   "fundamentals": {
    "ticker": "NVDA",
@@ -955,13 +882,49 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 19,
+   "filings_checked": 25,
    "buys": 0,
-   "sells": 38,
+   "sells": 31,
    "buy_usd": 0,
-   "sell_usd": 972199000.0,
+   "sell_usd": 555800000.0,
    "sells_10b5_1": 22,
    "tx": [
+    {
+     "date": "2026-12-10",
+     "owner": "Kress Colette",
+     "title": "EVP & Chief Financial Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 861.0,
+     "price": 130.844,
+     "after": 2995670.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/wk-form4_1797026684.xml"
+    },
+    {
+     "date": "2026-12-10",
+     "owner": "Kress Colette",
+     "title": "EVP & Chief Financial Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 5691.0,
+     "price": 131.669,
+     "after": 2989980.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/wk-form4_1797026684.xml"
+    },
+    {
+     "date": "2026-12-10",
+     "owner": "Kress Colette",
+     "title": "EVP & Chief Financial Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 899.0,
+     "price": 132.279,
+     "after": 2989080.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/wk-form4_1797026684.xml"
+    },
     {
      "date": "2026-12-07",
      "owner": "Dabiri John",
@@ -1297,132 +1260,12 @@
      "after": 2336530.0,
      "plan": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-08-31",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 447400.0,
-     "price": 220.096,
-     "after": 4759870.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/wk-form4_1788387031.xml"
-    },
-    {
-     "date": "2026-08-31",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 137600.0,
-     "price": 220.911,
-     "after": 4622270.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/wk-form4_1788387031.xml"
-    },
-    {
-     "date": "2026-09-01",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 63501.0,
-     "price": 220.059,
-     "after": 4558770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/wk-form4_1788387031.xml"
-    },
-    {
-     "date": "2026-09-02",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 300000.0,
-     "price": 220.076,
-     "after": 4258770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/wk-form4_1788387031.xml"
-    },
-    {
-     "date": "2026-09-02",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 300000.0,
-     "price": 222.92,
-     "after": 3958770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/wk-form4_1788387031.xml"
-    },
-    {
-     "date": "2026-09-02",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 300000.0,
-     "price": 224.071,
-     "after": 3658770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/wk-form4_1788387031.xml"
-    },
-    {
-     "date": "2026-09-02",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 300000.0,
-     "price": 226.27,
-     "after": 3358770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/wk-form4_1788387031.xml"
-    },
-    {
-     "date": "2026-08-31",
-     "owner": "Teter Timothy S.",
-     "title": "EVP, General Counsel and Sec",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 6692.0,
-     "price": 216.841,
-     "after": 2710970.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000010/wk-form4_1788386836.xml"
-    },
-    {
-     "date": "2026-08-31",
-     "owner": "Teter Timothy S.",
-     "title": "EVP, General Counsel and Sec",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 13913.0,
-     "price": 217.951,
-     "after": 2697060.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000010/wk-form4_1788386836.xml"
-    },
-    {
-     "date": "2026-08-31",
-     "owner": "Teter Timothy S.",
-     "title": "EVP, General Counsel and Sec",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 9395.0,
-     "price": 218.526,
-     "after": 2687660.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000010/wk-form4_1788386836.xml"
     }
    ]
   }
  },
  "KO": {
-  "updated": "2026-12-10T12:28:32+00:00",
+  "updated": "2026-12-14T16:48:20+00:00",
   "cik": "0000021344",
   "fundamentals": {
    "ticker": "KO",
@@ -1569,7 +1412,7 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 8,
+   "filings_checked": 10,
    "buys": 0,
    "sells": 14,
    "buy_usd": 0,

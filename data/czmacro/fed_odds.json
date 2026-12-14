@@ -1,0 +1,27 @@
+{
+ "event": "KXFEDDECISION-27JAN",
+ "date": "2027-01-27",
+ "outcomes": [
+  {
+   "label": "zvýšení o 0,25 p.b.",
+   "p": 78.3
+  },
+  {
+   "label": "Fed maintains rate",
+   "p": 19.2
+  },
+  {
+   "label": "zvýšení o víc než 0,25",
+   "p": 1.5
+  },
+  {
+   "label": "snížení o víc než 0,25",
+   "p": 0.5
+  },
+  {
+   "label": "snížení o 0,25 p.b.",
+   "p": 0.5
+  }
+ ],
+ "src": "Kalshi (trh s predikcemi, střed nabídky a poptávky, normalizováno na 100 %)"
+}

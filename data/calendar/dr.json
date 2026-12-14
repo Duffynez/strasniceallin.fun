@@ -1,0 +1,63 @@
+{
+ "fetched": "2026-12-14T17:02:56+00:00",
+ "err": null,
+ "hash": "9fe78748f2757073402544ad960ae078a5acd433abd098ed0b16b0a012031f07",
+ "rows": [
+  {
+   "name": "Vyměnitelná státní pokladniční poukázka České republiky pro fyzické osoby",
+   "isin": "CZ0001007744",
+   "start": "2026-08-24",
+   "end": "2026-10-04",
+   "issue": "2026-10-15",
+   "url": "https://mf.gov.cz/cs/rozpoctova-politika/rizeni-statniho-dluhu/emise-statnich-dluhopisu/emisni-kalendare-dr/2026/emisni-kalendar-dluhopisu-republiky-ii-pololeti-20-63939"
+  },
+  {
+   "name": "Fixní státní dluhopis České republiky, 2027–2032, FIX %",
+   "isin": "CZ0001007827",
+   "start": "2026-12-01",
+   "end": "2027-01-10",
+   "issue": "2027-01-15",
+   "url": "https://mf.gov.cz/cs/rozpoctova-politika/rizeni-statniho-dluhu/emise-statnich-dluhopisu/emisni-kalendare-dr/2026/emisni-kalendar-dluhopisu-republiky-ii-pololeti-20-63939"
+  },
+  {
+   "name": "Proti-inflační státní dluhopis České republiky, 2027–2032, CPI %",
+   "isin": "CZ0001007835",
+   "start": "2026-12-01",
+   "end": "2027-01-10",
+   "issue": "2027-01-15",
+   "url": "https://mf.gov.cz/cs/rozpoctova-politika/rizeni-statniho-dluhu/emise-statnich-dluhopisu/emisni-kalendare-dr/2026/emisni-kalendar-dluhopisu-republiky-ii-pololeti-20-63939"
+  },
+  {
+   "name": "Vyměnitelná státní pokladniční poukázka České republiky pro fyzické osoby",
+   "isin": "CZ0001007819",
+   "start": "2026-12-01",
+   "end": "2027-01-10",
+   "issue": "2027-01-15",
+   "url": "https://mf.gov.cz/cs/rozpoctova-politika/rizeni-statniho-dluhu/emise-statnich-dluhopisu/emisni-kalendare-dr/2026/emisni-kalendar-dluhopisu-republiky-ii-pololeti-20-63939"
+  },
+  {
+   "name": "Fixní státní dluhopis České republiky, 2026–2031, FIX %",
+   "isin": "CZ0001007686",
+   "start": "2026-05-14",
+   "end": "2026-06-28",
+   "issue": "2026-07-15",
+   "url": "https://mf.gov.cz/cs/rozpoctova-politika/rizeni-statniho-dluhu/emise-statnich-dluhopisu/emisni-kalendare-dr/2026/emisni-kalendar-dluhopisu-republiky-i-pololeti-202-63931"
+  },
+  {
+   "name": "Proti-inflační státní dluhopis České republiky, 2026–2031, CPI %",
+   "isin": "CZ0001007694",
+   "start": "2026-05-14",
+   "end": "2026-06-28",
+   "issue": "2026-07-15",
+   "url": "https://mf.gov.cz/cs/rozpoctova-politika/rizeni-statniho-dluhu/emise-statnich-dluhopisu/emisni-kalendare-dr/2026/emisni-kalendar-dluhopisu-republiky-i-pololeti-202-63931"
+  },
+  {
+   "name": "Vyměnitelná státní pokladniční poukázka České republiky pro fyzické osoby",
+   "isin": "CZ0001007702",
+   "start": "2026-05-14",
+   "end": "2026-06-28",
+   "issue": "2026-07-15",
+   "url": "https://mf.gov.cz/cs/rozpoctova-politika/rizeni-statniho-dluhu/emise-statnich-dluhopisu/emisni-kalendare-dr/2026/emisni-kalendar-dluhopisu-republiky-i-pololeti-202-63931"
+  }
+ ]
+}

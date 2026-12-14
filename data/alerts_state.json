@@ -23,10 +23,6 @@
   "active": true,
   "fired": null
  },
- "sma200_cross:MSFT::above": {
-  "active": true,
-  "fired": null
- },
  "sma200_cross:NVDA::below": {
   "active": true,
   "fired": null
@@ -48,7 +44,39 @@
   "fired": null
  },
  "move:BTC-USD:5:down": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-10"
+ },
+ "move_sigma:KOMB.PR:2.5:up": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:MSFT:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:MSFT::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "fund_13f:1336528:MSFT:2026-03-31": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "dividend_change:MSFT:raise:2026-11-19": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "btc_extreme:BTC-USD:mvrv_low": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "btc_extreme:BTC-USD:fng_low": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "bond_window:open:2026-12-01": {
+  "active": true,
+  "fired": "2026-12-14"
  }
 }
