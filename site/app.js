@@ -58,7 +58,7 @@ async function route() {
 // Každé rozšíření je samostatný soubor v site/ext/, registruje se přes window.INV.
 // Seznam aktivních je v EXT; pro test lze přidat ?ext=jmeno,jmeno2 do URL.
 const EXT = ['search', 'live', 'notes', 'perf', 'realret', 'lookthrough', 'dividends', 'tax', 'risk', 'weekly',
-  'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc'];
+  'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes'];
 const INV = window.INV = {
   tickerSections: [], portfolioSections: [], chartHooks: [], listHooks: [], macroSections: [], initHooks: [],
   /** Nová stránka #/key, volitelně odkaz v menu (před ⚙). fn(app, arg) */
