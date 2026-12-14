@@ -152,7 +152,28 @@ def _send_issue(title: str, body: str):
     urllib.request.urlopen(req, timeout=20).read()
 
 
-def run(tickers: list[dict], site_url: str | None = None, dry_run: bool = False) -> list[str]:
+def load_rules() -> list[dict]:
+    """Pravidla z alerts.yml (pro rozšíření, která sama vyhodnocují svá upozornění)."""
+    import yaml
+    p = CONFIG / "alerts.yml"
+    if not p.exists():
+        return []
+    return (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("rules", []) or []
+
+
+def rule(rules: list[dict], typ: str) -> dict | None:
+    """První zapnuté pravidlo daného typu, jinak None."""
+    for r in rules:
+        if r.get("type") == typ and r.get("enabled", True):
+            return r
+    return None
+
+
+def run(tickers: list[dict], site_url: str | None = None, dry_run: bool = False,
+        extra: dict[str, str] | None = None) -> list[str]:
+    """extra = {klíč: text} – aktuálně platné podmínky z rozšíření (ctx["alerts"]); platí pro ně
+    stejný edge-trigger a cooldown jako pro pravidla z alerts.yml. Klíč musí být stabilní
+    (např. "sec_warn:NVDA:0001045810-26-000123")."""
     import yaml
     p = CONFIG / "alerts.yml"
     if not p.exists():
@@ -163,6 +184,7 @@ def run(tickers: list[dict], site_url: str | None = None, dry_run: bool = False)
     state = read_json(STATE, {}) or {}
     first_run = not state
     active = evaluate(cfg.get("rules", []), tickers)
+    active.update(extra or {})
     today = date.today()
 
     fire, new_state = step(state, active, today, cooldown, first_run)

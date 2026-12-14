@@ -251,7 +251,9 @@ def main(argv=None) -> int:
     ctx = {"cfg": cfg, "settings": st, "tickers": tick, "rows": rows, "meta": meta, "fxdf": fxdf,
            "fx_now": fx_now, "sources": sources, "fast": args.fast, "out": OUT, "data": DATA,
            "site_url": site_url, "benchmark": bench_sym, "events": ev_cache, "sec": sec_cache,
-           "macro": mac, "extra": {}, "now": stamp}
+           "macro": mac, "extra": {}, "now": stamp,
+           # rozšíření sem přidávají aktuálně platná upozornění {stabilní_klíč: text}; pravidla viz alerts.load_rules()
+           "alerts": {}}
     run_ext("run", ctx)
 
     # 6) alerty -------------------------------------------------------------
@@ -260,7 +262,7 @@ def main(argv=None) -> int:
         try:
             for r in rows:
                 r["insiders"] = r.get("_ins")
-            fired = alerts.run(rows, site_url)
+            fired = alerts.run(rows, site_url, extra=ctx["alerts"])
             sources["alerts"] = {"ok": True, "fired": len(fired)}
         except Exception as e:
             sources["alerts"] = {"ok": False, "err": str(e)}
