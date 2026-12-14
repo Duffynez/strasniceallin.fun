@@ -307,3 +307,12 @@ def test_czcorp_noop_without_prague(tmp_path, monkeypatch):
     assert r["ok"] and r["n"] == 0 and "cal_events" not in ctx
     assert json.loads((tmp_path / "x_czcorp.json").read_text(encoding="utf-8"))["tickers"] == {}
     assert not (tmp_path / "d").exists()               # žádná cache se nezakládá
+
+
+def test_secwarn_survives_bad_cache(monkeypatch):
+    from datetime import date, datetime, timezone
+    from pipeline import x_secwarn
+    cache = {"subs": ["AAPL"], "docs": []}
+    monkeypatch.setattr(x_secwarn, "_us_symbols", lambda ctx: {})
+    assert x_secwarn.refresh({}, cache, datetime.now(timezone.utc), date.today()) == []
+    assert cache["subs"] == {} and cache["docs"] == {}

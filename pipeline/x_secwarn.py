@@ -228,6 +228,9 @@ def _fresh(entry: dict | None, now: datetime) -> bool:
 def refresh(ctx: dict, cache: dict, now: datetime, today: date) -> list[str]:
     """Stáhne submissions (1× denně) a texty 8-K 5.02. Vrací seznam chyb."""
     errs = []
+    for k in ("subs", "docs"):   # poškozená cache (jiný typ) by shodila celé rozšíření
+        if not isinstance(cache.get(k), dict):
+            cache[k] = {}
     subs, docs = cache.setdefault("subs", {}), cache.setdefault("docs", {})
     budget = scope.Budget(seconds=TIME_CAP)
     todo = [(s, cik) for s, cik in _us_symbols(ctx).items() if not _fresh(subs.get(s), now)]
