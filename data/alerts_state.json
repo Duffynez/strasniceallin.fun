@@ -52,7 +52,7 @@
   "fired": "2026-12-14"
  },
  "sec_warning:NVDA:0001045810-26-000100:5.02": {
-  "active": false,
+  "active": true,
   "fired": "2026-12-14"
  },
  "drawdown:NFLX:20": {
@@ -472,6 +472,18 @@
   "fired": "2026-12-14"
  },
  "eps_revision:SIE.DE:+1y:down": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:SMCI:+1y:up": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:AMD:+1y:up": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "eps_revision:INTC:+1y:down": {
   "active": true,
   "fired": "2026-12-14"
  }
