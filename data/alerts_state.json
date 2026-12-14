@@ -486,5 +486,57 @@
  "eps_revision:INTC:+1y:down": {
   "active": true,
   "fired": "2026-12-14"
+ },
+ "drawdown:^N225:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:^HSI:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "drawdown:^VIX:20": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^DJI::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^IXIC::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^NDX::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^RUT::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^STOXX50E::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^GDAXI::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^FTSE::above": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^N225::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^HSI::below": {
+  "active": true,
+  "fired": "2026-12-14"
+ },
+ "sma200_cross:^VIX::above": {
+  "active": true,
+  "fired": "2026-12-14"
  }
 }

@@ -835,5 +835,85 @@
   "ter": 0.96,
   "fund_aum": 611881984,
   "updated": "2026-12-14T18:03:18+00:00"
+ },
+ "^DJI": {
+  "currency": "USD",
+  "exchange": "DJI",
+  "quote_type": "INDEX",
+  "name": "Dow Jones Industrial Average",
+  "short_name": "Dow Jones Industrial Average",
+  "updated": "2026-12-14T21:49:19+00:00"
+ },
+ "^IXIC": {
+  "currency": "USD",
+  "exchange": "NIM",
+  "quote_type": "INDEX",
+  "name": "NASDAQ Composite",
+  "short_name": "NASDAQ Composite",
+  "updated": "2026-12-14T21:49:20+00:00"
+ },
+ "^NDX": {
+  "currency": "USD",
+  "exchange": "NIM",
+  "quote_type": "INDEX",
+  "name": "NASDAQ-100",
+  "short_name": "NASDAQ-100",
+  "updated": "2026-12-14T21:49:20+00:00"
+ },
+ "^RUT": {
+  "currency": "USD",
+  "exchange": "WCB",
+  "quote_type": "INDEX",
+  "name": " Russell 2000 Index",
+  "short_name": "Russell 2000",
+  "updated": "2026-12-14T21:49:20+00:00"
+ },
+ "^STOXX50E": {
+  "currency": null,
+  "exchange": "ZRH",
+  "quote_type": "INDEX",
+  "name": "EURO STOXX 50 I",
+  "short_name": "EURO STOXX 50                 I",
+  "updated": "2026-12-14T21:49:21+00:00"
+ },
+ "^GDAXI": {
+  "currency": "EUR",
+  "exchange": "GER",
+  "quote_type": "INDEX",
+  "name": "DAX P",
+  "short_name": "DAX                           P",
+  "updated": "2026-12-14T21:49:21+00:00"
+ },
+ "^FTSE": {
+  "currency": "GBP",
+  "exchange": "FGI",
+  "quote_type": "INDEX",
+  "name": "FTSE 100",
+  "short_name": "FTSE 100",
+  "updated": "2026-12-14T21:49:21+00:00"
+ },
+ "^N225": {
+  "currency": "JPY",
+  "exchange": "OSA",
+  "quote_type": "INDEX",
+  "name": "Nikkei 225",
+  "short_name": "Nikkei 225",
+  "updated": "2026-12-14T21:49:22+00:00"
+ },
+ "^HSI": {
+  "currency": "HKD",
+  "exchange": "HKG",
+  "quote_type": "INDEX",
+  "name": "HANG SENG INDEX",
+  "short_name": "HANG SENG INDEX",
+  "updated": "2026-12-14T21:49:22+00:00"
+ },
+ "^VIX": {
+  "currency": "USD",
+  "exchange": "CXI",
+  "quote_type": "INDEX",
+  "name": "CBOE Volatility Index",
+  "short_name": "CBOE Volatility Index",
+  "updated": "2026-12-14T21:49:22+00:00"
  }
 }
