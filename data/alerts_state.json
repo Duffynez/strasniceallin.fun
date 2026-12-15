@@ -558,5 +558,17 @@
  "earnings_result:ORCL:2026Q4": {
   "active": true,
   "fired": "2026-12-15"
+ },
+ "move_sigma:ORCL:2.5:up": {
+  "active": true,
+  "fired": "2026-12-15"
+ },
+ "move:ORCL:10:up": {
+  "active": true,
+  "fired": "2026-12-15"
+ },
+ "move:QPUX:10:up": {
+  "active": true,
+  "fired": "2026-12-15"
  }
 }
