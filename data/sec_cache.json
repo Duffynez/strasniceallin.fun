@@ -1,6 +1,6 @@
 {
  "AAPL": {
-  "updated": "2026-12-14T16:48:02+00:00",
+  "updated": "2026-12-15T15:31:27+00:00",
   "cik": "0000320193",
   "fundamentals": {
    "ticker": "AAPL",
@@ -578,7 +578,7 @@
   }
  },
  "MSFT": {
-  "updated": "2026-12-14T16:48:08+00:00",
+  "updated": "2026-12-15T15:31:36+00:00",
   "cik": "0000789019",
   "fundamentals": {
    "ticker": "MSFT",
@@ -735,7 +735,7 @@
   }
  },
  "NVDA": {
-  "updated": "2026-12-14T16:48:14+00:00",
+  "updated": "2026-12-15T15:30:29+00:00",
   "cik": "0001045810",
   "fundamentals": {
    "ticker": "NVDA",
@@ -1265,7 +1265,7 @@
   }
  },
  "NFLX": {
-  "updated": "2026-12-14T18:03:19+00:00",
+  "updated": "2026-12-15T15:32:12+00:00",
   "cik": "0001065280",
   "fundamentals": {
    "ticker": "NFLX",
@@ -1467,7 +1467,7 @@
   }
  },
  "RKLB": {
-  "updated": "2026-12-14T18:03:25+00:00",
+  "updated": "2026-12-15T15:32:29+00:00",
   "cik": "0001819994",
   "fundamentals": {
    "ticker": "RKLB",
@@ -2102,7 +2102,7 @@
   }
  },
  "ORCL": {
-  "updated": "2026-12-14T18:03:31+00:00",
+  "updated": "2026-12-15T15:31:59+00:00",
   "cik": "0001341439",
   "fundamentals": {
    "ticker": "ORCL",
@@ -2156,6 +2156,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-14",
+    "form": "8-K",
+    "desc": "výsledky hospodaření, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm"
+   },
    {
     "date": "2026-11-20",
     "form": "8-K",
@@ -2239,12 +2245,6 @@
     "form": "8-K",
     "desc": "významná smlouva, 3.03, 5.03",
     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526039344/d63638d8k.htm"
-   },
-   {
-    "date": "2026-02-04",
-    "form": "8-K",
-    "desc": "významná smlouva, jiné události",
-    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526037840/d23732d8k.htm"
    }
   ],
   "insiders": {
@@ -2308,7 +2308,7 @@
   }
  },
  "CRWV": {
-  "updated": "2026-12-14T18:03:38+00:00",
+  "updated": "2026-12-15T15:31:19+00:00",
   "cik": "0001769628",
   "fundamentals": {
    "ticker": "CRWV",
@@ -2357,6 +2357,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-14",
+    "form": "8-K",
+    "desc": "významná smlouva, 2.03, Reg FD",
+    "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm"
+   },
    {
     "date": "2026-12-09",
     "form": "8-K",
@@ -2440,12 +2446,6 @@
     "form": "8-K",
     "desc": "výsledky hospodaření",
     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000220/crwv-20260507.htm"
-   },
-   {
-    "date": "2026-04-22",
-    "form": "DEF 14A",
-    "desc": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm"
    }
   ],
   "insiders": {
@@ -2809,7 +2809,7 @@
   }
  },
  "IBM": {
-  "updated": "2026-12-14T18:03:43+00:00",
+  "updated": "2026-12-15T15:32:08+00:00",
   "cik": "0000051143",
   "fundamentals": {
    "ticker": "IBM",
@@ -2977,7 +2977,7 @@
   }
  },
  "NKE": {
-  "updated": "2026-12-14T18:03:47+00:00",
+  "updated": "2026-12-15T15:32:38+00:00",
   "cik": "0000320187",
   "fundamentals": {
    "ticker": "NKE",
@@ -3169,7 +3169,7 @@
   }
  },
  "IREN": {
-  "updated": "2026-12-14T18:03:52+00:00",
+  "updated": "2026-12-15T15:31:26+00:00",
   "cik": "0001878848",
   "fundamentals": {
    "ticker": "IREN",
@@ -3322,7 +3322,7 @@
   }
  },
  "HPE": {
-  "updated": "2026-12-14T18:03:53+00:00",
+  "updated": "2026-12-15T15:31:10+00:00",
   "cik": "0001645590",
   "fundamentals": {
    "ticker": "HPE",
@@ -3469,11 +3469,167 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 6,
+   "sells": 19,
    "buy_usd": 0,
-   "sell_usd": 9147960.0,
-   "sells_10b5_1": 6,
+   "sell_usd": 30611900.0,
+   "sells_10b5_1": 19,
    "tx": [
+    {
+     "date": "2026-12-10",
+     "owner": "RUSSO FIDELMA",
+     "title": "EVP, Pres,GM, Hybrid Cloud CTO",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 29655.0,
+     "price": 46.61,
+     "after": 183033.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000170011826000015/form4.xml"
+    },
+    {
+     "date": "2026-12-11",
+     "owner": "RUSSO FIDELMA",
+     "title": "EVP, Pres,GM, Hybrid Cloud CTO",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 179919.0,
+     "price": 42.032,
+     "after": 3114.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000170011826000015/form4.xml"
+    },
+    {
+     "date": "2026-12-11",
+     "owner": "RUSSO FIDELMA",
+     "title": "EVP, Pres,GM, Hybrid Cloud CTO",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 2600.0,
+     "price": 42.032,
+     "after": 514.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000170011826000015/form4.xml"
+    },
+    {
+     "date": "2026-12-10",
+     "owner": "MYERS MARIE",
+     "title": "EVP & CFO",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 39830.0,
+     "price": 46.61,
+     "after": 384844.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000165632626000012/form4.xml"
+    },
+    {
+     "date": "2026-12-10",
+     "owner": "MacDonald Neil B",
+     "title": "EVP, Pres, GM, Server",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 25081.0,
+     "price": 46.61,
+     "after": 172183.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000181255626000014/form4.xml"
+    },
+    {
+     "date": "2026-12-11",
+     "owner": "MacDonald Neil B",
+     "title": "EVP, Pres, GM, Server",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 137345.0,
+     "price": 42.0106,
+     "after": 34837.9,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000181255626000014/form4.xml"
+    },
+    {
+     "date": "2026-12-11",
+     "owner": "MacDonald Neil B",
+     "title": "EVP, Pres, GM, Server",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 2574.0,
+     "price": 42.0106,
+     "after": 32263.9,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000181255626000014/form4.xml"
+    },
+    {
+     "date": "2026-12-10",
+     "owner": "Karros Kirt P",
+     "title": "SVP, Treasurer, Corp Dev",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 7165.0,
+     "price": 46.61,
+     "after": 28824.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000158488326000016/form4.xml"
+    },
+    {
+     "date": "2026-12-11",
+     "owner": "Karros Kirt P",
+     "title": "SVP, Treasurer, Corp Dev",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 6639.0,
+     "price": 42.2,
+     "after": 22185.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000158488326000016/form4.xml"
+    },
+    {
+     "date": "2026-12-10",
+     "owner": "Culloty Maeve C",
+     "title": "EVP, Pres & CEO Financial Serv",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 11852.0,
+     "price": 46.61,
+     "after": 25099.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000206005826000010/form4.xml"
+    },
+    {
+     "date": "2026-12-11",
+     "owner": "Culloty Maeve C",
+     "title": "EVP, Pres & CEO Financial Serv",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 25099.0,
+     "price": 42.2,
+     "after": 0.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000206005826000010/form4.xml"
+    },
+    {
+     "date": "2026-12-10",
+     "owner": "Cox Jeremy",
+     "title": "SVP, Controller & CTO",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 15084.0,
+     "price": 46.61,
+     "after": 13691.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000165528626000010/form4.xml"
+    },
+    {
+     "date": "2026-12-11",
+     "owner": "Cox Jeremy",
+     "title": "SVP, Controller & CTO",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 13691.0,
+     "price": 42.2,
+     "after": 0.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000165528626000010/form4.xml"
+    },
     {
      "date": "2026-12-09",
      "owner": "RUSSO FIDELMA",
@@ -3550,7 +3706,7 @@
   }
  },
  "DELL": {
-  "updated": "2026-12-14T18:03:59+00:00",
+  "updated": "2026-12-15T15:31:01+00:00",
   "cik": "0001571996",
   "fundamentals": {
    "ticker": "DELL",
@@ -3698,11 +3854,23 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 144,
+   "sells": 145,
    "buy_usd": 0,
-   "sell_usd": 146620000.0,
+   "sell_usd": 146974000.0,
    "sells_10b5_1": 2,
    "tx": [
+    {
+     "date": "2026-12-11",
+     "owner": "Sharp Richard Troy",
+     "title": "Chief Accounting Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 1177.0,
+     "price": 301.35,
+     "after": 5407.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1571996/000208180226000014/wk-form4_1797282498.xml"
+    },
     {
      "date": "2026-11-23",
      "owner": "Radakovich Lynn Vojvodich",
@@ -4170,24 +4338,12 @@
      "after": 80150.0,
      "plan": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1571996/000119312526421731/ownership.xml"
-    },
-    {
-     "date": "2026-10-09",
-     "owner": "SL SPV-2, L.P.",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 2171.0,
-     "price": 576.34,
-     "after": 77978.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1571996/000119312526421731/ownership.xml"
     }
    ]
   }
  },
  "TSM": {
-  "updated": "2026-12-14T18:04:05+00:00",
+  "updated": "2026-12-15T15:30:44+00:00",
   "cik": "0001046179",
   "fundamentals": {
    "ticker": "TSM",
@@ -4638,7 +4794,7 @@
   }
  },
  "SPOT": {
-  "updated": "2026-12-14T18:04:10+00:00",
+  "updated": "2026-12-15T15:32:19+00:00",
   "cik": "0001639920",
   "fundamentals": {
    "ticker": "SPOT",
@@ -4767,11 +4923,35 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 52,
+   "sells": 54,
    "buy_usd": 0,
-   "sell_usd": 54530500.0,
+   "sell_usd": 56134900.0,
    "sells_10b5_1": 52,
    "tx": [
+    {
+     "date": "2026-12-10",
+     "owner": "Jenkins Dustee",
+     "title": "Chief Public Affairs Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 1180.0,
+     "price": 626.865,
+     "after": 38972.9,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1639920/000114036126048024/form4.xml"
+    },
+    {
+     "date": "2026-12-10",
+     "owner": "Jenkins Dustee",
+     "title": "Chief Public Affairs Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 1377.0,
+     "price": 627.935,
+     "after": 38972.9,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1639920/000114036126048024/form4.xml"
+    },
     {
      "date": "2026-12-08",
      "owner": "Soderstrom Gustav",
@@ -5227,36 +5407,12 @@
      "after": 24035.4,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1639920/000114036126039594/form4.xml"
-    },
-    {
-     "date": "2026-10-12",
-     "owner": "Soderstrom Gustav",
-     "title": "Co-Chief Executive Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 2610.0,
-     "price": 533.026,
-     "after": 21425.4,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1639920/000114036126039594/form4.xml"
-    },
-    {
-     "date": "2026-10-12",
-     "owner": "Soderstrom Gustav",
-     "title": "Co-Chief Executive Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 1517.0,
-     "price": 533.974,
-     "after": 19908.4,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1639920/000114036126039594/form4.xml"
     }
    ]
   }
  },
  "NVO": {
-  "updated": "2026-12-14T18:04:16+00:00",
+  "updated": "2026-12-15T15:32:54+00:00",
   "cik": "0000353278",
   "fundamentals": {
    "ticker": "NVO",
@@ -5289,6 +5445,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-15",
+    "form": "6-K",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326008048/f6k_121426.htm"
+   },
    {
     "date": "2026-12-07",
     "form": "6-K",
@@ -5372,12 +5534,6 @@
     "form": "6-K",
     "desc": "",
     "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326006374/f6k_100226.htm"
-   },
-   {
-    "date": "2026-09-28",
-    "form": "6-K",
-    "desc": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326006248/f6k_092826.htm"
    }
   ],
   "insiders": {
@@ -5392,7 +5548,7 @@
   }
  },
  "GOOG": {
-  "updated": "2026-12-14T18:04:17+00:00",
+  "updated": "2026-12-15T15:31:44+00:00",
   "cik": "0001652044",
   "fundamentals": {
    "ticker": "GOOG",
@@ -5599,7 +5755,7 @@
   }
  },
  "DIS": {
-  "updated": "2026-12-14T18:04:22+00:00",
+  "updated": "2026-12-15T15:32:48+00:00",
   "cik": "0001744489",
   "fundamentals": {
    "ticker": "DIS",
@@ -5921,7 +6077,7 @@
   }
  },
  "META": {
-  "updated": "2026-12-14T18:04:28+00:00",
+  "updated": "2026-12-15T15:31:51+00:00",
   "cik": "0001326801",
   "fundamentals": {
    "ticker": "META",
@@ -6556,7 +6712,7 @@
   }
  },
  "SMCI": {
-  "updated": "2026-12-14T18:04:33+00:00",
+  "updated": "2026-12-15T15:30:53+00:00",
   "cik": "0001375365",
   "fundamentals": {
    "ticker": "SMCI",
@@ -6821,7 +6977,7 @@
   }
  },
  "TSLA": {
-  "updated": "2026-12-14T18:04:39+00:00",
+  "updated": "2026-12-15T15:31:58+00:00",
   "cik": "0001318605",
   "fundamentals": {
    "ticker": "TSLA",
@@ -7000,7 +7156,7 @@
   }
  },
  "AMD": {
-  "updated": "2026-12-14T18:04:40+00:00",
+  "updated": "2026-12-15T15:30:37+00:00",
   "cik": "0000002488",
   "fundamentals": {
    "ticker": "AMD",
@@ -7636,7 +7792,7 @@
   }
  },
  "INTC": {
-  "updated": "2026-12-14T18:04:45+00:00",
+  "updated": "2026-12-15T15:30:52+00:00",
   "cik": "0000050863",
   "fundamentals": {
    "ticker": "INTC",

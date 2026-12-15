@@ -869,12 +869,12 @@
   "updated": "2026-12-14T21:49:20+00:00"
  },
  "^STOXX50E": {
-  "currency": null,
+  "currency": "EUR",
   "exchange": "ZRH",
   "quote_type": "INDEX",
   "name": "EURO STOXX 50 I",
   "short_name": "EURO STOXX 50                 I",
-  "updated": "2026-12-14T21:49:21+00:00"
+  "updated": "2026-12-15T15:30:27+00:00"
  },
  "^GDAXI": {
   "currency": "EUR",
