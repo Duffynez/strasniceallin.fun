@@ -409,7 +409,8 @@ def main(argv=None) -> int:
     summary = {"generated_at": stamp, "base_currency": st.get("base_currency", "CZK"),
                "benchmark": bench_sym, "fx": fx_now, "fx_date": sources.get("fx", {}).get("date"),
                "tickers": rows, "macro": mac, "sources": sources, "alerts_fired": fired,
-               "repo": os.environ.get("GITHUB_REPOSITORY"), **ctx["extra"]}
+               "repo": os.environ.get("GITHUB_REPOSITORY"), "quotes_worker": st.get("quotes_worker"),
+               **ctx["extra"]}
     run_ext("post", ctx, summary)
     summary["build_seconds"] = round(time.time() - t0, 1)
     write_json(OUT / "summary.json", summary)
