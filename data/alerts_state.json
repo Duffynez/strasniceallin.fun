@@ -420,7 +420,7 @@
   "fired": "2026-12-14"
  },
  "earnings_soon:ORCL::2026-12-14": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "ex_div_soon:DIS::2026-12-16": {
@@ -428,11 +428,11 @@
   "fired": "2026-12-14"
  },
  "ex_div_soon:META::2026-12-14": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "insider_buy:TSM::2026-12-07": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:SPY:10": {
@@ -488,7 +488,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:^N225:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:^HSI:20": {
@@ -538,5 +538,25 @@
  "sma200_cross:^VIX::above": {
   "active": true,
   "fired": "2026-12-14"
+ },
+ "move:SOXL.L:10:down": {
+  "active": true,
+  "fired": "2026-12-15"
+ },
+ "move:UBR3.L:10:down": {
+  "active": true,
+  "fired": "2026-12-15"
+ },
+ "drawdown:QDVE.DE:20": {
+  "active": true,
+  "fired": "2026-12-15"
+ },
+ "earnings_soon:NKE::2026-12-17": {
+  "active": true,
+  "fired": "2026-12-15"
+ },
+ "earnings_result:ORCL:2026Q4": {
+  "active": true,
+  "fired": "2026-12-15"
  }
 }
