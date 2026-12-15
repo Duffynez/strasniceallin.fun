@@ -6,7 +6,7 @@
  */
 (function () {
   const U = INV.util, POLL = 60e3;
-  let last = null, at = null;
+  let last = null, at = null, src = 'github';
 
   const url = () => {
     const repo = INV.S.repo;
@@ -14,7 +14,23 @@
     return repo ? `https://raw.githubusercontent.com/${repo}/quotes/quotes.json?t=${t}` : `data/quotes.json?t=${t}`;
   };
 
+  // Cloudflare Worker (settings.quotes_worker): ceny téměř živě, dotaz po max. 40 symbolech
+  const worker = () => (INV.S.quotes_worker || localStorage.getItem('inv.qworker') || '').replace(/\/+$/, '');
+  async function loadWorker(timeoutMs = 8000) {
+    const syms = [...new Set((INV.S.tickers || []).map(t => t.symbol))];
+    const parts = []; for (let i = 0; i < syms.length; i += 40) parts.push(syms.slice(i, i + 40));
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), timeoutMs);
+    try {
+      const rs = await Promise.all(parts.map(p => fetch(`${worker()}/q?s=${p.map(encodeURIComponent).join(',')}`, { signal: ctl.signal, cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null).catch(() => null)));
+      const ok = rs.filter(Boolean); if (!ok.length) return null;
+      return { generated: ok[0].generated, source: 'worker', quotes: Object.assign({}, ...ok.map(r => r.quotes || {})) };
+    } finally { clearTimeout(to); }
+  }
+
   async function load(timeoutMs = 8000) {
+    if (worker()) { const w = await loadWorker(timeoutMs); if (w) { src = 'worker'; return w; } }
+    src = 'github';
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), timeoutMs);
     try {
       const r = await fetch(url(), { signal: ctl.signal, cache: 'no-store' });
@@ -44,6 +60,7 @@
     if (!at) return '';
     const mins = Math.round((Date.now() - new Date(at)) / 6e4);
     const old = mins > 20;
+    if (src === 'worker') return `<span title="Ceny z Yahoo Finance přes vlastní Cloudflare Worker, stránka je obnovuje každou minutu. US akcie skoro živě, některé burzy (např. Londýn, indexy) mohou být zpožděné až 15 min.">⏱ ceny živě · ${U.esc(hhmm(at))}</span>`;
     return `<span title="Ceny z Yahoo Finance jsou zpožděné podle burzy (obvykle ~15 min). Stahují se každých 5 minut v pracovní dny 8–23 h; stránka je kontroluje každou minutu.">⏱ ceny průběžně · stažené ${U.esc(hhmm(at))}${old ? ` (před ${mins} min)` : ''} · zpožděné ~15 min</span>`;
   }
 
@@ -64,7 +81,7 @@
     const c = p.nextElementSibling, dt = c?.nextElementSibling;
     p.innerHTML = `${U.fmtPx(m.price)} <span class="small muted">${U.esc(d.currency || '')}</span>`;
     if (c) { c.className = U.cls(m.chg_1d); c.textContent = U.pct(m.chg_1d, 2); }
-    if (dt) dt.innerHTML = `⏱ ${U.esc(m.q_time ? hhmm(m.q_time) : U.dcz(m.last_date))} · zpožděno ~15 min${m.price_czk ? ` · ${U.fmt(m.price_czk, 2)} Kč` : ''}`;
+    if (dt) dt.innerHTML = `⏱ ${U.esc(m.q_time ? hhmm(m.q_time) : U.dcz(m.last_date))} ${src === 'worker' ? '' : ' · zpožděno ~15 min'}${m.price_czk ? ` · ${U.fmt(m.price_czk, 2)} Kč` : ''}`;
     return '';
   }, 1);
 

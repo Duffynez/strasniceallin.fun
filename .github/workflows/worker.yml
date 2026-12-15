@@ -1,0 +1,28 @@
+# Nasazení Cloudflare Workeru s průběžnými cenami (worker/). Potřebuje secrets
+# CLOUDFLARE_API_TOKEN (šablona „Edit Cloudflare Workers“) a CLOUDFLARE_ACCOUNT_ID.
+name: Worker cen
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/worker.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kontrola secrets
+        id: chk
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: if [ -n "$T" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Chybí CLOUDFLARE_API_TOKEN – Worker se nenasazuje."; fi
+      - name: Deploy
+        if: steps.chk.outputs.ok == '1'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
