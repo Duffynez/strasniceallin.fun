@@ -58,4 +58,11 @@ jobs:
           url="https://inv-quotes.${{ steps.sub.outputs.sub }}.workers.dev"
           echo "### Worker běží na $url" >> "$GITHUB_STEP_SUMMARY"
           echo "::notice::Worker: $url"
-          sleep 10; curl -s --max-time 20 "$url/q?s=AAPL,SPY" | head -c 600; echo
+          # nová subdoména se může pár minut propisovat do DNS
+          for i in $(seq 1 12); do
+            out=$(curl -s --max-time 20 -w '\nHTTP %{http_code}' "$url/q?s=AAPL,SPY,CEZ.PR" || true)
+            echo "$out" | head -c 800; echo
+            echo "$out" | grep -q '"price"' && exit 0
+            sleep 20
+          done
+          echo "::warning::Worker zatím nevrací ceny (DNS se možná ještě propisuje)"
