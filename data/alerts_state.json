@@ -520,11 +520,11 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:^GDAXI::above": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:^FTSE::above": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:^N225::below": {
@@ -540,7 +540,7 @@
   "fired": "2026-12-14"
  },
  "move:SOXL.L:10:down": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-15"
  },
  "move:UBR3.L:10:down": {
@@ -570,5 +570,13 @@
  "move:QPUX:10:up": {
   "active": true,
   "fired": "2026-12-15"
+ },
+ "sma200_cross:^GDAXI::below": {
+  "active": true,
+  "fired": "2026-12-16"
+ },
+ "sma200_cross:^FTSE::below": {
+  "active": true,
+  "fired": "2026-12-16"
  }
 }
