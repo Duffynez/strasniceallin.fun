@@ -19,10 +19,50 @@ jobs:
         env:
           T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: if [ -n "$T" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Chybí CLOUDFLARE_API_TOKEN – Worker se nenasazuje."; fi
+      # Nový účet nemá workers.dev subdoménu a wrangler bez ní nasazení odmítne → zaregistrovat ji.
+      - name: Subdoména workers.dev
+        id: sub
+        if: steps.chk.outputs.ok == '1'
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WANT: strasniceallin
+        run: |
+          # bez secretu CLOUDFLARE_ACCOUNT_ID vezmi první účet, ke kterému má token přístup
+          [ -n "$A" ] || A=$(curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts" | jq -r '.result[0].id // empty')
+          [ -n "$A" ] || { echo "::error::Nezjistím ID účtu Cloudflare (secret CLOUDFLARE_ACCOUNT_ID je prázdný a token účty nevidí)"; exit 1; }
+          echo "acc=$A" >> "$GITHUB_OUTPUT"
+          api="https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain"
+          cur=$(curl -s -H "Authorization: Bearer $T" "$api" | jq -r '.result.subdomain // empty')
+          if [ -z "$cur" ]; then
+            for name in "$WANT" "$WANT-inv" "$WANT-$(date +%s | tail -c 5)"; do
+              res=$(curl -s -X PUT -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d "{\"subdomain\":\"$name\"}" "$api")
+              if [ "$(echo "$res" | jq -r .success)" = "true" ]; then cur=$name; break; fi
+              echo "Subdoména $name nejde: $(echo "$res" | jq -c .errors)"
+            done
+          fi
+          [ -n "$cur" ] || { echo "::error::Nepodařilo se zaregistrovat workers.dev subdoménu"; exit 1; }
+          echo "sub=$cur" >> "$GITHUB_OUTPUT"
+          echo "Subdoména: $cur.workers.dev"
       - name: Deploy
         if: steps.chk.outputs.ok == '1'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          accountId: ${{ steps.sub.outputs.acc }}
           workingDirectory: worker
+          wranglerVersion: "4"
+      - name: Adresa Workeru
+        if: steps.chk.outputs.ok == '1'
+        run: |
+          url="https://inv-quotes.${{ steps.sub.outputs.sub }}.workers.dev"
+          echo "### Worker běží na $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::Worker: $url"
+          # nová subdoména se může pár minut propisovat do DNS
+          for i in $(seq 1 12); do
+            out=$(curl -s --max-time 20 -w '\nHTTP %{http_code}' "$url/q?s=AAPL,SPY,CEZ.PR" || true)
+            echo "$out" | head -c 800; echo
+            echo "$out" | grep -q '"price"' && exit 0
+            sleep 20
+          done
+          echo "::warning::Worker zatím nevrací ceny (DNS se možná ještě propisuje)"

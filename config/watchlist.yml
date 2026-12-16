@@ -29,7 +29,7 @@
 settings:
   base_currency: CZK          # vše se přepočítává kurzem ČNB
   benchmark: SPY              # s čím porovnávat (beta, relativní výkon)
-  # quotes_worker: https://inv-quotes.<účet>.workers.dev   # Cloudflare Worker s průběžnými cenami (worker/)
+  quotes_worker: https://inv-quotes.strasniceallin.workers.dev   # Cloudflare Worker s téměř živými cenami (worker/)
   history_years: 10           # kolik let historie stáhnout při prvním běhu
   news_per_ticker: 8          # počet titulků u tickeru (0 = vypnout zprávy)
   fundamentals: true          # SEC fundamenty pro US akcie
