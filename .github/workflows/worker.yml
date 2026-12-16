@@ -28,6 +28,10 @@ jobs:
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WANT: strasniceallin
         run: |
+          # bez secretu CLOUDFLARE_ACCOUNT_ID vezmi první účet, ke kterému má token přístup
+          [ -n "$A" ] || A=$(curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts" | jq -r '.result[0].id // empty')
+          [ -n "$A" ] || { echo "::error::Nezjistím ID účtu Cloudflare (secret CLOUDFLARE_ACCOUNT_ID je prázdný a token účty nevidí)"; exit 1; }
+          echo "acc=$A" >> "$GITHUB_OUTPUT"
           api="https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain"
           cur=$(curl -s -H "Authorization: Bearer $T" "$api" | jq -r '.result.subdomain // empty')
           if [ -z "$cur" ]; then
@@ -45,7 +49,7 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          accountId: ${{ steps.sub.outputs.acc }}
           workingDirectory: worker
           wranglerVersion: "4"
       - name: Adresa Workeru
