@@ -312,30 +312,30 @@
   }
  ],
  "net": {
-  "height": 980382,
+  "height": 980470,
   "halving": {
    "height": 1050000,
-   "blocks_left": 69618,
+   "blocks_left": 69530,
    "epoch": 4,
-   "date": "2028-03-20"
+   "date": "2028-03-26"
   },
   "fees": {
-   "fastestFee": 1,
+   "fastestFee": 2,
    "halfHourFee": 1,
    "hourFee": 1,
    "economyFee": 1,
    "minimumFee": 1
   },
   "difficulty": {
-   "progress": 30.0595,
-   "change": 5.11824,
+   "progress": 34.4246,
+   "change": 3.79331,
    "prev": -7.17681,
-   "blocks_left": 1410,
+   "blocks_left": 1322,
    "height": 981792,
-   "block_min": 9.53,
+   "block_min": 9.65,
    "date": "2026-12-25"
   }
  },
- "fetched_at": "2026-12-16T07:30:48+00:00",
+ "fetched_at": "2026-12-16T22:52:29+00:00",
  "errors": {}
 }

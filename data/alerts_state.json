@@ -352,7 +352,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:AMD::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:INTC::below": {
@@ -544,11 +544,11 @@
   "fired": "2026-12-15"
  },
  "move:UBR3.L:10:down": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-15"
  },
  "drawdown:QDVE.DE:20": {
-  "active": false,
+  "active": true,
   "fired": "2026-12-15"
  },
  "earnings_soon:NKE::2026-12-17": {
@@ -560,15 +560,15 @@
   "fired": "2026-12-15"
  },
  "move_sigma:ORCL:2.5:up": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-15"
  },
  "move:ORCL:10:up": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-15"
  },
  "move:QPUX:10:up": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-15"
  },
  "sma200_cross:^GDAXI::below": {
@@ -576,6 +576,26 @@
   "fired": "2026-12-16"
  },
  "sma200_cross:^FTSE::below": {
+  "active": true,
+  "fired": "2026-12-16"
+ },
+ "move_sigma:BA.L:2.5:down": {
+  "active": true,
+  "fired": "2026-12-16"
+ },
+ "move:CRWV:10:up": {
+  "active": true,
+  "fired": "2026-12-16"
+ },
+ "move:SOXL:10:up": {
+  "active": true,
+  "fired": "2026-12-16"
+ },
+ "move:MSTX:10:down": {
+  "active": true,
+  "fired": "2026-12-16"
+ },
+ "sma200_cross:AMD::above": {
   "active": true,
   "fired": "2026-12-16"
  }
