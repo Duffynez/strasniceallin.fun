@@ -300,7 +300,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:HPE::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:DELL::below": {
@@ -436,7 +436,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:SPY:10": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "dividend_change:HPE:raise:2026-12-09": {
@@ -520,12 +520,12 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:^GDAXI::above": {
-  "active": false,
-  "fired": "2026-12-14"
+  "active": true,
+  "fired": "2026-12-17"
  },
  "sma200_cross:^FTSE::above": {
-  "active": false,
-  "fired": "2026-12-14"
+  "active": true,
+  "fired": "2026-12-17"
  },
  "sma200_cross:^N225::below": {
   "active": true,
@@ -548,7 +548,7 @@
   "fired": "2026-12-15"
  },
  "drawdown:QDVE.DE:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-15"
  },
  "earnings_soon:NKE::2026-12-17": {
@@ -568,23 +568,23 @@
   "fired": "2026-12-15"
  },
  "move:QPUX:10:up": {
-  "active": false,
+  "active": true,
   "fired": "2026-12-15"
  },
  "sma200_cross:^GDAXI::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-16"
  },
  "sma200_cross:^FTSE::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-16"
  },
  "move_sigma:BA.L:2.5:down": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-16"
  },
  "move:CRWV:10:up": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-16"
  },
  "move:SOXL:10:up": {
@@ -592,11 +592,87 @@
   "fired": "2026-12-16"
  },
  "move:MSTX:10:down": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-16"
  },
  "sma200_cross:AMD::above": {
   "active": true,
   "fired": "2026-12-16"
+ },
+ "move_sigma:SOXL.L:2.5:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move_sigma:MAG7.L:2.5:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move_sigma:QDVE.DE:2.5:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move_sigma:SXR8.DE:2.5:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move_sigma:ES=F:2.5:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move_sigma:SP5Y.L:2.5:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:NVDA:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:AMD:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:AMA:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:SOXL.L:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:MAG7.L:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:TECL:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:UBR3.L:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:MSTX:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:SP5Y.L:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:TQQQ:10:up": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "move:^VIX:10:down": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "sma200_cross:HPE::above": {
+  "active": true,
+  "fired": "2026-12-17"
+ },
+ "dividend_change:DIS:raise:2026-12-16": {
+  "active": true,
+  "fired": "2026-12-17"
  }
 }
