@@ -52,7 +52,7 @@
   "fired": "2026-12-14"
  },
  "sec_warning:NVDA:0001045810-26-000100:5.02": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:NFLX:20": {
@@ -424,7 +424,7 @@
   "fired": "2026-12-14"
  },
  "ex_div_soon:DIS::2026-12-16": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "ex_div_soon:META::2026-12-14": {
