@@ -1,6 +1,6 @@
 {
  "AAPL": {
-  "updated": "2026-12-17T19:59:47+00:00",
+  "updated": "2026-12-18T20:36:39+00:00",
   "cik": "0000320193",
   "fundamentals": {
    "ticker": "AAPL",
@@ -149,11 +149,35 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 35,
+   "sells": 37,
    "buy_usd": 0,
-   "sell_usd": 168326000.0,
-   "sells_10b5_1": 31,
+   "sell_usd": 169161000.0,
+   "sells_10b5_1": 33,
    "tx": [
+    {
+     "date": "2026-12-16",
+     "owner": "Borders Ben",
+     "title": "Principal Accounting Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 114.0,
+     "price": 326.64,
+     "after": 38288.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126048649/form4.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Newstead Jennifer",
+     "title": "SVP, GC and Government Affairs",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 2398.0,
+     "price": 332.42,
+     "after": 15608.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126048647/form4.xml"
+    },
     {
      "date": "2026-12-08",
      "owner": "Newstead Jennifer",
@@ -578,7 +602,7 @@
   }
  },
  "MSFT": {
-  "updated": "2026-12-17T19:59:53+00:00",
+  "updated": "2026-12-18T20:36:46+00:00",
   "cik": "0000789019",
   "fundamentals": {
    "ticker": "MSFT",
@@ -735,7 +759,7 @@
   }
  },
  "NVDA": {
-  "updated": "2026-12-17T19:58:54+00:00",
+  "updated": "2026-12-18T20:35:47+00:00",
   "cik": "0001045810",
   "fundamentals": {
    "ticker": "NVDA",
@@ -1301,7 +1325,7 @@
   }
  },
  "NFLX": {
-  "updated": "2026-12-17T20:00:29+00:00",
+  "updated": "2026-12-18T20:37:18+00:00",
   "cik": "0001065280",
   "fundamentals": {
    "ticker": "NFLX",
@@ -1503,7 +1527,7 @@
   }
  },
  "RKLB": {
-  "updated": "2026-12-17T20:00:46+00:00",
+  "updated": "2026-12-18T20:37:33+00:00",
   "cik": "0001819994",
   "fundamentals": {
    "ticker": "RKLB",
@@ -2138,7 +2162,7 @@
   }
  },
  "ORCL": {
-  "updated": "2026-12-17T20:00:17+00:00",
+  "updated": "2026-12-18T20:37:07+00:00",
   "cik": "0001341439",
   "fundamentals": {
    "ticker": "ORCL",
@@ -2344,7 +2368,7 @@
   }
  },
  "CRWV": {
-  "updated": "2026-12-17T19:59:39+00:00",
+  "updated": "2026-12-18T20:36:32+00:00",
   "cik": "0001769628",
   "fundamentals": {
    "ticker": "CRWV",
@@ -2821,7 +2845,7 @@
   }
  },
  "IBM": {
-  "updated": "2026-12-17T20:00:24+00:00",
+  "updated": "2026-12-18T20:37:13+00:00",
   "cik": "0000051143",
   "fundamentals": {
    "ticker": "IBM",
@@ -2989,7 +3013,7 @@
   }
  },
  "NKE": {
-  "updated": "2026-12-17T20:00:52+00:00",
+  "updated": "2026-12-18T20:37:39+00:00",
   "cik": "0000320187",
   "fundamentals": {
    "ticker": "NKE",
@@ -3041,6 +3065,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-17",
+    "form": "8-K",
+    "desc": "výsledky hospodaření",
+    "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000222/nke-20261217.htm"
+   },
    {
     "date": "2026-11-19",
     "form": "8-K",
@@ -3124,12 +3154,6 @@
     "form": "10-Q",
     "desc": "",
     "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000037/nke-20260228.htm"
-   },
-   {
-    "date": "2026-03-31",
-    "form": "8-K",
-    "desc": "výsledky hospodaření",
-    "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000026/nke-20260331.htm"
    }
   ],
   "insiders": {
@@ -3181,7 +3205,7 @@
   }
  },
  "IREN": {
-  "updated": "2026-12-17T19:59:46+00:00",
+  "updated": "2026-12-18T20:36:39+00:00",
   "cik": "0001878848",
   "fundamentals": {
    "ticker": "IREN",
@@ -3334,7 +3358,7 @@
   }
  },
  "HPE": {
-  "updated": "2026-12-17T19:59:33+00:00",
+  "updated": "2026-12-18T20:36:25+00:00",
   "cik": "0001645590",
   "fundamentals": {
    "ticker": "HPE",
@@ -3481,10 +3505,10 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 19,
+   "sells": 18,
    "buy_usd": 0,
-   "sell_usd": 30611900.0,
-   "sells_10b5_1": 19,
+   "sell_usd": 27484600.0,
+   "sells_10b5_1": 18,
    "tx": [
     {
      "date": "2026-12-10",
@@ -3701,24 +3725,12 @@
      "after": 15084.0,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1645590/000165528626000008/form4.xml"
-    },
-    {
-     "date": "2026-12-08",
-     "owner": "MYERS MARIE",
-     "title": "EVP & CFO",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 69239.0,
-     "price": 45.1678,
-     "after": 175382.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000165632626000008/form4.xml"
     }
    ]
   }
  },
  "DELL": {
-  "updated": "2026-12-17T19:59:25+00:00",
+  "updated": "2026-12-18T20:36:18+00:00",
   "cik": "0001571996",
   "fundamentals": {
    "ticker": "DELL",
@@ -4355,7 +4367,7 @@
   }
  },
  "TSM": {
-  "updated": "2026-12-17T19:59:09+00:00",
+  "updated": "2026-12-18T20:36:02+00:00",
   "cik": "0001046179",
   "fundamentals": {
    "ticker": "TSM",
@@ -4806,7 +4818,7 @@
   }
  },
  "SPOT": {
-  "updated": "2026-12-17T20:00:37+00:00",
+  "updated": "2026-12-18T20:37:25+00:00",
   "cik": "0001639920",
   "fundamentals": {
    "ticker": "SPOT",
@@ -5424,7 +5436,7 @@
   }
  },
  "NVO": {
-  "updated": "2026-12-17T20:01:07+00:00",
+  "updated": "2026-12-18T20:37:53+00:00",
   "cik": "0000353278",
   "fundamentals": {
    "ticker": "NVO",
@@ -5560,7 +5572,7 @@
   }
  },
  "GOOG": {
-  "updated": "2026-12-17T20:00:01+00:00",
+  "updated": "2026-12-18T20:36:52+00:00",
   "cik": "0001652044",
   "fundamentals": {
    "ticker": "GOOG",
@@ -5755,7 +5767,7 @@
   }
  },
  "DIS": {
-  "updated": "2026-12-17T20:01:00+00:00",
+  "updated": "2026-12-18T20:37:46+00:00",
   "cik": "0001744489",
   "fundamentals": {
    "ticker": "DIS",
@@ -5900,11 +5912,35 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 14,
+   "sells": 15,
    "buy_usd": 0,
-   "sell_usd": 46442100.0,
+   "sell_usd": 46759600.0,
    "sells_10b5_1": 8,
    "tx": [
+    {
+     "date": "2026-12-17",
+     "owner": "Coleman Sonia L",
+     "title": "Sr. EVP & Chief People Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 3429.0,
+     "price": 125.4,
+     "after": 8726.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1744489/000162828026080171/wk-form4_1797548727.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "WOODFORD BRENT",
+     "title": "EVP, Control, Fin Plan & Tax",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 2000.0,
+     "price": 134.22,
+     "after": 64398.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1744489/000162828026080156/wk-form4_1797548004.xml"
+    },
     {
      "date": "2026-12-07",
      "owner": "WOODFORD BRENT",
@@ -6060,24 +6096,12 @@
      "after": 62995.0,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000162828026066355/wk-form4_1792447087.xml"
-    },
-    {
-     "date": "2026-10-08",
-     "owner": "WOODFORD BRENT",
-     "title": "EVP, Control, Fin Plan & Tax",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 3618.0,
-     "price": 105.31,
-     "after": 62995.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1744489/000162828026065544/wk-form4_1791578124.xml"
     }
    ]
   }
  },
  "META": {
-  "updated": "2026-12-17T20:00:09+00:00",
+  "updated": "2026-12-18T20:36:59+00:00",
   "cik": "0001326801",
   "fundamentals": {
    "ticker": "META",
@@ -6712,7 +6736,7 @@
   }
  },
  "SMCI": {
-  "updated": "2026-12-17T19:59:18+00:00",
+  "updated": "2026-12-18T20:36:10+00:00",
   "cik": "0001375365",
   "fundamentals": {
    "ticker": "SMCI",
@@ -6977,7 +7001,7 @@
   }
  },
  "TSLA": {
-  "updated": "2026-12-17T20:00:15+00:00",
+  "updated": "2026-12-18T20:37:05+00:00",
   "cik": "0001318605",
   "fundamentals": {
    "ticker": "TSLA",
@@ -7180,7 +7204,7 @@
   }
  },
  "AMD": {
-  "updated": "2026-12-17T19:59:02+00:00",
+  "updated": "2026-12-18T20:35:54+00:00",
   "cik": "0000002488",
   "fundamentals": {
    "ticker": "AMD",
@@ -7325,13 +7349,145 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 23,
+   "filings_checked": 25,
    "buys": 0,
-   "sells": 115,
+   "sells": 126,
    "buy_usd": 0,
-   "sell_usd": 152307000.0,
-   "sells_10b5_1": 113,
+   "sell_usd": 172908000.0,
+   "sells_10b5_1": 124,
    "tx": [
+    {
+     "date": "2026-12-15",
+     "owner": "Su Lisa T",
+     "title": "Chair, President & CEO",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 7920.0,
+     "price": 410.05,
+     "after": 2918340.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000231/wk-form4_1797542491.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Su Lisa T",
+     "title": "Chair, President & CEO",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 32080.0,
+     "price": 411.08,
+     "after": 2886260.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000231/wk-form4_1797542491.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Norrod Forrest Eugene",
+     "title": "EVP,Networking & Systems Strat",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 480.0,
+     "price": 410.53,
+     "after": 343207.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/wk-form4_1797542349.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Norrod Forrest Eugene",
+     "title": "EVP,Networking & Systems Strat",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 2080.0,
+     "price": 411.1,
+     "after": 341127.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/wk-form4_1797542349.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Norrod Forrest Eugene",
+     "title": "EVP,Networking & Systems Strat",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 120.0,
+     "price": 412.8,
+     "after": 341007.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/wk-form4_1797542349.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Norrod Forrest Eugene",
+     "title": "EVP,Networking & Systems Strat",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 242.0,
+     "price": 413.77,
+     "after": 340765.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/wk-form4_1797542349.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Norrod Forrest Eugene",
+     "title": "EVP,Networking & Systems Strat",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 80.0,
+     "price": 414.72,
+     "after": 340685.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/wk-form4_1797542349.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Norrod Forrest Eugene",
+     "title": "EVP,Networking & Systems Strat",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 800.0,
+     "price": 416.94,
+     "after": 339885.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/wk-form4_1797542349.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Norrod Forrest Eugene",
+     "title": "EVP,Networking & Systems Strat",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 1760.0,
+     "price": 418.16,
+     "after": 338125.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/wk-form4_1797542349.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Norrod Forrest Eugene",
+     "title": "EVP,Networking & Systems Strat",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 4238.0,
+     "price": 419.27,
+     "after": 333887.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/wk-form4_1797542349.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "owner": "Norrod Forrest Eugene",
+     "title": "EVP,Networking & Systems Strat",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 200.0,
+     "price": 419.68,
+     "after": 333687.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/wk-form4_1797542349.xml"
+    },
     {
      "date": "2026-12-11",
      "owner": "GRASBY PAUL DARREN",
@@ -7679,144 +7835,12 @@
      "after": 344609.0,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000211/wk-form4_1794950949.xml"
-    },
-    {
-     "date": "2026-11-16",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 842.0,
-     "price": 507.5,
-     "after": 343767.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000211/wk-form4_1794950949.xml"
-    },
-    {
-     "date": "2026-11-16",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 80.0,
-     "price": 508.2,
-     "after": 343687.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000211/wk-form4_1794950949.xml"
-    },
-    {
-     "date": "2026-11-11",
-     "owner": "Denzel Nora",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 9000.0,
-     "price": 564.88,
-     "after": 78173.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000193/wk-form4_1794604616.xml"
-    },
-    {
-     "date": "2026-10-15",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 816.0,
-     "price": 535.15,
-     "after": 369763.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000184/wk-form4_1792441001.xml"
-    },
-    {
-     "date": "2026-10-15",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 823.0,
-     "price": 536.11,
-     "after": 368940.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000184/wk-form4_1792441001.xml"
-    },
-    {
-     "date": "2026-10-15",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 476.0,
-     "price": 537.39,
-     "after": 368464.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000184/wk-form4_1792441001.xml"
-    },
-    {
-     "date": "2026-10-15",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 1208.0,
-     "price": 538.24,
-     "after": 367256.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000184/wk-form4_1792441001.xml"
-    },
-    {
-     "date": "2026-10-15",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 917.0,
-     "price": 539.35,
-     "after": 366339.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000184/wk-form4_1792441001.xml"
-    },
-    {
-     "date": "2026-10-15",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 1969.0,
-     "price": 540.31,
-     "after": 364370.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000184/wk-form4_1792441001.xml"
-    },
-    {
-     "date": "2026-10-15",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 4699.0,
-     "price": 541.16,
-     "after": 359671.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000184/wk-form4_1792441001.xml"
-    },
-    {
-     "date": "2026-10-15",
-     "owner": "Norrod Forrest Eugene",
-     "title": "EVP & GM DSG",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 2218.0,
-     "price": 542.09,
-     "after": 357453.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000184/wk-form4_1792441001.xml"
     }
    ]
   }
  },
  "INTC": {
-  "updated": "2026-12-17T19:59:17+00:00",
+  "updated": "2026-12-18T20:36:09+00:00",
   "cik": "0000050863",
   "fundamentals": {
    "ticker": "INTC",
