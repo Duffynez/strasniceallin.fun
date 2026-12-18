@@ -208,7 +208,7 @@
   "fired": "2026-12-14"
  },
  "new_high_52w:CZK=X:": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:NFLX::below": {
@@ -552,11 +552,11 @@
   "fired": "2026-12-15"
  },
  "earnings_soon:NKE::2026-12-17": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-15"
  },
  "earnings_result:ORCL:2026Q4": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-15"
  },
  "move_sigma:ORCL:2.5:up": {
@@ -674,5 +674,17 @@
  "dividend_change:DIS:raise:2026-12-16": {
   "active": true,
   "fired": "2026-12-17"
+ },
+ "move_sigma:UPRO:2.5:up": {
+  "active": true,
+  "fired": "2026-12-18"
+ },
+ "move:SMCI:10:up": {
+  "active": true,
+  "fired": "2026-12-18"
+ },
+ "cb_rate:ecb:2026-12-23": {
+  "active": true,
+  "fired": "2026-12-18"
  }
 }
