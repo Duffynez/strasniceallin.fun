@@ -75,7 +75,16 @@ jobs:
           git add data config/watchlist.yml
           if ! git diff --cached --quiet; then
             git commit -m "data: $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git pull --rebase && git push
+            # GitHub občas vrátí 503 / timeout -> zkusit znovu (10, 20, 40, 80 s).
+            # Když to nevyjde ani po 5 pokusech, jen varovat: stránka se i tak nasadí
+            # a data se uloží při dalším běhu (ten je stáhne znovu).
+            ok=0
+            for wait in 10 20 40 80 0; do
+              if git pull --rebase && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              [ "$wait" -gt 0 ] && { echo "push selhal, další pokus za $wait s"; sleep "$wait"; }
+            done
+            [ "$ok" = 1 ] || echo "::warning::Commit dat se nepodařilo pushnout (GitHub neodpovídá). Stránka se nasadí, data se uloží v příštím běhu."
           fi
 
       - uses: actions/configure-pages@v6

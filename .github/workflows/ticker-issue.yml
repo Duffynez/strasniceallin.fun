@@ -72,7 +72,13 @@ jobs:
           git add config/watchlist.yml
           if ! git diff --cached --quiet; then
             git commit -m "watchlist: $MSG (#$ISSUE)"
-            git pull --rebase && git push
+            # GitHub občas vrátí 503 / timeout -> až 5 pokusů (10, 20, 40, 80 s)
+            for wait in 10 20 40 80 0; do
+              if git pull --rebase && git push; then break; fi
+              git rebase --abort 2>/dev/null || true
+              [ "$wait" -gt 0 ] || { echo "::error::Push watchlistu selhal ani po 5 pokusech"; exit 1; }
+              echo "push selhal, další pokus za $wait s"; sleep "$wait"
+            done
             # push přes GITHUB_TOKEN nespouští jiné workflow -> spustit ručně
             gh workflow run update.yml
           fi
