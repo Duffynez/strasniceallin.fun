@@ -172,7 +172,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:TSLA:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:AMD:20": {
@@ -710,5 +710,9 @@
  "earnings_result:NKE:2026Q4": {
   "active": true,
   "fired": "2026-12-18"
+ },
+ "move_sigma:NKE:2.5:down": {
+  "active": true,
+  "fired": "2026-12-19"
  }
 }
