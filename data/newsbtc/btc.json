@@ -319,15 +319,20 @@
    "date": "2026-12-18",
    "value": 10,
    "label": "Extreme Fear"
+  },
+  {
+   "date": "2026-12-19",
+   "value": 12,
+   "label": "Extreme Fear"
   }
  ],
  "net": {
-  "height": 980708,
+  "height": 980812,
   "halving": {
    "height": 1050000,
-   "blocks_left": 69292,
+   "blocks_left": 69188,
    "epoch": 4,
-   "date": "2028-04-19"
+   "date": "2028-04-23"
   },
   "fees": {
    "fastestFee": 2,
@@ -337,15 +342,15 @@
    "minimumFee": 1
   },
   "difficulty": {
-   "progress": 46.2302,
-   "change": -1.21252,
+   "progress": 51.3889,
+   "change": -1.9997,
    "prev": -7.17681,
-   "blocks_left": 1084,
+   "blocks_left": 980,
    "height": 981792,
-   "block_min": 10.13,
+   "block_min": 10.21,
    "date": "2026-12-26"
   }
  },
- "fetched_at": "2026-12-18T20:41:03+00:00",
+ "fetched_at": "2026-12-19T15:38:13+00:00",
  "errors": {}
 }
