@@ -4,22 +4,22 @@
  "outcomes": [
   {
    "label": "zvýšení o 0,25 p.b.",
-   "p": 80.3
+   "p": 82.4
   },
   {
    "label": "Fed maintains rate",
-   "p": 16.3
+   "p": 15.1
   },
   {
    "label": "zvýšení o víc než 0,25",
    "p": 1.5
   },
   {
-   "label": "snížení o 0,25 p.b.",
-   "p": 1.5
+   "label": "snížení o víc než 0,25",
+   "p": 0.5
   },
   {
-   "label": "snížení o víc než 0,25",
+   "label": "snížení o 0,25 p.b.",
    "p": 0.5
   }
  ],

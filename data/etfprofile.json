@@ -3,14 +3,14 @@
   "ter": 0.07,
   "ishares": {
    "ter": 0.07,
-   "aum": 146751000000.0,
+   "aum": 153230000000.0,
    "dist": "acc",
    "replication": "fyzická – plná",
    "domicile": "Irsko",
    "inception": "2010-05-19",
    "index": "S&P 500 Index"
   },
-  "fetched": "2026-12-14T17:02:46+00:00"
+  "fetched": "2026-12-21T22:52:05+00:00"
  },
  "XS2856106302": {},
  "XS3299470768": {},
@@ -70,14 +70,14 @@
  "IE00B3WJKG14": {
   "ishares": {
    "ter": 0.15,
-   "aum": 16986600000.0,
+   "aum": 17836900000.0,
    "dist": "acc",
    "replication": "fyzická – plná",
    "domicile": "Irsko",
    "inception": "2015-11-20",
    "index": "S&P 500 Capped 35/20 Information Technology Index NTR"
   },
-  "fetched": "2026-12-14T18:07:55+00:00",
+  "fetched": "2026-12-21T22:52:05+00:00",
   "ter": 0.15
  },
  "US4642875235": {

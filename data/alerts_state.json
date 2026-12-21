@@ -36,7 +36,7 @@
   "fired": "2026-12-14"
  },
  "dividend_change:MSFT:raise:2026-11-19": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "btc_extreme:BTC-USD:mvrv_low": {
@@ -172,8 +172,8 @@
   "fired": "2026-12-14"
  },
  "drawdown:TSLA:20": {
-  "active": false,
-  "fired": "2026-12-14"
+  "active": true,
+  "fired": "2026-12-21"
  },
  "drawdown:AMD:20": {
   "active": true,
@@ -264,11 +264,11 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:^N100::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:XLE::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:SP5Y.L::below": {
@@ -372,7 +372,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:ES=F::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:^GSPC::below": {
@@ -516,7 +516,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:^STOXX50E::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:^GDAXI::above": {
@@ -568,7 +568,7 @@
   "fired": "2026-12-15"
  },
  "move:QPUX:10:up": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-15"
  },
  "sma200_cross:^GDAXI::below": {
@@ -640,7 +640,7 @@
   "fired": "2026-12-17"
  },
  "move:MAG7.L:10:up": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-17"
  },
  "move:TECL:10:up": {
@@ -664,7 +664,7 @@
   "fired": "2026-12-17"
  },
  "move:^VIX:10:down": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-17"
  },
  "sma200_cross:HPE::above": {
@@ -688,7 +688,7 @@
   "fired": "2026-12-18"
  },
  "move:QTUP:10:up": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-18"
  },
  "sma200_cross:MSFT::above": {
@@ -708,11 +708,39 @@
   "fired": "2026-12-18"
  },
  "earnings_result:NKE:2026Q4": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-18"
  },
  "move_sigma:NKE:2.5:down": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-19"
+ },
+ "move_sigma:BA.L:2.5:up": {
+  "active": true,
+  "fired": "2026-12-21"
+ },
+ "sma200_cross:XLE::above": {
+  "active": true,
+  "fired": "2026-12-21"
+ },
+ "sma200_cross:ES=F::above": {
+  "active": true,
+  "fired": "2026-12-21"
+ },
+ "sma200_cross:^STOXX50E::above": {
+  "active": true,
+  "fired": "2026-12-21"
+ },
+ "sma200_cross:^N100::above": {
+  "active": true,
+  "fired": "2026-12-21"
+ },
+ "eps_revision:IREN:0y:down": {
+  "active": true,
+  "fired": "2026-12-21"
+ },
+ "eps_revision:RKLB:+1y:up": {
+  "active": true,
+  "fired": "2026-12-21"
  }
 }

@@ -1,6 +1,6 @@
 {
  "AAPL": {
-  "updated": "2026-12-18T20:36:39+00:00",
+  "updated": "2026-12-21T22:46:32+00:00",
   "cik": "0000320193",
   "fundamentals": {
    "ticker": "AAPL",
@@ -602,7 +602,7 @@
   }
  },
  "MSFT": {
-  "updated": "2026-12-18T20:36:46+00:00",
+  "updated": "2026-12-21T22:46:39+00:00",
   "cik": "0000789019",
   "fundamentals": {
    "ticker": "MSFT",
@@ -759,7 +759,7 @@
   }
  },
  "NVDA": {
-  "updated": "2026-12-18T20:35:47+00:00",
+  "updated": "2026-12-21T22:45:38+00:00",
   "cik": "0001045810",
   "fundamentals": {
    "ticker": "NVDA",
@@ -1325,7 +1325,7 @@
   }
  },
  "NFLX": {
-  "updated": "2026-12-18T20:37:18+00:00",
+  "updated": "2026-12-21T22:47:18+00:00",
   "cik": "0001065280",
   "fundamentals": {
    "ticker": "NFLX",
@@ -1527,7 +1527,7 @@
   }
  },
  "RKLB": {
-  "updated": "2026-12-18T20:37:33+00:00",
+  "updated": "2026-12-21T22:47:30+00:00",
   "cik": "0001819994",
   "fundamentals": {
    "ticker": "RKLB",
@@ -2162,7 +2162,7 @@
   }
  },
  "ORCL": {
-  "updated": "2026-12-18T20:37:07+00:00",
+  "updated": "2026-12-21T22:47:05+00:00",
   "cik": "0001341439",
   "fundamentals": {
    "ticker": "ORCL",
@@ -2368,7 +2368,7 @@
   }
  },
  "CRWV": {
-  "updated": "2026-12-18T20:36:32+00:00",
+  "updated": "2026-12-21T22:46:24+00:00",
   "cik": "0001769628",
   "fundamentals": {
    "ticker": "CRWV",
@@ -2512,10 +2512,10 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 27,
+   "sells": 24,
    "buy_usd": 0,
-   "sell_usd": 17867200.0,
-   "sells_10b5_1": 11,
+   "sell_usd": 12112700.0,
+   "sells_10b5_1": 10,
    "tx": [
     {
      "date": "2026-12-11",
@@ -2804,48 +2804,12 @@
      "after": 5392.0,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000448/form4.xml"
-    },
-    {
-     "date": "2026-10-06",
-     "owner": "Agrawal Nitin",
-     "title": "Chief Financial Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 3.0,
-     "price": 88.6,
-     "after": 132596.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000446/form4.xml"
-    },
-    {
-     "date": "2026-09-30",
-     "owner": "Venturo Brian M",
-     "title": "Chief Strategy Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 65616.0,
-     "price": 87.69,
-     "after": 302526.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000445/form4.xml"
-    },
-    {
-     "date": "2026-09-30",
-     "owner": "McVeety Kristen J",
-     "title": "GC and Secretary",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 5.0,
-     "price": 87.69,
-     "after": 123316.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000444/form4.xml"
     }
    ]
   }
  },
  "IBM": {
-  "updated": "2026-12-18T20:37:13+00:00",
+  "updated": "2026-12-21T22:47:13+00:00",
   "cik": "0000051143",
   "fundamentals": {
    "ticker": "IBM",
@@ -3013,7 +2977,7 @@
   }
  },
  "NKE": {
-  "updated": "2026-12-18T20:37:39+00:00",
+  "updated": "2026-12-21T22:47:37+00:00",
   "cik": "0000320187",
   "fundamentals": {
    "ticker": "NKE",
@@ -3205,7 +3169,7 @@
   }
  },
  "IREN": {
-  "updated": "2026-12-18T20:36:39+00:00",
+  "updated": "2026-12-21T22:46:31+00:00",
   "cik": "0001878848",
   "fundamentals": {
    "ticker": "IREN",
@@ -3358,7 +3322,7 @@
   }
  },
  "HPE": {
-  "updated": "2026-12-18T20:36:25+00:00",
+  "updated": "2026-12-21T22:46:17+00:00",
   "cik": "0001645590",
   "fundamentals": {
    "ticker": "HPE",
@@ -3505,11 +3469,35 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 18,
+   "sells": 20,
    "buy_usd": 0,
-   "sell_usd": 27484600.0,
-   "sells_10b5_1": 18,
+   "sell_usd": 28688300.0,
+   "sells_10b5_1": 20,
    "tx": [
+    {
+     "date": "2026-12-17",
+     "owner": "rahim rami",
+     "title": "EVP, Pres GM Networking",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 4272.0,
+     "price": 47.1045,
+     "after": 810863.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000156084926000022/form4.xml"
+    },
+    {
+     "date": "2026-12-17",
+     "owner": "rahim rami",
+     "title": "EVP, Pres GM Networking",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 21283.0,
+     "price": 47.1045,
+     "after": 789580.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000156084926000022/form4.xml"
+    },
     {
      "date": "2026-12-10",
      "owner": "RUSSO FIDELMA",
@@ -3730,7 +3718,7 @@
   }
  },
  "DELL": {
-  "updated": "2026-12-18T20:36:18+00:00",
+  "updated": "2026-12-21T22:46:09+00:00",
   "cik": "0001571996",
   "fundamentals": {
    "ticker": "DELL",
@@ -4367,7 +4355,7 @@
   }
  },
  "TSM": {
-  "updated": "2026-12-18T20:36:02+00:00",
+  "updated": "2026-12-21T22:45:51+00:00",
   "cik": "0001046179",
   "fundamentals": {
    "ticker": "TSM",
@@ -4818,7 +4806,7 @@
   }
  },
  "SPOT": {
-  "updated": "2026-12-18T20:37:25+00:00",
+  "updated": "2026-12-21T22:47:24+00:00",
   "cik": "0001639920",
   "fundamentals": {
    "ticker": "SPOT",
@@ -5436,7 +5424,7 @@
   }
  },
  "NVO": {
-  "updated": "2026-12-18T20:37:53+00:00",
+  "updated": "2026-12-21T22:47:52+00:00",
   "cik": "0000353278",
   "fundamentals": {
    "ticker": "NVO",
@@ -5469,6 +5457,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-18",
+    "form": "6-K",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326008170/f6k_121726.htm"
+   },
    {
     "date": "2026-12-15",
     "form": "6-K",
@@ -5552,12 +5546,6 @@
     "form": "6-K",
     "desc": "",
     "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326006440/f6k_100526.htm"
-   },
-   {
-    "date": "2026-10-05",
-    "form": "6-K",
-    "desc": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326006374/f6k_100226.htm"
    }
   ],
   "insiders": {
@@ -5572,7 +5560,7 @@
   }
  },
  "GOOG": {
-  "updated": "2026-12-18T20:36:52+00:00",
+  "updated": "2026-12-21T22:46:46+00:00",
   "cik": "0001652044",
   "fundamentals": {
    "ticker": "GOOG",
@@ -5767,7 +5755,7 @@
   }
  },
  "DIS": {
-  "updated": "2026-12-18T20:37:46+00:00",
+  "updated": "2026-12-21T22:47:44+00:00",
   "cik": "0001744489",
   "fundamentals": {
    "ticker": "DIS",
@@ -6101,7 +6089,7 @@
   }
  },
  "META": {
-  "updated": "2026-12-18T20:36:59+00:00",
+  "updated": "2026-12-21T22:46:54+00:00",
   "cik": "0001326801",
   "fundamentals": {
    "ticker": "META",
@@ -6736,7 +6724,7 @@
   }
  },
  "SMCI": {
-  "updated": "2026-12-18T20:36:10+00:00",
+  "updated": "2026-12-21T22:46:00+00:00",
   "cik": "0001375365",
   "fundamentals": {
    "ticker": "SMCI",
@@ -6884,10 +6872,10 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 1,
-   "sells": 8,
+   "sells": 2,
    "buy_usd": 49940.6,
-   "sell_usd": 24441200.0,
-   "sells_10b5_1": 8,
+   "sell_usd": 9004000.0,
+   "sells_10b5_1": 2,
    "tx": [
     {
      "date": "2026-11-06",
@@ -6924,84 +6912,12 @@
      "after": 337506.0,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000139294226000014/wk-form4_1791578647.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "Liang Charles",
-     "title": "President and CEO",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 42565.0,
-     "price": 36.6,
-     "after": 594941.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000139294226000013/wk-form4_1788907653.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "Liang Charles",
-     "title": "President and CEO",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 57435.0,
-     "price": 37.62,
-     "after": 537506.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000139294226000013/wk-form4_1788907653.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "Liang Charles",
-     "title": "President and CEO",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 100000.0,
-     "price": 40.0,
-     "after": 437506.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000139294226000013/wk-form4_1788907653.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "Liu Liang Chiu-Chu Sara",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 42565.0,
-     "price": 36.6,
-     "after": 594941.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000139294126000014/wk-form4_1788907609.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "Liu Liang Chiu-Chu Sara",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 57435.0,
-     "price": 37.62,
-     "after": 537506.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000139294126000014/wk-form4_1788907609.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "Liu Liang Chiu-Chu Sara",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 100000.0,
-     "price": 40.0,
-     "after": 437506.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000139294126000014/wk-form4_1788907609.xml"
     }
    ]
   }
  },
  "TSLA": {
-  "updated": "2026-12-18T20:37:05+00:00",
+  "updated": "2026-12-21T22:47:02+00:00",
   "cik": "0001318605",
   "fundamentals": {
    "ticker": "TSLA",
@@ -7145,7 +7061,7 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 4,
+   "filings_checked": 5,
    "buys": 0,
    "sells": 4,
    "buy_usd": 0,
@@ -7204,7 +7120,7 @@
   }
  },
  "AMD": {
-  "updated": "2026-12-18T20:35:54+00:00",
+  "updated": "2026-12-21T22:45:45+00:00",
   "cik": "0000002488",
   "fundamentals": {
    "ticker": "AMD",
@@ -7349,12 +7265,12 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 25,
+   "filings_checked": 21,
    "buys": 0,
-   "sells": 126,
+   "sells": 104,
    "buy_usd": 0,
-   "sell_usd": 172908000.0,
-   "sells_10b5_1": 124,
+   "sell_usd": 150636000.0,
+   "sells_10b5_1": 102,
    "tx": [
     {
      "date": "2026-12-15",
@@ -7840,7 +7756,7 @@
   }
  },
  "INTC": {
-  "updated": "2026-12-18T20:36:09+00:00",
+  "updated": "2026-12-21T22:45:58+00:00",
   "cik": "0000050863",
   "fundamentals": {
    "ticker": "INTC",
