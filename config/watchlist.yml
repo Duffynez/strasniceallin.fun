@@ -34,10 +34,6 @@ settings:
   news_per_ticker: 8          # počet titulků u tickeru (0 = vypnout zprávy)
   fundamentals: true          # SEC fundamenty pro US akcie
   insiders: true              # SEC Form 4 (insider nákupy/prodeje) pro US akcie
-  weekly:                     # týdenní souhrn na mobil (sobota)
-    enabled: true
-    ntfy: true                # na NTFY_TOPIC (secret)
-    github_issue: false       # i jako issue (issue ve veřejném repu je veřejné)
 
 tickers:
   # Skupiny (group) = filtry a mezititulky na Přehledu, v tomto pořadí. Pákové varianty firem
