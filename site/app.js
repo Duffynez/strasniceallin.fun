@@ -300,12 +300,31 @@ function evBadges(t) {
   if (t.warn?.length) evs.push(`<span class="badge warn" title="${esc(t.warn.join('; '))}">⚠</span>`);
   return evs.join('');
 }
+// Kde titul koupit: Xetra, Londýn, NYSE (config/burzy.yml). t.listings chybí = nedohledáno, prázdné items = na žádné z nich není.
+function listingsByExchange(t) {
+  const by = new Map();
+  for (const x of t.listings?.items || []) by.set(x.exchange, [...(by.get(x.exchange) || []), x]);
+  return [...by];
+}
+const listingsText = t => listingsByExchange(t).map(([ex, xs]) => `${ex} ${xs.map(x => x.ticker).join(', ')}`).join('; ');
+function listingsCell(t) {
+  if (!t.listings) return '–';
+  if (!t.listings.items.length) return '<span class="muted small" title="Neobchoduje se na Xetře, v Londýně ani na NYSE">na žádné z nich</span>';
+  return `<div class="lst">${listingsByExchange(t).map(([ex, xs]) => `<div><span class="muted">${esc(ex)}</span> ${xs.map(x => `<b title="${esc(`${ex}, ${x.currency}`)}">${esc(x.ticker)}</b>`).join(', ')}</div>`).join('')}</div>`;
+}
+function listingsDetail(t) {
+  if (!t.listings) return '';
+  const rows = listingsByExchange(t).map(([ex, xs]) => `<span><span class="muted">${esc(ex)}:</span> ${xs.map(x => `<b>${esc(x.ticker)}</b> <span class="muted small">${esc(x.currency)}</span>`).join(', ')}</span>`);
+  return `<p class="lst-d"><span class="muted">Kde koupit</span> ${rows.length ? rows.join('') : '<span>Na Xetře, v Londýně ani na NYSE se neobchoduje.</span>'}${t.listings.note ? `<span class="small muted">${esc(t.listings.note)}</span>` : ''}</p>`;
+}
 // základní sloupce (výchozí tabulka)
 [
   { key: 'symbol', label: 'Ticker', title: 'Ticker a název (vždy zobrazen)', group: 'Základ', type: 'text', get: t => t.symbol,
     html: t => `<span class="sym">${esc(t.symbol)}</span><div class="nm">${esc(t.name)}</div>`, def: true, order: 0, mobile: true },
   { key: 'price', label: 'Cena', title: 'Poslední cena v měně titulu', group: 'Základ', type: 'px', get: t => t.m.price,
     html: t => `${fmtPx(t.m.price)} <span class="muted small">${esc(t.currency || '')}</span>`, def: true, order: 10, mobile: true },
+  { key: 'listings', label: 'Kde koupit', title: 'Pod jakým tickerem se titul obchoduje na Xetře, v Londýně a na NYSE (včetně NYSE Arca)', group: 'Základ', type: 'text',
+    get: t => listingsText(t) || null, html: listingsCell, def: true, order: 15 },
   { key: 'chg_1d', label: '1D', title: 'Změna za poslední obchodní den', group: 'Výkonnost', type: 'pct', digits: 2, get: t => t.m.chg_1d, def: true, order: 20, mobile: true },
   { key: 'ret_1m', label: '1M', title: 'Výnos za 1 měsíc (vč. dividend)', group: 'Výkonnost', type: 'pct', get: t => t.m.ret_1m, def: true, order: 30 },
   { key: 'ret_ytd', label: 'YTD', title: 'Výnos od začátku roku (vč. dividend)', group: 'Výkonnost', type: 'pct', get: t => t.m.ret_ytd, def: true, order: 40, mobile: true },
@@ -523,6 +542,7 @@ async function viewTicker(app, sym) {
       <span class="small muted">k ${dcz(m.last_date)}${m.price_czk ? ` · ${fmt(m.price_czk, 2)} Kč` : ''}</span>
       ${(d.warn || []).map(w => `<span class="badge warn">⚠ ${esc(w)}</span>`).join('')}
       ${d.src && d.src !== 'yahoo' ? `<span class="badge" title="poslední ceny ze záložního zdroje (Yahoo nedodalo data)">zdroj: ${esc(d.src)}</span>` : ''}</div>
+    ${listingsDetail(d)}
     <div class="toolbar" id="rng"><span id="rngp"></span>
       <span style="width:12px"></span><button id="mode">Svíčky</button><button id="cmp" title="porovnání s benchmarkem v %">vs ${esc(S.benchmark || '')}</button>
       <button id="smab" class="on">SMA 50/200</button></div>

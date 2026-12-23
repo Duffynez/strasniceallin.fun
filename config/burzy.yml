@@ -1,0 +1,79 @@
+# =====================================================================
+#  BURZY – kde se dá titul z watchlistu koupit a pod jakým tickerem.
+#  Jen tři burzy: Xetra, Londýn (LSE) a NYSE (včetně NYSE Arca, kde se obchodují ETF).
+#  Ukazuje se na Přehledu (sloupec „Kde koupit“) a na detailu tickeru. Ověřeno 23. 12. 2026.
+#
+#  Klíč = symbol z watchlist.yml. Hodnoty:
+#    xetra / lse / nyse: TICKER MĚNA, nebo seznam, když má titul víc řad v různých měnách
+#    nyse_arca: totéž pro NYSE Arca
+#    note: krátká poznámka (nepovinné)
+#    {} = ověřeno, že není na žádné z těchto tří burz; chybějící symbol = zatím nedohledáno
+#  Nezapisuje se: parket Frankfurt, Tradegate, gettex, Nasdaq, Cboe, NYSE Texas a londýnské kódy začínající
+#  nulou (0R2V…), což není běžná kotace pro drobné investory.
+#  Londýnské řady označené GBP burza často kotuje v pencích (1 GBP = 100 GBX).
+# =====================================================================
+NVDA: {xetra: NVD EUR}   # NVIDIA
+AMD: {xetra: AMD EUR}   # AMD
+INTC: {xetra: INL EUR}   # Intel
+SMCI: {xetra: MS51 EUR}   # Super Micro Computer
+CRWV: {xetra: I1V EUR}   # CoreWeave
+IREN: {}   # IREN
+AAPL: {xetra: APC EUR}   # Apple
+MSFT: {xetra: MSF EUR}   # Microsoft
+GOOG: {xetra: ABEC EUR, note: "Akcie třídy C (bez hlasovacích práv), na Xetře ABEC; třída A je jiný papír."}   # Alphabet (C)
+META: {xetra: FB2A EUR}   # Meta
+TSLA: {xetra: TL0 EUR}   # Tesla
+NFLX: {xetra: NFC EUR}   # Netflix
+RKLB: {xetra: 6RJ0 EUR}   # Rocket Lab
+TSM: {nyse: TSM USD, note: "Na NYSE jde o americký certifikát ADR."}   # TSMC (ADR)
+DELL: {xetra: 12DA EUR, nyse: DELL USD}   # Dell
+HPE: {xetra: 2HP EUR, nyse: HPE USD}   # Hewlett Packard Enterprise
+ORCL: {xetra: ORC EUR, nyse: ORCL USD}   # Oracle
+IBM: {xetra: IBM EUR, nyse: IBM USD}   # IBM
+SPOT: {xetra: 639 EUR, nyse: SPOT USD}   # Spotify
+NKE: {xetra: NKE EUR, nyse: NKE USD}   # Nike
+DIS: {xetra: WDP EUR, nyse: DIS USD}   # Disney
+NVO: {xetra: NOV EUR, nyse: NVO USD, note: "Na Xetře je to dánská akcie B (ISIN DK0062498333), na NYSE americký certifikát ADR – stejná firma, jiný papír."}   # Novo Nordisk (ADR)
+CSG.AS: {xetra: NW0 EUR}   # CSG (Czechoslovak Group)
+BA.L: {xetra: BSP EUR, lse: BA. GBP}   # BAE Systems
+RHM.DE: {xetra: RHM EUR}   # Rheinmetall
+SIE.DE: {xetra: SIE EUR}   # Siemens
+MC.PA: {xetra: MOH EUR}   # LVMH
+NVD3.L: {xetra: NVI3 EUR, lse: [NVD3 USD, 3NVD GBP, 3NVE EUR]}   # Leverage Shares 3× NVIDIA (USD)
+AMD2.L: {lse: [AMD2 USD, 2AMD GBP, 2AME EUR]}   # Leverage Shares 2× AMD (USD)
+CRW3.L: {lse: [CRW3 USD, 3CRW GBP]}   # Leverage Shares 3× Long CoreWeave (USD)
+SOXL.L: {xetra: SOX4 EUR, lse: [SOXL USD, SOX4 GBP], note: "Pozor: SOXL na NYSE Arca je jiný produkt (Direxion 3×)."}   # Leverage Shares 4× Long Semiconductors (USD)
+MSF3.L: {xetra: 3MSE EUR, lse: [MSF3 USD, 3MSF GBP, 3MSE EUR]}   # Leverage Shares 3× Microsoft (USD)
+GOO3.L: {xetra: 3GGL EUR, lse: [GOO3 USD, 3GOO GBP, 3GOE EUR]}   # Leverage Shares 3× Alphabet (USD)
+TSL3.L: {xetra: 3TSE EUR, lse: [TSL3 USD, 3TSL GBP, 3TSE EUR]}   # Leverage Shares 3× Tesla (USD)
+MAG7.L: {xetra: 5MAG EUR, lse: [MAG7 USD, MAG5 GBP]}   # Leverage Shares 5× Long Magnificent 7 (USD)
+3LNF.L: {lse: [3LNF USD, 3LNP GBP, 3LNE EUR]}   # GraniteShares 3× Long Netflix (USD)
+UBR3.L: {xetra: 3URE EUR, lse: [UBR3 USD, 3UBR GBP, 3UBE EUR]}   # Leverage Shares 3× Uber (USD)
+RKL3.L: {lse: [RKL3 USD, 3RKL GBP]}   # Leverage Shares 3× Long Rocket Lab (USD)
+RHM3.L: {lse: [RHM3 USD, 3RHM GBP]}   # Leverage Shares 3× Long Rheinmetall (USD)
+SP5Y.L: {xetra: 5SPE EUR, lse: [SP5Y USD, 5SPY GBP, 5SPE EUR]}   # Leverage Shares 5× Long S&P 500 (USD)
+NVDU: {}   # Direxion 2× NVDA Bull
+INTW: {}   # GraniteShares 2× Long INTC
+AMA: {}   # Defiance 2× Long AMAT
+SMCL: {}   # GraniteShares 2× Long SMCI
+SOXL: {nyse_arca: SOXL USD}   # Direxion 3× Semiconductor Bull
+ORCU: {}   # Direxion 2× ORCL Bull
+TECL: {nyse_arca: TECL USD}   # Direxion 3× Technology Bull
+QPUX: {}   # Defiance 2× Long Pure Quantum
+MSTX: {}   # Defiance 2× Long MSTR
+LABU: {nyse_arca: LABU USD}   # Direxion 3× S&P Biotech Bull
+LABD: {nyse_arca: LABD USD}   # Direxion 3× S&P Biotech Bear
+UPRO: {nyse_arca: UPRO USD}   # ProShares UltraPro S&P 500 (3×)
+TQQQ: {}   # ProShares UltraPro QQQ (3×)
+UDOW: {nyse_arca: UDOW USD}   # ProShares UltraPro Dow30 (3× Dow)
+EURL: {nyse_arca: EURL USD}   # Direxion 3× FTSE Europe Bull
+SOXX: {}   # iShares Semiconductor ETF
+QDVE.DE: {xetra: QDVE EUR, lse: [IUIT USD, IITU GBP]}   # iShares S&P 500 IT Sector
+QTUP: {}   # Defiance Pure Quantum ETF
+EUDF.DE: {xetra: EUDF EUR, lse: [WDEF EUR, WDEP GBP, EUDF USD], note: "Pozor: EUDF je na Xetře v EUR, v Londýně v USD."}   # WisdomTree Europe Defence ETF
+XLE: {nyse_arca: XLE USD}   # Energy Select Sector SPDR
+SPY: {nyse_arca: SPY USD}   # SPDR S&P 500 ETF
+SXR8.DE: {xetra: SXR8 EUR, lse: [CSPX USD, CSP1 GBP]}   # iShares Core S&P 500 (Acc)
+QQQ: {}   # Invesco QQQ (Nasdaq-100)
+"ES=F": {}   # S&P 500 E-mini futures
+BTC-USD: {}   # Bitcoin

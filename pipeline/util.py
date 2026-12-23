@@ -161,3 +161,45 @@ def load_config() -> dict:
                 log(f"watchlist: {t['symbol']}: {k}: {t[k]} ve watchlistu není")
     cfg["tickers"] = out
     return cfg
+
+
+LISTING_EXCHANGES = {"xetra": "Xetra", "lse": "Londýn", "nyse": "NYSE", "nyse_arca": "NYSE Arca"}
+
+
+def load_listings(symbols=None, path: Path | None = None) -> dict[str, dict]:
+    """config/burzy.yml → {symbol: {"items": [{exchange, ticker, currency}], "note": str | None}}.
+
+    Prázdné `items` = ověřeno, že titul na Xetře, v Londýně ani na NYSE není. Chyba v souboru
+    build nezastaví: vadná položka se přeskočí a zapíše do logu."""
+    import yaml
+    try:
+        raw = yaml.safe_load((path or CONFIG / "burzy.yml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError) as e:
+        log(f"burzy: soubor nejde načíst ({e})")
+        return {}
+    if not isinstance(raw, dict):
+        log("burzy: soubor nemá tvar symbol: {…}")
+        return {}
+    known = set(symbols) if symbols is not None else None
+    out = {}
+    for sym, d in raw.items():
+        sym = str(sym).strip().upper()
+        if known is not None and sym not in known:
+            log(f"burzy: {sym} ve watchlistu není")
+            continue
+        d = {} if d is None else d
+        bad = set(d) - set(LISTING_EXCHANGES) - {"note"} if isinstance(d, dict) else {"tvar"}
+        items = []
+        for key, label in LISTING_EXCHANGES.items() if not bad else ():
+            v = d.get(key) or []
+            for line in v if isinstance(v, list) else [v]:
+                p = str(line).split()
+                if len(p) != 2:
+                    bad.add(str(line))
+                    continue
+                items.append({"exchange": label, "ticker": p[0], "currency": p[1]})
+        if bad:
+            log(f"burzy: {sym} přeskočeno, nerozumím: {', '.join(sorted(map(str, bad)))}")
+            continue
+        out[sym] = {"items": items, "note": d.get("note") or None}
+    return out
