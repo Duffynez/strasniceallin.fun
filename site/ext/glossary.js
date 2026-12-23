@@ -144,7 +144,7 @@
         Web slouží jen pro informaci – <b>nic z toho není investiční doporučení</b>.</p>
       ${unknown ? `<div class="banner warn">Pojem „${escH(unknown)}“ v Učebnici zatím není. Zkus ho najít níže.</div>` : ''}
       <div class="bar">
-        <input type="search" id="gl-q" placeholder="Hledat pojem (např. volatilita, P/E, dividenda)…" autocomplete="off" value="${escH(state.q)}">
+        <input type="search" id="gl-q" placeholder="Hledat pojem (např. volatilita, P/E, srážková daň)…" autocomplete="off" value="${escH(state.q)}">
         <span class="mode"><button data-m="cat">Podle kategorií</button><button data-m="az">Abecedně</button></span>
         <span class="muted small" id="gl-n"></span>
       </div>
