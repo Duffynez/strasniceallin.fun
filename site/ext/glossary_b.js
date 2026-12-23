@@ -275,7 +275,7 @@
     see: ['div-srazkova-dan'] });
   T({ id: 'div-dan-cr', cat: D, term: 'Daň z dividend v ČR', al: ['Čistě po dani v ČR', 'doplatek daně', 'doplatek 15 %'],
     s: 'Dividendy ze zahraničí se v ČR daní 15 %. Co už strhla cizí země, se obvykle započítá, zbytek doplácíš.',
-    l: 'Když zahraniční země strhne méně než 15 % (Británie, Irsko 0 %), musíš rozdíl doplatit v daňovém přiznání. Proto web ukazuje částku „čistě po dani v ČR“ s doplatkem 15 % u UK/IE. Akumulační fondy nic nevyplácejí, takže tu daň nevzniká.',
+    l: 'Když zahraniční země strhne méně než 15 % (Británie, Irsko 0 %), musíš rozdíl doplatit v daňovém přiznání. Akumulační fondy nic nevyplácejí, takže tu daň nevzniká.',
     ex: 'Britská dividenda 1 000 Kč: srážka 0 Kč, v ČR doplatíš 150 Kč → čistě 850 Kč.',
     w: 'Orientačně, nejde o daňové poradenství. Konkrétní povinnost záleží na tvé situaci.',
     see: ['div-srazkova-dan'] });
@@ -498,7 +498,7 @@
     ex: 'Alert na pokles 10 % zazvoní v pondělí; v úterý a středu i přes další pokles nic nepřijde.',
     see: [] });
   T({ id: 'alert-ntfy', cat: U, term: 'ntfy (notifikace do mobilu)', al: ['ntfy', 'NTFY_TOPIC'],
-    s: 'Bezplatná aplikace, přes kterou ti chodí alerty a týdenní souhrn jako notifikace do telefonu.',
+    s: 'Bezplatná aplikace, přes kterou ti chodí alerty jako notifikace do telefonu.',
     l: 'V aplikaci ntfy (Android/iOS) si odebíráš „téma“ s dlouhým náhodným jménem. Jméno funguje jako heslo – kdo ho zná, vidí tvé zprávy.',
     ex: 'Téma „jana-x8k2p9q…“ přidáš v aplikaci a alerty začnou chodit.',
     see: [] });
