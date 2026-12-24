@@ -380,7 +380,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:SPY::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:SXR8.DE::above": {
@@ -772,6 +772,10 @@
   "fired": "2026-12-23"
  },
  "sma200_cross:^GSPC::above": {
+  "active": true,
+  "fired": "2026-12-24"
+ },
+ "sma200_cross:SPY::above": {
   "active": true,
   "fired": "2026-12-24"
  }
