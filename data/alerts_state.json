@@ -148,7 +148,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:SPOT:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:MC.PA:20": {
@@ -192,7 +192,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:UPRO:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:TQQQ:20": {
@@ -376,7 +376,7 @@
   "fired": "2026-12-22"
  },
  "sma200_cross:^GSPC::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:SPY::below": {
@@ -652,7 +652,7 @@
   "fired": "2026-12-17"
  },
  "move:MSTX:10:up": {
-  "active": false,
+  "active": true,
   "fired": "2026-12-22"
  },
  "move:SP5Y.L:10:up": {
@@ -770,5 +770,9 @@
  "insider_buy:TSM::2026-12-22": {
   "active": true,
   "fired": "2026-12-23"
+ },
+ "sma200_cross:^GSPC::above": {
+  "active": true,
+  "fired": "2026-12-24"
  }
 }
