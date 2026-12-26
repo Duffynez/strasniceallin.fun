@@ -21,7 +21,7 @@
     l: 'Index je „teploměr“ trhu: z cen vybraných akcií se podle pevných pravidel spočítá jedno číslo. Když index roste, daří se většině firem v něm. Index sám koupit nejde – kupuje se fond (ETF), který ho kopíruje. Na webu mají indexy symbol začínající stříškou ^ (např. ^GSPC).',
     ex: 'S&amp;P 500 stál 4 000 bodů a za rok 4 800 bodů. Index tedy vzrostl o 20 % – zhruba tolik by vydělal ETF, který ho kopíruje (minus poplatky, plus dividendy).',
     w: 'Body indexu nejsou koruny ani dolary. Důležitá je procentní změna, ne výše čísla. Různé indexy se podle bodů srovnávat nedají.',
-    see: ['idx-vazeni', 'idx-cenovy-vynosovy', 'etf-etf', 'benchmark'] });
+    see: ['idx-vazeni', 'idx-cenovy-vynosovy', 'benchmark'] });
   T({ id: 'idx-vazeni', cat: Z, term: 'Vážení indexu', al: ['vážení podle kapitalizace', 'vážený tržní kapitalizací', 'cenově vážený', 'free float'],
     s: 'Pravidlo, jak velký vliv má každá firma na index. Většinou platí: čím větší firma, tím víc index hýbe.',
     l: 'Většina indexů je vážená tržní kapitalizací (hodnotou firmy na burze): největší firmy mají největší váhu. Některé staré indexy (Dow Jones, Nikkei 225) jsou vážené cenou akcie – dražší akcie má větší vliv, bez ohledu na velikost firmy. „Free float“ znamená, že se počítají jen akcie volně obchodované na burze.',
@@ -33,7 +33,7 @@
     l: 'Většina známých indexů (S&amp;P 500, Dow Jones, Euro Stoxx 50) je cenová – dividendy v nich nejsou. Výnosová verze předpokládá, že každou dividendu hned znovu investuješ. Německý DAX je výjimka: běžně uváděný DAX je výnosový.',
     ex: 'Za 10 let S&amp;P 500 (cenový) +150 %, verze s dividendami +190 %. Rozdíl ~40 procentních bodů jsou dividendy a jejich zhodnocení.',
     w: 'Při srovnávání fondu s indexem hlídej, kterou verzi indexu používáš, jinak fond vypadá lepší nebo horší, než je.',
-    see: ['idx-index', 'idx-dax', 'div-dividenda'] });
+    see: ['idx-index', 'idx-dax'] });
   T({ id: 'idx-sp500', cat: Z, term: 'S&P 500', al: ['S&P 500', 'S&P500', 'SP500', '^GSPC', 'S&P 500 (^GSPC)'],
     s: 'Index 500 velkých amerických firem (Apple, Microsoft, Nvidia…). Nejsledovanější akciový index na světě.',
     l: 'S&amp;P 500 počítá agentura S&amp;P Dow Jones Indices od roku 1957. Obsahuje zhruba 500 největších a ziskových firem USA a je vážený tržní kapitalizací. Pokrývá asi 80 % hodnoty amerického akciového trhu, proto se bere jako „americký trh“. Na Yahoo má symbol ^GSPC, kopírují ho např. ETF CSPX nebo SPY.',
@@ -63,7 +63,7 @@
     l: 'Russell 2000 obsahuje menší firmy z širšího indexu Russell 3000. Tyto firmy víc závisí na domácí ekonomice USA a na úrokových sazbách (často mají víc dluhů). Kolísá víc než S&amp;P 500.',
     ex: 'Největší firma v Russell 2000 má hodnotu jen pár miliard dolarů – Apple má přes 3 000 miliard. Ve slabých letech index klesá víc: 2022 −21 %.',
     w: 'Malé firmy nejsou automaticky lepší ani horší – jen mají jiné riziko. Část z nich je ztrátová.',
-    see: ['idx-sp500', 'mac-urokova-sazba'] });
+    see: ['idx-sp500'] });
   T({ id: 'idx-vix', cat: 'Riziko', term: 'VIX (index strachu)', al: ['VIX', '^VIX', 'VIX (strach)', 'index strachu'],
     s: 'Kolik kolísání trh čeká u S&P 500 v příštích 30 dnech. Pod 15 klid, nad 30 strach a panika.',
     l: 'VIX se počítá z cen opcí na S&amp;P 500. Říká, jak velké roční výkyvy (v %) investoři očekávají v příštím měsíci. Když trh padá, lidé kupují pojištění (opce), ty zdraží a VIX vyskočí. Proto se mu říká „index strachu“.',
@@ -117,7 +117,7 @@
     l: 'Futures se obchodují na burze a mají pevné datum vypršení. Používají je velcí hráči k zajištění i spekulaci. Na webu je potkáš u symbolů s „=F“: ES=F (S&amp;P 500) nebo GC=F (zlato). Cena futures bývá blízko ceny podkladu, ale ne úplně stejná.',
     ex: 'Zlato spot stojí 2 400 USD/oz, futures se splatností za 2 měsíce 2 415 USD – rozdíl odráží úroky a náklady na skladování.',
     w: 'Futures mají v sobě páku a pro běžného investora nejsou vhodné k přímému obchodování; tady slouží jen jako zdroj ceny.',
-    see: ['idx-es-futures', 'mac-zlato'] });
+    see: ['idx-es-futures'] });
   T({ id: 'idx-es-futures', cat: 'Páka a deriváty', term: 'ES=F (E-mini S&P 500 futures)', al: ['ES=F', 'E-mini S&P 500', 'E-mini', 'futures na S&P 500'],
     s: 'Futures na index S&P 500. Obchodují se skoro 24 hodin denně, takže ukazují náladu trhu i v noci a o víkendu večer.',
     l: 'E-mini S&amp;P 500 je nejobchodovanější futures kontrakt na akciový index. Burza v New Yorku je otevřená jen 15:30–22:00 našeho času, ale ES=F se obchoduje téměř nonstop. Proto podle nich poznáš ráno, jestli americký trh nejspíš otevře nahoru, nebo dolů.',
@@ -153,30 +153,24 @@
   // ETF A FONDY
   // =====================================================================
   const E = 'ETF a fondy';
-  T({ id: 'etf-etf', cat: E, term: 'ETF (burzovně obchodovaný fond)', al: ['ETF', 'ETFs', 'burzovně obchodovaný fond', 'indexový fond'],
-    s: 'Fond, který se kupuje na burze jako akcie a obvykle kopíruje index – jedním nákupem máš stovky firem.',
-    l: 'ETF (Exchange Traded Fund) sbírá peníze mnoha investorů a nakupuje za ně akcie podle indexu. Ty vlastníš podíl ve fondu. Výhody: nízké poplatky, široké rozložení a snadný nákup u brokera. Peníze ve fondu jsou oddělené od majetku správce.',
-    ex: 'Za 3 000 Kč koupíš jeden kus ETF na S&amp;P 500 a nepřímo tak vlastníš malý kousek 500 firem.',
-    w: 'Ne každé ETF je široké a bezpečné – existují i úzká, oborová nebo pákové produkty. Vždy se podívej na index, TER a velikost fondu.',
-    see: ['etf-ucits', 'etf-ter', 'etf-etp', 'idx-index'] });
   T({ id: 'etf-etp', cat: E, term: 'ETP, ETC a ETN', al: ['ETP', 'ETC', 'ETN', 'burzovně obchodovaný produkt'],
     s: 'ETP je souhrnné označení pro produkty obchodované na burze. ETF je fond, ETC a ETN jsou dluhopisy na komodity či indexy.',
     l: 'ETP (Exchange Traded Product) je zastřešující pojem. ETF je fond s odděleným majetkem. ETC (Exchange Traded Commodity) sleduje komoditu, např. zlato, a bývá krytá fyzickým kovem. ETN (Exchange Traded Note) je dluhopis vydavatele, který slibuje výnos podle indexu – když vydavatel zkrachuje, můžeš přijít o peníze.',
     ex: 'Zlaté ETC (např. 4GLD) drží v trezoru skutečné zlato. Pákový produkt na Nasdaq-100 3× je obvykle ETP/ETN, ne klasický fond.',
     w: 'U ETN a ETC nesete i riziko vydavatele. Pákové a inverzní ETP nejsou určené k dlouhodobému držení.',
-    see: ['etf-etf', 'mac-zlato'] });
+    see: [] });
   T({ id: 'etf-ucits', cat: E, term: 'UCITS', al: ['UCITS', 'UCITS ETF'],
     s: 'Evropská pravidla pro fondy, která chrání drobné investory (rozložení rizika, dohled, oddělený majetek).',
     l: 'UCITS je směrnice EU. Fond s označením UCITS musí dodržovat limity (např. žádná firma nad 10 %, s výjimkami), mít depozitáře a pravidelně zveřejňovat informace. Evropský drobný investor kupuje prakticky jen UCITS ETF – americké ETF (SPY, QQQ) mu broker kvůli chybějícímu dokumentu KID obvykle neprodá.',
     ex: 'Místo amerického SPY koupíš irský CSPX (iShares Core S&amp;P 500 UCITS ETF) – sleduje stejný index.',
     w: 'UCITS neznamená „bez rizika“. Fond stále může prodělat, když klesá trh.',
-    see: ['etf-etf', 'etf-domicil'] });
+    see: ['etf-domicil'] });
   T({ id: 'etf-ter', cat: E, term: 'TER (celková nákladovost)', al: ['TER', 'TER (roční náklady)', 'roční náklady fondu', 'Náklady fondu'],
     s: 'Kolik % ročně si fond bere za správu. Strhává se průběžně z ceny fondu, nic neplatíš zvlášť.',
     l: 'TER (Total Expense Ratio) zahrnuje poplatek správci a další provozní náklady fondu. Nevidíš ho na výpisu – fond si ho bere po troškách každý den, takže je „schovaný“ ve výsledku. U širokých indexových ETF bývá 0,05–0,25 %, u aktivních fondů 1–2 %.',
     ex: 'Máš ve fondu 100 000 Kč a TER je 0,20 % → zaplatíš zhruba 200 Kč ročně. Při TER 1,5 % by to bylo 1 500 Kč – za 20 let rozdíl v desítkách tisíc.',
     w: 'TER nezahrnuje poplatky brokera ani rozdíl mezi nákupní a prodejní cenou. Malé rozdíly v TER (0,07 vs. 0,12 %) jsou méně důležité než správný výběr indexu.',
-    see: ['etf-etf', 'etf-aum'] });
+    see: ['etf-aum'] });
   T({ id: 'etf-aum', cat: E, term: 'Velikost fondu (AUM)', al: ['AUM', 'Velikost fondu', 'velikost fondu', 'spravovaný majetek'],
     s: 'Kolik peněz fond spravuje. Velký fond bývá levnější a stabilnější, velmi malý může být zrušen.',
     l: 'AUM (Assets Under Management) je celková hodnota majetku ve fondu. Fond s miliardami eur se jen tak nezruší. Fondy pod zhruba 100 mil. EUR jsou pro správce málo výdělečné a hrozí jejich sloučení nebo zrušení.',
@@ -189,24 +183,12 @@
     ex: 'Oborové ETF na vodíkové firmy s 60 mil. EUR: správce ho může s měsíční výpovědí zavřít a vyplatit podílníky.',
     w: 'Zrušení fondu znamená nucený prodej v nevhodnou chvíli a možné zdanění zisku.',
     see: ['etf-aum', 'alert-etf-profile'] });
-  T({ id: 'etf-acc-dist', cat: E, term: 'Akumulační vs. distribuční', al: ['Acc/Dist', 'Acc vs. Dist', 'akumulační vs. distribuční'],
+  T({ id: 'etf-acc-dist', cat: E, term: 'Akumulační vs. distribuční', al: ['Acc/Dist', 'Acc vs. Dist', 'akumulační vs. distribuční', 'Akumulační', 'Acc', 'Distribuční', 'Dist', 'Dist.', 'ETF dist.'],
     s: 'Akumulační fond dividendy sám znovu investuje, distribuční ti je vyplácí na účet.',
-    l: 'Stejný fond často existuje ve dvou verzích. Akumulační (Acc) dividendy nevyplácí – zvýší se tím cena podílu. Distribuční (Dist) je posílá podílníkům, třeba čtvrtletně. Pro dlouhodobé spoření se v ČR častěji volí akumulační (nic se nedaní, dokud neprodáš).',
+    l: 'Stejný fond často existuje ve dvou verzích. Akumulační (Acc) dividendy nevyplácí – zvýší se tím cena podílu. Distribuční (Dist) je posílá podílníkům, třeba čtvrtletně. Pro dlouhodobé spoření se v ČR častěji volí akumulační (nic se nedaní, dokud neprodáš, a po 3 letech držení může být zisk osvobozený – ověř si aktuální pravidla).',
     ex: 'Fond vydělá 2 % na dividendách. U Acc verze cena vzroste o ty 2 % navíc; u Dist ti z 100 000 Kč přijde ~2 000 Kč hrubě a cena podílu tolik neporoste.',
     w: 'Celkový výnos je téměř stejný, liší se hlavně daně a to, zda chceš pravidelný příjem.',
-    see: ['etf-akumulacni', 'etf-distribucni', 'div-dividenda'] });
-  T({ id: 'etf-akumulacni', cat: E, term: 'Akumulační fond (Acc)', al: ['akumulační', 'Akumulační', 'Acc', 'akumulační ETF', 'Akumulační ETF'],
-    s: 'Fond nevyplácí dividendy – automaticky je reinvestuje a roste tak jeho cena.',
-    l: 'U akumulačního fondu nic nepřichází na účet, takže se z dividend v ČR neplatí daň a nemusíš je vykazovat. Zdaníš až případný zisk při prodeji (a po 3 letech držení může být osvobozený – ověř si aktuální pravidla).',
-    ex: 'CSPX je akumulační: dividendy firem z S&amp;P 500 (~1,3 % ročně) si fond nechá a nakoupí za ně další akcie.',
-    w: 'V kalendáři u akumulačních fondů dividendy neuvidíš – nevyplácejí nic.',
-    see: ['etf-acc-dist', 'etf-distribucni'] });
-  T({ id: 'etf-distribucni', cat: E, term: 'Distribuční fond (Dist)', al: ['distribuční', 'Distribuční', 'Dist', 'distribuční ETF', 'ETF dist.', 'Dist.'],
-    s: 'Fond pravidelně vyplácí dividendy podílníkům, obvykle čtvrtletně nebo pololetně.',
-    l: 'Distribuční fond posílá vybrané dividendy na tvůj účet u brokera. Je to pravidelný příjem, ale každá výplata je v ČR příjem k danění. Pokud peníze znovu investuješ, platíš navíc poplatky za nákup.',
-    ex: 'VWRL (distribuční FTSE All-World) vyplácí 4× ročně; při 200 000 Kč a výnosu ~1,8 % přijde zhruba 3 600 Kč hrubě za rok.',
-    w: 'Výplata nesníží celkový výnos, ale cena podílu po výplatě o její výši klesne.',
-    see: ['etf-acc-dist', 'div-dividenda', 'div-srazkova-dan'] });
+    see: [] });
   T({ id: 'etf-domicil', cat: E, term: 'Domicil fondu', al: ['Domicil', 'domicil'],
     s: 'Země, kde je fond založen a registrován (často Irsko nebo Lucembursko). Ovlivňuje daně uvnitř fondu.',
     l: 'Domicil určuje, jaké zákony na fond dopadají. Irské fondy mají smlouvu s USA, díky které platí z amerických dividend jen 15% srážkovou daň (lucemburské 30 %). Proto jsou na americké akcie oblíbené irské ETF.',
@@ -218,50 +200,24 @@
     l: 'Fyzická plná replikace = fond drží všechny akcie z indexu. Optimalizovaný vzorek = drží jen část, která se indexu dost podobá (u indexů s tisíci firmami). Syntetická = fond drží jiné akcie a s bankou má dohodu (swap), že mu vyplatí výnos indexu.',
     ex: 'Fond na FTSE All-World má ~4 000 firem v indexu, ale drží třeba 3 700 – to je vzorek.',
     w: 'U syntetických fondů existuje malé riziko protistrany (banky). Ani jeden způsob není automaticky lepší.',
-    see: ['etf-etf', 'etf-tracking'] });
+    see: ['etf-tracking'] });
   T({ id: 'etf-tracking', cat: E, term: 'Odchylka od indexu (tracking difference)', al: ['tracking difference', 'tracking error', 'odchylka od indexu'],
     s: 'O kolik se výnos fondu liší od výnosu indexu, který kopíruje. Ideálně co nejméně.',
     l: 'Fond nikdy nekopíruje index dokonale – platí poplatky, daně z dividend a obchodní náklady. Rozdíl za rok se jmenuje tracking difference. Někdy je dokonce lepší než TER, protože fond půjčuje akcie a vydělá navíc.',
     ex: 'Index +10,00 %, fond +9,85 % → tracking difference −0,15 %.',
     see: ['etf-ter', 'etf-replikace'] });
-  T({ id: 'etf-datum-vzniku', cat: E, term: 'Datum vzniku fondu', al: ['Datum vzniku', 'datum vzniku', 'založení fondu'],
-    s: 'Kdy fond začal fungovat. Starší fond má delší historii, ze které se dá posoudit, jak dobře kopíruje index.',
-    l: 'Nový fond nemá dlouhou historii, takže výkonnost za 5 nebo 10 let neuvidíš. Starší a velký fond je obvykle prověřený.',
-    ex: 'Fond založený v roce 2019 nemá data za finanční krizi 2008 – jak by se choval, se dá odhadnout jen z indexu.',
-    see: ['etf-aum'] });
-  T({ id: 'etf-spravce', cat: E, term: 'Správce fondu (emitent)', al: ['Správce', 'správce fondu', 'emitent fondu', 'iShares (emitent)'],
-    s: 'Firma, která fond založila a řídí (iShares/BlackRock, Vanguard, Xtrackers, Amundi…).',
-    l: 'Správce fond vytváří, vybírá index a stará se o nákupy akcií. Tvoje peníze ale nejsou v jeho rozvaze – majetek fondu je oddělený a hlídá ho depozitář. I kdyby správce zkrachoval, akcie ve fondu zůstávají podílníkům.',
-    ex: 'iShares je značka BlackRocku, největšího správce na světě s více než 10 bilionů USD.',
-    see: ['etf-etf', 'etf-ucits'] });
-  T({ id: 'etf-podkladovy-index', cat: E, term: 'Podkladový index fondu', al: ['podkladový index', 'index fondu'],
-    s: 'Index, který ETF kopíruje. Rozhoduje o tom, co ve fondu doopravdy je.',
-    l: 'Název fondu bývá dlouhý, ale nejdůležitější je, jaký index sleduje. Dva fondy se stejným indexem jsou téměř zaměnitelné, i když je vydávají různí správci. V profilu fondu je index uveden vedle nadpisu.',
-    ex: 'CSPX i VUAA sledují S&amp;P 500 – výsledky se liší jen o setiny procenta.',
-    see: ['idx-index', 'etf-etf'] });
-  T({ id: 'etf-slozeni', cat: E, term: 'Složení fondu (top 10 pozic)', al: ['Složení fondu', 'Top 10 pozic', 'Váha ve fondu'],
-    s: 'Které firmy fond drží a jakou váhou (kolik % peněz fondu je v každé z nich).',
-    l: 'Váha ukazuje, kolik procent fondu tvoří jedna firma. Top 10 pozic napoví, jak moc je fond soustředěný. U fondů na celý svět bývá top 10 kolem 20–25 %, u Nasdaq-100 přes 50 %.',
-    ex: 'Váha Applu 4,5 % ve fondu znamená, že z tvých 10 000 Kč je 450 Kč v akciích Apple.',
-    w: 'Složení se mění. Údaj je vždy k určitému datu, uvedenému u zdroje.',
-    see: ['etf-lookthrough', 'idx-vazeni'] });
   T({ id: 'etf-lookthrough', cat: E, term: 'Look-through (co skutečně držím)', al: ['Look-through', 'look-through', 'Co skutečně držím', 'Top firem napříč portfoliem'],
     s: 'Pohled „skrz“ ETF: kolik peněz máš ve skutečnosti v jednotlivých firmách, zemích a sektorech přes všechny fondy.',
     l: 'Když máš víc ETF, často drží stejné firmy. Look-through sečte váhy všech fondů a přímých akcií. Ukáže tak skutečné rozložení – a třeba i to, že máš v jedné firmě víc, než sis myslela. Počítá se jen v tvém prohlížeči.',
     ex: '50 % ve VWCE (Apple ~4 %) a 50 % v CSPX (Apple ~7 %) → přes ETF máš v Applu ~5,5 % peněz, plus případné přímé akcie.',
     w: 'U některých fondů jsou k dispozici jen top 10 pozic, takže čísla jsou přibližná.',
-    see: ['etf-slozeni', 'etf-zeme-sektory'] });
-  T({ id: 'etf-zeme-sektory', cat: E, term: 'Rozložení podle zemí a sektorů', al: ['Země a sektory', 'rozložení podle zemí'],
-    s: 'Kolik % fondu nebo portfolia je v jednotlivých zemích (USA, Japonsko…) a odvětvích (IT, finance, zdravotnictví…).',
-    l: 'Sektory dělí firmy podle oboru podnikání (standard GICS: IT, Finance, Průmysl, Zdravotnictví…). Země určují, kde firma sídlí. Pomáhá to poznat, jestli nejsi příliš závislá na jedné zemi nebo jednom oboru.',
-    ex: 'MSCI World: USA ~70 %, IT ~25 %. Pokud k tomu přikoupíš Nasdaq-100, podíl IT a USA ještě vzroste.',
-    see: ['etf-lookthrough', 'etf-meny-podkladu'] });
+    see: [] });
   T({ id: 'etf-meny-podkladu', cat: E, term: 'Měny podkladových aktiv', al: ['Měny podkladových akcií', 'Měny podkladových aktiv', 'měna podkladu'],
     s: 'V jakých měnách vydělávají firmy uvnitř fondu. Rozhoduje o měnovém riziku víc než měna, ve které fond kupuješ.',
     l: 'ETF na S&amp;P 500 můžeš koupit v eurech na Xetře, ale uvnitř jsou americké akcie v dolarech. Když dolar oslabí, fond v eurech zlevní, ať je obchodován v jakékoli měně. Měna obchodování je jen „cenovka“.',
     ex: 'S&amp;P 500 v USD +10 %, dolar k euru −5 % → ETF v eurech vydělá zhruba +4,5 %.',
     w: 'Měnově zajištěné (hedged) třídy fondu tento vliv omezují, ale stojí něco navíc.',
-    see: ['kurzove-riziko', 'etf-zeme-sektory'] });
+    see: ['kurzove-riziko'] });
   T({ id: 'etf-cilove-vahy', cat: E, term: 'Cílové váhy', al: ['Cílové váhy z watchlistu', 'cílová váha', 'cílové váhy'],
     s: 'Kolik % portfolia chceš mít v každé investici podle svého plánu (zapsáno ve watchlistu).',
     l: 'Cílové váhy jsou tvůj plán rozložení peněz. Když se trh pohne, skutečné váhy se od plánu vzdálí. Vrátit je zpět se nazývá rebalancování – prodáš část toho, co vyrostlo, nebo přikoupíš to, co zaostalo.',
@@ -272,28 +228,17 @@
   // DIVIDENDY
   // =====================================================================
   const D = 'Dividendy';
-  T({ id: 'div-dividenda', cat: D, term: 'Dividenda', al: ['Dividenda', 'dividenda', 'Dividendy', 'dividendy'],
-    s: 'Část zisku, kterou firma vyplácí akcionářům – obvykle v penězích za každou akcii.',
-    l: 'O dividendě rozhoduje vedení firmy (v ČR valná hromada). Firma ji nemusí vyplácet – mladé rostoucí firmy zisky raději investují. Dividenda se uvádí jako částka na jednu akcii.',
-    ex: 'Coca-Cola vyplácí 0,51 USD na akcii čtvrtletně. Se 100 akciemi dostaneš 4× ročně 51 USD hrubě, tedy 204 USD za rok.',
-    w: 'Dividenda není „peníze navíc“: v den ex-date cena akcie zhruba o její výši klesne.',
-    see: ['div-ex-date', 'div-vynos', 'div-srazkova-dan'] });
   T({ id: 'div-ex-date', cat: D, term: 'Ex-date (ex-dividendový den)', al: ['Ex-date', 'ex-date', 'Ex-dividend', 'ex-dividend', 'ex-div', 'Příští ex-div.', 'Do ex-div.', 'Další ex-date', 'Měsíce ex-date', 'Ex-dividend den'],
     s: 'První den, kdy už akcie nenese nárok na nejbližší dividendu. Kup nejpozději den předem.',
     l: 'Nárok na dividendu má ten, kdo akcii drží na konci obchodního dne <b>před</b> ex-date. Koupíš-li v den ex-date, dividendu už nedostaneš. Prodáš-li v den ex-date, nárok ti zůstane. V ten den cena akcie obvykle klesne zhruba o výši dividendy.',
     ex: 'Ex-date je ve středu 10. 6. Koupíš v úterý 9. 6. → dividenda je tvoje. Koupíš ve středu → nedostaneš ji, ale koupíš o dividendu levněji.',
     w: 'Nakoupit těsně před ex-date jen kvůli dividendě se nevyplatí: cena klesne a z dividendy ještě zaplatíš daň.',
-    see: ['div-rozhodny-den', 'div-den-vyplaty', 'alert-ex-div-soon'] });
+    see: ['div-rozhodny-den'] });
   T({ id: 'div-rozhodny-den', cat: D, term: 'Rozhodný den', al: ['Rozhodný den', 'Rozhodný den dividendy', 'rozhodný den', 'record date'],
     s: 'Den, ke kterému firma zjišťuje, kdo je akcionář a dostane dividendu (nebo smí hlasovat na valné hromadě).',
     l: 'U většiny trhů je dnes rozhodný den stejný jako ex-date nebo den po něm, protože obchody se vypořádávají za 1–2 dny. Pro tebe je důležitější ex-date – podle něj se řídí, kdy musíš akcii mít.',
     ex: 'ČEZ: rozhodný den pro dividendu 30. 6., ex-date 29. 6. → akcie musíš mít koupené nejpozději 28. 6.',
     see: ['div-ex-date', 'cal-valna-hromada'] });
-  T({ id: 'div-den-vyplaty', cat: D, term: 'Den výplaty', al: ['Výplata', 'Výplata dividendy', 'Do výplaty', 'Měsíce výplat', 'den výplaty', 'Nejbližší výplata'],
-    s: 'Den, kdy firma dividendu skutečně pošle. Na účet u brokera dorazí obvykle v ten den nebo o pár dní později.',
-    l: 'Mezi ex-date a výplatou bývá několik dní až týdnů. Nárok už máš, jen čekáš na peníze. Na webu se nepotvrzené dny výplaty označují vlnovkou „~“.',
-    ex: 'Apple: ex-date 12. 5., výplata 15. 5. ČEZ: ex-date v červnu, výplata až v srpnu.',
-    see: ['div-ex-date'] });
   T({ id: 'div-vynos', cat: D, term: 'Dividendový výnos', al: ['Výnos 12M', 'Div. výnos', 'dividendový výnos', 'Výnos div.'],
     s: 'Kolik % z ceny akcie dostaneš za rok na dividendách. Počítá se z výplat za posledních 12 měsíců.',
     l: 'Dividendový výnos = roční dividenda ÷ cena akcie. Výnos 12M bere skutečně vyplacené dividendy za poslední rok. Když cena akcie spadne, výnos „vyskočí“, i když se dividenda nezměnila.',
@@ -308,32 +253,21 @@
     see: ['div-vynos', 'div-jistota'] });
   T({ id: 'div-dps', cat: D, term: 'DPS (dividenda na akcii)', al: ['DPS', 'DPS 12M', 'Dividenda na akcii', 'Na akcii', 'Částka'],
     s: 'Kolik peněz firma vyplatí za jednu akcii (Dividend Per Share).',
-    l: 'DPS je základní údaj o dividendě. Abys zjistila svůj příjem, vynásob DPS počtem svých akcií. Historie DPS ukazuje, jestli firma dividendu zvyšuje, nebo škrtá.',
+    l: 'DPS je základní údaj o dividendě. Abys zjistila svůj příjem, vynásob DPS počtem svých akcií. Historie DPS ukazuje, jestli firma dividendu zvyšuje, nebo škrtá; růst se na webu počítá z celých kalendářních let.',
     ex: 'DPS 3 USD ročně × 40 akcií = 120 USD hrubě za rok.',
-    see: ['div-dividenda', 'div-rust'] });
-  T({ id: 'div-frekvence', cat: D, term: 'Frekvence výplat', al: ['Frekvence', 'frekvence výplat'],
-    s: 'Jak často firma nebo fond dividendu vyplácí: měsíčně, čtvrtletně, pololetně nebo ročně.',
-    l: 'Americké firmy platí obvykle čtvrtletně, evropské a české často jednou ročně, některé fondy měsíčně. Na celkový výnos to vliv nemá – jen se rozdělí na víc menších výplat.',
-    ex: 'Roční dividenda 4 USD: čtvrtletně = 4 × 1 USD, ročně = 1 × 4 USD.',
-    w: '„pozastaveno?“ znamená, že poslední výplata neproběhla v obvyklém termínu – firma ji možná zrušila.',
-    see: ['div-pozastaveno', 'div-dividenda'] });
-  T({ id: 'div-rust', cat: D, term: 'Růst dividendy', al: ['Růst 1R', 'Růst 5R p.a.', 'Růst div. 1R', 'Růst div. 5R'],
-    s: 'O kolik % firma zvýšila dividendu za poslední rok (1R) nebo v průměru ročně za 5 let (5R p.a.).',
-    l: 'Rostoucí dividenda bývá znak zdravé firmy, která vydělává víc. „p.a.“ = per annum, tedy průměrně za rok. Počítá se z celých kalendářních let.',
-    ex: 'DPS před 5 lety 1,00 USD, dnes 1,61 USD → růst 5R p.a. ≈ 10 %.',
-    see: ['div-bez-snizeni', 'cagr'] });
+    see: [] });
   T({ id: 'div-bez-snizeni', cat: D, term: 'Let bez snížení dividendy', al: ['Bez snížení', 'Let bez snížení', 'let bez snížení'],
     s: 'Kolik let po sobě firma dividendu nesnížila. „≥“ znamená, že to platí od začátku dostupných dat.',
     l: 'Dlouhá řada let bez snížení ukazuje stabilní a ukázněnou firmu. Firmy, které dividendu zvyšují 25+ let, se v USA nazývají „dividendoví aristokraté“.',
     ex: 'Coca-Cola zvyšuje dividendu přes 60 let v řadě – i během krizí v letech 2008 a 2020.',
     w: 'Minulost nic nezaručuje: i firma s dlouhou řadou může dividendu jednou snížit.',
-    see: ['div-rust', 'alert-dividend-change'] });
+    see: ['alert-dividend-change'] });
   T({ id: 'div-srazkova-dan', cat: D, term: 'Srážková daň', al: ['Srážková daň', 'Srážka', 'Srážk. daň', 'srážka u zdroje', 'Čistě po srážce u zdroje', 'srážková daň'],
     s: 'Daň, kterou z dividendy strhne už země firmy, než peníze dorazí k tobě. Např. USA 15 % (s formulářem W-8BEN).',
     l: 'Každá země má svou sazbu. USA strhnou 15 %, pokud máš u brokera vyplněný W-8BEN, jinak 30 %. Česko strhává 15 %, Británie a Irsko 0 %. V ČR pak dividendy daníš sazbou 15 % a zahraniční srážku si můžeš (do výše české daně) započíst.',
     ex: 'Dividenda 100 USD z USA → po srážce 15 % dostaneš 85 USD. V ČR už nic nedoplácíš, protože 15 % je zaplaceno.',
     w: 'Orientační informace, ne daňové poradenství. Pravidla se mění – ověř si je s daňovým poradcem nebo v pokynech k přiznání.',
-    see: ['div-w8ben', 'div-dan-cr', 'div-hrube-ciste'] });
+    see: ['div-w8ben', 'div-dan-cr'] });
   T({ id: 'div-w8ben', cat: D, term: 'Formulář W-8BEN', al: ['W-8BEN', 'W8BEN'],
     s: 'Americký formulář, kterým brokerovi potvrdíš, že nejsi z USA. Díky němu je srážka z dividend 15 % místo 30 %.',
     l: 'Mezi ČR a USA platí smlouva o zamezení dvojího zdanění. Aby se uplatnila, musí broker vědět, že jsi daňová rezidentka ČR – to je právě W-8BEN. Obvykle se vyplňuje elektronicky při založení účtu a platí 3 roky.',
@@ -344,11 +278,6 @@
     l: 'Když zahraniční země strhne méně než 15 % (Británie, Irsko 0 %), musíš rozdíl doplatit v daňovém přiznání. Akumulační fondy nic nevyplácejí, takže tu daň nevzniká.',
     ex: 'Britská dividenda 1 000 Kč: srážka 0 Kč, v ČR doplatíš 150 Kč → čistě 850 Kč.',
     w: 'Orientačně, nejde o daňové poradenství. Konkrétní povinnost záleží na tvé situaci.',
-    see: ['div-srazkova-dan', 'etf-akumulacni'] });
-  T({ id: 'div-hrube-ciste', cat: D, term: 'Hrubě a čistě', al: ['Hrubě', 'Čistě', 'hrubě', 'čistě po srážce', 'Čistě po srážce'],
-    s: 'Hrubě = dividenda před daněmi. Čistě = co ti skutečně zůstane po srážkové (a případně české) dani.',
-    l: 'Firmy oznamují dividendu vždy hrubě. Na účet ti přijde méně, protože země firmy strhne svou daň.',
-    ex: 'Hrubě 1 000 Kč, srážka 15 % → čistě 850 Kč.',
     see: ['div-srazkova-dan'] });
   T({ id: 'div-jistota', cat: D, term: 'Jistota odhadu dividendy', al: ['Jistota', 'Jistota odhadu', 'potvrzeno', 'vyhlášeno'],
     s: '„potvrzeno“ = termín firma oznámila, „odhad“ = dopočítáno z loňska, „vyhlášeno“ = ex-date proběhla, čeká se na výplatu.',
@@ -364,7 +293,7 @@
     s: 'Firma nevyplatila dividendu v obvyklém termínu – možná ji pozastavila nebo zrušila.',
     l: 'Firmy dividendu pozastavují hlavně v těžkých časech, aby šetřily peníze. Otazník znamená, že jde o odhad webu podle chybějící výplaty, ne o potvrzenou zprávu.',
     ex: 'V roce 2020 řada bank a aerolinek dividendy dočasně zastavila.',
-    see: ['div-frekvence', 'alert-dividend-change'] });
+    see: ['alert-dividend-change'] });
   T({ id: 'div-vyplatni-pomer', cat: D, term: 'Výplatní poměr (payout ratio)', al: ['Výplatní poměr', 'payout ratio', 'payout'],
     s: 'Kolik % zisku firma vyplatí na dividendách. Nad 100 % platí víc, než vydělá.',
     l: 'Výplatní poměr = dividendy ÷ zisk. Kolem 30–60 % je u běžných firem udržitelné. U utilit a REITů bývá vyšší. Dlouhodobě nad 100 % je varování – firma platí z rezerv nebo dluhu.',
@@ -467,7 +396,7 @@
     s: 'Oznámení výsledků za čtvrtletí nebo rok. Web z něj ukazuje EPS a porovnání s odhadem.',
     l: 'Americké firmy výsledky zveřejňují tiskovou zprávou a zároveň jako 8-K s položkou 2.02. Je to první oficiální číslo, ještě před podrobným 10-Q.',
     ex: '📊 Výsledky vyhlášeny 30. 10.: EPS 1,64 vs. odhad 1,60 → +2,5 %.',
-    see: ['eps-prekvapeni', 'vysledky'] });
+    see: ['eps-prekvapeni'] });
   T({ id: 'sec-nt', cat: U, term: 'NT 10-K / NT 10-Q (pozdní podání)', al: ['NT 10-K', 'NT 10-Q', 'pozdní podání'],
     s: 'Firma nestihla podat výroční či čtvrtletní zprávu včas a žádá o odklad. Často souvisí s účetními problémy.',
     l: 'NT znamená „Notification of late filing“. Odklad je 15 dní u 10-K a 5 dní u 10-Q. Velké firmy to dělají výjimečně, takže jde o varovný signál – hlavně když se opakuje.',
@@ -493,27 +422,27 @@
     l: 'Stát si od občanů půjčuje přes Dluhopisy Republiky (prodej přes portál Peníze státu / dluhopisy.gov.cz). Existují verze s pevným úrokem, s úrokem podle inflace (Protiinflační) nebo s úrokem rostoucím s časem. Kupovat se dají jen v určitých obdobích.',
     ex: 'Upisování od 1. 3. do 31. 3., emise 15. 4. Pevný úrok 4 % → z 100 000 Kč dostaneš 4 000 Kč ročně před zdaněním.',
     w: 'Před splatností jde dluhopis obvykle prodat jen zpět státu s ohledem na podmínky emise. Přečti si emisní podmínky.',
-    see: ['dluhopis', 'alert-bond-window'] });
+    see: ['alert-bond-window'] });
   T({ id: 'cal-fomc', cat: 'Makro', term: 'FOMC (zasedání Fedu)', al: ['FOMC', 'FOMC – rozhodnutí o sazbách Fedu'],
     s: 'Výbor americké centrální banky (Fed), který 8× ročně rozhoduje o úrokových sazbách v USA.',
     l: 'FOMC (Federal Open Market Committee) mění sazbu, za kterou si banky půjčují. Rozhodnutí se zveřejní ve 20:00 našeho času a trhy na ně často silně reagují – víc ale na výhled než na samotnou změnu, kterou trh obvykle čeká.',
     ex: 'Fed sníží sazbu o 0,25 p.b. z 4,50 % na 4,25 % → horní mez rozpětí je 4,25 %.',
-    see: ['mac-fed', 'centralni-banka', 'mac-kalshi'] });
+    see: ['mac-fed', 'mac-kalshi'] });
   T({ id: 'cal-cpi', cat: 'Makro', term: 'US CPI (zveřejnění inflace USA)', al: ['US CPI', 'US CPI – inflace (index spotřebitelských cen)'],
     s: 'Den, kdy americký úřad BLS zveřejní inflaci za minulý měsíc (ve 14:30 našeho času). Trhy na něj silně reagují.',
     l: 'Vyšší než čekaná inflace znamená, že Fed může nechat sazby vysoko déle – akcie i dluhopisy pak bývají pod tlakem. Nižší inflace naopak trhy obvykle potěší.',
     ex: 'Trh čeká 3,0 %, vyjde 3,3 % → S&amp;P 500 ten den klesne třeba o 1,5 %.',
-    see: ['mac-cpi', 'mac-inflace'] });
+    see: ['mac-cpi'] });
   T({ id: 'cal-nfp', cat: 'Makro', term: 'US NFP (zaměstnanost v USA)', al: ['US NFP', 'NFP', 'Employment Situation', 'US NFP – zaměstnanost (Employment Situation)'],
     s: 'Měsíční zpráva, kolik pracovních míst v USA přibylo (Non-Farm Payrolls). Vychází obvykle první pátek v měsíci.',
     l: 'NFP ukazuje sílu americké ekonomiky. Silný trh práce znamená vyšší mzdy a možnou inflaci, slabý naznačuje zpomalení. Fed tento údaj pečlivě sleduje.',
     ex: 'Očekávání +180 000 míst, skutečnost +50 000 → obavy ze zpomalení, výnosy dluhopisů klesnou.',
-    see: ['cal-fomc', 'mac-recese'] });
+    see: ['cal-fomc'] });
   T({ id: 'cal-nyse', cat: U, term: 'NYSE a Nasdaq (americké burzy)', al: ['NYSE', 'USA (NYSE/Nasdaq)', 'Nasdaq', 'NASDAQ', 'New York Stock Exchange'],
     s: 'Dvě největší akciové burzy světa, obě v New Yorku. Otevřeno 15:30–22:00 našeho času.',
     l: 'NYSE je tradiční burza (Coca-Cola, JPMorgan), Nasdaq elektronická burza s většinou technologických firem (Apple, Microsoft, Nvidia). Pro investora se obchodování na obou chová stejně.',
     ex: 'Koupíš akcii Applu v 10:00 ráno našeho času → broker obchod provede až po 15:30, kdy Nasdaq otevře (pokud nenabízí předobchodní seanci).',
-    see: ['idx-nasdaq-comp', 'svatek-burzy'] });
+    see: ['idx-nasdaq-comp'] });
   T({ id: 'cal-xetra', cat: U, term: 'Xetra (Frankfurt)', al: ['Xetra (Frankfurt)', 'Frankfurtská burza'],
     s: 'Elektronická obchodní platforma frankfurtské burzy. Nejčastější místo, kde Evropané kupují ETF v eurech.',
     l: 'Na Xetře se obchodují německé akcie (DAX) i tisíce ETF. Tickery z Xetry mají na Yahoo koncovku .DE (např. VWCE.DE). Otevřeno 9:00–17:30.',
@@ -563,21 +492,16 @@
   // =====================================================================
   // ALERTY (config/alerts.yml)
   // =====================================================================
-  T({ id: 'alert-alert', cat: U, term: 'Alert (upozornění)', al: ['Alert', 'Alerty', 'alerty', 'Alerty za týden', '🔔 Alerty'],
-    s: 'Automatické upozornění do mobilu, když nastane něco, co sleduješ (velký pohyb, ex-date, výsledky…).',
-    l: 'Pravidla jsou v souboru config/alerts.yml. Po každé aktualizaci dat se vyhodnotí. Alert zazvoní jen při přechodu (když podmínka začne platit) a pak má cooldown, aby neotravoval každý den.',
-    ex: 'Pravidlo „drawdown 20 %“: akcie spadne 21 % pod maximum → jednou ti přijde zpráva, další den už ne.',
-    see: ['alert-cooldown', 'alert-ntfy'] });
   T({ id: 'alert-cooldown', cat: U, term: 'Cooldown alertu', al: ['cooldown', 'cooldown_days'],
     s: 'Kolik dní po zazvonění alert mlčí, i kdyby podmínka platila dál. Nastaveno na 3 dny.',
     l: 'Cooldown brání tomu, aby ti stejné upozornění chodilo opakovaně. Po jeho uplynutí alert zazvoní znovu jen tehdy, když podmínka přestane a znovu začne platit.',
     ex: 'Alert na pokles 10 % zazvoní v pondělí; v úterý a středu i přes další pokles nic nepřijde.',
-    see: ['alert-alert'] });
+    see: [] });
   T({ id: 'alert-ntfy', cat: U, term: 'ntfy (notifikace do mobilu)', al: ['ntfy', 'NTFY_TOPIC'],
     s: 'Bezplatná aplikace, přes kterou ti chodí alerty jako notifikace do telefonu.',
     l: 'V aplikaci ntfy (Android/iOS) si odebíráš „téma“ s dlouhým náhodným jménem. Jméno funguje jako heslo – kdo ho zná, vidí tvé zprávy.',
     ex: 'Téma „jana-x8k2p9q…“ přidáš v aplikaci a alerty začnou chodit.',
-    see: ['alert-alert'] });
+    see: [] });
   T({ id: 'alert-move-sigma', cat: U, term: 'Alert: neobvyklý pohyb (move_sigma)', al: ['move_sigma', 'neobvyklý pohyb'],
     s: 'Zazvoní, když se cena za den pohne o víc než 2,5× svůj obvyklý denní pohyb (a zároveň aspoň o 3 %).',
     l: 'Každá akcie kolísá jinak – u Coca-Coly je 3 % velký pohyb, u bitcoinu běžný. Proto se pohyb porovná s typickou denní volatilitou za 60 dní (sigma). Pravidlo tak hlásí jen opravdu neobvyklé dny.',
@@ -592,39 +516,24 @@
     s: 'Zazvoní, když cena spadne o nastavené % pod své historické maximum (výchozí 20 %, u SPY 10 %).',
     l: 'Drawdown je pokles od nejvyššího bodu. Alert ti řekne, že investice je „ve slevě“ proti svému vrcholu – což může být příležitost i varování.',
     ex: 'Maximum 200 USD, dnes 158 USD → propad 21 % → alert.',
-    see: ['alert-new-high'] });
-  T({ id: 'alert-new-high', cat: U, term: 'Alert: nové 52týdenní maximum', al: ['new_high_52w', 'nové 52týdenní maximum'],
-    s: 'Zazvoní, když cena poprvé vystoupí nad nejvyšší hodnotu za posledních 52 týdnů (rok).',
-    l: 'Nové roční maximum znamená silný růstový trend. Někteří investoři to berou jako potvrzení síly, jiní jako signál, že je dražší.',
-    ex: 'Nejvyšší cena za rok byla 120 USD; dnes 121 USD → alert.',
-    see: ['alert-drawdown'] });
+    see: [] });
   T({ id: 'alert-sma200-cross', cat: U, term: 'Alert: křížení 200denního průměru', al: ['sma200_cross', 'protla 200denní průměr'],
     s: 'Zazvoní, když cena protne svůj průměr za posledních 200 obchodních dní – shora dolů nebo zdola nahoru.',
     l: '200denní klouzavý průměr sleduje dlouhodobý trend. Cena nad ním = trend spíš roste, pod ním = spíš klesá. Křížení je jeden z nejznámějších technických signálů.',
     ex: 'Průměr 200 dní je 150 USD; cena klesne ze 152 na 148 USD → alert „protla SMA200 dolů“.',
     w: 'Signál často „cuká“ tam a zpět, když se cena drží těsně u průměru.',
-    see: ['alert-alert'] });
-  T({ id: 'alert-earnings-soon', cat: U, term: 'Alert: výsledky brzy', al: ['earnings_soon'],
-    s: 'Upozorní 2 dny předem, že firma z watchlistu zveřejní výsledky hospodaření.',
-    l: 'Kolem výsledků se cena hýbe víc, proto je dobré o nich vědět dopředu.',
-    ex: 'Microsoft zveřejní výsledky ve čtvrtek → alert v úterý.',
-    see: ['vysledky', 'alert-earnings-result'] });
-  T({ id: 'alert-ex-div-soon', cat: U, term: 'Alert: ex-date brzy', al: ['ex_div_soon'],
-    s: 'Upozorní 2 dny před ex-date. Kdo chce dividendu, musí akcii mít do konce dne před ex-date.',
-    l: 'Pomáhá nezmeškat nárok na dividendu – nebo naopak neprodat zbytečně den předem.',
-    ex: 'Ex-date KO v pátek → alert ve středu.',
-    see: ['div-ex-date'] });
+    see: [] });
   T({ id: 'alert-insider-buy', cat: U, term: 'Alert: insider nákup', al: ['insider_buy'],
     s: 'Zazvoní, když člen vedení nebo velký akcionář americké firmy koupí akcie na trhu (hlášení Form 4).',
     l: 'Sledují se jen nákupy za vlastní peníze na trhu, ne odměny ani plánované obchody.',
     ex: 'Ředitel koupí akcie za 500 000 USD → alert.',
     see: ['form-4'] });
-  T({ id: 'alert-targets', cat: U, term: 'Alert: cenové cíle', al: ['targets', 'price_below', 'price_above', 'near_pct'],
+  T({ id: 'alert-targets', cat: U, term: 'Alert: cenové cíle', al: ['targets', 'price_below', 'price_above', 'near_pct', 'Kupní cíl', 'Od kup. cíle', 'Prodejní cíl', 'Cenové cíle'],
     s: 'Tvoje vlastní cenové hranice z watchlistu: „kup pod“ a „prodej nad“. Alert zazvoní i při přiblížení na 3 %.',
     l: 'Cíle zapíšeš k tickeru do watchlist.yml (buy_below / sell_above) a uvidíš je i v grafu. price_below / price_above v alerts.yml znamenají totéž. near_pct určuje, jak blízko cíle tě to upozorní předem.',
     ex: 'Kupní cíl NVDA 120 USD, near_pct 3 → alert už při ceně 123,60 USD a znovu při 120 USD.',
-    w: 'Cíle jsou tvoje rozhodnutí, web je jen hlídá.',
-    see: ['alert-alert', 'an-cilova-cena'] });
+    w: 'Cíle jsou tvoje rozhodnutí, web je jen hlídá. Pokud je repozitář veřejný, vidí je ve watchlistu každý.',
+    see: ['an-cilova-cena'] });
   T({ id: 'alert-risk-zone', cat: U, term: 'Alert: zóna rizika', al: ['risk_zone'],
     s: 'Zazvoní, když teploměr rizika na webu přejde do zóny „stres“.',
     l: 'Teploměr rizika kombinuje několik tržních ukazatelů (např. VIX a úvěrové spready). Zóna stres znamená, že trh je nervózní.',
@@ -640,11 +549,6 @@
     l: 'Hlídá podání za posledních 7 dní. Seznam typů najdeš u pojmu Varovné signály SEC.',
     ex: 'Firma podá NT 10-Q → alert.',
     see: ['sec-varovne-signaly'] });
-  T({ id: 'alert-earnings-result', cat: U, term: 'Alert: vyhlášené výsledky', al: ['earnings_result'],
-    s: 'Po zveřejnění výsledků pošle EPS a porovnání s odhadem analytiků.',
-    l: 'Přijde do 3 dnů od vyhlášení, jakmile je výsledek k dispozici.',
-    ex: '„AAPL: EPS 1,64 vs. odhad 1,60 (+2,5 %)“.',
-    see: ['eps-prekvapeni', 'sec-8k-202'] });
   T({ id: 'alert-eps-revision', cat: U, term: 'Alert: revize odhadu EPS', al: ['eps_revision'],
     s: 'Zazvoní, když analytici za 90 dní změní odhad zisku na akcii o ±10 % a víc.',
     l: 'Velká revize odhadů naznačuje, že se firmě daří výrazně lépe nebo hůř, než se čekalo.',
@@ -660,11 +564,6 @@
     l: 'Hlídá oznámení emitentů s tickerem .PR. Dluhopisová a rutinní oznámení se ignorují.',
     ex: 'Komerční banka zveřejní návrh dividendy → alert.',
     see: ['cal-oznameni-emitenta'] });
-  T({ id: 'alert-cb-rate-change', cat: U, term: 'Alert: změna sazby centrální banky', al: ['cb_rate_change'],
-    s: 'Zazvoní, když ČNB, ECB nebo Fed změní svou hlavní úrokovou sazbu.',
-    l: 'Změna sazeb ovlivňuje hypotéky, spořicí účty, kurz koruny i ceny akcií a dluhopisů.',
-    ex: 'ČNB sníží 2T repo sazbu z 3,75 % na 3,50 % → alert.',
-    see: ['mac-cnb-repo', 'mac-ecb-depo', 'mac-fed'] });
   T({ id: 'alert-etf-profile', cat: U, term: 'Alert: změna profilu ETF', al: ['etf_profile'],
     s: 'Zazvoní, když se změní TER fondu nebo velikost fondu klesne pod 100 mil. EUR.',
     l: 'Hlídá dvě věci: náklady fondu (TER) a riziko zrušení malého fondu.',
@@ -685,47 +584,31 @@
   // MAKRO
   // =====================================================================
   const M = 'Makro';
-  T({ id: 'mac-makro', cat: M, term: 'Makroekonomie (makro)', al: ['Makro', 'makro', 'makroekonomie'],
-    s: 'Pohled na celou ekonomiku: úrokové sazby, inflace, dluhopisy, kurzy, zaměstnanost.',
-    l: 'Makro ovlivňuje všechny firmy najednou. Když rostou sazby, zdražují se půjčky a akcie často klesají. Stránka Makro shromažďuje nejdůležitější ukazatele na jednom místě.',
-    ex: 'V roce 2022 vyskočila inflace na 8–15 %, centrální banky zvedly sazby a akcie i dluhopisy klesly současně.',
-    see: ['mac-urokova-sazba', 'mac-inflace'] });
-  T({ id: 'mac-urokova-sazba', cat: M, term: 'Úroková sazba', al: ['úroková sazba', 'sazby', 'Sazby', 'úrokové sazby'],
-    s: 'Cena peněz: kolik % ročně se platí za půjčku nebo dostane za úspory.',
-    l: 'Hlavní sazby určují centrální banky. Podle nich se řídí úroky hypoték, spořicích účtů i výnosy dluhopisů. Vyšší sazby obvykle tlumí inflaci, ale zpomalují ekonomiku a snižují ceny akcií.',
-    ex: 'Sazba 5 % → za půjčku 1 mil. Kč zaplatíš ročně 50 000 Kč na úrocích.',
-    see: ['centralni-banka', 'mac-cnb-repo'] });
   T({ id: 'mac-cnb-repo', cat: M, term: '2T repo sazba ČNB', al: ['Repo sazba ČNB (2T)', '2T repo', 'repo sazba', 'ČNB – měnověpolitické jednání bankovní rady'],
     s: 'Hlavní úroková sazba České národní banky. Podle ní se řídí úroky hypoték a spořicích účtů v Kč.',
     l: 'Repo sazba určuje, za kolik si banky ukládají peníze u ČNB na 14 dní (2T = 2 týdny). Bankovní rada o ní rozhoduje 8× ročně. Je to hlavní nástroj ČNB k udržení inflace kolem 2 %.',
     ex: 'Repo 3,50 % → spořicí účty v bankách nabízejí zhruba 2,5–4 %.',
-    see: ['centralni-banka', 'mac-vklady'] });
+    see: ['mac-vklady'] });
   T({ id: 'mac-ecb-depo', cat: M, term: 'Depozitní sazba ECB', al: ['Depozitní sazba ECB', 'ECB', 'ECB – rozhodnutí o sazbách', 'DFR'],
     s: 'Hlavní sazba Evropské centrální banky: úrok, který banky dostanou za peníze uložené u ECB přes noc.',
     l: 'ECB určuje sazby pro všechny země eurozóny. Depozitní sazba je dnes ta nejdůležitější – určuje, kolik zhruba vynáší euro v hotovosti. Ovlivňuje i kurz koruny vůči euru.',
     ex: 'Depozitní sazba 2,00 % → €STR (mezibankovní sazba přes noc) se pohybuje kolem 1,9 %.',
-    see: ['mac-estr', 'centralni-banka'] });
+    see: ['mac-estr'] });
   T({ id: 'mac-fed', cat: M, term: 'Sazba Fedu (Fed funds)', al: ['Fed – horní mez sazby', 'Fed', 'Fed funds (%)', 'Fed funds', 'FEDFUNDS', 'DFEDTARU'],
     s: 'Hlavní sazba americké centrální banky. Fed ji určuje jako rozpětí (např. 4,25–4,50 %), web ukazuje horní mez.',
     l: 'Fed funds je sazba, za kterou si americké banky půjčují přes noc. Ovlivňuje celý svět – dolar, výnosy dluhopisů i ceny akcií. Údaj „Fed funds (%)“ z FRED je skutečný měsíční průměr, „horní mez“ je oficiální cíl.',
     ex: 'Rozpětí 4,25–4,50 % → horní mez 4,50 %, skutečná sazba kolem 4,33 %.',
-    see: ['cal-fomc', 'centralni-banka'] });
+    see: ['cal-fomc'] });
   T({ id: 'mac-estr', cat: M, term: '€STR', al: ['€STR', '€STR (přes noc, EUR)', 'ESTR', 'euro short-term rate'],
     s: 'Průměrný úrok, za který si banky v eurozóně půjčují eura přes noc. Ukazuje, kolik „vynáší hotovost“ v eurech.',
     l: '€STR počítá ECB každý pracovní den ze skutečných obchodů. Drží se kousek pod depozitní sazbou ECB. Podle něj se řídí výnos peněžních fondů v eurech.',
     ex: 'Depozitní sazba 2,00 %, €STR 1,92 %.',
     see: ['mac-ecb-depo'] });
-  T({ id: 'mac-inflace', cat: M, term: 'Inflace', al: ['inflace', 'Inflace', 'míra inflace'],
-    s: 'Jak rychle rostou ceny. Inflace 3 % znamená, že stejný nákup stojí za rok o 3 % víc.',
-    l: 'Inflace snižuje kupní sílu peněz. Peníze ležící na účtu bez úroku tak ve skutečnosti ztrácejí hodnotu. Investice by měly dlouhodobě vydělat víc než inflace, aby majetek reálně rostl.',
-    ex: 'Inflace 5 % → za rok si za 100 000 Kč koupíš jen to, co dnes za ~95 200 Kč.',
-    w: 'Reálný výnos = výnos − inflace. Spořicí účet s 3 % při inflaci 4 % ve skutečnosti ztrácí.',
-    see: ['mac-cpi', 'mac-hicp', 'centralni-banka'] });
   T({ id: 'mac-cpi', cat: M, term: 'CPI (index spotřebitelských cen)', al: ['CPI', 'Inflace ČR (CPI, meziročně)', 'index spotřebitelských cen'],
     s: 'Měřítko inflace: o kolik zdražil typický „košík“ zboží a služeb, který domácnosti nakupují.',
     l: 'Statistici každý měsíc sledují ceny potravin, energií, bydlení, dopravy atd. V ČR CPI zveřejňuje ČSÚ, v USA BLS. Meziroční změna CPI je oficiální míra inflace.',
     ex: 'Košík stál loni 10 000 Kč a letos 10 250 Kč → inflace (CPI) 2,5 %.',
-    see: ['mac-inflace', 'cal-cpi', 'rr'] });
+    see: ['cal-cpi', 'rr'] });
   T({ id: 'mac-hicp', cat: M, term: 'HICP (harmonizovaná inflace EU)', al: ['HICP', 'Inflace eurozóny (HICP, meziročně)'],
     s: 'Inflace měřená stejnou metodou ve všech zemích EU. Podle HICP eurozóny se řídí ECB.',
     l: 'Každá země měří svou inflaci trochu jinak. HICP to sjednocuje, aby šly země srovnat. Zveřejňuje ji Eurostat.',
@@ -735,12 +618,12 @@
     s: 'Kolik % ročně vyděláš, když dluhopis koupíš za dnešní cenu a držíš ho do splatnosti.',
     l: 'Výnos se liší od kupónu, protože dluhopis lze koupit levněji nebo dráž než za nominál. Výnos a cena se pohybují opačně: roste-li výnos, cena dluhopisu klesá. Výnosy státních dluhopisů jsou „bezriziková“ laťka pro všechny ostatní investice.',
     ex: 'Dluhopis s kupónem 3 % koupíš za 95 % nominálu se splatností 5 let → výnos do splatnosti zhruba 4,1 %.',
-    see: ['dluhopis', 'mac-us10y', 'vynosova-krivka'] });
+    see: ['mac-us10y', 'vynosova-krivka'] });
   T({ id: 'mac-splatnost', cat: M, term: 'Splatnost', al: ['Splatnost', 'splatnost'],
     s: 'Doba, za kterou dluhopis vrátí půjčené peníze. 10Y = splatnost 10 let, 3M = 3 měsíce.',
     l: 'Čím delší splatnost, tím víc cena dluhopisu reaguje na změny sazeb. Na výnosové křivce jsou splatnosti na vodorovné ose.',
     ex: 'Při růstu sazeb o 1 p.b. klesne 2letý dluhopis asi o 2 %, 10letý asi o 8 %.',
-    see: ['vynosova-krivka', 'dluhopis'] });
+    see: ['vynosova-krivka'] });
   T({ id: 'mac-cz10y', cat: M, term: 'Výnos 10letého dluhopisu ČR', al: ['Výnos 10Y dluhopisu ČR', '10Y ČR', 'IRLTLT01CZM156N'],
     s: 'Za jaký úrok si český stát půjčuje na 10 let. Ovlivňuje třeba úroky dlouhých fixací hypoték.',
     l: 'Web ukazuje měsíční průměr podle OECD (přes FRED). Výnos 10Y je měřítko dlouhodobých sazeb v ČR.',
@@ -755,23 +638,18 @@
     s: 'Výnos amerického dluhopisu chráněného proti inflaci – tedy kolik vyděláš nad inflaci.',
     l: 'TIPS jsou dluhopisy, jejichž jistina roste s inflací. Jejich výnos je proto „reálný“. Kladný reálný výnos znamená, že bezpečné peníze porážejí inflaci.',
     ex: '10Y Treasury 4,3 %, 10Y TIPS 2,0 % → trh čeká inflaci kolem 2,3 % ročně.',
-    see: ['mac-us10y', 'mac-inflace'] });
+    see: ['mac-us10y'] });
   T({ id: 'mac-inverzni-krivka', cat: M, term: 'Inverzní výnosová křivka', al: ['inverzní', 'inverzní křivka', '10Y − 2Y', 'plochá', 'rostoucí (normální)'],
     s: 'Krátké sazby jsou vyšší než dlouhé. V minulosti často předcházela recesi – s velkým a nejistým zpožděním.',
     l: 'Web měří tvar křivky rozdílem 10Y − 2Y: pod −0,1 p.b. = inverzní, do +0,25 = plochá, jinak rostoucí (normální). Inverze vzniká, když trh čeká, že centrální banka bude muset sazby snížit.',
     ex: 'V USA byla křivka inverzní od 2022 do 2024 (10Y − 2Y až −1,1 p.b.), recese ale do té doby nepřišla.',
     w: 'Není to přesný signál: zpoždění bývá 6–24 měsíců a někdy recese nepřijde vůbec.',
-    see: ['vynosova-krivka', 'mac-recese'] });
-  T({ id: 'mac-recese', cat: M, term: 'Recese', al: ['recese', 'Recese', 'recesi'],
-    s: 'Období, kdy ekonomika klesá – obvykle dvě čtvrtletí po sobě pokles HDP. Firmy vydělávají méně, roste nezaměstnanost.',
-    l: 'V recesi akcie často klesají už předem, protože trh se dívá dopředu. Centrální banky v recesi obvykle snižují sazby.',
-    ex: 'V recesi 2008–2009 klesl S&amp;P 500 o víc než 50 % od vrcholu.',
-    see: ['mac-inverzni-krivka', 'cal-nfp'] });
+    see: ['vynosova-krivka'] });
   T({ id: 'mac-vklady', cat: M, term: 'Sazba nových vkladů domácností', al: ['Sazba nových vkladů domácností (CZK)', 'sazba vkladů'],
     s: 'Průměrný úrok, který banky v ČR dávají na nové vklady domácností. Kolik zhruba vynáší spoření v bance.',
     l: 'Údaj zveřejňuje ČNB. Řídí se hlavně repo sazbou. Pomáhá porovnat, kolik ti dají peníze v bance proti investicím.',
     ex: 'Sazba nových vkladů 2,8 % při inflaci 2,5 % → reálně +0,3 % ročně.',
-    see: ['mac-cnb-repo', 'mac-inflace'] });
+    see: ['mac-cnb-repo'] });
   T({ id: 'mac-fred', cat: M, term: 'FRED', al: ['FRED', 'fred:'],
     s: 'Bezplatná databáze americké centrální banky v St. Louis s tisíci ekonomických řad (sazby, inflace, spready).',
     l: 'Web z FRED bere třeba výnos 10Y Treasury, Fed funds, HY spread nebo český 10Y výnos (od OECD). Do panelu Makro si můžeš přidat libovolnou řadu jako fred:ID.',
@@ -782,43 +660,21 @@
     l: 'Na Kalshi se obchodují kontrakty „ano/ne“ na budoucí události. Cena 70 centů znamená, že trh čeká výsledek zhruba se 70% pravděpodobností. Je to orientační odhad, ne prognóza.',
     ex: 'Fed 17. 12.: snížení o 0,25 p.b. 78 %, beze změny 22 %.',
     see: ['cal-fomc'] });
-  T({ id: 'mac-zlato', cat: M, term: 'Zlato', al: ['Zlato', 'zlato', 'GC=F', 'Zlato (USD/oz)', 'Zlato (Kč / trojská unce)', 'Zlato (Kč / gram)'],
-    s: 'Drahý kov, který investoři drží jako „bezpečný přístav“ při krizích a inflaci. Cena v USD za trojskou unci.',
-    l: 'Zlato nevyplácí dividendy ani úroky – vydělá jen na růstu ceny. Často roste v nejistých časech a když klesají reálné úroky. Web ho přepočítává na koruny kurzem ČNB. Zdroj ceny je futures GC=F (COMEX).',
-    ex: '2 400 USD/oz × 23,5 Kč/USD = 56 400 Kč za unci, tj. asi 1 813 Kč za gram.',
-    w: 'Fyzické zlato se prodává s přirážkou obchodníka (a mince někdy s DPH) – cena na webu je bez nich.',
-    see: ['mac-trojska-unce', 'idx-futures', 'etf-etp'] });
   T({ id: 'mac-trojska-unce', cat: M, term: 'Trojská unce (oz)', al: ['trojská unce', 'trojské unce', 'USD/oz'],
     s: 'Jednotka hmotnosti pro drahé kovy: 1 trojská unce = 31,1035 gramu.',
     l: 'Cena zlata a stříbra se ve světě uvádí za trojskou unci. Je o něco těžší než běžná unce (28,35 g).',
     ex: '1 kg zlata = 32,15 trojské unce.',
-    see: ['mac-zlato'] });
+    see: [] });
 
   // =====================================================================
   // MĚNY A KRYPTO
   // =====================================================================
   const K = 'Měny a krypto';
-  T({ id: 'fx-eurusd', cat: K, term: 'EUR/USD', al: ['EURUSD', 'EUR/USD', 'EURUSD=X'],
-    s: 'Kolik dolarů stojí jedno euro. Nejobchodovanější měnový pár na světě.',
-    l: 'Když EUR/USD roste, euro posiluje a dolar slábne. Pro evropské investory to znamená, že americké akcie v eurech zlevňují.',
-    ex: 'EUR/USD 1,10 → 1,20: akcie za 120 USD stála 109 EUR, teď 100 EUR.',
-    see: ['kurz', 'kurzove-riziko'] });
-  T({ id: 'fx-czk', cat: K, term: 'Česká koruna (CZK)', al: ['CZK', 'česká koruna'],
-    s: 'Česká měna. Na webu se zahraniční hodnoty přepočítávají na Kč, abys viděla výsledek ve své měně.',
-    l: 'Investor z ČR nakonec utrácí koruny. Proto je důležité sledovat výnos v Kč, ne jen v dolarech nebo eurech – rozdíl dělá změna kurzu.',
-    ex: 'S&amp;P 500 +20 % v USD, ale koruna k dolaru posílila o 8 % → v Kč jen asi +10 %.',
-    see: ['kurzove-riziko', 'kurz-cnb'] });
   T({ id: 'fx-gbp-pence', cat: K, term: 'Pence (GBp, GBX)', al: ['GBp', 'GBX', 'pence', 'GBp/GBX'],
     s: 'Setina britské libry. Akcie a ETF v Londýně mají ceny často v pencích: 250 GBp = 2,50 GBP.',
     l: 'Pozor na malé „p“: GBP je libra, GBp (nebo GBX) pence. Web přepočítává pence automaticky (÷ 100).',
     ex: 'Akcie za 1 500 GBp stojí 15 GBP, tj. při kurzu 30 Kč asi 450 Kč.',
     see: ['cal-lse'] });
-  T({ id: 'btc-bitcoin', cat: K, term: 'Bitcoin (BTC)', al: ['Bitcoin', 'BTC', 'BTC-USD', 'bitcoin'],
-    s: 'První a největší kryptoměna. Digitální peníze bez centrální banky, jejichž počet je omezen na 21 milionů.',
-    l: 'Bitcoin funguje na blockchainu – veřejné účetní knize, kterou spravují tisíce počítačů (těžařů). Nové bitcoiny vznikají těžbou a jejich přírůstek se každé 4 roky halvingem snižuje. Cena je velmi kolísavá.',
-    ex: 'V roce 2021 BTC vystoupal na ~69 000 USD, v roce 2022 spadl na ~16 000 USD (−77 %).',
-    w: 'Kryptoměny mohou v krátké době ztratit většinu hodnoty. Nemají tržby ani zisky, cenu určuje jen poptávka.',
-    see: ['btc-halving', 'btc-mvrv', 'kryptomena'] });
   T({ id: 'btc-mvrv', cat: K, term: 'MVRV', al: ['MVRV', 'MVRV (tržní / realizovaná kapitalizace)'],
     s: 'Poměr dnešní tržní hodnoty bitcoinu k průměrné ceně, za kterou bitcoiny naposledy změnily majitele.',
     l: 'MVRV = tržní kapitalizace ÷ realizovaná kapitalizace. Pod 1 = průměrný držitel je ve ztrátě (historicky blízko den). Nad 3,5 = průměrný držitel má velký zisk (historicky blízko vrcholů). Web ukazuje i to, jak často byla hodnota nižší od roku 2010.',
@@ -846,7 +702,7 @@
     l: 'Halving je zabudovaný v pravidlech bitcoinu a zajišťuje, že jich nikdy nebude víc než 21 milionů. Poslední halving byl v dubnu 2024 (odměna z 6,25 na 3,125 BTC), další se čeká kolem roku 2028.',
     ex: 'Před halvingem 2024 vznikalo ~900 BTC denně, po něm ~450 BTC.',
     w: 'Že cena po halvingu vždy vzrostla, platí jen pro pár minulých případů – nic to nezaručuje.',
-    see: ['btc-bitcoin', 'btc-blok'] });
+    see: ['btc-blok'] });
   T({ id: 'btc-blok', cat: K, term: 'Blok (výška bloku)', al: ['Blok', 'výška bloku', 'bloků'],
     s: 'Balík transakcí, který se do blockchainu přidá zhruba každých 10 minut. Výška = pořadové číslo posledního bloku.',
     l: 'Každý blok obsahuje tisíce transakcí a odkazuje na předchozí – vzniká řetěz (blockchain). Podle výšky bloku se počítá, kdy přijde halving nebo úprava obtížnosti.',
