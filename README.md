@@ -23,6 +23,7 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 ### Co web umí
 
 - **Přehled**: tabulka s filtrem skupin, pole **➕ Přidat ticker** (napíšeš název/ISIN/ticker, dohledá se sám), živé krypto, 📝 u tickerů s poznámkou, zvýraznění blízko cenového cíle, banner při zavřené burze nebo zasedání centrální banky.
+- **Kde koupit**: u každého titulu burza (Xetra, Londýn, NYSE) a ticker, pod kterým se tam obchoduje. Údaje jsou v `config/burzy.yml` a doplňují se ručně, i u nově přidaných tickerů.
 - **Detail**: graf, metriky, fundamenty, insideři, zprávy + složení ETF, dividendy s odhadem, soukromá poznámka a cenové hladiny (čára v grafu), veřejné cíle.
 - **Portfolio a daně** se zatím vedou mimo web – stránka ukazuje jen sledované tickery, nic o tvých pozicích.
 - **Makro**: teploměr rizika + panel; **Kalendář**: události tickerů + trh.

@@ -18,7 +18,7 @@ import time
 import pandas as pd
 
 from . import alerts, events, fx, macro, metrics, news, prices, sec
-from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config
+from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config, load_listings
 
 SEC_CACHE = DATA / "sec_cache.json"
 
@@ -217,6 +217,7 @@ def main(argv=None) -> int:
     st = cfg["settings"]
     tick = cfg["tickers"]
     syms = [t["symbol"] for t in tick]
+    listings = load_listings(syms)   # kde titul koupit (config/burzy.yml)
     bench_sym = st.get("benchmark")
     years = int(st.get("history_years", 10))
     sources: dict[str, dict] = {}
@@ -313,6 +314,7 @@ def main(argv=None) -> int:
         splits = df[(df["split"] > 0) & (df["split"] != 1)]["split"]
         row = {"symbol": s, "name": name, "group": t.get("group"), "isin": t.get("isin"),
                "note": t.get("note"), "target_weight": t.get("target_weight"),
+               "listings": listings.get(s),
                "currency": cur, "type": qtype, "exchange": mt.get("exchange"),
                "sector": mt.get("sector"), "m": m, "src": pstat.get(s, {}).get("src", "yahoo"), "warn": pstat.get(s, {}).get("warn", []),
                "events": {k: ev.get(k) for k in ("earnings", "ex_div", "div_pay") if ev.get(k)},
