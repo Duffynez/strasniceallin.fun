@@ -782,5 +782,9 @@
  "insider_buy:TSM::2026-12-23": {
   "active": true,
   "fired": "2026-12-29"
+ },
+ "new_high_52w:EURCZK=X:": {
+  "active": true,
+  "fired": "2026-12-29"
  }
 }
