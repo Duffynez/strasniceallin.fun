@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-25T01:32:45+00:00",
+ "fetched": "2026-12-29T00:26:12+00:00",
  "items": [
   {
    "symbol": "271830.KS",
@@ -176,52 +176,52 @@
    "label": "2:1"
   },
   {
-   "symbol": "090080.KS",
-   "date": "2027-01-27",
-   "ratio": 0.2,
-   "label": "1:5"
-  },
-  {
    "symbol": "LORA.DU",
-   "date": "2027-01-27",
+   "date": "2027-01-28",
    "ratio": 5.0,
    "label": "5:1"
   },
   {
    "symbol": "LORA.F",
-   "date": "2027-01-27",
+   "date": "2027-01-28",
    "ratio": 5.0,
    "label": "5:1"
   },
   {
    "symbol": "LORA.HA",
-   "date": "2027-01-27",
+   "date": "2027-01-28",
    "ratio": 5.0,
    "label": "5:1"
   },
   {
    "symbol": "LORA.HM",
-   "date": "2027-01-27",
+   "date": "2027-01-28",
    "ratio": 5.0,
    "label": "5:1"
   },
   {
    "symbol": "LORA.MU",
-   "date": "2027-01-27",
+   "date": "2027-01-28",
    "ratio": 5.0,
    "label": "5:1"
   },
   {
    "symbol": "LORA.SG",
-   "date": "2027-01-27",
+   "date": "2027-01-28",
    "ratio": 5.0,
    "label": "5:1"
   },
   {
    "symbol": "LRLCY",
-   "date": "2027-01-27",
+   "date": "2027-01-28",
    "ratio": 5.0,
    "label": "5:1"
+  },
+  {
+   "symbol": "090080.KS",
+   "date": "2027-01-27",
+   "ratio": 0.2,
+   "label": "1:5"
   },
   {
    "symbol": "019550.KQ",
@@ -368,6 +368,24 @@
    "label": "1:3000"
   },
   {
+   "symbol": "1YI0.DU",
+   "date": "2027-01-15",
+   "ratio": 0.2,
+   "label": "1:5"
+  },
+  {
+   "symbol": "1YI0.MU",
+   "date": "2027-01-15",
+   "ratio": 0.2,
+   "label": "1:5"
+  },
+  {
+   "symbol": "1YI0.SG",
+   "date": "2027-01-15",
+   "ratio": 0.2,
+   "label": "1:5"
+  },
+  {
    "symbol": "340360.KS",
    "date": "2027-01-15",
    "ratio": 0.2,
@@ -380,10 +398,28 @@
    "label": "1:20"
   },
   {
+   "symbol": "8179.HK",
+   "date": "2027-01-13",
+   "ratio": 0.02,
+   "label": "1:50"
+  },
+  {
    "symbol": "INME-N0000.CM",
    "date": "2027-01-13",
    "ratio": 100.0,
    "label": "100:1"
+  },
+  {
+   "symbol": "8F0.F",
+   "date": "2027-01-12",
+   "ratio": 0.005,
+   "label": "1:200"
+  },
+  {
+   "symbol": "HKD",
+   "date": "2027-01-12",
+   "ratio": 0.005,
+   "label": "1:200"
   },
   {
    "symbol": "RNEW3.SA",
@@ -426,6 +462,12 @@
    "date": "2027-01-08",
    "ratio": 0.2,
    "label": "1:5"
+  },
+  {
+   "symbol": "JZ",
+   "date": "2027-01-08",
+   "ratio": 0.0666667,
+   "label": "1:15"
   },
   {
    "symbol": "STYLAMIND.BO",
@@ -516,6 +558,12 @@
    "date": "2027-01-04",
    "ratio": 1.00667,
    "label": "151:150"
+  },
+  {
+   "symbol": "SRFM",
+   "date": "2027-01-04",
+   "ratio": 0.166667,
+   "label": "1:6"
   },
   {
    "symbol": "1833.SR",
@@ -644,6 +692,12 @@
    "label": "2:1"
   },
   {
+   "symbol": "2IU2.HM",
+   "date": "2026-12-29",
+   "ratio": 0.0833333,
+   "label": "1:12"
+  },
+  {
    "symbol": "3276.T",
    "date": "2026-12-29",
    "ratio": 1.37732e-06,
@@ -692,6 +746,12 @@
    "label": "2:1"
   },
   {
+   "symbol": "5VF0.MU",
+   "date": "2026-12-29",
+   "ratio": 0.0125,
+   "label": "1:80"
+  },
+  {
    "symbol": "6305.T",
    "date": "2026-12-29",
    "ratio": 3.0,
@@ -726,6 +786,18 @@
    "date": "2026-12-29",
    "ratio": 5.0,
    "label": "5:1"
+  },
+  {
+   "symbol": "6V81.MU",
+   "date": "2026-12-29",
+   "ratio": 0.166667,
+   "label": "1:6"
+  },
+  {
+   "symbol": "6V81.SG",
+   "date": "2026-12-29",
+   "ratio": 0.166667,
+   "label": "1:6"
   },
   {
    "symbol": "7087.T",
@@ -770,10 +842,28 @@
    "label": "2:1"
   },
   {
+   "symbol": "AIDX",
+   "date": "2026-12-29",
+   "ratio": 0.05,
+   "label": "1:20"
+  },
+  {
    "symbol": "ALHPIP.XC",
    "date": "2026-12-29",
    "ratio": 0.01,
    "label": "1:100"
+  },
+  {
+   "symbol": "BOXL",
+   "date": "2026-12-29",
+   "ratio": 0.0833333,
+   "label": "1:12"
+  },
+  {
+   "symbol": "DUO",
+   "date": "2026-12-29",
+   "ratio": 0.1,
+   "label": "1:10"
   },
   {
    "symbol": "EKTTITAB.AE",
@@ -786,6 +876,12 @@
    "date": "2026-12-29",
    "ratio": 0.25,
    "label": "25:100"
+  },
+  {
+   "symbol": "FFAI",
+   "date": "2026-12-29",
+   "ratio": 0.0125,
+   "label": "1:80"
   },
   {
    "symbol": "HCM.DU",
@@ -872,6 +968,42 @@
    "label": "3:1"
   },
   {
+   "symbol": "JEM",
+   "date": "2026-12-29",
+   "ratio": 0.05,
+   "label": "1:20"
+  },
+  {
+   "symbol": "K6S.F",
+   "date": "2026-12-29",
+   "ratio": 0.0166667,
+   "label": "1:60"
+  },
+  {
+   "symbol": "K6S.HA",
+   "date": "2026-12-29",
+   "ratio": 0.0166667,
+   "label": "1:60"
+  },
+  {
+   "symbol": "K6S.HM",
+   "date": "2026-12-29",
+   "ratio": 0.0166667,
+   "label": "1:60"
+  },
+  {
+   "symbol": "K6S.MU",
+   "date": "2026-12-29",
+   "ratio": 0.0166667,
+   "label": "1:60"
+  },
+  {
+   "symbol": "K6S.SG",
+   "date": "2026-12-29",
+   "ratio": 0.0166667,
+   "label": "1:60"
+  },
+  {
    "symbol": "KPG.AX",
    "date": "2026-12-29",
    "ratio": 0.333333,
@@ -882,6 +1014,12 @@
    "date": "2026-12-29",
    "ratio": 0.333333,
    "label": "1:3"
+  },
+  {
+   "symbol": "KTTA",
+   "date": "2026-12-29",
+   "ratio": 0.05,
+   "label": "1:20"
   },
   {
    "symbol": "MECGF",
@@ -924,6 +1062,12 @@
    "date": "2026-12-29",
    "ratio": 3.0,
    "label": "3:1"
+  },
+  {
+   "symbol": "MIRA",
+   "date": "2026-12-29",
+   "ratio": 0.0166667,
+   "label": "1:60"
   },
   {
    "symbol": "MPX.DU",
@@ -974,70 +1118,40 @@
    "label": "10:1"
   },
   {
-   "symbol": "05B0.DU",
-   "date": "2026-12-28",
-   "ratio": 0.01,
-   "label": "1:100"
+   "symbol": "SEGG",
+   "date": "2026-12-29",
+   "ratio": 0.166667,
+   "label": "1:6"
   },
   {
-   "symbol": "05B0.F",
-   "date": "2026-12-28",
-   "ratio": 0.01,
-   "label": "1:100"
-  },
-  {
-   "symbol": "05B0.MU",
-   "date": "2026-12-28",
-   "ratio": 0.01,
-   "label": "1:100"
-  },
-  {
-   "symbol": "05B0.SG",
-   "date": "2026-12-28",
-   "ratio": 0.01,
-   "label": "1:100"
-  },
-  {
-   "symbol": "1549.HK",
-   "date": "2026-12-28",
+   "symbol": "SES",
+   "date": "2026-12-29",
    "ratio": 0.05,
    "label": "1:20"
   },
   {
-   "symbol": "8885.KL",
-   "date": "2026-12-28",
-   "ratio": 0.1,
-   "label": "1:10"
-  },
-  {
-   "symbol": "ALHPI.PA",
-   "date": "2026-12-28",
-   "ratio": 0.01,
-   "label": "1:100"
-  },
-  {
-   "symbol": "YOUL",
-   "date": "2026-12-28",
+   "symbol": "T5D.DU",
+   "date": "2026-12-29",
    "ratio": 0.05,
    "label": "1:20"
   },
   {
-   "symbol": "MMM-F.BK",
-   "date": "2026-12-25",
-   "ratio": 1.1,
-   "label": "11:10"
+   "symbol": "T5D.HA",
+   "date": "2026-12-29",
+   "ratio": 0.05,
+   "label": "1:20"
   },
   {
-   "symbol": "MMM-R.BK",
-   "date": "2026-12-25",
-   "ratio": 1.1,
-   "label": "11:10"
+   "symbol": "T5D.HM",
+   "date": "2026-12-29",
+   "ratio": 0.05,
+   "label": "1:20"
   },
   {
-   "symbol": "MMM.BK",
-   "date": "2026-12-25",
-   "ratio": 1.1,
-   "label": "11:10"
+   "symbol": "T5D.MU",
+   "date": "2026-12-29",
+   "ratio": 0.05,
+   "label": "1:20"
   }
  ]
 }

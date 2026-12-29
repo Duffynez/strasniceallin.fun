@@ -1,6 +1,6 @@
 {
  "AAPL": {
-  "updated": "2026-12-25T20:53:21+00:00",
+  "updated": "2026-12-29T00:19:59+00:00",
   "cik": "0000320193",
   "fundamentals": {
    "ticker": "AAPL",
@@ -614,7 +614,7 @@
   }
  },
  "MSFT": {
-  "updated": "2026-12-25T20:53:27+00:00",
+  "updated": "2026-12-29T00:20:05+00:00",
   "cik": "0000789019",
   "fundamentals": {
    "ticker": "MSFT",
@@ -771,7 +771,7 @@
   }
  },
  "NVDA": {
-  "updated": "2026-12-25T20:52:38+00:00",
+  "updated": "2026-12-29T00:19:16+00:00",
   "cik": "0001045810",
   "fundamentals": {
    "ticker": "NVDA",
@@ -920,9 +920,9 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 34,
+   "sells": 27,
    "buy_usd": 0,
-   "sell_usd": 559715000.0,
+   "sell_usd": 324078000.0,
    "sells_10b5_1": 25,
    "tx": [
     {
@@ -1248,96 +1248,12 @@
      "after": 765103.0,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000014/wk-form4_1789765959.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 198707.0,
-     "price": 227.695,
-     "after": 3160060.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 1293.0,
-     "price": 228.27,
-     "after": 3158770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 200000.0,
-     "price": 229.87,
-     "after": 2958770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 197180.0,
-     "price": 230.404,
-     "after": 2761590.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 237820.0,
-     "price": 231.168,
-     "after": 2523770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 182628.0,
-     "price": 233.462,
-     "after": 2341140.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 4611.0,
-     "price": 234.004,
-     "after": 2336530.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
     }
    ]
   }
  },
  "NFLX": {
-  "updated": "2026-12-25T20:53:56+00:00",
+  "updated": "2026-12-29T00:20:32+00:00",
   "cik": "0001065280",
   "fundamentals": {
    "ticker": "NFLX",
@@ -1539,7 +1455,7 @@
   }
  },
  "RKLB": {
-  "updated": "2026-12-25T20:54:09+00:00",
+  "updated": "2026-12-29T00:20:46+00:00",
   "cik": "0001819994",
   "fundamentals": {
    "ticker": "RKLB",
@@ -1683,12 +1599,12 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 17,
+   "filings_checked": 15,
    "buys": 0,
-   "sells": 57,
+   "sells": 52,
    "buy_usd": 0,
-   "sell_usd": 43365400.0,
-   "sells_10b5_1": 57,
+   "sell_usd": 40594900.0,
+   "sells_10b5_1": 52,
    "tx": [
     {
      "date": "2026-12-02",
@@ -2174,7 +2090,7 @@
   }
  },
  "ORCL": {
-  "updated": "2026-12-25T20:53:46+00:00",
+  "updated": "2026-12-29T00:20:23+00:00",
   "cik": "0001341439",
   "fundamentals": {
    "ticker": "ORCL",
@@ -2380,7 +2296,7 @@
   }
  },
  "CRWV": {
-  "updated": "2026-12-25T20:53:14+00:00",
+  "updated": "2026-12-29T00:19:53+00:00",
   "cik": "0001769628",
   "fundamentals": {
    "ticker": "CRWV",
@@ -2809,7 +2725,7 @@
   }
  },
  "IBM": {
-  "updated": "2026-12-25T20:53:52+00:00",
+  "updated": "2026-12-29T00:20:29+00:00",
   "cik": "0000051143",
   "fundamentals": {
    "ticker": "IBM",
@@ -2954,30 +2870,17 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 15,
+   "filings_checked": 13,
    "buys": 0,
-   "sells": 1,
+   "sells": 0,
    "buy_usd": 0,
-   "sell_usd": 5758090.0,
+   "sell_usd": 0,
    "sells_10b5_1": 0,
-   "tx": [
-    {
-     "date": "2026-08-26",
-     "owner": "Thomas Robert David",
-     "title": "Senior Vice President",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 25000.0,
-     "price": 230.323,
-     "after": 47800.3,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/51143/000200500726000005/primarydocument.xml"
-    }
-   ]
+   "tx": []
   }
  },
  "NKE": {
-  "updated": "2026-12-25T20:54:14+00:00",
+  "updated": "2026-12-29T00:20:51+00:00",
   "cik": "0000320187",
   "fundamentals": {
    "ticker": "NKE",
@@ -3169,7 +3072,7 @@
   }
  },
  "IREN": {
-  "updated": "2026-12-25T20:53:20+00:00",
+  "updated": "2026-12-29T00:19:58+00:00",
   "cik": "0001878848",
   "fundamentals": {
    "ticker": "IREN",
@@ -3322,7 +3225,7 @@
   }
  },
  "HPE": {
-  "updated": "2026-12-25T20:53:08+00:00",
+  "updated": "2026-12-29T00:19:47+00:00",
   "cik": "0001645590",
   "fundamentals": {
    "ticker": "HPE",
@@ -3469,11 +3372,23 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 20,
+   "sells": 21,
    "buy_usd": 0,
-   "sell_usd": 28688300.0,
-   "sells_10b5_1": 20,
+   "sell_usd": 29797600.0,
+   "sells_10b5_1": 21,
    "tx": [
+    {
+     "date": "2026-12-23",
+     "owner": "Karros Kirt P",
+     "title": "SVP, Treasurer, Corp Dev",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 22185.0,
+     "price": 50.0,
+     "after": 0.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000158488326000018/form4.xml"
+    },
     {
      "date": "2026-12-17",
      "owner": "rahim rami",
@@ -3718,7 +3633,7 @@
   }
  },
  "DELL": {
-  "updated": "2026-12-25T20:53:01+00:00",
+  "updated": "2026-12-29T00:19:41+00:00",
   "cik": "0001571996",
   "fundamentals": {
    "ticker": "DELL",
@@ -4355,7 +4270,7 @@
   }
  },
  "TSM": {
-  "updated": "2026-12-25T20:52:48+00:00",
+  "updated": "2026-12-29T00:19:27+00:00",
   "cik": "0001046179",
   "fundamentals": {
    "ticker": "TSM",
@@ -4486,10 +4401,22 @@
    "filings_checked": 25,
    "buys": 26,
    "sells": 0,
-   "buy_usd": 261241.0,
+   "buy_usd": 321843.0,
    "sell_usd": 0,
    "sells_10b5_1": 0,
    "tx": [
+    {
+     "date": "2026-12-23",
+     "owner": "Yuan Lipen",
+     "title": "VP",
+     "code": "P",
+     "kind": "nákup",
+     "shares": 1000.0,
+     "price": 64.46,
+     "after": 10000.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000886/wk-form4_1798455682.xml"
+    },
     {
      "date": "2026-12-22",
      "owner": "Yuan Lipen",
@@ -4789,24 +4716,12 @@
      "after": 6876.0,
      "plan": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000831/wk-form4_1796816008.xml"
-    },
-    {
-     "date": "2026-12-07",
-     "owner": "Chang Tzonz-Sheng",
-     "title": "SVP",
-     "code": "P",
-     "kind": "nákup",
-     "shares": 55.0,
-     "price": 70.14,
-     "after": 162.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000824/wk-form4_1796815865.xml"
     }
    ]
   }
  },
  "SPOT": {
-  "updated": "2026-12-25T20:54:02+00:00",
+  "updated": "2026-12-29T00:20:38+00:00",
   "cik": "0001639920",
   "fundamentals": {
    "ticker": "SPOT",
@@ -5424,7 +5339,7 @@
   }
  },
  "NVO": {
-  "updated": "2026-12-25T20:54:27+00:00",
+  "updated": "2026-12-29T00:21:04+00:00",
   "cik": "0000353278",
   "fundamentals": {
    "ticker": "NVO",
@@ -5560,7 +5475,7 @@
   }
  },
  "GOOG": {
-  "updated": "2026-12-25T20:53:32+00:00",
+  "updated": "2026-12-29T00:20:10+00:00",
   "cik": "0001652044",
   "fundamentals": {
    "ticker": "GOOG",
@@ -5755,7 +5670,7 @@
   }
  },
  "DIS": {
-  "updated": "2026-12-25T20:54:21+00:00",
+  "updated": "2026-12-29T00:20:58+00:00",
   "cik": "0001744489",
   "fundamentals": {
    "ticker": "DIS",
@@ -6053,7 +5968,7 @@
   }
  },
  "META": {
-  "updated": "2026-12-25T20:53:38+00:00",
+  "updated": "2026-12-29T00:20:16+00:00",
   "cik": "0001326801",
   "fundamentals": {
    "ticker": "META",
@@ -6688,7 +6603,7 @@
   }
  },
  "SMCI": {
-  "updated": "2026-12-25T20:52:55+00:00",
+  "updated": "2026-12-29T00:19:34+00:00",
   "cik": "0001375365",
   "fundamentals": {
    "ticker": "SMCI",
@@ -6881,7 +6796,7 @@
   }
  },
  "TSLA": {
-  "updated": "2026-12-25T20:53:44+00:00",
+  "updated": "2026-12-29T00:20:22+00:00",
   "cik": "0001318605",
   "fundamentals": {
    "ticker": "TSLA",
@@ -7084,7 +6999,7 @@
   }
  },
  "AMD": {
-  "updated": "2026-12-25T20:52:43+00:00",
+  "updated": "2026-12-29T00:19:22+00:00",
   "cik": "0000002488",
   "fundamentals": {
    "ticker": "AMD",
@@ -7229,12 +7144,12 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 20,
+   "filings_checked": 19,
    "buys": 0,
-   "sells": 91,
+   "sells": 83,
    "buy_usd": 0,
-   "sell_usd": 142697000.0,
-   "sells_10b5_1": 89,
+   "sell_usd": 135586000.0,
+   "sells_10b5_1": 81,
    "tx": [
     {
      "date": "2026-12-15",
@@ -7720,7 +7635,7 @@
   }
  },
  "INTC": {
-  "updated": "2026-12-25T20:52:54+00:00",
+  "updated": "2026-12-29T00:19:33+00:00",
   "cik": "0000050863",
   "fundamentals": {
    "ticker": "INTC",
