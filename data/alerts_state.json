@@ -148,7 +148,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:SPOT:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-29"
  },
  "drawdown:MC.PA:20": {
@@ -192,8 +192,8 @@
   "fired": "2026-12-14"
  },
  "drawdown:UPRO:20": {
-  "active": false,
-  "fired": "2026-12-14"
+  "active": true,
+  "fired": "2026-12-29"
  },
  "drawdown:TQQQ:20": {
   "active": true,
@@ -376,12 +376,12 @@
   "fired": "2026-12-22"
  },
  "sma200_cross:^GSPC::below": {
-  "active": false,
-  "fired": "2026-12-14"
+  "active": true,
+  "fired": "2026-12-29"
  },
  "sma200_cross:SPY::below": {
-  "active": false,
-  "fired": "2026-12-14"
+  "active": true,
+  "fired": "2026-12-29"
  },
  "sma200_cross:SXR8.DE::above": {
   "active": true,
@@ -772,11 +772,11 @@
   "fired": "2026-12-23"
  },
  "sma200_cross:^GSPC::above": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-24"
  },
  "sma200_cross:SPY::above": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-24"
  },
  "insider_buy:TSM::2026-12-23": {
@@ -784,6 +784,10 @@
   "fired": "2026-12-29"
  },
  "new_high_52w:EURCZK=X:": {
+  "active": false,
+  "fired": "2026-12-29"
+ },
+ "sec_warning:GOOG:0001652044-26-000091:1.05": {
   "active": true,
   "fired": "2026-12-29"
  }
