@@ -17,8 +17,8 @@ import time
 
 import pandas as pd
 
-from . import alerts, events, fx, macro, metrics, news, prices, sec
-from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config, load_listings, ORPHAN_GROUP
+from . import alerts, events, fx, macro, metrics, news, prices, scope, sec
+from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config, load_listings, is_index, ORPHAN_GROUP
 
 SEC_CACHE = DATA / "sec_cache.json"
 
@@ -75,7 +75,7 @@ def _ratios(f: dict, price: float) -> dict:
 
 
 # ---------------------------------------------------------------- pákové varianty
-VARIANT_FIELDS = ("variant_of", "tracks", "leverage", "underlying_name")
+VARIANT_FIELDS = ("variant_of", "tracks", "leverage", "underlying_name", "index_name")
 # typy, u kterých nemá smysl stahovat zprávy (titulky by byly šum)
 NO_NEWS_TYPES = {"CURRENCY", "FUTURE"}
 
@@ -116,7 +116,9 @@ def link_variants(rows: list[dict], tick: list[dict], meta: dict | None = None) 
 def place_orphans(tick: list[dict], listings: dict[str, dict]) -> list[dict]:
     """Pákové produkty, jejichž podklad se nedá koupit na Xetře, v Londýně ani na NYSE, přeřadí i s podkladem do
     ORPHAN_GROUP a tu dá na konec seznamu; varianty zůstávají u podkladu. Produkt bez podkladu ve watchlistu
-    tam jde sám. Podklad zatím chybějící v burzy.yml se bere jako koupitelný."""
+    tam jde sám. Podklad zatím chybějící v burzy.yml se bere jako koupitelný. Je-li podkladem index
+    (^… nebo `index_name`), nikam se nepřesouvá: index se nekupuje, kupují se produkty na něj."""
+    indexes = {t["symbol"] for t in tick if is_index(t["symbol"]) or t.get("index_name")}
     have = {t["symbol"] for t in tick}
     move = set()
     for t in tick:
@@ -124,7 +126,7 @@ def place_orphans(tick: list[dict], listings: dict[str, dict]) -> list[dict]:
         if und not in have:
             if und or t.get("leverage") not in (None, "", 1, 1.0):
                 move.add(t["symbol"])
-        elif und in listings and not listings[und]["items"]:
+        elif und not in indexes and und in listings and not listings[und]["items"]:
             move.add(und)
     for t in tick:
         if t["symbol"] in move or t.get("variant_of") in move:
@@ -245,7 +247,7 @@ def main(argv=None) -> int:
     all_syms = syms + ([bench_sym] if bench_sym and bench_sym not in syms else [])
     # podklady pákových produktů, které nejsou ve watchlistu (jen pro výpočet decay v x_variants.json)
     all_syms += sorted(u for u in underlyings(tick) if u not in all_syms)
-    variant_syms = {t["symbol"] for t in tick if t.get("variant_of")}
+    variant_syms = {t["symbol"] for t in tick if t.get("variant_of") and not scope.plain_on_index(t)}
     core_syms = [s for s in syms if s not in variant_syms]   # SEC/události/zprávy jen pro „skutečné“ tickery
     pstat = prices.update(all_syms, years=years)
     failed = [s for s in syms if not pstat.get(s, {}).get("ok")]

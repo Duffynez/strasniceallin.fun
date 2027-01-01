@@ -115,7 +115,7 @@ def read_json(path: Path, default=None):
         return default
 
 
-INDEX_GROUP = "Indexy"       # čisté indexy (^…) – na webu vlastní záložka „Indexy“
+INDEX_GROUP = "Indexy"       # indexy, obory a témata – první skupina Přehledu
 DEFAULT_GROUP = "Ostatní"    # ticker bez skupiny
 ORPHAN_GROUP = "Násobené s nedostupným podkladem"   # pákové produkty, jejichž podklad se nedá koupit (konec Přehledu)
 

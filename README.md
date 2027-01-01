@@ -23,6 +23,7 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 ### Co web umí
 
 - **Přehled**: tabulka s filtrem skupin, pole **➕ Přidat ticker** (napíšeš název/ISIN/ticker, dohledá se sám), živé krypto, banner při zavřené burze nebo zasedání centrální banky.
+- **Indexy**: první skupina Přehledu. Řádek je index, obor nebo téma (S&P 500, Magnificent 7, polovodiče…); běžná ETF a násobené produkty na něj jsou v jeho detailu. Když index nemá ve zdroji historii, má řádek kurz podle běžného ETF a je to u něj napsané (`index_name` ve watchlistu).
 - **Kde koupit**: u každého titulu burza (Xetra, Londýn, NYSE) a ticker, pod kterým se tam obchoduje. Údaje jsou v `config/burzy.yml` a doplňují se ručně, i u nově přidaných tickerů.
 - **Detail**: graf, metriky, fundamenty vč. forward P/E (Yahoo), insideři, zprávy + složení ETF, dividendy s odhadem.
 - **Portfolio a daně** se zatím vedou mimo web – stránka ukazuje jen sledované tickery, nic o tvých pozicích.

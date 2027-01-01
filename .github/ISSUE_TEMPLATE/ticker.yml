@@ -23,14 +23,13 @@ body:
       description: "Kam ticker na Přehledu zařadit. Když nevybereš, zařadí se sám (index ^… → Indexy). Skupinu jde později přepsat ve watchlist.yml."
       options:
         - "automaticky"
+        - "Indexy"
         - "Polovodiče a AI"
         - "Velké technologie"
         - "Internet, média a nové trendy"
         - "Obrana, průmysl a energie"
         - "Spotřebitelé a zdraví"
-        - "Indexové ETF a futures"
         - "Měny a krypto"
-        - "Indexy"
         - "Ostatní"
     validations: {required: false}
   - type: input

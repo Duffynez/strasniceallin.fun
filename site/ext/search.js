@@ -27,7 +27,7 @@
     const f = fold(q);
     if (!f) return [];
     const score = t => {
-      const sym = fold(t.symbol), base = sym.split(/[.\-=]/)[0], nm = fold(t.name);
+      const sym = fold(t.symbol), base = sym.split(/[.\-=]/)[0], nm = fold(`${t.index_name || ''} ${t.name}`).trim();
       if (sym === f || base === f || fold(t.isin) === f) return 0;
       if (sym.startsWith(f)) return 1;
       if (nm.startsWith(f) || nm.split(/\s+/).some(w => w.startsWith(f))) return 2;
@@ -54,7 +54,7 @@
       help.innerHTML = '';
       if (!q) { ul.hidden = true; items = []; return; }
       const hits = matches(S, q);
-      items = [...hits.map(t => ({ go: t.symbol, html: `<span class="sym">${esc(t.symbol)}</span><span class="nm">${esc(t.name || '')}</span><span class="small muted">${esc(t.group || '')}</span>` })),
+      items = [...hits.map(t => ({ go: t.symbol, html: `<span class="sym">${esc(t.symbol)}</span><span class="nm">${esc([t.index_name, t.name].filter(Boolean).join(' – '))}</span><span class="small muted">${esc(t.group || '')}</span>` })),
         { add: q, html: `➕ Přidat „${esc(q)}“ do watchlistu <span class="small muted">(vyřeší se samo: název, ticker i ISIN)</span>` }];
       sel = Math.min(sel, items.length - 1);
       ul.innerHTML = items.map((it, i) => `<li data-i="${i}" class="${it.add ? 'add' : ''} ${i === sel ? 'on' : ''}">${it.html}</li>`).join('');

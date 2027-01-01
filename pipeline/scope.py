@@ -38,9 +38,17 @@ def _qt(meta: dict | None) -> str:
     return str((meta or {}).get("quote_type") or "").upper()
 
 
-def cfg_leveraged(t: dict | None) -> bool:
-    """Páka označená ve watchlistu: `variant_of`, `tracks` nebo `leverage` ≠ 1."""
+def plain_on_index(t: dict | None) -> bool:
+    """Běžné ETF / futures bez páky zařazené pod index (`variant_of` + `leverage: 1`)."""
     t = t or {}
+    return bool(t.get("variant_of")) and t.get("leverage") in (1, 1.0, "1")
+
+
+def cfg_leveraged(t: dict | None) -> bool:
+    """Páka označená ve watchlistu: `variant_of`, `tracks` nebo `leverage` ≠ 1 (viz plain_on_index)."""
+    t = t or {}
+    if plain_on_index(t):
+        return False
     if t.get("variant_of") or t.get("tracks"):
         return True
     lev = t.get("leverage")

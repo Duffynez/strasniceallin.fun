@@ -1,6 +1,7 @@
 """Kde titul koupit: config/burzy.yml (Xetra, Londýn, NYSE)."""
 import re
 
+from pipeline import scope
 from pipeline.build import place_orphans
 from pipeline.util import ORPHAN_GROUP, is_index, load_config, load_listings
 
@@ -57,3 +58,16 @@ def test_watchlist_leveraged_grouped_with_underlying():
     assert not [t["symbol"] for t in tick if t.get("leverage") and not t.get("variant_of")]
     out = place_orphans(tick, load_listings())
     assert {t["symbol"]: t["group"] for t in out} == before
+
+
+def test_index_products_stay_with_index():
+    no = {"items": [], "note": None}
+    tick = [{"symbol": "^X", "group": "Indexy"}, {"symbol": "E", "group": "Indexy", "variant_of": "^X", "leverage": 1},
+            {"symbol": "L", "group": "Indexy", "variant_of": "^X", "leverage": 3},
+            {"symbol": "T", "group": "Indexy", "index_name": "Téma"},
+            {"symbol": "TL", "group": "Indexy", "variant_of": "T", "leverage": 2}, {"symbol": "Z", "group": "B"}]
+    out = place_orphans(tick, {"E": no, "L": no, "T": no, "TL": no})
+    assert [t["symbol"] for t in out] == ["^X", "E", "L", "T", "TL", "Z"]
+    assert {t["group"] for t in out} == {"Indexy", "B"}
+    assert scope.plain_on_index(tick[1]) and not scope.cfg_leveraged(tick[1])   # běžné ETF má dál zprávy a události
+    assert scope.cfg_leveraged(tick[2]) and not scope.plain_on_index(tick[3])

@@ -126,7 +126,7 @@
       if (v.naive_1y == null && u1y != null && v.leverage != null) v.naive_1y = v.leverage * u1y;
       if (v.decay_1y == null && v.naive_1y != null && v.ret_1y != null) v.decay_1y = v.ret_1y - v.naive_1y;
     }
-    return [...out.values()].sort((a, b) => (b.leverage ?? 0) - (a.leverage ?? 0) || a.symbol.localeCompare(b.symbol));
+    return [...out.values()].sort((a, b) => (b.leverage === 1) - (a.leverage === 1) || (b.leverage ?? 0) - (a.leverage ?? 0) || a.symbol.localeCompare(b.symbol));
   }
   const underlyingOf = sym => {
     const r = rowOf(sym);
@@ -142,9 +142,9 @@
   I.addColumn && I.addColumn({
     key: 'lev_best', label: 'Páka 1D', group: 'Ostatní', type: 'pct', digits: 1, def: false, order: 125,
     title: 'Dnešní změna pákových variant firmy / pákových produktů na podklad (×2, ×3…); třídí se podle varianty s nejvyšší pákou',
-    get: t => { const v = variantsOf(t.symbol).filter(x => x.chg_1d != null); return v.length ? v[0].chg_1d : null; },
+    get: t => { const v = variantsOf(t.symbol).filter(x => x.chg_1d != null && x.leverage !== 1); return v.length ? v[0].chg_1d : null; },
     html: t => {
-      const v = variantsOf(t.symbol).filter(x => x.chg_1d != null);
+      const v = variantsOf(t.symbol).filter(x => x.chg_1d != null && x.leverage !== 1);
       return v.length ? `<span class="x-var-l1d">${v.map(x => `<span class="${cls(x.chg_1d)}" title="${esc(x.symbol)}">${levTxt(x.leverage)} ${pct(x.chg_1d, 1)}</span>`).join('')}</span>` : '–';
     },
   });
@@ -153,7 +153,7 @@
     await loadX();
     const paint = () => tbl.querySelectorAll('tr.click[data-s]').forEach(tr => {
       if (tr.querySelector('.x-var-badge')) return;
-      const vs = variantsOf(tr.dataset.s).filter(v => v.leverage != null);
+      const vs = variantsOf(tr.dataset.s).filter(v => v.leverage != null && v.leverage !== 1);
       if (!vs.length) return;
       const levs = [...new Set(vs.map(v => v.leverage))].sort((a, b) => (a < 0) - (b < 0) || Math.abs(a) - Math.abs(b));
       const tip = 'Pákové varianty: ' + vs.map(v => `${v.symbol} ${levTxt(v.leverage)}`).join(', ') + ' – detail na stránce podkladu';
@@ -243,7 +243,10 @@
     const sym = d.symbol, list = variantsOf(sym);
     if (!list.length) return '';
     const tracks = list.some(v => v.kind === 'tracks') || ['ETF', 'INDEX', 'MUTUALFUND'].includes(String(d.type || '').toUpperCase());
-    const title = tracks ? 'Pákové produkty na tento podklad' : 'Pákové varianty';
+    const isIdx = !!(U().isIndexRow && U().isIndexRow(d)), plain = v => v.leverage === 1;
+    const where = s => (isIdx ? `<td>${U().listingsCell({ listings: rowOf(s)?.listings })}</td>` : '');
+    const count = list.length + (d.index_name ? 1 : 0);   // ETF zastupující index je taky produkt
+    const title = isIdx ? 'Co se dá na tento index koupit' : tracks ? 'Pákové produkty na tento podklad' : 'Pákové varianty';
     const bm = baseM(sym, d.m || (rowOf(sym) || {}).m);
     const td = (v, d2 = 1) => `<td class="num ${cls(v)}">${pct(v, d2)}</td>`;
     const lev = l => `<span class="x-var-lev${l < 0 ? ' short' : ''}">${levTxt(l)}</span>`;
@@ -253,18 +256,18 @@
       const tip = `Naivně ${levTxt(v.leverage)} × ${sym} za 1R: ${pct(v.naive_1y)}; skutečnost ${pct(v.ret_1y)}` +
         (th != null ? `; teoretická ztráta z denního rebalancování ≈ ${pct(-th, 1)} (L·(L−1)/2·σ², σ = ${pct(bm.vol_1y, 0, false)})` : '');
       return `<tr><td class="sym"><a href="#/t/${encodeURIComponent(v.symbol)}">${esc(v.symbol)}</a><div class="nm">${esc(v.name)}</div></td>
-        <td>${lev(v.leverage)}</td><td class="num">${fmtPx(v.price)} <span class="muted small">${esc(v.currency)}</span></td>
+        <td>${plain(v) ? 'bez páky' : lev(v.leverage)}</td>${where(v.symbol)}<td class="num">${fmtPx(v.price)} <span class="muted small">${esc(v.currency)}</span></td>
         ${td(v.chg_1d, 2)}${td(v.ret_1m)}${td(v.ret_ytd)}${td(v.ret_1y)}
-        <td class="num muted hide-m">${pct(v.naive_1y)}</td><td class="num ${cls(v.decay_1y)}" title="${esc(tip)}">${pct(v.decay_1y)}</td>
+        ${plain(v) ? '<td class="num muted hide-m">–</td><td class="num">–</td>' : `<td class="num muted hide-m">${pct(v.naive_1y)}</td><td class="num ${cls(v.decay_1y)}" title="${esc(tip)}">${pct(v.decay_1y)}</td>`}
         <td class="num x-var-p" data-s="${esc(v.symbol)}">…</td></tr>`;
     }).join('');
-    const html = `<section class="x-var-sec"><h2>${title} <span class="small muted">${list.length} ${list.length === 1 ? 'produkt' : list.length < 5 ? 'produkty' : 'produktů'} · srovnání s ${esc(sym)} (×1)</span></h2>
+    const html = `<section class="x-var-sec"><h2>${title} <span class="small muted">${count} ${count === 1 ? 'produkt' : count < 5 ? 'produkty' : 'produktů'} · srovnání s ${esc(isIdx ? d.index_name || d.name : sym)}</span></h2>
       <div class="scroll"><table class="grid small">
-        <tr><th>Ticker</th><th>Páka</th><th>Cena</th><th>1D</th><th>1M</th><th>YTD</th><th>1R</th>
+        <tr><th>Ticker</th><th>Páka</th>${isIdx ? '<th>Kde koupit</th>' : ''}<th>Cena</th><th>1D</th><th>1M</th><th>YTD</th><th>1R</th>
           <th class="hide-m" title="páka × výnos podkladu za 1 rok">Naivně 1R</th><th title="skutečný výnos 1R minus naivní páka × podklad (záporné = varianta zaostala)">Rozdíl (decay)</th>
           <th class="x-var-pth" title="Výnos za období zvolené u grafu níže (najeď myší na číslo: naivní páka × podklad a rozdíl)">Období</th></tr>
-        <tr class="base"><td class="sym">${esc(sym)}<div class="nm">${esc(d.name || '')}</div></td><td>${lev(1)}</td>
-          <td class="num">${fmtPx(bm.price)} <span class="muted small">${esc(d.currency || '')}</span></td>
+        <tr class="base"><td class="sym">${esc(sym)}<div class="nm">${esc(d.name || '')}</div></td><td>${isIdx ? (d.index_name ? 'bez páky' : 'index') : lev(1)}</td>${isIdx ? (d.index_name ? where(sym) : '<td class="muted small">přímo nejde</td>') : ''}
+          <td class="num">${fmtPx(bm.price)} <span class="muted small">${esc(U().unitOf ? U().unitOf(d) : d.currency || '')}</span></td>
           ${td(bm.chg_1d, 2)}${td(bm.ret_1m)}${td(bm.ret_ytd)}${td(bm.ret_1y)}<td class="num muted hide-m">–</td><td class="num">–</td>
           <td class="num x-var-p" data-s="${esc(sym)}">…</td></tr>
         ${rows}</table></div>
@@ -286,17 +289,23 @@
     } };
   }
 
+  const mountBanner = box => {
+    const h = document.querySelector('.detail-head');
+    if (h && h.parentNode) h.parentNode.insertBefore(box, h.nextSibling);
+  };
   function banner(d) {
     const u = underlyingOf(d.symbol); if (!u) return '';
     const ur = rowOf(u.sym), short = u.lev != null && u.lev < 0;
+    if (ur && U().isIndexRow && U().isIndexRow(ur)) {
+      const nm = esc(ur.index_name || ur.name);
+      const h = `<div class="banner x-var-banner">${u.lev === 1 ? 'Produkt bez páky' : `Násobený produkt ${levTxt(u.lev)}${short ? ' (short)' : ''}`} na index <b>${nm}</b> → <a href="#/t/${encodeURIComponent(u.sym)}">detail indexu a ostatní produkty</a>${u.lev === 1 ? '' : '\n        <span class="small muted">· násobí jen denní pohyb – za delší dobu se výnos liší</span>'}</div>`;
+      return { html: h, mount: mountBanner };
+    }
     const what = u.kind === 'tracks' ? `Pákový produkt ${levTxt(u.lev)}${short ? ' (short)' : ''} na ${esc(u.sym)}` : `Páková varianta ${levTxt(u.lev)}${short ? ' (short)' : ''} na ${esc(u.sym)}`;
     const html = `<div class="banner x-var-banner">${what}${ur && ur.name ? ` <span class="muted">(${esc(ur.name)})</span>` : ''} →
       <a href="#/t/${encodeURIComponent(u.sym)}">${u.kind === 'tracks' || (ur && ur.type === 'ETF') ? 'detail podkladu' : 'detail firmy'}</a>
       <span class="small muted">· denně rebalancovaná páka – za delší dobu se výnos liší od ${levTxt(u.lev)} výnosu podkladu</span></div>`;
-    return { html, mount: box => {
-      const h = document.querySelector('.detail-head');
-      if (h && h.parentNode) h.parentNode.insertBefore(box, h.nextSibling);
-    } };
+    return { html, mount: mountBanner };
   }
 
   I.addTickerSection(async d => {

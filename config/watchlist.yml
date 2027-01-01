@@ -17,12 +17,12 @@
 #    jinak „Ostatní“), isin, note, target_weight (cílová váha v %),
 #    buy_below / sell_above (cenový cíl v měně kotace → upozornění na mobil),
 #    alert_pct_from_target (upozornit už při přiblížení na X %, výchozí 3),
-#    variant_of: <SYMBOL> + leverage: 3  = páková/násobená varianta firmy nebo ETF – nezobrazí se jako
-#      řádek Přehledu, ale na detailu podkladu v sekci „Pákové varianty“ (záporná páka = short),
-#    tracks: <SYMBOL> + leverage  = pákový produkt na index, jehož podklad se nedá koupit – zůstává řádkem,
-#    Každý pákový produkt má mít variant_of na titul, který se dá koupit na Xetře, v Londýně nebo na NYSE (viz burzy.yml).
-#      Když se podklad koupit nedá, web sám dá podklad i jeho pákové produkty do skupiny
-#      „Násobené s nedostupným podkladem“ na konci Přehledu. Podklad uveď i tak, ať produkty na stejný index drží pohromadě.
+#    variant_of: <SYMBOL> + leverage: 3  = násobený produkt na firmu nebo index – nezobrazí se jako řádek
+#      Přehledu, ale v detailu toho, na co je (záporná páka = short). leverage: 1 = běžné ETF na index.
+#    index_name: "Magnificent 7"  = ETF zastupuje index nebo téma: řádek Přehledu se jmenuje podle indexu
+#      a pod názvem je napsáno, podle kterého ETF má kurz. Použij, když index sám nemá na Yahoo historii cen.
+#    Násobený produkt na firmu, která se nedá koupit na Xetře, v Londýně ani na NYSE (viz burzy.yml), web i s firmou
+#      přesune do skupiny „Násobené s nedostupným podkladem“ na konec Přehledu. Indexů se to netýká.
 #    leverage bez variant_of/tracks + underlying_name = pákový produkt, jehož podklad ve watchlistu není (např. LABD −3× S&P Biotech),
 #    lookthrough (u ETF zdroj složení: ishares:<id> | vanguard:<id> | xtrackers | amundi | off; justetf jen výslovně – šedá zóna podmínek justETF).
 #  POZOR: repo je veřejné – vše v tomto souboru je vidět.
@@ -41,6 +41,220 @@ settings:
 tickers:
   # Skupiny (group) = filtry a mezititulky na Přehledu, v tomto pořadí. Pákové varianty firem
   # (variant_of) patří do stejné skupiny jako firma. Novou skupinu založíš prostě novým názvem.
+  # === Indexy – trhy, obory a témata; na Přehledu první. Řádek je index, produkty na něj jsou v jeho detailu: ===
+  #     variant_of: <index> + leverage: 1 = běžné ETF/futures bez páky, leverage: 3 = násobený produkt.
+  # USA
+  - symbol: "^GSPC"
+    name: "S&P 500"
+    group: Indexy
+    note: "500 největších firem USA – hlavní měřítko amerického trhu"
+  - symbol: SPY
+    name: "SPDR S&P 500 ETF"
+    group: Indexy
+    isin: US78462F1030
+    variant_of: "^GSPC"
+    leverage: 1
+  - symbol: SXR8.DE
+    name: "iShares Core S&P 500 (Acc)"
+    group: Indexy
+    isin: IE00B5BMR087
+    variant_of: "^GSPC"
+    leverage: 1
+  - symbol: "ES=F"
+    name: "S&P 500 E-mini futures"
+    group: Indexy
+    variant_of: "^GSPC"
+    leverage: 1
+  - symbol: UPRO
+    name: "ProShares UltraPro S&P 500 (3×)"
+    group: Indexy
+    variant_of: "^GSPC"
+    leverage: 3
+  - symbol: SP5Y.L
+    name: "Leverage Shares 5× Long S&P 500 (USD)"
+    group: Indexy
+    isin: XS2399364582
+    variant_of: "^GSPC"
+    leverage: 5
+  - symbol: "^NDX"
+    name: "Nasdaq-100"
+    group: Indexy
+    note: "100 největších nefinančních firem z burzy Nasdaq"
+  - symbol: CNDX.L
+    name: "iShares Nasdaq 100 (Acc, USD)"
+    group: Indexy
+    isin: IE00B53SZB19
+    variant_of: "^NDX"
+    leverage: 1
+  - symbol: QQQ
+    name: "Invesco QQQ (Nasdaq-100)"
+    group: Indexy
+    isin: US46090E1038
+    variant_of: "^NDX"
+    leverage: 1
+  - symbol: TQQQ
+    name: "ProShares UltraPro QQQ (3×)"
+    group: Indexy
+    variant_of: "^NDX"
+    leverage: 3
+  - symbol: "^DJI"
+    name: "Dow Jones"
+    group: Indexy
+    note: "30 velkých amerických firem, nejstarší index (vážený cenou akcie)"
+  - symbol: CIND.L
+    name: "iShares Dow Jones Industrial Average (Acc, USD)"
+    group: Indexy
+    isin: IE00B53L4350
+    variant_of: "^DJI"
+    leverage: 1
+  - symbol: UDOW
+    name: "ProShares UltraPro Dow30 (3× Dow)"
+    group: Indexy
+    isin: US74347X8231
+    variant_of: "^DJI"
+    leverage: 3
+  - symbol: "^IXIC"
+    name: "Nasdaq Composite"
+    group: Indexy
+    note: "všechny akcie na burze Nasdaq – hodně technologií"
+  - symbol: "^RUT"
+    name: "Russell 2000"
+    group: Indexy
+    note: "2000 malých amerických firem"
+  # Témata a obory (kde index nemá ve zdroji historii, je řádkem běžné ETF a index_name říká, co sleduje)
+  - symbol: MAGZ.L
+    name: "HANetf Defiance Mag7 (USD)"
+    index_name: "Magnificent 7"
+    group: Indexy
+    isin: IE000NFL4BX4
+    note: "sedm největších amerických technologických firem (Apple, Microsoft, Alphabet, Amazon, Meta, Nvidia, Tesla), každá se stejnou vahou"
+  - symbol: MAG7.L
+    name: "Leverage Shares 5× Long Magnificent 7 (USD)"
+    group: Indexy
+    isin: XS2779861249
+    variant_of: MAGZ.L
+    leverage: 5
+  - symbol: "^ICESEMI"
+    name: "Polovodiče (NYSE Semiconductor)"
+    group: Indexy
+    note: "30 největších výrobců čipů obchodovaných v USA"
+  - symbol: SOXX
+    name: "iShares Semiconductor ETF"
+    group: Indexy
+    isin: US4642875235
+    variant_of: "^ICESEMI"
+    leverage: 1
+  - symbol: SOXL
+    name: "Direxion 3× Semiconductor Bull"
+    group: Indexy
+    variant_of: "^ICESEMI"
+    leverage: 3
+  - symbol: SOXL.L
+    name: "Leverage Shares 4× Long Semiconductors (USD)"
+    group: Indexy
+    isin: XS2779861082
+    variant_of: "^ICESEMI"
+    leverage: 4
+  - symbol: XLK
+    name: "Technology Select Sector SPDR"
+    index_name: "Americké technologie"
+    group: Indexy
+    isin: US81369Y8030
+    note: "technologické firmy z indexu S&P 500 (Technology Select Sector)"
+  - symbol: QDVE.DE
+    name: "iShares S&P 500 IT Sector"
+    group: Indexy
+    isin: IE00B3WJKG14
+    note: "stejný obor, trochu jiný index: S&P 500 Information Technology s jinými stropy vah"
+    variant_of: XLK
+    leverage: 1
+  - symbol: TECL
+    name: "Direxion 3× Technology Bull"
+    group: Indexy
+    variant_of: XLK
+    leverage: 3
+  - symbol: QTUP
+    name: "Defiance Pure Quantum ETF"
+    index_name: "Kvantové technologie"
+    group: Indexy
+    note: "firmy, které se živí hlavně kvantovými počítači; koš vybírá správce Defiance, není to index"
+  - symbol: QPUX
+    name: "Defiance 2× Long Pure Quantum"
+    group: Indexy
+    isin: US88636W1302
+    variant_of: QTUP
+    leverage: 2
+  - symbol: XBI
+    name: "SPDR S&P Biotech ETF"
+    index_name: "Biotechnologie"
+    group: Indexy
+    isin: US78464A8707
+    note: "americké biotechnologické firmy (S&P Biotechnology Select Industry)"
+  - symbol: LABU
+    name: "Direxion 3× S&P Biotech Bull"
+    group: Indexy
+    variant_of: XBI
+    leverage: 3
+  - symbol: LABD
+    name: "Direxion 3× S&P Biotech Bear"
+    group: Indexy
+    variant_of: XBI
+    leverage: -3
+  - symbol: XLE
+    name: "Energy Select Sector SPDR"
+    index_name: "Energetika USA"
+    group: Indexy
+    isin: US81369Y5069
+    note: "ropné a plynárenské firmy z indexu S&P 500 (Energy Select Sector)"
+  # Evropa
+  - symbol: VGK
+    name: "Vanguard FTSE Europe ETF"
+    index_name: "Evropa (FTSE Developed Europe)"
+    group: Indexy
+    isin: US9220428745
+    note: "velké, střední i malé firmy z vyspělých zemí Evropy"
+  - symbol: EURL
+    name: "Direxion 3× FTSE Europe Bull"
+    group: Indexy
+    variant_of: VGK
+    leverage: 3
+  - symbol: "^STOXX50E"
+    name: "Euro Stoxx 50"
+    group: Indexy
+    note: "50 největších firem eurozóny"
+  - symbol: "^GDAXI"
+    name: "DAX"
+    group: Indexy
+    note: "40 největších německých firem (počítá se i s dividendami)"
+  - symbol: "^FTSE"
+    name: "FTSE 100"
+    group: Indexy
+    note: "100 největších firem na londýnské burze"
+  - symbol: "^N100"
+    name: "Euronext 100"
+    group: Indexy
+    note: "100 největších firem burz Euronext (Paříž, Amsterdam, Brusel, Lisabon…)"
+  - symbol: EUDF.DE
+    name: "WisdomTree Europe Defence ETF"
+    index_name: "Evropská obrana"
+    group: Indexy
+    isin: IE0002Y8CX98
+    note: "evropské zbrojovky (WisdomTree Europe Defence)"
+  # Asie
+  - symbol: "^N225"
+    name: "Nikkei 225"
+    group: Indexy
+    note: "225 velkých japonských firem"
+  - symbol: "^HSI"
+    name: "Hang Seng"
+    group: Indexy
+    note: "největší firmy na burze v Hongkongu (hodně Číny)"
+  # Volatilita
+  - symbol: "^VIX"
+    name: "VIX (index strachu)"
+    group: Indexy
+    note: "očekávaná kolísavost S&P 500 na 30 dní – vysoký = trh se bojí"
+
   # === Polovodiče a AI – čipy, výrobci serverů a datová centra pro umělou inteligenci (+ jejich pákové varianty) ===
   - symbol: NVDA
     name: NVIDIA
@@ -157,30 +371,6 @@ tickers:
   - symbol: IBM
     name: IBM
     group: "Velké technologie"
-  - symbol: MAGZ.L
-    name: "HANetf Defiance Mag7 (USD)"
-    group: "Velké technologie"
-    isin: IE000NFL4BX4
-    note: "Stejných 7 firem se stejnou vahou jako MAG7.L, ale jiný index (Indxx místo Solactive)"
-  - symbol: MAG7.L
-    name: "Leverage Shares 5× Long Magnificent 7 (USD)"
-    group: "Velké technologie"
-    isin: XS2779861249
-    variant_of: MAGZ.L
-    leverage: 5
-  - symbol: QDVE.DE
-    name: "iShares S&P 500 IT Sector"
-    group: "Velké technologie"
-    isin: IE00B3WJKG14
-  - symbol: XLK
-    name: "Technology Select Sector SPDR"
-    group: "Velké technologie"
-    isin: US81369Y8030
-  - symbol: TECL
-    name: "Direxion 3× Technology Bull"
-    group: "Velké technologie"
-    variant_of: XLK
-    leverage: 3
 
   # === Internet, média a nové trendy – streaming, sdílená ekonomika, vesmír, kvantové počítače, bitcoinové firmy ===
   - symbol: NFLX
@@ -240,17 +430,9 @@ tickers:
   - symbol: BA.L
     name: BAE Systems
     group: "Obrana, průmysl a energie"
-  - symbol: EUDF.DE
-    name: WisdomTree Europe Defence ETF
-    group: "Obrana, průmysl a energie"
-    isin: IE0002Y8CX98
   - symbol: SIE.DE
     name: Siemens
     group: "Obrana, průmysl a energie"
-  - symbol: XLE
-    name: Energy Select Sector SPDR
-    group: "Obrana, průmysl a energie"
-    isin: US81369Y5069
 
   # === Spotřebitelé a zdraví – značky, zábava, léky a biotechnologie ===
   - symbol: MC.PA
@@ -265,76 +447,6 @@ tickers:
   - symbol: NVO
     name: Novo Nordisk (ADR)
     group: "Spotřebitelé a zdraví"
-  - symbol: XBI
-    name: "SPDR S&P Biotech ETF"
-    group: "Spotřebitelé a zdraví"
-    isin: US78464A8707
-  - symbol: LABU
-    name: "Direxion 3× S&P Biotech Bull"
-    group: "Spotřebitelé a zdraví"
-    variant_of: XBI
-    leverage: 3
-  - symbol: LABD
-    name: "Direxion 3× S&P Biotech Bear"
-    group: "Spotřebitelé a zdraví"
-    variant_of: XBI
-    leverage: -3
-
-  # === Indexové ETF a futures – fondy na celý trh (S&P 500, Nasdaq-100) – nejjednodušší dlouhodobá investice ===
-  - symbol: SPY
-    name: "SPDR S&P 500 ETF"
-    group: "Indexové ETF a futures"
-    isin: US78462F1030
-  - symbol: UPRO
-    name: "ProShares UltraPro S&P 500 (3×)"
-    group: "Indexové ETF a futures"
-    variant_of: SPY
-    leverage: 3
-  - symbol: SP5Y.L
-    name: "Leverage Shares 5× Long S&P 500 (USD)"
-    group: "Indexové ETF a futures"
-    isin: XS2399364582
-    variant_of: SPY
-    leverage: 5
-  - symbol: SXR8.DE
-    name: "iShares Core S&P 500 (Acc)"
-    group: "Indexové ETF a futures"
-    isin: IE00B5BMR087
-  - symbol: QQQ
-    name: Invesco QQQ (Nasdaq-100)
-    group: "Indexové ETF a futures"
-    isin: US46090E1038
-  - symbol: CNDX.L
-    name: "iShares Nasdaq 100 (Acc, USD)"
-    group: "Indexové ETF a futures"
-    isin: IE00B53SZB19
-  - symbol: TQQQ
-    name: "ProShares UltraPro QQQ (3×)"
-    group: "Indexové ETF a futures"
-    variant_of: CNDX.L
-    leverage: 3
-  - symbol: CIND.L
-    name: "iShares Dow Jones Industrial Average (Acc, USD)"
-    group: "Indexové ETF a futures"
-    isin: IE00B53L4350
-  - symbol: UDOW
-    name: "ProShares UltraPro Dow30 (3× Dow)"
-    group: "Indexové ETF a futures"
-    isin: US74347X8231
-    variant_of: CIND.L
-    leverage: 3
-  - symbol: VGK
-    name: "Vanguard FTSE Europe ETF"
-    group: "Indexové ETF a futures"
-    isin: US9220428745
-  - symbol: EURL
-    name: "Direxion 3× FTSE Europe Bull"
-    group: "Indexové ETF a futures"
-    variant_of: VGK
-    leverage: 3
-  - symbol: "ES=F"
-    name: "S&P 500 E-mini futures"
-    group: "Indexové ETF a futures"
 
   # === Měny a krypto – kurzy měn a bitcoin ===
   - symbol: "EURCZK=X"
@@ -349,94 +461,6 @@ tickers:
   - symbol: BTC-USD
     name: Bitcoin
     group: "Měny a krypto"
-
-  # === Násobené s nedostupným podkladem – podklad se nedá koupit na Xetře, v Londýně ani na NYSE ===
-  #     Skupina zůstává na Přehledu poslední. I tady jsou násobené schované pod svým podkladem (variant_of).
-  - symbol: SOXX
-    name: iShares Semiconductor ETF
-    group: "Násobené s nedostupným podkladem"
-    isin: US4642875235
-  - symbol: SOXL
-    name: "Direxion 3× Semiconductor Bull"
-    group: "Násobené s nedostupným podkladem"
-    variant_of: SOXX
-    tracks: "^ICESEMI"            # NYSE (ICE) Semiconductor Index – stejný index sleduje i SOXX
-    leverage: 3
-  - symbol: SOXL.L
-    name: "Leverage Shares 4× Long Semiconductors (USD)"
-    group: "Násobené s nedostupným podkladem"
-    isin: XS2779861082
-    variant_of: SOXX
-    tracks: "^ICESEMI"            # pozor: 4×, ne 3× (NYSE Semiconductor Leverage 4x)
-    leverage: 4
-  - symbol: QTUP
-    name: Defiance Pure Quantum ETF
-    group: "Násobené s nedostupným podkladem"
-  - symbol: QPUX
-    name: "Defiance 2× Long Pure Quantum"
-    group: "Násobené s nedostupným podkladem"
-    isin: US88636W1302
-    variant_of: QTUP
-    leverage: 2
-
-  # === Indexy – čisté indexy (symbol začíná ^): nedají se koupit přímo, jen přes ETF/futures. ===
-  #     Na webu mají vlastní záložku „Indexy“, na Přehledu se neukazují.
-  # USA
-  - symbol: "^GSPC"
-    name: "S&P 500 (index)"
-    group: Indexy
-    note: "500 největších firem USA – hlavní měřítko amerického trhu"
-  - symbol: "^DJI"
-    name: Dow Jones Industrial Average
-    group: Indexy
-    note: "30 velkých amerických firem, nejstarší index (vážený cenou akcie)"
-  - symbol: "^IXIC"
-    name: Nasdaq Composite
-    group: Indexy
-    note: "všechny akcie na burze Nasdaq – hodně technologií"
-  - symbol: "^NDX"
-    name: Nasdaq-100
-    group: Indexy
-    note: "100 největších nefinančních firem z Nasdaqu (sleduje ho QQQ)"
-  - symbol: "^RUT"
-    name: Russell 2000
-    group: Indexy
-    note: "2000 malých amerických firem"
-  - symbol: "^ICESEMI"
-    name: NYSE Semiconductor Index
-    group: Indexy
-    note: "americké polovodičové firmy (sledují ho SOXX, SOXL)"
-  # Evropa
-  - symbol: "^STOXX50E"
-    name: Euro Stoxx 50
-    group: Indexy
-    note: "50 největších firem eurozóny"
-  - symbol: "^GDAXI"
-    name: DAX
-    group: Indexy
-    note: "40 největších německých firem (počítá se i s dividendami)"
-  - symbol: "^FTSE"
-    name: FTSE 100
-    group: Indexy
-    note: "100 největších firem na londýnské burze"
-  - symbol: "^N100"
-    name: Euronext 100
-    group: Indexy
-    note: "100 největších firem burz Euronext (Paříž, Amsterdam, Brusel, Lisabon…)"
-  # Asie
-  - symbol: "^N225"
-    name: Nikkei 225
-    group: Indexy
-    note: "225 velkých japonských firem"
-  - symbol: "^HSI"
-    name: Hang Seng
-    group: Indexy
-    note: "největší firmy na burze v Hongkongu (hodně Číny)"
-  # Volatilita
-  - symbol: "^VIX"
-    name: VIX (index strachu)
-    group: Indexy
-    note: "očekávaná kolísavost S&P 500 na 30 dní – vysoký = trh se bojí"
 
 # Makro panel (nepovinné; ve formátu Yahoo nebo fred:<ID>)
 #   Yahoo: ^GSPC (S&P 500), ^GDAXI (DAX), FPXAA.PR (PX – pozor, ^PX je jiný index!), GC=F (zlato)
