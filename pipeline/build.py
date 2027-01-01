@@ -21,6 +21,7 @@ from . import alerts, events, fx, macro, metrics, news, prices, scope, sec
 from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config, load_listings, is_index, ORPHAN_GROUP
 
 SEC_CACHE = DATA / "sec_cache.json"
+SEC_V = 2     # zvýšit při změně výpočtu v sec.py -> výkazy se stáhnou znovu
 
 # Rozšíření: moduly pipeline/x_<jmeno>.py. Každý může mít
 #   run(ctx)  -> dict|None   po výpočtu řádků, před alerty (smí doplnit pole do ctx["rows"],
@@ -56,18 +57,35 @@ def run_ext(phase: str, ctx: dict, *args) -> None:
         ctx["sources"][name if phase == "run" else f"{name}.{phase}"] = r
 
 
+def fill_from_meta(m: dict, mt: dict) -> dict:
+    """Doplní do SEC metrik počet akcií a dluh z Yahoo tam, kde je SEC nemá (víc tříd akcií, jiné štítky výkazů).
+
+    Cizí firmy (ADR: TSMC, Novo Nordisk): SEC udává počet domácích akcií, cena je ale za ADR (TSMC: 1 ADR = 5
+    akcií) -> vždy počet přepočtený Yahoo na obchodovaný papír, bez něj raději nic."""
+    m = dict(m or {})
+    if mt.get("country") not in (None, "", "United States") and mt.get("fin_ccy") not in (None, "USD"):
+        m["shares"] = mt.get("shares")
+    elif not m.get("shares") and mt.get("shares"):
+        m["shares"] = mt["shares"]
+    if m.get("total_debt") is None and mt.get("total_debt") is not None and mt.get("fin_ccy") == "USD":
+        m["total_debt"], m["debt_src"] = mt["total_debt"], "Yahoo"
+    return m
+
+
 def _ratios(f: dict, price: float) -> dict:
     """Valuační poměry z cachovaných SEC fundamentů a aktuální ceny."""
     m = dict(f.get("metrics") or {})
     sh = m.get("shares")
+    eps = m.get("eps_diluted")
+    if price:
+        m["pe"] = price / eps if (eps or 0) > 0 else None
     if not (price and sh):
         return m
     mcap = price * sh
-    debt, cash = m.get("total_debt") or 0, m.get("cash_and_st_inv") or 0
-    ev = mcap + debt - cash
+    debt, cash = m.get("total_debt"), m.get("cash_and_st_inv") or 0
+    ev = None if debt is None else mcap + debt - cash      # neznámý dluh -> EV se nepočítá
     div = lambda a, b: (a / b) if (a is not None and b) else None
     m.update(price=price, market_cap=mcap, enterprise_value=ev,
-             pe=div(price, m.get("eps_diluted")) if (m.get("eps_diluted") or 0) > 0 else None,
              ps=div(mcap, m.get("revenue")), pb=div(mcap, m.get("equity")) if (m.get("equity") or 0) > 0 else None,
              ev_ebitda=div(ev, m.get("ebitda")) if (m.get("ebitda") or 0) > 0 else None,
              fcf_yield=div(m.get("fcf"), mcap))
@@ -204,14 +222,14 @@ def run_sec(symbols: list[str], meta: dict, max_age_h: float = 20) -> dict:
                 or (qt and qt.upper() != "EQUITY"):
             continue
         c = cache.get(s)
-        if c and (now - pd.Timestamp(c["updated"])).total_seconds() < max_age_h * 3600:
+        if c and c.get("v") == SEC_V and (now - pd.Timestamp(c["updated"])).total_seconds() < max_age_h * 3600:
             continue
         try:
             cik = sec.ticker_to_cik(s)
             if not cik:
                 continue
             sub = sec.submissions(cik)
-            entry = {"updated": now_iso(), "cik": cik}
+            entry = {"updated": now_iso(), "cik": cik, "v": SEC_V}
             try:
                 entry["fundamentals"] = sec.fundamentals(s, None, sub)
             except Exception as e:
@@ -250,6 +268,10 @@ def main(argv=None) -> int:
     variant_syms = {t["symbol"] for t in tick if t.get("variant_of") and not scope.plain_on_index(t)}
     core_syms = [s for s in syms if s not in variant_syms]   # SEC/události/zprávy jen pro „skutečné“ tickery
     pstat = prices.update(all_syms, years=years)
+    try:
+        prices.repair_leveraged(tick)
+    except Exception as e:
+        log(f"oprava historie pákových produktů: {e}")
     failed = [s for s in syms if not pstat.get(s, {}).get("ok")]
     fb_used = {s: v["src"] for s, v in pstat.items() if v.get("src") not in (None, "yahoo")}
     sources["prices"] = {"ok": len(failed) == 0, "failed": failed,
@@ -319,6 +341,9 @@ def main(argv=None) -> int:
         name = t.get("name") or mt.get("name") or mt.get("short_name") or s
         secd = sec_cache.get(s, {})
         fund = None
+        if secd.get("fundamentals"):        # platí i pro sloupce Přehledu (x_cols_fund čte ctx["sec"])
+            secd["fundamentals"] = {**secd["fundamentals"],
+                                    "metrics": fill_from_meta(secd["fundamentals"].get("metrics"), mt)}
         if secd.get("fundamentals"):
             fund = {"src": "SEC EDGAR (TTM)", "name": secd["fundamentals"].get("name"),
                     "industry": secd["fundamentals"].get("industry"),
@@ -388,7 +413,9 @@ def main(argv=None) -> int:
     if cfg["macro"]:
         try:
             mac = macro.build(cfg["macro"])
-            sources["macro"] = {"ok": True, "src": "Yahoo + FRED"}
+            got = {x["symbol"] for x in mac}
+            sources["macro"] = {"ok": bool(mac), "src": "Yahoo, FRED, US Treasury, New York Fed",
+                                "failed": [i.get("name", i["symbol"]) for i in cfg["macro"] if i["symbol"] not in got]}
         except Exception as e:
             sources["macro"] = {"ok": False, "err": str(e)}
     used = sorted({fx.to_czk_factor(r["currency"])[0] for r in rows} - {"CZK"} | {"USD", "EUR"})

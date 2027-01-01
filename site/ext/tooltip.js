@@ -160,10 +160,18 @@
   document.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch') { lastTouch = Date.now(); tx = e.clientX; ty = e.clientY; }
   }, true);
-  document.addEventListener('click', e => {
+  // window + capture: musí běžet dřív než proklik do Učebnice v ext/terms.js (ten se načítá až po tomto souboru)
+  const TAP_TITLE = '.x-secwarn-ico,.x-var-badge,.x-nb-hot,.badge';   // značky, jejichž vysvětlení je jen v title
+  window.addEventListener('click', e => {
     if (Date.now() - lastTouch > 800) return;      // jen kliky z dotyku
     const r = resolve(e.target);
-    if (r?.term) {
+    if (r && !r.term && r.tEl?.matches(TAP_TITLE) && cur !== r.el) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      hide(); show(r, { touch: true, anchor: { x: tx, y: ty } });
+      return;
+    }
+    // čip, odkaz, tlačítko nebo záhlaví tabulky dělá při klepnutí svou práci; vysvětluje jen podtržený pojem a ikonka ⓘ
+    if (r?.term && (r.term.matches('.term-i') || (r.term.matches('.term') && !e.target.closest('a,button,input,select,textarea,label')))) {
       if (armed === r.term && Date.now() - armedAt < TAP_MS) { hide(); return; }   // 2. tap → nechat proklik
       e.preventDefault(); e.stopImmediatePropagation();
       hide();

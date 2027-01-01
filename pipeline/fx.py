@@ -18,7 +18,7 @@ from .util import DATA, http_get, log
 FX_CSV = DATA / "fx_cnb.csv"
 YEAR_URL = ("https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/"
             "kurzy-devizoveho-trhu/rok.txt?rok={y}")
-KEEP = ["USD", "EUR", "GBP", "CHF", "PLN", "HUF", "JPY", "CAD", "AUD", "SEK", "NOK", "DKK", "CNY"]
+KEEP = ["USD", "EUR", "GBP", "CHF", "PLN", "HUF", "JPY", "CAD", "AUD", "SEK", "NOK", "DKK", "CNY", "HKD"]
 
 
 def parse_year(text: str) -> pd.DataFrame:
@@ -45,7 +45,9 @@ def parse_year(text: str) -> pd.DataFrame:
 def update(since_year: int) -> pd.DataFrame:
     old = pd.read_csv(FX_CSV, parse_dates=["date"], index_col="date") if FX_CSV.exists() else None
     this = date.today().year
-    first = since_year if old is None else min(old.index[-1].year, this)
+    # nová měna v KEEP -> jednou dotáhnout i starší roky
+    new_cur = old is not None and any(c not in old for c in KEEP)
+    first = since_year if old is None or new_cur else min(old.index[-1].year, this)
     frames = [] if old is None else [old]
     for y in range(first, this + 1):
         try:
@@ -56,6 +58,9 @@ def update(since_year: int) -> pd.DataFrame:
         raise RuntimeError("žádné kurzy ČNB")
     df = pd.concat(frames)
     df = df[~df.index.duplicated(keep="last")].sort_index()
+    for c in KEEP:
+        if c not in df:
+            df[c] = float("nan")       # ČNB ji nevrátila -> nezkoušet každý běh znovu
     DATA.mkdir(exist_ok=True)
     df.to_csv(FX_CSV, float_format="%.6g")
     return df

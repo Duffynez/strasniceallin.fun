@@ -46,6 +46,35 @@ def percentile(hist: pd.Series, v: float) -> float:
     return float(((h < v).sum() + 0.5 * (h == v).sum()) / len(h) * 100)
 
 
+STALE_DAYS = 21        # NFCI vychází týdně se zpožděním; cokoli staršího už o dnešku nic neříká
+NFCI_CSV = "https://www.chicagofed.org/-/media/publications/nfci/nfci-data-series-csv.csv"
+
+
+def parse_nfci(raw: bytes) -> pd.Series:
+    """CSV z Chicago Fed: první sloupec = pátek, sloupec NFCI = index."""
+    df = pd.read_csv(io.BytesIO(raw))
+    s = pd.to_numeric(df["NFCI"], errors="coerce")
+    s.index = pd.to_datetime(df.iloc[:, 0], errors="coerce")
+    return s[s.index.notna()].dropna().sort_index()
+
+
+def from_publisher(cache_dir, sid: str, s: pd.Series) -> tuple[pd.Series, str | None]:
+    """Když FRED neodpovídá: křivka 10Y–2Y z US Treasury (stahuje x_czmacro), NFCI přímo z Chicago Fed."""
+    try:
+        if sid == "T10Y2Y":
+            c = pd.read_csv(cache_dir.parent / "czmacro" / "curve_us.csv", parse_dates=["date"], index_col="date")
+            new, src = (c["10Y"] - c["2Y"]).dropna(), "US Treasury"
+        elif sid == "NFCI":
+            new, src = parse_nfci(http_get(NFCI_CSV, headers=UA, timeout=25, retries=1)), "Chicago Fed"
+        else:
+            return s, None
+        new = new[new.index > s.index[-1]] if len(s) else new
+        return (pd.concat([s, new]), src) if len(new) else (s, None)
+    except Exception as e:
+        log(f"risk {sid} od vydavatele: {e}")
+        return s, None
+
+
 def drawdown(s: pd.Series) -> pd.Series:
     return s / s.cummax() - 1
 
@@ -223,6 +252,10 @@ def run(ctx: dict) -> dict:
             failed.append(sid)
             continue
         src = f"FRED {sid}"
+        if not fast and (pd.Timestamp(today) - s.index[-1]).days > 5:
+            s, pub = from_publisher(cache_dir, sid, s)
+            if pub:
+                src += f" + {pub} (poslední dny)"
         s, fresher = with_yahoo(s, FRESH.get(sid))
         if fresher:
             src += f" + Yahoo {FRESH[sid]} (poslední den)"
@@ -231,11 +264,17 @@ def run(ctx: dict) -> dict:
             src += " (FRED drží 10 let)"
         it = indicator(iid, name, s, unit, inv, in_sc, src)
         if it:
+            if (pd.Timestamp(today) - s.index[-1]).days > STALE_DAYS:
+                it["stale"], it["in_score"] = True, False      # starý údaj do dnešního skóre nepatří
+                failed.append(sid)
             ind.append(it)
     if not fast or meta:
         write_json(meta_p, meta, compact=False)
     # šíře trhu: dnešek z ctx["rows"] (m.above_sma200), historie z cen ve watchlistu
-    rows = [r for r in ctx.get("rows", []) if (r.get("m") or {}).get("above_sma200") is not None]
+    # bez násobených produktů (opakují podklad), VIX, měn a krypta – ty o šíři akciového trhu nic neříkají
+    rows = [r for r in ctx.get("rows", []) if (r.get("m") or {}).get("above_sma200") is not None
+            and r.get("leverage") in (None, "", 1) and r.get("symbol") != "^VIX"
+            and (r.get("type") or "").upper() not in ("CURRENCY", "CRYPTOCURRENCY", "FUTURE")]
     if len(rows) >= 3:
         now_v = 100 * sum(bool(r["m"]["above_sma200"]) for r in rows) / len(rows)
         try:
@@ -262,5 +301,5 @@ def run(ctx: dict) -> dict:
                       "Rizikový percentil je u výnosové křivky a šíře trhu obrácený (méně = víc stresu). "
                       "Skóre = průměr rizikových percentilů ukazatelů s dlouhou historií, zaokrouhleno na 5.")}
     write_json(ctx["out"] / "x_risk.json", out)
-    return {"ok": not failed or len(ind) >= 3, "src": "FRED (VIXCLS, BAA10Y, BAMLH0A0HYM2, T10Y2Y, NFCI, SP500) + watchlist",
+    return {"ok": not failed or len(ind) >= 3, "src": "FRED, US Treasury, Chicago Fed (VIXCLS, BAA10Y, BAMLH0A0HYM2, T10Y2Y, NFCI, SP500) + watchlist",
             "score": sc["score"], "zone": sc["zone"], "failed": failed}

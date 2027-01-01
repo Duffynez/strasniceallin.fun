@@ -50,7 +50,7 @@
       const v = await posValue(d.symbol), r = p.ter / 100;
       cost = v != null
         ? `<p>Náklady fondu na tvou pozici: <b>≈ ${czk(v * r)} ročně</b> <span class="small muted">(TER ${terTxt(p.ter)} × hodnota pozice ${czk(v)}; strhává se průběžně z ceny fondu, nic se neplatí zvlášť)</span></p>`
-        : `<p>Náklady fondu: <b>≈ ${czk(100000 * r)} ročně na každých 100 000 Kč</b> <span class="small muted">(TER ${terTxt(p.ter)}; strhává se průběžně z ceny fondu. S portfoliem v prohlížeči se spočítá pro tvou pozici.)</span></p>`;
+        : `<p>Náklady fondu: <b>≈ ${czk(100000 * r)} ročně na každých 100 000 Kč</b> <span class="small muted">(TER ${terTxt(p.ter)}; strhává se průběžně z ceny fondu.)</span></p>`;
     }
     const ch = p.ter_change ? `<p class="small ep-warn">TER se změnilo ${dcz(p.ter_change.date)}: ${terTxt(p.ter_change.from)} → ${terTxt(p.ter_change.to)}</p>` : '';
     return `<div class="x-etfprofile"><h2>Profil fondu ${p.index ? `<span class="small muted">index ${esc(p.index)}</span>` : ''}</h2>

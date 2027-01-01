@@ -27,6 +27,8 @@ MARKETS = {
               "url": "https://cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours"},
     "LSE": {"name": "London Stock Exchange", "short": "LSE", "tz": "Europe/London",
             "url": "https://www.londonstockexchange.com/en/resources/markets-products/business-days"},
+    "EURONEXT": {"name": "Euronext (Amsterdam, Paříž)", "short": "Euronext", "tz": "Europe/Paris",
+                 "url": "https://www.euronext.com/en/trade/trading-hours-holidays"},
     "PSE": {"name": "Burza cenných papírů Praha", "short": "BCPP", "tz": "Europe/Prague",
             "url": "https://www.pse.cz/informace-o-obchodovani/kalendar-burzovnich-dni"},
 }
@@ -124,6 +126,10 @@ def holidays(market: str, y: int) -> tuple[dict[str, str], dict[str, str]]:
         closed += [(date(y, 1, 1), "Nový rok"), (gf, "Velký pátek"), (em, "Velikonoční pondělí"),
                    (date(y, 5, 1), "Svátek práce"), (date(y, 12, 24), "Štědrý den"), (date(y, 12, 25), "Vánoce"),
                    (date(y, 12, 26), "2. svátek vánoční"), (date(y, 12, 31), "Silvestr")]
+    elif market == "EURONEXT":
+        closed += [(date(y, 1, 1), "Nový rok"), (gf, "Velký pátek"), (em, "Velikonoční pondělí"),
+                   (date(y, 5, 1), "Svátek práce"), (date(y, 12, 25), "Vánoce"), (date(y, 12, 26), "2. svátek vánoční")]
+        early += [(date(y, 12, 24), "Štědrý den, konec 14:05"), (date(y, 12, 31), "Silvestr, konec 14:05")]
     elif market == "LSE":
         closed += _uk_subst([(date(y, 1, 1), "Nový rok")])
         closed += [(gf, "Velký pátek"), (em, "Velikonoční pondělí"), (nth_weekday(y, 5, 0, 1), "Early May Bank Holiday"),
@@ -164,6 +170,8 @@ def market_of(row: dict) -> str | None:
         return "LSE"
     if suf in ("DE", "F") or ex in ("GER", "FRA", "ETR"):
         return "XETRA"
+    if suf in ("AS", "PA", "BR", "LS"):
+        return "EURONEXT"
     if not suf and not s.endswith("-USD"):
         return "US"
     return None

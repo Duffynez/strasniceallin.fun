@@ -69,6 +69,7 @@ def test_run_offline_from_cache(tmp_path):
     rng = np.random.default_rng(1)
     for sid, base in (("VIXCLS", 18), ("BAA10Y", 2), ("BAMLH0A0HYM2", 4), ("T10Y2Y", 1), ("NFCI", -0.3), ("SP500", 3000)):
         s = _ser(base + rng.normal(0, 0.1, 5200).cumsum() * (50 if sid == "SP500" else 1))
+        s.index = pd.bdate_range(end=pd.Timestamp.now().normalize(), periods=len(s))   # čerstvá data, jinak by byla „stará“
         s.abs().rename("value").rename_axis("date").to_csv(cache / f"fred_{sid}.csv")
     out = tmp_path / "out"
     out.mkdir()

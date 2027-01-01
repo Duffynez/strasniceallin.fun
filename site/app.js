@@ -130,7 +130,7 @@ function periodPicker(el, opt = {}) {
 const cache = {};
 async function getJSON(path) {
   if (cache[path]) return cache[path];
-  const r = await fetch(path, { cache: 'no-cache' });
+  const r = await fetch(path, { cache: 'no-cache', signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
   return (cache[path] = await r.json());
 }
@@ -139,17 +139,60 @@ const repo = () => S?.repo || (location.hostname.endsWith('github.io') ? `${loca
 
 // ---------- router ----------
 const routes = { '': viewList, t: viewTicker, kalendar: viewCalendar, makro: viewMacro, nastaveni: viewSettings };
+// Návrat na stejné místo: každý záznam historie má své číslo (history.state.n) a k němu uloženou výšku posunu.
+// Zpět/vpřed ji obnoví; odkaz „← přehled“ (data-back) obnoví poslední posun Přehledu. Nová stránka začíná nahoře.
+history.scrollRestoration = 'manual';
+const scrollAt = new Map();
+let routeNo = 0, navN = Date.now(), curN = null, listY = 0, backToList = false, stopRestore = () => { };
+/** Je vykreslení s číslem n pořád aktuální? (Mezitím mohl člověk přejít jinam.) */
+const isCur = n => n === routeNo;
+addEventListener('scroll', () => {
+  if (curN == null) return;
+  scrollAt.set(curN, scrollY); if (document.getElementById('tbl')) listY = scrollY;
+}, { passive: true });
+document.addEventListener('click', e => { if (e.target.closest?.('a[data-back]')) backToList = true; }, true);
+function restoreScroll(y) {
+  stopRestore();
+  const t0 = performance.now(), ev = ['wheel', 'touchstart', 'keydown', 'mousedown']; let on = true;
+  stopRestore = () => { on = false; ev.forEach(k => removeEventListener(k, stopRestore)); };
+  ev.forEach(k => addEventListener(k, stopRestore, { passive: true }));
+  (function step() {   // obsah (banner, sekce rozšíření) se dokresluje postupně
+    if (!on) return;
+    if (Math.abs(scrollY - y) > 1) window.scrollTo(0, y);
+    performance.now() - t0 < 1500 ? setTimeout(step, 60) : stopRestore();
+  })();
+}
 async function route() {
+  const my = ++routeNo;
+  stopRestore();
+  const known = history.state?.n, y = known != null ? scrollAt.get(known) || 0 : backToList ? listY : 0;
+  backToList = false;
+  if (known == null) history.replaceState({ n: ++navN }, '');
+  curN = null;
   const [r, arg] = location.hash.replace(/^#\/?/, '').split('/');
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.r === r));
   const app = $('#app');
+  const before = app.firstChild;
+  const wait = setTimeout(() => { if (isCur(my) && app.firstChild === before) { app.innerHTML = '<p class="muted">Načítám…</p>'; window.scrollTo(0, 0); } }, 400);
+  let started = false;
+  const start = () => { clearTimeout(wait); if (started || !isCur(my)) return; started = true; curN = history.state?.n ?? null; y ? restoreScroll(y) : window.scrollTo(0, 0); };
+  // posun nastavit hned, jak se objeví nový obsah (sekce rozšíření se dokreslují ještě chvíli potom)
+  const mo = new MutationObserver(() => { if (app.firstChild !== before && !/^Načítám/.test(app.textContent)) { mo.disconnect(); start(); } });
+  mo.observe(app, { childList: true });
   try {
-    await (routes[r] || viewList)(app, decodeURIComponent(arg || ''));
-    if (!routes[r] || r === '') for (const f of INV.listHooks) { try { await f(app, S); } catch (e) { console.error(e); } }
+    const p = (routes[r] || viewList)(app, decodeURIComponent(arg || ''), my);
+    if (!routes[r] || r === '') {
+      await p; start();
+      for (const f of INV.listHooks) { if (!isCur(my)) return; try { await f(app, S); } catch (e) { console.error(e); } }
+    } else { await p; start(); }
   }
-  catch (e) { app.innerHTML = `<div class="banner warn">Chyba: ${esc(e.message)}</div>`; console.error(e); }
-  window.scrollTo(0, 0);
+  catch (e) {
+    clearTimeout(wait); mo.disconnect(); console.error(e); if (!isCur(my)) return;
+    app.innerHTML = errBox(e); $('#retry').onclick = route;
+  }
 }
+const errBox = e => `<div class="banner warn">${navigator.onLine === false ? 'Jsi bez připojení k internetu a tahle stránka ještě není uložená v zařízení.' : 'Data se teď nepodařilo načíst.'}
+  <button id="retry">Zkusit znovu</button> <span class="small muted">(${esc(e.message)})</span></div>`;
 
 // ---------- rozšíření (site/ext/*.js) ----------
 // Každé rozšíření je samostatný soubor v site/ext/, registruje se přes window.INV.
@@ -158,7 +201,7 @@ async function route() {
 const EXT = ['search', 'live', 'lookthrough', 'dividends', 'risk',
   'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes',
   'cols_perf', 'cols_fund', 'cols_events', 'variants',
-  'glossary_a', 'glossary_b', 'glossary', 'cols_custom', 'terms', 'tooltip'];
+  'glossary_a', 'glossary_b', 'glossary', 'cols_custom', 'tooltip', 'terms'];
 // Pořadí odkazů v menu (INV.addView vkládá podle něj); neznámé stránky jdou před Učebnici.
 const NAV_ORDER = { '': 0, kalendar: 20, makro: 30, ucebnice: 90, nastaveni: 100 };
 // ---------- registr sloupců tabulky na Přehledu (INV.addColumn) ----------
@@ -236,7 +279,7 @@ function loadExt() {
 async function init() {
   try { S = await getJSON('data/summary.json'); }
   catch (e) {
-    $('#app').innerHTML = `<div class="banner warn">Data zatím nejsou vygenerovaná (${esc(e.message)}). Spusť workflow „Aktualizace dat“ v záložce Actions, nebo lokálně <code>python -m pipeline.build</code>.</div>`;
+    console.error(e); $('#app').innerHTML = errBox(e); $('#retry').onclick = () => location.reload();
     return;
   }
   const fx = S.fx || {};
@@ -251,11 +294,20 @@ async function init() {
   route();
 }
 
+// zdroje dat česky (Nastavení, banner o výpadku)
+const SRC_NAMES = { prices: 'Ceny', fx: 'Kurzy ČNB', sec: 'Výkazy a insideři (SEC)', events: 'Termíny výsledků a dividend', variants: 'Násobené produkty', macro: 'Dlaždice v Makru',
+  lookthrough: 'Složení fondů', dividends: 'Dividendy', risk: 'Teploměr rizika', marketcal: 'Svátky burz a centrální banky', secwarn: 'Varování z podání SEC', fundhist: 'Historie hospodaření a fondy',
+  czcorp: 'Oznámení českých firem', czmacro: 'Česko, eurozóna a výnosové křivky', smartalerts: 'Hlídané události', etfprofile: 'Profily fondů', heatmap: 'Mapa sektorů', analyst: 'Odhady analytiků a loga',
+  newsbtc: 'Důležité zprávy a Bitcoin', gold: 'Zlato v korunách', cols_perf: 'Sloupce: výkonnost', cols_fund: 'Sloupce: hospodaření', cols_events: 'Sloupce: události', closes: 'Ceny pro vlastní období', calendar: 'Kalendář', alerts: 'Vyhodnocení událostí' };
+const srcName = k => SRC_NAMES[k.replace(/\.post$/, '')] || k;
 function staleBanner() {
   const h = (Date.now() - new Date(S.generated_at)) / 36e5;
-  const bad = Object.entries(S.sources || {}).filter(([, v]) => !v.ok).map(([k, v]) => `${k}${v.failed?.length ? ' (' + v.failed.join(', ') + ')' : ''}`);
+  // ceny hlásit, jen když jsou opravdu staré (jeden nepovedený pokus u jinak čerstvého titulu nikoho nezajímá)
+  const old = s => { const m = S.tickers.find(t => t.symbol === s)?.m; return !m?.last_date || (Date.now() - new Date(m.last_date)) / 864e5 > 5; };
+  const bad = Object.entries(S.sources || {}).filter(([, v]) => !v.ok).map(([k, v]) => [k, k === 'prices' ? (v.failed || []).filter(old) : v.failed || []])
+    .filter(([k, f]) => k !== 'prices' || f.length).map(([k, f]) => srcName(k) + (f.length ? ` (${f.join(', ')})` : ''));
   let out = '';
-  if (h > 36) out += `<div class="banner warn">⚠ Data jsou ${Math.round(h / 24)} dní stará – workflow možná neběží (GitHub vypíná cron po 60 dnech nečinnosti repa). Zkontroluj záložku Actions.</div>`;
+  if (h > 36) out += `<div class="banner warn">⚠ Data jsou ${Math.round(h / 24)} dní stará – automatická aktualizace asi neběží. Spustíš ji v ⚙ Nastavení → Aktualizovat.</div>`;
   if (bad.length) out += `<div class="banner warn">⚠ Při poslední aktualizaci selhalo: ${esc(bad.join('; '))}. Zobrazena poslední dobrá data.</div>`;
   return out;
 }
@@ -328,7 +380,7 @@ function listingsDetail(t) {
 }
 // základní sloupce (výchozí tabulka)
 [
-  { key: 'symbol', label: 'Ticker', title: 'Ticker a název (vždy zobrazen)', group: 'Základ', type: 'text', get: t => t.symbol,
+  { key: 'symbol', label: 'Ticker', title: 'Ticker a název (vždy zobrazen)', group: 'Základ', type: 'text', get: t => isIndexRow(t) ? t.index_name || t.name : t.symbol,
     html: t => isIndexRow(t)
       ? `<span class="sym" title="${esc(t.note || '')}">${esc(t.index_name || t.name)}</span><div class="nm">${isIndex(t) ? esc(t.symbol) : `kurz podle ETF ${esc(t.symbol)}`}</div>`
       : `<span class="sym">${esc(t.symbol)}</span><div class="nm">${esc(t.name)}</div>`, def: true, order: 0, mobile: true },
@@ -348,8 +400,8 @@ function listingsDetail(t) {
     html: t => `<span class="bar52"><i style="left:calc(${(t.m.pos_52w ?? 0) * 100}% - 1px)"></i></span>`, tip: t => `52T: ${fmtPx(t.m.lo_52w)} – ${fmtPx(t.m.hi_52w)}`, def: true, order: 90 },
   { key: 'spark', label: '1 rok', title: 'Minigraf ceny za 1 rok', group: 'Výkonnost', type: 'html', get: t => t.m.ret_1y, html: t => spark(t.m.spark), sort: false, def: true, order: 100 },
   { key: 'pe', label: 'P/E', title: 'Poměr cena / zisk', group: 'Ocenění', type: 'num', digits: 1, get: t => t.pe || null, def: true, order: 110 },
-  { key: 'ev', label: 'Události', title: 'Nejbližší výsledky 📊, ex-dividend 💰, nákupy insiderů 👤, varování ⚠', group: 'Události a zprávy', type: 'html',
-    get: t => t.events?.earnings || t.events?.ex_div || '9999', html: evBadges, def: true, order: 120 },
+  { key: 'ev', label: 'Události', title: 'Nejbližší výsledky 📊, ex-dividend 💰, nákupy insiderů 👤, varování ⚠', group: 'Události a zprávy', type: 'html', asc: true,
+    get: t => { const d0 = isoDate(new Date()); return [t.events?.earnings, t.events?.ex_div].filter(x => x && x >= d0).sort()[0] || null; }, html: evBadges, def: true, order: 120 },
 ].forEach(c => INV.addColumn(c));
 Object.assign(INV.colPresets, {   // klíče ze sloupců rozšíření cols_*; chybějící se ignorují
   'Základ': ['symbol', 'price', 'chg_1d', 'ret_ytd', 'ret_1y', 'spark', 'ev'],
@@ -406,9 +458,9 @@ function viewList(app) {
   const syncChips = () => $('#chips').querySelectorAll('.chip').forEach(c => c.classList.toggle('active',
     c.dataset.g === g || (c.id === 'bygroup' && sk === 'group') || (c.id === 'colbtn' && panelOpen)));
   const draw = () => {
-    const vis = colsVisible().map(k => COLMAP.get(k));
+    const all = colsVisible().map(k => COLMAP.get(k)), vis = narrow() ? all.filter(colMob) : all;   // na mobilu se skryté sloupce ani nepočítají
     const mob = new Map(vis.map(c => [c.key, colMob(c)]));
-    if (sk !== 'group' && !vis.some(c => c.key === sk && c.sort !== false)) {   // třídicí sloupec je skrytý → podle skupin
+    if (sk !== 'group' && !all.some(c => c.key === sk && c.sort !== false)) {   // třídicí sloupec je skrytý → podle skupin
       sk = 'group'; sd = 1; localStorage.setItem(LS.sort, 'group:1'); syncChips();
     }
     let rows = listed.filter(t => g === 'Vše' || grpOf(t) === g);
@@ -430,12 +482,12 @@ function viewList(app) {
       const th = e.target.closest('th'), k = th?.dataset.k, c = COLMAP.get(k); if (!c) return;
       if (e.target.classList.contains('colx')) { setVis(colsVisible().filter(x => x !== k)); return; }
       if (c.sort === false) return;
-      if (sk === k) sd = -sd; else { sk = k; sd = k === 'symbol' || c.type === 'text' ? 1 : -1; }
+      if (sk === k) sd = -sd; else { sk = k; sd = k === 'symbol' || c.type === 'text' || c.asc ? 1 : -1; }
       localStorage.setItem(LS.sort, `${sk}:${sd}`); syncChips(); draw();
     };
     tbl.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = '#/t/' + encodeURIComponent(tr.dataset.s));
     $('#colnote').innerHTML = `Výnosy jsou celkové (vč. dividend) v měně titulu${vis.some(c => c.key === 'ret_1y_czk') ? '; „1R v Kč“ zahrnuje i vliv kurzu (ČNB)' : ''}.
-      Klikni na řádek pro detail, na záhlaví pro třídění; sloupce vybereš v „⚙ Sloupce“ (popis sloupce ukáže najetí myší na záhlaví). Ticker přidáš v ⚙ Nastavení.`;
+      Klikni na řádek pro detail, na záhlaví pro třídění; sloupce vybereš v „⚙ Sloupce“ (popis sloupce ukáže najetí myší na záhlaví). Ticker přidáš v poli nad tabulkou.`;
   };
   const setVis = keys => { colsSave(keys.filter(k => k !== 'symbol')); draw(); panel(); };
   // ---------- panel výběru sloupců ----------
@@ -490,10 +542,15 @@ function viewList(app) {
           <b>${esc(c.label)}</b> <span class="muted small">${esc(c.title)}</span></label>`).join('')}</fieldset>`;
       }).join('') || '<p class="muted">Nic nenalezeno.</p>'}</div></div></div>`;
   };
-  const movers = listed.filter(t => t.m.chg_1d != null && !isIndexRow(t)).sort((a, b) => Math.abs(b.m.chg_1d) - Math.abs(a.m.chg_1d)).slice(0, 4);
+  const cards = () => {
+    const movers = listed.filter(t => t.m.chg_1d != null && !isIndexRow(t)).sort((a, b) => Math.abs(b.m.chg_1d) - Math.abs(a.m.chg_1d)).slice(0, 4), d0 = isoDate(new Date());
+    const day = d => d === d0 ? 'dnes' : d ? new Date(d + 'T12:00:00').toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' }) : '';
+    return movers.map(t => `<a class="card" href="#/t/${encodeURIComponent(t.symbol)}"><div class="k">${esc(t.symbol)} · ${day(t.m.last_date)}</div><div class="v ${cls(t.m.chg_1d)}">${pct(t.m.chg_1d, 2)}</div><div class="small muted">${fmtPx(t.m.price)} ${esc(t.currency || '')}</div></a>`).join('')
+      + S.macro.slice(0, 2).map(x => { const t = S.tickers.find(y => y.symbol === x.symbol)?.m, v = t?.price ?? x.value, c = t?.chg_1d ?? x.chg;
+        return `<a class="card" href="#/makro"><div class="k">${esc(x.name)}</div><div class="v">${fmt(v, x.unit === '%' ? 2 : 0)}${x.unit === '%' ? ' %' : ''}</div><div class="small ${cls(c)}">${x.unit === '%' ? fmt(c, 2) + ' p.b.' : pct(c, 2)}</div></a>`; }).join('');
+  };
   app.innerHTML = staleBanner() + `
-    <div class="cards">${movers.map(t => `<a class="card" href="#/t/${encodeURIComponent(t.symbol)}"><div class="k">${esc(t.symbol)} · dnes</div><div class="v ${cls(t.m.chg_1d)}">${pct(t.m.chg_1d, 2)}</div><div class="small muted">${fmtPx(t.m.price)} ${esc(t.currency || '')}</div></a>`).join('')}
-      ${S.macro.slice(0, 2).map(x => `<a class="card" href="#/makro"><div class="k">${esc(x.name)}</div><div class="v">${fmt(x.value, x.unit === '%' ? 2 : 0)}${x.unit === '%' ? ' %' : ''}</div><div class="small ${cls(x.chg)}">${x.unit === '%' ? fmt(x.chg, 2) + ' p.b.' : pct(x.chg, 2)}</div></a>`).join('')}</div>
+    <div class="cards" id="movers">${cards()}</div>
     <div class="chips" id="chips">${['Vše', ...groups].map(x => `<span class="chip ${x === g ? 'active' : ''}" data-g="${esc(x)}">${esc(x)}</span>`).join('')}
       <span class="chip ${sk === 'group' ? 'active' : ''}" id="bygroup" title="seskupit podle skupin">⇅ skupiny</span>
       <span class="chip" id="colbtn" title="vybrat a seřadit sloupce tabulky">⚙ Sloupce</span></div>
@@ -509,8 +566,11 @@ function viewList(app) {
     draw();
   };
   listRedraw = () => { if ($('#tbl') && $('#colpanel')) { draw(); panel(); } };
+  /** Překreslí jen čísla (karty a tabulku) – beze změny posunu, hledání a otevřených panelů. */
+  INV.redrawList = () => { if (!$('#tbl') || !$('#movers')) return; $('#movers').innerHTML = cards(); draw(); };
   draw();
 }
+matchMedia('(max-width: 760px)').addEventListener('change', () => INV.redrawList?.());
 
 /** Samotest registru sloupců (konzole: INV.columnsSelfTest()) → {ok, fails}. localStorage vrátí do původního stavu. */
 INV.columnsSelfTest = () => {
@@ -556,12 +616,17 @@ function fwdPe(d) {
     : ['není', 'Forward P/E mají jen akcie.'];
   return `<span class="muted" title="${esc(why[1])}">${why[0]}</span>`;
 }
-async function viewTicker(app, sym) {
+async function viewTicker(app, sym, my = routeNo) {
   const d = await getJSON(`data/t/${safe(sym)}.json`);
+  if (!isCur(my)) return;
   const m = d.m, f = d.fundamentals?.m, ins = d.insiders, ev = d.events_full || {};
-  const kv = pairs => `<div class="kv">${pairs.filter(p => p[1] != null && p[1] !== '–').map(([k, v]) => `<div><span>${k}</span><span class="num">${v}</span></div>`).join('')}</div>`;
+  const kv = pairs => {
+    const ok = pairs.filter(p => p[1] != null && p[1] !== '–' && p[1] !== '');
+    return ok.length ? `<div class="kv">${ok.map(([k, v]) => `<div><span>${k}</span><span class="num">${v}</span></div>`).join('')}</div>` : '';
+  };
+  const foreign = d.type === 'EQUITY' && d.currency === 'USD' && d.profile?.country && d.profile.country !== 'United States';
   app.innerHTML = staleBanner() + `
-    <p class="small"><a href="#/">← přehled</a></p>
+    <p class="small"><a href="#/" data-back>← přehled</a></p>
     <div class="detail-head"><h1>${esc(isIndexRow(d) ? d.index_name || d.name : d.symbol)}</h1><span class="muted">${isIndex(d) ? `index ${esc(d.symbol)}` : d.index_name ? `kurz podle ETF ${esc(d.symbol)} (${esc(d.name)})` : esc(d.name)}</span>
       <span class="price">${fmtPx(m.price)} <span class="small muted">${esc(unitOf(d))}</span></span>
       <span class="${cls(m.chg_1d)}">${pct(m.chg_1d, 2)}</span>
@@ -571,7 +636,7 @@ async function viewTicker(app, sym) {
     ${d.note && (isIndexRow(d) || d.variant_of) ? `<p class="small muted">${esc(d.note)}</p>` : ''}
     ${listingsDetail(d)}
     <div class="toolbar" id="rng"><span id="rngp"></span>
-      <span style="width:12px"></span><button id="mode">Svíčky</button><button id="cmp" title="porovnání s benchmarkem v %">vs ${esc(S.benchmark || '')}</button>
+      <span style="width:12px"></span><button id="mode">Svíčky</button>${S.benchmark && S.benchmark !== d.symbol ? `<button id="cmp" title="porovnání s benchmarkem v %">vs ${esc(S.benchmark)}</button>` : ''}
       <button id="smab" class="on">SMA 50/200</button></div>
     <div id="chart"><div id="legend"></div></div>
     <div class="two">
@@ -586,7 +651,7 @@ async function viewTicker(app, sym) {
         ['Dividenda 12M', m.div_ttm ? `${fmt(m.div_ttm, 2)} (${pct(m.div_yield_ttm, 2, false)})` : null],
         f ? [] : ['Forward P/E', `<span id="fwdpe-alt">${fwdPe(d)}</span>`],   // bez bloku Fundamenty
       ])}
-      <p class="small muted">Technické: SMA200 ${fmtPx(m.sma200)} (${m.above_sma200 ? 'cena NAD' : 'cena POD'}),
+      <p class="small muted">Technické: ${m.sma200 != null ? `SMA200 ${fmtPx(m.sma200)} (${m.above_sma200 ? 'cena NAD' : 'cena POD'}),` : ''}
         RSI14 ${fmt(m.rsi14, 0)}${m.last_cross ? `, poslední ${m.last_cross.type === 'golden' ? 'golden' : 'death'} cross ${dcz(m.last_cross.date)}` : ''}. Pro dlouhodobé investování spíš šum.</p>
       ${f ? `<h2>Fundamenty <span class="small muted">TTM · SEC EDGAR · ${esc(d.fundamentals.last_10x || '')}</span></h2>${kv([
         ['Tržní kapitalizace', big(f.market_cap)], ['Tržby', big(f.revenue)], ['Čistý zisk', big(f.net_income)], ['Free cash flow', big(f.fcf)],
@@ -598,7 +663,7 @@ async function viewTicker(app, sym) {
         ${d.profile.summary ? `<details><summary>Popis</summary><p class="small">${esc(d.profile.summary)}</p></details>` : ''}${d.profile.website ? `<p class="small"><a href="${esc(d.profile.website)}" rel="noopener">${esc(d.profile.website)}</a></p>` : ''}` : ''}
       </div>
       <div>
-        <h2>Události</h2>${kv([['Výsledky', ev.earnings ? dcz(ev.earnings) : null], ['Odhad EPS', ev.eps_est != null ? fmt(ev.eps_est, 2) : null], ['Ex-dividend', ev.ex_div ? dcz(ev.ex_div) : null], ['Výplata dividendy', ev.div_pay ? dcz(ev.div_pay) : null]]) || '<p class="muted small">Žádné známé.</p>'}
+        <h2>Události</h2>${kv([['Výsledky', ev.earnings ? dcz(ev.earnings) : null], ['Odhad EPS', ev.eps_est != null ? fmt(ev.eps_est, 2) + (foreign ? ' <span class="muted small" title="Firma vykazuje v jiné měně než v dolarech, odhad proto nejde porovnat s cenou akcie.">v měně výkazů</span>' : '') : null], ['Ex-dividend', ev.ex_div ? dcz(ev.ex_div) : null], ['Výplata dividendy', ev.div_pay ? dcz(ev.div_pay) : null]]) || '<p class="muted small">Žádné známé.</p>'}
         ${d.surprises?.length ? `<h3>Minulé výsledky (EPS)</h3><table class="grid"><tr><th>Datum</th><th>Odhad</th><th>Skutečnost</th><th>Překvapení</th></tr>${d.surprises.map(s => `<tr><td>${dcz(s.date)}</td><td class="num">${fmt(s.est, 2)}</td><td class="num">${fmt(s.eps, 2)}</td><td class="num ${cls(s.surprise_pct)}">${s.surprise_pct != null ? fmt(s.surprise_pct, 1) + ' %' : '–'}</td></tr>`).join('')}</table>` : ''}
         ${ins ? `<h2>Insideři <span class="small muted">tržní obchody, ${ins.days} dní</span></h2>
           <p>Nákupy: <b class="up">${ins.buys}×</b> ($${big(ins.buy_usd)}) · Prodeje: <b class="down">${ins.sells}×</b> ($${big(ins.sell_usd)})${ins.sells ? `, z toho ${ins.sells_10b5_1} plánovaných (10b5-1)` : ''}</p>
@@ -696,7 +761,7 @@ async function drawChart(d, getRange = () => ({ key: '1R' })) {
   $('#rng').onclick = async e => {
     if (e.target.closest('.pp')) return;   // výběr období obsluhuje periodPicker
     const b = e.target.closest('button'); if (!b || !['mode', 'cmp', 'smab'].includes(b.id)) return;
-    if (b.id === 'mode') { mode = mode === 'line' ? 'candle' : 'line'; b.textContent = mode === 'line' ? 'Svíčky' : 'Čára'; cmp = false; $('#cmp').classList.remove('on'); }
+    if (b.id === 'mode') { mode = mode === 'line' ? 'candle' : 'line'; b.textContent = mode === 'line' ? 'Svíčky' : 'Čára'; cmp = false; $('#cmp')?.classList.remove('on'); }
     if (b.id === 'cmp') { cmp = !cmp; b.classList.toggle('on', cmp); }
     if (b.id === 'smab') { showSma = !showSma; b.classList.toggle('on', showSma); }
     await build(); setRange();
@@ -836,31 +901,32 @@ async function decryptBlob(blob, pw) {
 function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); }
 
 // =============== KALENDÁŘ ===============
-async function viewCalendar(app) {
+async function viewCalendar(app, _, my = routeNo) {
   const today = new Date().toISOString().slice(0, 10);
   const ev = [];
   for (const t of S.tickers) for (const [k, lbl] of [['earnings', '📊 výsledky'], ['ex_div', '💰 ex-dividenda'], ['div_pay', '💵 výplata dividendy']])
     if (t.events?.[k] && t.events[k] >= today) ev.push({ d: t.events[k], t, lbl });
   // sloučené události (splity, Dluhopisy Republiky, další rozšíření) – pipeline/x_calendar.py
   let X = null; try { X = await getJSON('data/x_calendar.json'); } catch { }
-  const KIND = { split: '✂️ split', bond: '🇨🇿 Dluhopisy Republiky' };
+  if (!isCur(my)) return;
+  const KIND = { split: '✂️ split', bond: '🇨🇿 Dluhopisy Republiky', '13f': '🏛️ nákupy velkých fondů', btc_halving: '₿ halving Bitcoinu' };
   for (const e of X?.events || []) if (e.date >= today) {
     const t = S.tickers.find(x => x.symbol === e.symbol) || (e.symbol ? { symbol: e.symbol, name: '' } : null);
-    ev.push({ d: e.date, t, lbl: KIND[e.kind] || '📌 ' + esc(e.kind || 'událost'), title: e.title, note: e.note, url: e.url });
+    ev.push({ d: e.date, t, lbl: KIND[e.kind] || '📌 událost', title: e.title, note: e.note, url: e.url });
   }
   ev.sort((a, b) => a.d.localeCompare(b.d));
   const B = X?.bonds, ow = B?.open;
   const ics = new URL('data/calendar.ics', location.href).href;
   const row = e => `<tr${e.t?.name !== undefined && e.t.name !== '' ? ` class="click" onclick="location.hash='#/t/${encodeURIComponent(e.t.symbol)}'"` : ''}><td>${new Date(e.d).toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' })}</td>
     <td>${e.lbl}${e.title ? `<div class="small">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(e.title)}</a>` : esc(e.title)}</div>` : ''}</td>
-    <td class="sym">${esc(e.t?.symbol || '')}</td><td class="hide-m muted">${esc(e.t?.name || e.note || '')}</td></tr>`;
+    <td class="sym">${esc(e.t?.symbol || '')}</td><td class="hide-m muted">${esc(e.t?.name || (e.note || '').replace(/\b(\d{4}-\d\d-\d\d)\b/g, x => dcz(x)))}</td></tr>`;
   app.innerHTML = `<h1>Kalendář</h1>
     <div class="banner">📅 Odebírej v Google / Apple kalendáři: <code>${esc(ics)}</code> <button id="cp">Kopírovat</button>
       <a class="btn" href="${esc(ics.replace(/^https?:/, 'webcal:'))}">Otevřít v kalendáři</a>
       <br><span class="small muted">Google: Další kalendáře → Přidat z URL (obnovuje se zhruba 1× denně).</span></div>
     ${ow ? `<div class="banner">🇨🇿 <b>Dluhopisy Republiky:</b> upisovací období běží do ${dcz(ow.end)} (emise ${dcz(ow.issue)}) – ${esc((ow.products || []).join(', '))}.
       <a href="${esc(B.info)}" target="_blank" rel="noopener">dluhopisy.gov.cz</a></div>` : ''}
-    ${ev.length ? `<table class="grid"><thead><tr><th>Datum</th><th>Událost</th><th>Ticker</th><th class="hide-m">Název</th></tr></thead><tbody>
+    ${ev.length ? `<table class="grid txt"><thead><tr><th>Datum</th><th>Událost</th><th>Ticker</th><th class="hide-m">Název</th></tr></thead><tbody>
       ${ev.map(row).join('')}</tbody></table>`
       : '<p class="muted">Žádné známé události (u ETF a evropských titulů Yahoo termíny často nemá).</p>'}
     ${B ? `<p class="small muted">Dluhopisy Republiky: termíny z emisních kalendářů MF ČR (ručně ověřeno ${dcz(B.verified)}${B.checked ? `, stránka kontrolována ${dcz(B.checked)}` : ''}${B.changed_at ? `, <b>změna stránky ${dcz(B.changed_at)}</b>` : ''}). Emitent může období ukončit dříve.
@@ -871,8 +937,9 @@ async function viewCalendar(app) {
 }
 
 // =============== MAKRO ===============
-async function viewMacro(app) {
-  const fx = await getJSON('data/fx.json');
+async function viewMacro(app, _, my = routeNo) {
+  let fx = null; try { fx = await getJSON('data/fx.json'); } catch (e) { console.error(e); }
+  if (!isCur(my)) return;
   // dlaždice kurzů: denní změna + změna a minigraf za zvolené období (předvolby / vlastní)
   const fxTiles = r => Object.keys(fx).filter(k => !['t', 'src'].includes(k) && Array.isArray(fx[k])).map(c => {
     const a = fx[c], T = fx.t || [];
@@ -892,7 +959,8 @@ async function viewMacro(app) {
     ${spark(x.spark, 140, 30)}<div class="small muted">${dcz(x.date)}</div></div>`).join('')}</div>
     <h2>Kurzy</h2><div class="toolbar" id="fxper"></div><div class="cards" id="fxcards"></div>
     <p class="small muted">Panel upravíš v <code>config/watchlist.yml → macro</code> (Yahoo symboly nebo <code>fred:ID</code> z fred.stlouisfed.org).</p>`;
-  periodPicker($('#fxper'), { presets: ['1M', '3M', 'YTD', '1R', '3R', '5R', 'Max'], value: '1R', key: 'inv.per.makro.fx', min: fx.t?.[0],
+  if (!fx) $('#fxcards').innerHTML = '<p class="muted small">Kurzy se teď nepodařilo načíst.</p>';
+  else periodPicker($('#fxper'), { presets: ['1M', '3M', 'YTD', '1R', '3R', '5R', 'Max'], value: '1R', key: 'inv.per.makro.fx', min: fx.t?.[0],
     onChange: r => { const el = $('#fxcards'); if (el) el.innerHTML = fxTiles(r); } });
   await renderExt(INV.macroSections, $('#ext-macro'), S);
 }
@@ -901,7 +969,7 @@ async function viewMacro(app) {
 function viewSettings(app) {
   const r = repo();
   const gh = p => r ? `https://github.com/${r}/${p}` : '#';
-  const srcRows = Object.entries(S.sources || {}).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.ok ? '✅' : '❌'}</td><td class="small">${esc(v.src || v.err || '')}${v.failed?.length ? ' – selhalo: ' + esc(v.failed.join(', ')) : ''}${v.date ? ' (' + dcz(v.date) + ')' : ''}${v.fired != null ? ' – odesláno ' + v.fired : ''}${v.fallback && Object.keys(v.fallback).length ? ' – záloha: ' + esc(Object.entries(v.fallback).map(([s, z]) => s + ' → ' + z).join(', ')) : ''}${v.sec != null ? ` <span class="muted">(${v.sec} s)</span>` : ''}</td></tr>`).join('');
+  const srcRows = Object.entries(S.sources || {}).map(([k, v]) => `<tr><td title="${esc(k)}">${esc(srcName(k))}</td><td>${!v.ok && !(k === 'prices' && (v.failed || []).length < 10) ? '❌ nefunguje' : v.failed?.length ? '🟡 částečně' : '✅'}</td><td class="small">${esc(v.src || v.err || '')}${v.failed?.length ? ' – selhalo: ' + esc(v.failed.join(', ')) : ''}${v.date ? ' (' + dcz(v.date) + ')' : ''}${v.fired != null ? ' – odesláno ' + v.fired : ''}${v.fallback && Object.keys(v.fallback).length ? ' – záloha: ' + esc(Object.entries(v.fallback).map(([s, z]) => s + ' → ' + z).join(', ')) : ''}${v.sec != null ? ` <span class="muted">(${v.sec} s)</span>` : ''}</td></tr>`).join('');
   app.innerHTML = `<h1>Nastavení a ovládání</h1>
     ${r ? '' : '<div class="banner warn">Neznám adresu repozitáře (lokální běh) – odkazy níže fungují až na GitHub Pages.</div>'}
     <div class="cards">
@@ -915,7 +983,7 @@ function viewSettings(app) {
     <h2>Tento prohlížeč</h2>
     <p><button id="reset">Vymazat uložené preference</button></p>
     <p class="small muted">Instalace jako aplikace: v mobilu „Přidat na plochu“, v Chrome/Edge ikona instalace v adresním řádku.</p>`;
-  $('#reset').onclick = () => { [LS.group, LS.sort, LS.blur, LS.cols, LS.colsSeen, LS.colsMob].forEach(k => localStorage.removeItem(k)); alert('Hotovo'); };
+  $('#reset').onclick = () => { Object.keys(localStorage).filter(k => k.startsWith('inv.') && k !== LS.tx).forEach(k => localStorage.removeItem(k)); alert('Hotovo'); };
 }
 
 init();

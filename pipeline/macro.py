@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import io
+import json
 
 import pandas as pd
 
 from . import prices
-from .util import http_get, log
+from .util import DATA, http_get, log
 
 
 def fred(series_id: str) -> pd.Series:
@@ -20,6 +21,36 @@ def fred(series_id: str) -> pd.Series:
     df["date"] = pd.to_datetime(df["date"])
     df["value"] = pd.to_numeric(df["value"], errors="coerce")
     return df.dropna().set_index("date")["value"]
+
+
+def nyfed_effr(start: str) -> pd.DataFrame:
+    """Efektivní sazba Fedu a cílové pásmo z New York Fed (bez klíče) -> sloupce rate, upper."""
+    end = pd.Timestamp.now().strftime("%Y-%m-%d")
+    j = json.loads(http_get("https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json"
+                            f"?startDate={start}&endDate={end}", timeout=25, retries=2))
+    return parse_effr(j)
+
+
+def parse_effr(j: dict) -> pd.DataFrame:
+    rows = {pd.Timestamp(r["effectiveDate"]): (r.get("percentRate"), r.get("targetRateTo"))
+            for r in j.get("refRates", []) if r.get("percentRate") is not None}
+    return pd.DataFrame.from_dict(rows, orient="index", columns=["rate", "upper"]).astype(float).sort_index()
+
+
+def official(sid: str) -> pd.Series:
+    """Řada pod názvem FRED, ale přednostně přímo od vydavatele: FRED z GitHub Actions neodpovídá."""
+    try:
+        if sid == "DGS10":               # stahuje x_czmacro (US Treasury), tady stačí poslední uložené
+            s = pd.read_csv(DATA / "czmacro" / "curve_us.csv", parse_dates=["date"], index_col="date")["10Y"].dropna()
+            if len(s):
+                return s
+        if sid == "FEDFUNDS":
+            s = nyfed_effr((pd.Timestamp.now() - pd.DateOffset(years=2)).strftime("%Y-%m-%d"))["rate"].dropna()
+            if len(s):
+                return s
+    except Exception as e:
+        log(f"makro {sid} od vydavatele: {e}")
+    return fred(sid)
 
 
 def _tile(name: str, s: pd.Series, unit: str = "") -> dict:
@@ -45,7 +76,7 @@ def _tile(name: str, s: pd.Series, unit: str = "") -> dict:
 def build(items: list[dict]) -> list[dict]:
     yahoo = [i["symbol"] for i in items if not i["symbol"].startswith("fred:")]
     try:
-        prices.update(yahoo, years=2)
+        prices.update(yahoo, years=10)   # stejně jako watchlist: ^GSPC a ^GDAXI jsou v obou
     except Exception as e:
         log(f"makro yahoo: {e}")
     out = []
@@ -53,7 +84,7 @@ def build(items: list[dict]) -> list[dict]:
         sym = i["symbol"]
         try:
             if sym.startswith("fred:"):
-                s = fred(sym[5:])
+                s = official(sym[5:])
             else:
                 df = prices.load(sym)
                 if df is None:

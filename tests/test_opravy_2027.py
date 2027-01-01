@@ -1,0 +1,85 @@
+"""Chyby nalezené při revizi 1. 1. 2027: skoky v historii pákových produktů, dluh 0, ADR, dividendy, zdroje místo FRED."""
+import numpy as np
+import pandas as pd
+
+from pipeline import build, macro, prices, x_cols_events, x_czmacro, x_dividends, x_marketcal, x_risk
+
+
+def _px(vals, start="2026-08-10"):
+    c = pd.Series(vals, index=pd.bdate_range(start, periods=len(vals), name="date"), dtype=float)
+    return pd.DataFrame({k: c for k in ("open", "high", "low", "close", "adj_close")} |
+                        {"volume": 1, "dividend": 0.0, "split": 0.0})
+
+
+def test_fix_jumps_reverse_split():
+    und = pd.Series([100, 101, 102, 101, 103.0], index=pd.bdate_range("2026-08-10", periods=5))
+    df = prices.fix_jumps(_px([2.5, 2.57, 2.571, 38.7, 39.5]), und, 3)          # sloučení 15:1
+    assert abs(df["close"].iloc[2] - 2.571 * df["close"].iloc[0] / 2.5) < 1e-9
+    n = df["close"].iloc[0] / 2.5
+    assert n in (15, 16) and df["close"].iloc[3] == 38.7
+    assert prices.fix_jumps(df, und, 3) is df                                   # podruhé už nic
+
+
+def test_fix_jumps_real_move_and_predecessor():
+    und = pd.Series([100, 155.0, 156], index=pd.bdate_range("2026-08-10", periods=3))
+    x = _px([10, 26.5, 27])                                                      # 3 × +55 % = skutečný pohyb
+    assert prices.fix_jumps(x, und, 3) is x
+    y = prices.fix_jumps(_px([0.0005, 0.0005, 25.3, 25.0]), None, 3)            # jiný produkt pod stejným tickerem
+    assert len(y) == 2 and y["close"].iloc[0] == 25.3
+
+
+def test_repo_history_has_no_unexplained_jumps():
+    for s, u in (("RHM3.L", "RHM.DE"), ("3LNF.L", "NFLX"), ("TSL3.L", "TSLA")):
+        df = prices.load(s)
+        if df is None:
+            continue
+        fixed = prices.fix_jumps(df, prices.load(u)["close"], 3)
+        assert s != "RHM3.L" or fixed["close"].iloc[-1] / fixed["close"].iloc[0] < 0.5
+        r = (lambda c: c / c.shift())(fixed["close"])
+        assert r.max() < 2.5 and (s == "3LNF.L" or r.min() > 0.3), s    # Netflix 20. 4. 2022 spadl o 35 % doopravdy
+
+
+def test_unknown_debt_and_adr():
+    us = {"country": "United States", "fin_ccy": "USD", "shares": 10, "total_debt": 500.0}
+    m = build.fill_from_meta({"shares": None, "total_debt": None, "eps_diluted": 5.0}, us)
+    assert m["shares"] == 10 and m["total_debt"] == 500.0
+    m = build.fill_from_meta({"shares": 25_900}, {"country": "Taiwan", "fin_ccy": "TWD", "shares": 5_180, "total_debt": 9})
+    assert m["shares"] == 5_180 and m.get("total_debt") is None
+    r = build._ratios({"metrics": {"eps_diluted": 5.0, "ebitda": 10}}, 100)
+    assert r["pe"] == 20 and "market_cap" not in r                             # P/E i bez počtu akcií
+    assert build._ratios({"metrics": {"shares": 2, "total_debt": None, "ebitda": 10}}, 100)["ev_ebitda"] is None
+
+
+def _div(pairs):
+    return pd.Series([v for _, v in pairs], index=pd.to_datetime([d for d, _ in pairs]))
+
+
+def test_semiannual_uneven_dividend():
+    d = _div([("2023-03-24", .59), ("2023-08-18", .44), ("2024-03-22", .93), ("2024-08-16", .51), ("2025-03-31", 1.10),
+              ("2025-08-18", .58), ("2026-03-30", 1.275), ("2026-08-17", .579)])
+    r = x_dividends.analyze(d, today="2027-01-01", symbol="NVO", isin="US6701002056", meta={"country": "Denmark"}, quote_type="EQUITY")
+    assert r["country"] == "DK" and r["wht"] == 0.27 and r["specials"] == []
+    assert abs(r["fwd"] - (1.275 + .579)) < 1e-9
+
+
+def test_etf_huge_payout_not_repeated():
+    d = _div([("2025-03-25", .209), ("2025-06-24", .2), ("2025-12-10", 8.0), ("2026-03-24", .1), ("2026-06-23", .209),
+              ("2026-09-22", .209), ("2026-12-10", 19.56)])
+    assert x_dividends.analyze(d, today="2027-01-01", symbol="TECL", quote_type="ETF")["fwd"] < 2
+
+
+def test_sources_without_fred():
+    e = macro.parse_effr({"refRates": [{"effectiveDate": "2026-12-30", "percentRate": 3.6, "targetRateFrom": 3.5, "targetRateTo": 3.75}]})
+    assert e["upper"].iloc[0] == 3.75
+    n = x_risk.parse_nfci(b"Friday_of_Week,NFCI,ANFCI\n12/18/2026,-0.5,-0.4\n12/25/2026,-0.48,-0.4\n")
+    assert str(n.index[-1].date()) == "2026-12-25" and n.iloc[-1] == -0.48
+    u = x_czmacro.parse_ust(b"Date,5 YR,7 YR,10 YR\n12/30/2026,1.9,2.0,2.1\n")
+    assert u["10Y"].iloc[0] == 2.1
+
+
+def test_misc():
+    c = {}
+    x_cols_events._put(c, "a", np.float64(1.5)); x_cols_events._put(c, "b", [])
+    assert c == {"a": 1.5}
+    assert x_marketcal.market_of({"symbol": "MC.PA", "type": "EQUITY"}) == "EURONEXT"
+    assert "2027-03-26" in x_marketcal.holidays("EURONEXT", 2027)[0]

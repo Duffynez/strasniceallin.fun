@@ -123,7 +123,7 @@
     const bm = baseM(sym, base && base.m);
     const u1y = num(bm.ret_1y);
     for (const v of out.values()) {
-      if (v.naive_1y == null && u1y != null && v.leverage != null) v.naive_1y = v.leverage * u1y;
+      if (v.naive_1y == null && u1y != null && v.leverage != null) v.naive_1y = Math.max(-1, v.leverage * u1y);   // víc než celý vklad ztratit nejde
       if (v.decay_1y == null && v.naive_1y != null && v.ret_1y != null) v.decay_1y = v.ret_1y - v.naive_1y;
     }
     return [...out.values()].sort((a, b) => (b.leverage === 1) - (a.leverage === 1) || (b.leverage ?? 0) - (a.leverage ?? 0) || a.symbol.localeCompare(b.symbol));
@@ -163,7 +163,7 @@
     paint();
     new MutationObserver(paint).observe(tbl, { childList: true });
     // sloupec „Páka 1D“ mohl být vykreslen před načtením x_variants.json
-    if (X && Object.keys(X).length && tbl.querySelector('th[data-k="lev_best"]')) U().route && U().route();
+    if (X && Object.keys(X).length && tbl.querySelector('th[data-k="lev_best"]')) I.redrawList?.();
   });
 
   // ---------- Detail ----------
@@ -229,7 +229,7 @@
         const p = per[c.dataset.s], v = list.find(x => x.symbol === c.dataset.s);
         c.className = 'num x-var-p ' + (p ? cls(p.chg) : '');
         c.innerHTML = p ? pct(p.chg, 1) : '–';
-        const naive = v && isNum(v.leverage) && isNum(bp) ? v.leverage * bp : null;
+        const naive = v && isNum(v.leverage) && isNum(bp) ? Math.max(-1, v.leverage * bp) : null;
         c.title = p ? `${U().dcz ? U().dcz(p.from) : p.from} – ${U().dcz ? U().dcz(p.to) : p.to}` +
           (naive != null ? `; naivně ${levTxt(v.leverage)} × ${base}: ${pct(naive, 1)}, rozdíl ${pct(p.chg - naive, 1)}` : '') : 'bez dat v tomto období';
       });
@@ -247,7 +247,8 @@
     const where = s => (isIdx ? `<td>${U().listingsCell({ listings: rowOf(s)?.listings })}</td>` : '');
     const count = list.length + (d.index_name ? 1 : 0);   // ETF zastupující index je taky produkt
     const title = isIdx ? 'Co se dá na tento index koupit' : tracks ? 'Pákové produkty na tento podklad' : 'Pákové varianty';
-    const bm = baseM(sym, d.m || (rowOf(sym) || {}).m);
+    const rm = (rowOf(sym) || {}).m || {}, bm = baseM(sym, d.m || rm);
+    if (rm.q_time) for (const k of ['price', 'chg_1d']) bm[k] = num(rm[k]) ?? bm[k];   // stejné průběžné číslo jako v hlavičce
     const td = (v, d2 = 1) => `<td class="num ${cls(v)}">${pct(v, d2)}</td>`;
     const lev = l => `<span class="x-var-lev${l < 0 ? ' short' : ''}">${levTxt(l)}</span>`;
     const theo = v => (isNum(v.leverage) && isNum(bm.vol_1y) ? (v.leverage * v.leverage - v.leverage) / 2 * bm.vol_1y * bm.vol_1y : null);

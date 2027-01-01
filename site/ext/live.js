@@ -95,6 +95,7 @@
     if (document.hidden || (!want.crypto.length && !want.stocks.length)) return;
     active = true;
     if (want.crypto.length) openWS();
+    paintBar();
   }
   let lastSyms = [];
   function use(syms) { lastSyms = syms; const ts = tickers().filter(t => syms.includes(t.symbol)); want = { crypto: ts.filter(isCrypto).map(t => t.symbol), stocks: ts.filter(t => !isCrypto(t)).map(t => t.symbol) }; startAll(); }
@@ -117,7 +118,8 @@
     // přehled: řádek tabulky
     const tr = document.querySelector(`#tbl tr[data-s="${CSS.escape(sym)}"]`);
     if (tr) {
-      const [, tp, tc] = tr.children;
+      const ks = [...document.querySelectorAll('#tbl thead th')].map(th => th.dataset.k), at = k => tr.children[ks.indexOf(k)];
+      const tp = at('price'), tc = at('chg_1d');   // podle klíče: pořadí sloupců si člověk mění
       if (tp) { tp.innerHTML = `${U.fmtPx(q.px)} <span class="muted small">${cur}</span><div class="x-live-b" title="${U.esc(tip(q))}">${badge(q)}</div>`; flash(tp, q.dir); }
       if (tc && q.chg != null) { tc.className = `num ${U.cls(q.chg)}`; tc.innerHTML = U.pct(q.chg, 2) + (q.ref === '24h' ? ' <span class="muted small">24h</span>' : ''); tc.title = tip(q); }
     }

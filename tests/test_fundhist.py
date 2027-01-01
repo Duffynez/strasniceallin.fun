@@ -158,8 +158,8 @@ def test_update_fund_and_positions(tmp_path):
 
 
 def test_deadline():
-    assert X.next_13f_deadline(date(2026, 12, 14)) == (date(2027, 2, 14), "Q4 2026")
-    assert X.next_13f_deadline(date(2026, 11, 14)) == (date(2026, 11, 14), "Q3 2026")
+    assert X.next_13f_deadline(date(2026, 12, 14)) == (date(2027, 2, 16), "Q4 2026")   # 14. 2. neděle, 15. 2. Presidents' Day
+    assert X.next_13f_deadline(date(2026, 11, 14)) == (date(2026, 11, 16), "Q3 2026")
 
 
 # ---------------- run(ctx) bez sítě ----------------
