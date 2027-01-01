@@ -28,6 +28,8 @@ NOW = datetime(2027, 1, 1, 15, tzinfo=timezone.utc)
     ("FDA approves Novo's Glemway, the first dual GLP-1 and amylin peptide combination treatment", "studie"),
     ("Spotify announced organizational changes including a reduction of its workforce by approximately 400", "propousteni"),
     ("Full-year outlook confirmed as sales increase", None),
+    ("TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas", "investice"),
+    ("Statement Regarding the Unauthorized Access of Employee Personal Data", "utok"),
     ("Hello world", None)])
 def test_topic(title, code):
     assert E.topic(title) == code
@@ -66,7 +68,7 @@ def test_rhm_all_layouts():
 
 
 def test_fr():
-    f = E.fr_fields({"fields": [{"name": "identificationsociete_iso_cd_isi", "type": "text"}, {"name": "informationdeposee_inf_tit_inf", "type": "text"},
+    f = E.fr_fields({"fields": [{"name": "identificationsociete_iso_url_irg", "type": "text"}, {"name": "identificationsociete_iso_cd_isi", "type": "text"}, {"name": "informationdeposee_inf_tit_inf", "type": "text"},
                                 {"name": "uin_dat_amf", "type": "datetime"}, {"name": "url_de_recuperation", "type": "text"}]})
     r = E.parse_fr({"results": [{"uin_dat_amf": "2026-12-01T08:00:00+00:00", "informationdeposee_inf_tit_inf": "LVMH acquisition",
                                  "url_de_recuperation": "https://x/y.pdf"}]}, f)
