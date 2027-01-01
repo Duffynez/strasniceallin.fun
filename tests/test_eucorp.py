@@ -12,7 +12,7 @@ NOW = datetime(2027, 1, 1, 15, tzinfo=timezone.utc)
 
 
 @pytest.mark.parametrize("title,code", [
-    ("Full-year guidance revised following likely delays in the award of the Boxer contract", "vyhled_dolu"),
+    ("Full-year guidance revised following likely delays in the award of the Boxer contract", "vyhled_zmena"),
     ("Novo Nordisk lowers 2026 outlook", "vyhled_dolu"),
     ("Company raises full-year guidance", "vyhled_nahoru"),
     ("Rheinmetall signs agreement to sell its automotive business", "akvizice"),
@@ -20,10 +20,14 @@ NOW = datetime(2027, 1, 1, 15, tzinfo=timezone.utc)
     ("Novo Nordisk A/S – Share repurchase programme", None),
     ("TSMC November 2026 Monthly Revenue Report", None),
     ("LVMH : Information relative au nombre total de droits de vote", None),
-    ("Update on 2026 guidance following supply chain disruption", "vyhled_dolu"),
+    ("Update on 2026 guidance following supply chain disruption", "vyhled_zmena"),
+    ("Financial report for the period 1 January 2026 to 30 September 2026 Novo raises full-year outlook on continued GLP-1 "
+     "momentum, with third-quarter adjusted operating profit increasing 27%", "vyhled_nahoru"),
+    ("Q3 2026 Update October 22nd, 2026 Product & Platform Outlook Financial Statements Executive Summary", "vysledky"),
     ("CSG Q1 2026 Trading Statement: Strong Start to the Year in Q1. FY 2026 Guidance Reaffirmed", "vysledky"),
     ("FDA approves Novo's Glemway, the first dual GLP-1 and amylin peptide combination treatment", "studie"),
     ("Spotify announced organizational changes including a reduction of its workforce by approximately 400", "propousteni"),
+    ("Full-year outlook confirmed as sales increase", None),
     ("Hello world", None)])
 def test_topic(title, code):
     assert E.topic(title) == code
@@ -131,3 +135,5 @@ def test_6k_titles():
     assert t == "TSMC to acquire a plant"
     assert X.short_title("FDA approves Glemway · It works") == "FDA approves Glemway"
     assert X.short_title("Novo lowers outlook Bagsværd, Denmark, 1 May") == "Novo lowers outlook"
+    assert X.short_title("Novo Nordisk A/S Investor Relations Company announcement No 65 / 2026 Company Announcement Financial report") == "Financial report"
+    assert X.short_title("EX-99.1 2 ef_ex99-1.htm EXHIBIT 99.1 Exhibit 99.1 Q3 2026 Update") == "Q3 2026 Update"
