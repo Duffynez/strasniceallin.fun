@@ -20,7 +20,7 @@ from .util import DATA, log, read_json, safe_name, write_json, now_iso
 
 PRICES = DATA / "prices"
 META = DATA / "meta.json"
-BACKFILL = DATA / "backfill.json"   # {symbol: kdy se stahovala celá historie}
+BACKFILL = "backfill.json"           # vedle složky prices: {symbol: kdy se stahovala celá historie}
 META_V = 2                         # zvýšit, když přibude pole z Yahoo info -> jednorázová obnova
 COLS = ["open", "high", "low", "close", "adj_close", "volume", "dividend", "split"]
 
@@ -231,7 +231,7 @@ def update(symbols: list[str], years: int = 10, use_fallback: bool = True) -> di
     full = [s for s, df in have.items() if df is None]
     incr = [s for s, df in have.items() if df is not None]
     # kratší historie, než chceme (např. kdysi stažená jen pro makro panel) -> jednou zkusit celou
-    tried = read_json(BACKFILL, {}) or {}
+    tried = read_json(PRICES.parent / BACKFILL, {}) or {}
     want = pd.Timestamp.now().normalize() - pd.DateOffset(years=years) + pd.Timedelta(days=30)
     short = [s for s in incr if years > 2 and have[s].index[0] > want and s not in tried]
     status: dict[str, dict] = {}
@@ -284,7 +284,7 @@ def update(symbols: list[str], years: int = 10, use_fallback: bool = True) -> di
             status[s] = {"ok": True, "src": "yahoo", "warn": _validate(s, df), "rows": len(df)}
             _save(s, df)
     fallback.save_meta(fbm)
-    write_json(BACKFILL, tried, compact=False)
+    write_json(PRICES.parent / BACKFILL, tried, compact=False)
 
     if use_fallback:
         try:
