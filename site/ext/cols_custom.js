@@ -115,8 +115,16 @@
   }
 
   // ---------------- sloupec ----------------
+  // s výchozím obdobím 1R by jen opakoval sloupec „1R“ → zapnutý je, jen když si člověk vybral jiné období
+  let chosen = false;
+  try {
+    const k = JSON.parse(localStorage.getItem(PKEY))?.key; chosen = !!k && k !== '1R';
+    const cols = JSON.parse(localStorage.getItem('inv.cols'));
+    if (!localStorage.getItem('inv.cols.v2') && Array.isArray(cols) && !chosen) localStorage.setItem('inv.cols', JSON.stringify(cols.filter(c => c !== 'ret_custom')));
+    localStorage.setItem('inv.cols.v2', '1');
+  } catch { }
   const col = {
-    key: 'ret_custom', group: 'Výkonnost', type: 'pct', digits: 1, def: true, order: 55, mobile: false,
+    key: 'ret_custom', group: 'Výkonnost', type: 'pct', digits: 1, def: chosen, order: 55, mobile: false,
     get label() { return label(); },
     get title() { return describe(); },
     get(t) {
@@ -184,7 +192,7 @@
     let ok = false;
     if (typeof U.periodPicker === 'function') {
       try {
-        U.periodPicker(pick, { presets: ['1M', '3M', '6M', 'YTD', '1R', '3R', '5R', 'Max'], value: '1R', key: PKEY, onChange: setRange });
+        U.periodPicker(pick, { presets: ['1M', '3M', '6M', 'YTD', '1R', '3R', '5R', 'Max'], value: '3R', key: PKEY, onChange: setRange });
         ok = true;
       } catch (e) { console.warn('cols_custom: periodPicker', e); }
     }
