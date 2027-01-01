@@ -1,8 +1,8 @@
 {
  "AAPL": {
-  "updated": "2027-01-01T15:10:18+00:00",
+  "updated": "2027-01-01T15:52:05+00:00",
   "cik": "0000320193",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "AAPL",
    "cik": "0000320193",
@@ -627,9 +627,9 @@
   }
  },
  "MSFT": {
-  "updated": "2027-01-01T15:10:23+00:00",
+  "updated": "2027-01-01T15:52:11+00:00",
   "cik": "0000789019",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "MSFT",
    "cik": "0000789019",
@@ -785,9 +785,9 @@
   }
  },
  "NVDA": {
-  "updated": "2027-01-01T15:09:37+00:00",
+  "updated": "2027-01-01T15:51:20+00:00",
   "cik": "0001045810",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "NVDA",
    "cik": "0001045810",
@@ -1268,9 +1268,9 @@
   }
  },
  "NFLX": {
-  "updated": "2027-01-01T15:10:49+00:00",
+  "updated": "2027-01-01T15:52:39+00:00",
   "cik": "0001065280",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "NFLX",
    "cik": "0001065280",
@@ -1471,9 +1471,9 @@
   }
  },
  "RKLB": {
-  "updated": "2027-01-01T15:11:06+00:00",
+  "updated": "2027-01-01T15:52:58+00:00",
   "cik": "0001819994",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "RKLB",
    "cik": "0001819994",
@@ -2107,9 +2107,9 @@
   }
  },
  "ORCL": {
-  "updated": "2027-01-01T15:10:40+00:00",
+  "updated": "2027-01-01T15:52:29+00:00",
   "cik": "0001341439",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "ORCL",
    "cik": "0001341439",
@@ -2314,9 +2314,9 @@
   }
  },
  "CRWV": {
-  "updated": "2027-01-01T15:10:12+00:00",
+  "updated": "2027-01-01T15:51:58+00:00",
   "cik": "0001769628",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "CRWV",
    "cik": "0001769628",
@@ -2744,9 +2744,9 @@
   }
  },
  "IBM": {
-  "updated": "2027-01-01T15:10:46+00:00",
+  "updated": "2027-01-01T15:52:35+00:00",
   "cik": "0000051143",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "IBM",
    "cik": "0000051143",
@@ -2900,9 +2900,9 @@
   }
  },
  "NKE": {
-  "updated": "2027-01-01T15:11:12+00:00",
+  "updated": "2027-01-01T15:53:04+00:00",
   "cik": "0000320187",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "NKE",
    "cik": "0000320187",
@@ -2930,7 +2930,7 @@
     "debt_current": "LongTermDebtCurrent | instant | do 2026-11-30",
     "commercial_paper": "ZAHOZENO (zastarale) ShortTermBorrowings do 2026-02-28",
     "equity": "StockholdersEquity | instant | do 2026-11-30",
-    "shares": "dei cover (1 tridy) | k 2015-07-17"
+    "shares": "ZAHOZENO (zastarale) dei cover (1 tridy) k 2015-07-17"
    },
    "metrics": {
     "revenue": 44487000000,
@@ -2941,7 +2941,7 @@
     "ocf": 2618000000,
     "capex": 609000000,
     "dna": 750000000,
-    "shares": 855351589,
+    "shares": null,
     "equity": 15557000000,
     "fcf": 2009000000,
     "ebitda": null,
@@ -3093,9 +3093,9 @@
   }
  },
  "IREN": {
-  "updated": "2027-01-01T15:10:17+00:00",
+  "updated": "2027-01-01T15:52:05+00:00",
   "cik": "0001878848",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "IREN",
    "cik": "0001878848",
@@ -3121,7 +3121,7 @@
     "debt_lt": "LongTermDebtNoncurrent | instant | do 2026-09-30",
     "debt_current": "LongTermDebtCurrent | instant | do 2026-09-30",
     "equity": "StockholdersEquity | instant | do 2026-09-30",
-    "shares": "dei cover (1 tridy) | k 2026-04-30"
+    "shares": "ZAHOZENO (zastarale) dei cover (1 tridy) k 2026-04-30"
    },
    "metrics": {
     "revenue": 900007000,
@@ -3132,7 +3132,7 @@
     "ocf": 2487418000,
     "capex": 4949006000,
     "dna": 480729000,
-    "shares": 357378674,
+    "shares": null,
     "equity": 5116000000,
     "fcf": -2461588000,
     "ebitda": -675985000,
@@ -3247,9 +3247,9 @@
   }
  },
  "HPE": {
-  "updated": "2027-01-01T15:10:06+00:00",
+  "updated": "2027-01-01T15:51:52+00:00",
   "cik": "0001645590",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "HPE",
    "cik": "0001645590",
@@ -3656,9 +3656,9 @@
   }
  },
  "DELL": {
-  "updated": "2027-01-01T15:10:01+00:00",
+  "updated": "2027-01-01T15:51:46+00:00",
   "cik": "0001571996",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "DELL",
    "cik": "0001571996",
@@ -4294,9 +4294,9 @@
   }
  },
  "TSM": {
-  "updated": "2027-01-01T15:09:46+00:00",
+  "updated": "2027-01-01T15:51:30+00:00",
   "cik": "0001046179",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "TSM",
    "cik": "0001046179",
@@ -4746,9 +4746,9 @@
   }
  },
  "SPOT": {
-  "updated": "2027-01-01T15:10:54+00:00",
+  "updated": "2027-01-01T15:52:45+00:00",
   "cik": "0001639920",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "SPOT",
    "cik": "0001639920",
@@ -5365,9 +5365,9 @@
   }
  },
  "NVO": {
-  "updated": "2027-01-01T15:11:24+00:00",
+  "updated": "2027-01-01T15:53:16+00:00",
   "cik": "0000353278",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "NVO",
    "cik": "0000353278",
@@ -5502,9 +5502,9 @@
   }
  },
  "GOOG": {
-  "updated": "2027-01-01T15:10:28+00:00",
+  "updated": "2027-01-01T15:52:16+00:00",
   "cik": "0001652044",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "GOOG",
    "cik": "0001652044",
@@ -5686,9 +5686,9 @@
   }
  },
  "DIS": {
-  "updated": "2027-01-01T15:11:19+00:00",
+  "updated": "2027-01-01T15:53:10+00:00",
   "cik": "0001744489",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "DIS",
    "cik": "0001744489",
@@ -5985,9 +5985,9 @@
   }
  },
  "META": {
-  "updated": "2027-01-01T15:10:33+00:00",
+  "updated": "2027-01-01T15:52:22+00:00",
   "cik": "0001326801",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "META",
    "cik": "0001326801",
@@ -6621,9 +6621,9 @@
   }
  },
  "SMCI": {
-  "updated": "2027-01-01T15:09:56+00:00",
+  "updated": "2027-01-01T15:51:40+00:00",
   "cik": "0001375365",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "SMCI",
    "cik": "0001375365",
@@ -6815,9 +6815,9 @@
   }
  },
  "TSLA": {
-  "updated": "2027-01-01T15:10:39+00:00",
+  "updated": "2027-01-01T15:52:28+00:00",
   "cik": "0001318605",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "TSLA",
    "cik": "0001318605",
@@ -7019,9 +7019,9 @@
   }
  },
  "AMD": {
-  "updated": "2027-01-01T15:09:42+00:00",
+  "updated": "2027-01-01T15:51:26+00:00",
   "cik": "0000002488",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "AMD",
    "cik": "0000002488",
@@ -7656,9 +7656,9 @@
   }
  },
  "INTC": {
-  "updated": "2027-01-01T15:09:51+00:00",
+  "updated": "2027-01-01T15:51:35+00:00",
   "cik": "0000050863",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "INTC",
    "cik": "0000050863",
@@ -7827,9 +7827,9 @@
   }
  },
  "AMAT": {
-  "updated": "2027-01-01T15:09:52+00:00",
+  "updated": "2027-01-01T15:51:36+00:00",
   "cik": "0000006951",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "AMAT",
    "cik": "0000006951",
@@ -8010,9 +8010,9 @@
   }
  },
  "UBER": {
-  "updated": "2027-01-01T15:11:00+00:00",
+  "updated": "2027-01-01T15:52:52+00:00",
   "cik": "0001543151",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "UBER",
    "cik": "0001543151",
@@ -8157,9 +8157,9 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 3,
+   "sells": 2,
    "buy_usd": 0,
-   "sell_usd": 184721000.0,
+   "sell_usd": 2482450.0,
    "sells_10b5_1": 0,
    "tx": [
     {
@@ -8185,26 +8185,14 @@
      "after": 226324.0,
      "plan": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1543151/000162620126000024/primarydocument.xml"
-    },
-    {
-     "date": "2026-09-15",
-     "owner": "Uber Technologies, Inc",
-     "title": "10% owner",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 29369600.0,
-     "price": 6.205,
-     "after": 157104000.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000495/ownership.xml"
     }
    ]
   }
  },
  "MSTR": {
-  "updated": "2027-01-01T15:11:09+00:00",
+  "updated": "2027-01-01T15:53:01+00:00",
   "cik": "0001050446",
-  "v": 2,
+  "v": 3,
   "fundamentals": {
    "ticker": "MSTR",
    "cik": "0001050446",
