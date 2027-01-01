@@ -77,3 +77,13 @@ SXR8.DE: {xetra: SXR8 EUR, lse: [CSPX USD, CSP1 GBP]}   # iShares Core S&P 500 (
 QQQ: {}   # Invesco QQQ (Nasdaq-100)
 "ES=F": {}   # S&P 500 E-mini futures
 BTC-USD: {}   # Bitcoin
+# --- podkladové tituly k pákovým produktům (ověřeno 1. 1. 2027) ---
+AMAT: {xetra: AP2 EUR}   # Applied Materials
+UBER: {xetra: UT8 EUR, nyse: UBER USD}   # Uber
+MSTR: {xetra: MIGA EUR}   # Strategy (MicroStrategy)
+MAGZ.L: {xetra: MA9S EUR, lse: [MAGZ USD, MAGP GBP]}   # HANetf Defiance Mag7
+XLK: {nyse_arca: XLK USD}   # Technology Select Sector SPDR
+XBI: {nyse_arca: XBI USD}   # SPDR S&P Biotech ETF
+CNDX.L: {xetra: SXRV EUR, lse: [CNDX USD, CNX1 GBP]}   # iShares Nasdaq 100
+CIND.L: {xetra: SXRU EUR, lse: CIND USD}   # iShares Dow Jones Industrial Average
+VGK: {nyse_arca: VGK USD}   # Vanguard FTSE Europe ETF

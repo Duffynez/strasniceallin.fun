@@ -102,7 +102,6 @@ def test_watchlist_groups():
                 assert t[k] in by and t[k] != t["symbol"], (t["symbol"], k)
         if t.get("variant_of"):
             assert t["group"] == by[t["variant_of"]]["group"], t["symbol"]
-    assert by["SOXL"]["tracks"] == by["SOXL.L"]["tracks"] == "^ICESEMI"
     counts = {}
     for t in tick:
         counts[t["group"]] = counts.get(t["group"], 0) + 1
@@ -137,7 +136,7 @@ def test_watchlist_edit_auto_group(tmp_path, monkeypatch):
     syms = [t["symbol"] for t in tick]
     by = {t["symbol"]: t for t in tick}
     assert by["^OMX"]["group"] == "Indexy" and syms.index("^OMX") == syms.index("^VIX") + 1
-    assert by["ASML"]["group"] == "Polovodiče a AI" and syms[syms.index("ASML") - 1] == "SOXL.L"
+    assert by["ASML"]["group"] == "Polovodiče a AI" and syms[syms.index("ASML") - 1] == "SOXX"
     assert by["KO"]["group"] == "Ostatní" and syms[-1] == "KO" and b"# === Ostatn" in raw
     assert "odebrán" in watchlist_edit.remove("ASML")
     assert "ASML" not in [t["symbol"] for t in yaml.safe_load(p.read_text(encoding="utf-8"))["tickers"]]

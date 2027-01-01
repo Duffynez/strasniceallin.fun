@@ -18,7 +18,7 @@ import time
 import pandas as pd
 
 from . import alerts, events, fx, macro, metrics, news, prices, sec
-from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config, load_listings
+from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config, load_listings, ORPHAN_GROUP
 
 SEC_CACHE = DATA / "sec_cache.json"
 
@@ -111,6 +111,23 @@ def link_variants(rows: list[dict], tick: list[dict], meta: dict | None = None) 
             if r.get(lst):
                 r[lst].sort(key=lambda v: (-abs(float(v["leverage"])) if isinstance(v.get("leverage"), (int, float))
                                            else 0, v["symbol"]))
+
+
+def place_orphans(tick: list[dict], listings: dict[str, dict]) -> list[dict]:
+    """Pákový produkt bez podkladového titulu, který se dá koupit na Xetře, v Londýně nebo na NYSE, přeřadí do
+    ORPHAN_GROUP a tu dá na konec seznamu. Podklad zatím chybějící v burzy.yml se bere jako koupitelný."""
+    have = {t["symbol"] for t in tick}
+    for t in tick:
+        lev = t.get("leverage")
+        und = t.get("variant_of")
+        if lev in (None, "", 1, 1.0) and not und:
+            continue
+        if und in have and (und not in listings or listings[und]["items"]):
+            continue
+        t["group"] = ORPHAN_GROUP
+        if und:                      # jako variant_of by se na Přehledu schoval pod podklad
+            t["tracks"] = t.pop("variant_of")
+    return sorted(tick, key=lambda t: t["group"] == ORPHAN_GROUP)
 
 
 VARIANT_KEYS = ("price", "chg_1d", "ret_1m", "ret_ytd", "ret_1y", "vol_1y", "mdd", "dd_from_ath", "last_date")
@@ -215,9 +232,9 @@ def main(argv=None) -> int:
     t0 = time.time()
     cfg = load_config()
     st = cfg["settings"]
-    tick = cfg["tickers"]
+    listings = load_listings([t["symbol"] for t in cfg["tickers"]])   # kde titul koupit (config/burzy.yml)
+    tick = cfg["tickers"] = place_orphans(cfg["tickers"], listings)
     syms = [t["symbol"] for t in tick]
-    listings = load_listings(syms)   # kde titul koupit (config/burzy.yml)
     bench_sym = st.get("benchmark")
     years = int(st.get("history_years", 10))
     sources: dict[str, dict] = {}
