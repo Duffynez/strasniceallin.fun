@@ -45,15 +45,15 @@ def test_orphans_go_last():
             {"symbol": "NEW", "group": "B"}, {"symbol": "L3", "group": "B", "leverage": 2, "variant_of": "NEW"},
             {"symbol": "L4", "group": "B", "leverage": 2, "variant_of": "PRYC"}]
     out = place_orphans(tick, {"U": x, "N": {"items": [], "note": None}})
-    assert [t["symbol"] for t in out] == ["U", "L1", "N", "NEW", "L3", "L0", "L2", "L4"]
-    assert [t["symbol"] for t in out if t["group"] == ORPHAN_GROUP] == ["L0", "L2", "L4"]
-    assert out[-2]["tracks"] == "N" and "variant_of" not in out[-2]
+    assert [t["symbol"] for t in out] == ["U", "L1", "NEW", "L3", "L0", "N", "L2", "L4"]
+    assert [t["symbol"] for t in out if t["group"] == ORPHAN_GROUP] == ["L0", "N", "L2", "L4"]
+    assert out[-2]["variant_of"] == "N"   # varianta zůstává u podkladu
 
 
-def test_watchlist_leveraged_have_buyable_underlying():
-    """Ve watchlistu nesmí být pákový produkt v běžné skupině bez podkladu, který se dá koupit."""
+def test_watchlist_leveraged_grouped_with_underlying():
+    """Každý pákový produkt ve watchlistu má podklad a skupiny v souboru odpovídají tomu, co udělá build."""
     tick = load_config()["tickers"]
     before = {t["symbol"]: t["group"] for t in tick}
+    assert not [t["symbol"] for t in tick if t.get("leverage") and not t.get("variant_of")]
     out = place_orphans(tick, load_listings())
-    moved = [t["symbol"] for t in out if t["group"] != before[t["symbol"]]]
-    assert all(t.get("variant_of") for t in out if t.get("leverage") and t["group"] != ORPHAN_GROUP), moved
+    assert {t["symbol"]: t["group"] for t in out} == before

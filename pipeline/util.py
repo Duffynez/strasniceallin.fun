@@ -117,7 +117,7 @@ def read_json(path: Path, default=None):
 
 INDEX_GROUP = "Indexy"       # čisté indexy (^…) – na webu vlastní záložka „Indexy“
 DEFAULT_GROUP = "Ostatní"    # ticker bez skupiny
-ORPHAN_GROUP = "Násobené bez podkladového titulu"   # pákové produkty, jejichž podklad se nedá koupit (konec Přehledu)
+ORPHAN_GROUP = "Násobené s nedostupným podkladem"   # pákové produkty, jejichž podklad se nedá koupit (konec Přehledu)
 
 
 def is_index(symbol: str, quote_type: str | None = None) -> bool:
