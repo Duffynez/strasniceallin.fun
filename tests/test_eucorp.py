@@ -20,6 +20,10 @@ NOW = datetime(2027, 1, 1, 15, tzinfo=timezone.utc)
     ("Novo Nordisk A/S – Share repurchase programme", None),
     ("TSMC November 2026 Monthly Revenue Report", None),
     ("LVMH : Information relative au nombre total de droits de vote", None),
+    ("Update on 2026 guidance following supply chain disruption", "vyhled_dolu"),
+    ("CSG Q1 2026 Trading Statement: Strong Start to the Year in Q1. FY 2026 Guidance Reaffirmed", "vysledky"),
+    ("FDA approves Novo's Glemway, the first dual GLP-1 and amylin peptide combination treatment", "studie"),
+    ("Spotify announced organizational changes including a reduction of its workforce by approximately 400", "propousteni"),
     ("Hello world", None)])
 def test_topic(title, code):
     assert E.topic(title) == code
@@ -51,6 +55,10 @@ def test_rhm_all_layouts():
         assert "uidance revised" in r[0]["title"] and r[0]["url"].startswith("https://www.rheinmetall.com/en/ir-data/")
     with pytest.raises(ValueError):
         E.parse_rhm(b"<html></html>")
+    split = '<i>04<!-- -->/<!-- -->11<!-- -->/2026</i>' + a("g", "Full-year guidance revised")
+    assert E.parse_rhm(("<p>x</p>" + split).encode())[0]["date"] == "2026-11-04"
+    with pytest.raises(ValueError):          # jediné datum v hlavičce stránky nesmí dostat všechna oznámení
+        E.parse_rhm(("01/03/2026" + "".join(a(f"n{i}", "Full-year guidance revised") for i in range(4))).encode())
 
 
 def test_fr():
@@ -115,3 +123,11 @@ def test_sending_is_off():
     from pipeline.util import CONFIG
     n = yaml.safe_load((CONFIG / "alerts.yml").read_text(encoding="utf-8"))["notify"]
     assert not n["ntfy"] and not n["github_issue"]
+
+
+def test_6k_titles():
+    t = X.k6_title("Form 40-F o Rule 101(b)(7): o SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934 ... "
+                   "Date: December 10, 2026 By /s/ Wendell Huang Wendell Huang Senior Vice President and Chief Financial Officer TSMC to acquire a plant")
+    assert t == "TSMC to acquire a plant"
+    assert X.short_title("FDA approves Glemway · It works") == "FDA approves Glemway"
+    assert X.short_title("Novo lowers outlook Bagsværd, Denmark, 1 May") == "Novo lowers outlook"

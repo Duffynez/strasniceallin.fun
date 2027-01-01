@@ -295,7 +295,7 @@ async function init() {
 
 // zdroje dat česky (Nastavení, banner o výpadku)
 const SRC_NAMES = { prices: 'Ceny', fx: 'Kurzy ČNB', sec: 'Výkazy a insideři (SEC)', events: 'Termíny výsledků a dividend', variants: 'Násobené produkty', macro: 'Dlaždice v Makru',
-  lookthrough: 'Složení fondů', dividends: 'Dividendy', risk: 'Teploměr rizika', marketcal: 'Svátky burz a centrální banky', secwarn: 'Varování z podání SEC', fundhist: 'Historie hospodaření a fondy',
+  lookthrough: 'Složení fondů', dividends: 'Dividendy', risk: 'Teploměr rizika', marketcal: 'Svátky burz a centrální banky', secwarn: 'Důležité události u firem', fundhist: 'Historie hospodaření a fondy',
   czcorp: 'Oznámení českých firem', czmacro: 'Česko, eurozóna a výnosové křivky', smartalerts: 'Hlídané události', etfprofile: 'Profily fondů', heatmap: 'Mapa sektorů', analyst: 'Odhady analytiků a loga',
   newsbtc: 'Důležité zprávy a Bitcoin', gold: 'Zlato v korunách', cols_perf: 'Sloupce: výkonnost', cols_fund: 'Sloupce: hospodaření', cols_events: 'Sloupce: události', closes: 'Ceny pro vlastní období', calendar: 'Kalendář', alerts: 'Vyhodnocení událostí' };
 const srcName = k => SRC_NAMES[k.replace(/\.post$/, '')] || k;

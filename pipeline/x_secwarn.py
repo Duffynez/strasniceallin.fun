@@ -66,7 +66,8 @@ WHY = {
 WHY_NT = "Firma nestihla výkaz včas a žádá o odklad. Často to souvisí s problémy v účetnictví."
 OFFER_FORMS = {"424B5"}      # prospekt k prodeji cenných papírů (MSTR, IREN…); v jednom měsíci stačí jednou
 K6_DAYS = 120                # 6-K (Novo Nordisk, TSMC, Spotify) jsou jich desítky ročně → jen 4 měsíce
-MAX_K6 = 15                  # max. stažených 6-K za běh
+MAX_K6 = 30                  # max. stažených 6-K za běh
+K6_V = 2                     # změna čtení 6-K → texty se stáhnou znovu
 ROWS_V = 2                   # změna výběru řádků → cache se stáhne znovu
 NT_FORMS = {"NT 10-K": "Pozdní podání výroční zprávy (NT 10-K)",
             "NT 10-Q": "Pozdní podání čtvrtletní zprávy (NT 10-Q)",
@@ -162,7 +163,7 @@ def classify(row: dict, cik: str | int, docs: dict) -> list[dict]:
         code = x_eucorp.topic(head) if head else None
         if not code:
             return []                        # rutina, nebo text ještě nemáme
-        return [{**x_eucorp.event(code, row["date"], url, "", "", row["acc"], "6-K"), "src": None}]
+        return [{**x_eucorp.event(code, row["date"], url, "", short_title(head), row["acc"], "6-K"), "src": None}]
     if row["form"] in D13_FORMS:
         return [{**base, "code": "13D", "sev": 1, "why": WHY["13D"],
                  "label": "Nový podíl nad 5 % s aktivním záměrem (Schedule 13D)"}]
@@ -305,24 +306,37 @@ def refresh(ctx: dict, cache: dict, now: datetime, today: date) -> list[str]:
             except Exception as ex:
                 errs.append(f"{s} 8-K {r['acc']}: {ex}")
     k6 = sorted(((r["date"], s, e["cik"], r) for s, e in subs.items() for r in e.get("rows", [])
-                 if r["form"] == "6-K" and r["acc"] not in docs), key=lambda x: x[0], reverse=True)
+                 if r["form"] == "6-K" and (docs.get(r["acc"]) or {}).get("v") != K6_V), key=lambda x: x[0], reverse=True)
     for _, s, cik, r in k6[:MAX_K6]:
         if not budget.left():
             break
         try:
-            docs[r["acc"]] = {"head": k6_head(cik, r), "checked": today.isoformat()}
+            docs[r["acc"]] = {"v": K6_V, "head": k6_head(cik, r), "checked": today.isoformat()}
         except Exception as ex:
             errs.append(f"{s} 6-K {r['acc']}: {ex}")
     return errs
 
 
-_K6_COVER = re.compile(r"form\s*40-?\s*F\b|rule\s*12g3-2\(b\)|82-\s*_+|incorporat\w+ by reference", re.I)
+_K6_COVER = re.compile(r"form\s*40-?\s*F\b|rule\s*12g3-2\(b\)|82-\s*_+|incorporat\w+ by reference|"
+                       r"rule\s*101\(b\)\(7\)\s*:?|information contained in this report on form 6-k", re.I)
+_K6_SIGN = re.compile(r"signatures?\b.{0,400}?pursuant to the requirements.{0,700}?(?:chief financial officer|vice president|"
+                      r"general counsel|secretary|director)[^A-Za-z]*(?:(?:and|&)\s+)?(?:chief financial officer)?(?:\s*/?\s*spokesperson)?", re.I)
 
 
 def k6_title(text: str) -> str:
     """Začátek vlastního oznámení: text za úvodní stránkou formuláře 6-K (ta je u všech stejná)."""
     cover = [m.end() for m in _K6_COVER.finditer(text[:5000])]
-    return text[cover[-1] if cover else 0:].strip(" _.☒☐[]()xX:;-")[:400]
+    body = text[cover[-1] if cover else 0:].strip(" _.☒☐[]()xX:;-")
+    m = _K6_SIGN.match(re.sub(r"^o ", "", body))      # TSMC: podpis je před oznámením
+    if m:
+        body = re.sub(r"^o ", "", body)[m.end():].strip(" _.,:;-")
+    return body[:400]
+
+
+def short_title(head: str, n: int = 150) -> str:
+    """Začátek textu oznámení jako titulek: po první odrážku / místo vydání, nejvýš n znaků."""
+    t = re.split(r"\s[·•]\s|\s(?=[A-ZÆØÅ][\wæøå]+ ?, (?:Denmark|Taiwan|Luxembourg))", head.strip(), maxsplit=1)[0].strip()
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
 def k6_head(cik: str, row: dict) -> str:
