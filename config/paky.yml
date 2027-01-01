@@ -233,6 +233,44 @@ DIS:
   - {lev: 3, name: "Leverage Shares 3× Long Disney", isin: XS3467854462, lse: [DIS3 USD, 3DIS GBP, 3DIE EUR], xetra: [3DIE EUR]}
 NVO:
   - {lev: 2, name: "Defiance Daily Target 2× Long NVO", nyse_arca: [NVOX USD]}
+AVGO:
+  - {lev: 3, name: "Leverage Shares 3× Long Broadcom", isin: XS3068789307, lse: [AVG3 USD, 3AVG GBP]}
+  - {lev: -3, name: "Leverage Shares 3× Short Broadcom", isin: XS3068789562, lse: [AVOS USD, SAVG GBP]}
+ASML:
+  - {lev: 3, name: "Leverage Shares 3× Long ASML", isin: XS3068790065, lse: [ASL3 USD, 3ASM GBP]}
+  - {lev: -3, name: "Leverage Shares 3× Short ASML", isin: XS3068790222, lse: [ASMS USD, SASL GBP]}
+MU:
+  - {lev: 2, name: "Leverage Shares 2× Long Micron", isin: IE00BKT66K01, lse: [MU2 USD, 2MU GBP, 2MUE EUR], xetra: [2MUE EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Micron", isin: XS3415295578, lse: [MIC3 USD, MICP GBP]}
+  - {lev: -2, name: "Defiance Daily Target 2× Short MU", nyse_arca: [MUZ USD]}
+PLTR:
+  - {lev: 2, name: "ProShares Ultra PLTR", nyse_arca: [PLTA USD]}
+  - {lev: 3, name: "Leverage Shares 3× Long Palantir", isin: XS2663694680, lse: [PLT3 USD, 3PLT GBP, 3PRE EUR], xetra: [PLT3 EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Palantir", isin: XS2856105833, lse: [3LPA USD, PAL3 GBP]}
+  - {lev: -3, name: "GraniteShares 3× Short Palantir", isin: XS3069876582, lse: [3SPA USD, SPL3 GBP]}
+AMZN:
+  - {lev: 2, name: "Leverage Shares 2× Long Amazon", isin: IE00BF03XH11, lse: [AMZ2 USD, 2AMZ GBP, AMZE EUR]}
+  - {lev: 3, name: "Leverage Shares 3× Long Amazon", isin: IE00BK5BZQ82, lse: [AMZ3 USD, 3AMZ GBP, 3AME EUR], xetra: [3AN EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Amazon", isin: XS2675292218, lse: [3LZN USD, 3LZP GBP, 3LPE EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short Amazon", isin: XS3135032160, lse: [AM3S USD, 3SAM GBP, 3SMZ EUR], xetra: [3SAM EUR]}
+  - {lev: -3, name: "GraniteShares 3× Short Amazon", isin: XS2671672900, lse: [3SZN USD, 3SZP GBP, 3SPE EUR]}
+COIN:
+  - {lev: 2, name: "ProShares Ultra COIN", nyse_arca: [COIA USD]}
+  - {lev: 3, name: "Leverage Shares 3× Long Coinbase", isin: XS3570713134, lse: [CON3 USD, 3CON GBP, 3CNE EUR], xetra: [3COI EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Coinbase", isin: XS2575914176, lse: [3LCO USD, LCO3 GBP]}
+  - {lev: -3, name: "Leverage Shares 3× Short Coinbase", isin: XS3107206156, lse: [CO3S USD, S3CO GBP]}
+XOM:
+  - {lev: 3, name: "Leverage Shares 3× Long Exxon", isin: XS2595672549, lse: [XOM3 USD, 3XOM GBP], xetra: [XOM3 EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short Exxon", isin: XS2595672895, lse: [XO3S USD, 3SXO GBP], xetra: [XO3S EUR]}
+LLY:
+  - {lev: 2, name: "Defiance Daily Target 2× Long LLY", nyse_arca: [LLYX USD]}
+  - {lev: 3, name: "Leverage Shares 3× Long Eli Lilly", isin: XS3068786626, lse: [LLY3 USD, 3LLY GBP]}
+  - {lev: -3, name: "Leverage Shares 3× Short Eli Lilly", isin: XS3068786972, lse: [LLYS USD, SLLY GBP]}
+RACE:
+  - {lev: 3, name: "Leverage Shares 3× Long Ferrari", isin: XS2595673190, lse: [RAC3 USD, 3RAC GBP], xetra: [3RAC EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short Ferrari", isin: XS2595673786, lse: [RA3S USD, 3SRA GBP], xetra: [RAS3 EUR]}
+BRK-B:
+  - {lev: 2, name: "Leverage Shares 2× Long Berkshire Hathaway", isin: XS2399369110, lse: [BRK2 USD, 2BRK GBP, 2BRE EUR], xetra: [2BRE EUR]}
 "EURUSD=X":
   - {lev: 2, name: "ProShares Ultra Euro", nyse_arca: [ULE USD]}
   - {lev: 3, name: "WisdomTree Long EUR Short USD 3× Daily", isin: JE00B3Y5F176, lse: [LEU3 USD]}

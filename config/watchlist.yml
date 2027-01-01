@@ -736,6 +736,76 @@ tickers:
     isin: XS3299464282
     variant_of: CRWV
     leverage: 3
+  - symbol: AVGO
+    name: "Broadcom"
+    group: "Polovodiče a AI"
+  - symbol: AVG3.L
+    name: "Leverage Shares 3× Long Broadcom (USD)"
+    group: "Polovodiče a AI"
+    isin: XS3068789307
+    variant_of: AVGO
+    leverage: 3
+  - symbol: AVOS.L
+    name: "Leverage Shares 3× Short Broadcom (USD)"
+    group: "Polovodiče a AI"
+    isin: XS3068789562
+    variant_of: AVGO
+    leverage: -3
+  - symbol: ASML
+    name: "ASML"
+    group: "Polovodiče a AI"
+  - symbol: ASL3.L
+    name: "Leverage Shares 3× Long ASML (USD)"
+    group: "Polovodiče a AI"
+    isin: XS3068790065
+    variant_of: ASML
+    leverage: 3
+  - symbol: ASMS.L
+    name: "Leverage Shares 3× Short ASML (USD)"
+    group: "Polovodiče a AI"
+    isin: XS3068790222
+    variant_of: ASML
+    leverage: -3
+  - symbol: MU
+    name: "Micron"
+    group: "Polovodiče a AI"
+  - symbol: MU2.L
+    name: "Leverage Shares 2× Long Micron (USD)"
+    group: "Polovodiče a AI"
+    isin: IE00BKT66K01
+    variant_of: MU
+    leverage: 2
+  - symbol: MIC3.L
+    name: "GraniteShares 3× Long Micron (USD)"
+    group: "Polovodiče a AI"
+    isin: XS3415295578
+    variant_of: MU
+    leverage: 3
+  - symbol: MUZ
+    name: "Defiance Daily Target 2× Short MU"
+    group: "Polovodiče a AI"
+    variant_of: MU
+    leverage: -2
+  - symbol: PLTR
+    name: "Palantir"
+    group: "Polovodiče a AI"
+  - symbol: PLTA
+    name: "ProShares Ultra PLTR (2×)"
+    group: "Polovodiče a AI"
+    variant_of: PLTR
+    leverage: 2
+  - symbol: PLT3.L
+    name: "Leverage Shares 3× Long Palantir (USD)"
+    group: "Polovodiče a AI"
+    isin: XS2663694680
+    variant_of: PLTR
+    leverage: 3
+  - symbol: 3SPA.L
+    name: "GraniteShares 3× Short Palantir (USD)"
+    group: "Polovodiče a AI"
+    isin: XS3069876582
+    variant_of: PLTR
+    leverage: -3
   - symbol: IREN
     name: IREN
     group: "Násobené s nedostupným podkladem"
@@ -880,6 +950,27 @@ tickers:
   - symbol: IBM
     name: IBM
     group: "Velké technologie"
+  - symbol: AMZN
+    name: "Amazon"
+    group: "Velké technologie"
+  - symbol: AMZ2.L
+    name: "Leverage Shares 2× Long Amazon (USD)"
+    group: "Velké technologie"
+    isin: IE00BF03XH11
+    variant_of: AMZN
+    leverage: 2
+  - symbol: AMZ3.L
+    name: "Leverage Shares 3× Long Amazon (USD)"
+    group: "Velké technologie"
+    isin: IE00BK5BZQ82
+    variant_of: AMZN
+    leverage: 3
+  - symbol: AM3S.L
+    name: "Leverage Shares 3× Short Amazon (USD)"
+    group: "Velké technologie"
+    isin: XS3135032160
+    variant_of: AMZN
+    leverage: -3
 
   # === Internet, média a nové trendy – streaming, sdílená ekonomika, vesmír, kvantové počítače, bitcoinové firmy ===
   - symbol: NFLX
@@ -952,6 +1043,26 @@ tickers:
     isin: XS2970736307
     variant_of: MSTR
     leverage: -3
+  - symbol: COIN
+    name: "Coinbase"
+    group: "Internet, média a nové trendy"
+  - symbol: COIA
+    name: "ProShares Ultra COIN (2×)"
+    group: "Internet, média a nové trendy"
+    variant_of: COIN
+    leverage: 2
+  - symbol: CON3.L
+    name: "Leverage Shares 3× Long Coinbase (USD)"
+    group: "Internet, média a nové trendy"
+    isin: XS3570713134
+    variant_of: COIN
+    leverage: 3
+  - symbol: CO3S.L
+    name: "Leverage Shares 3× Short Coinbase (USD)"
+    group: "Internet, média a nové trendy"
+    isin: XS3107206156
+    variant_of: COIN
+    leverage: -3
 
   # === Obrana, průmysl a energie – evropská zbrojovka, průmysl a energetika ===
   - symbol: RHM.DE
@@ -978,6 +1089,22 @@ tickers:
   - symbol: SIE.DE
     name: Siemens
     group: "Obrana, průmysl a energie"
+  - symbol: XOM
+    name: "ExxonMobil"
+    group: "Obrana, průmysl a energie"
+    isin: US30233Q1085
+  - symbol: XOM3.L
+    name: "Leverage Shares 3× Long Exxon (USD)"
+    group: "Obrana, průmysl a energie"
+    isin: XS2595672549
+    variant_of: XOM
+    leverage: 3
+  - symbol: XO3S.L
+    name: "Leverage Shares 3× Short Exxon (USD)"
+    group: "Obrana, průmysl a energie"
+    isin: XS2595672895
+    variant_of: XOM
+    leverage: -3
 
   # === Spotřebitelé a zdraví – značky, zábava, léky a biotechnologie ===
   - symbol: MC.PA
@@ -1002,6 +1129,52 @@ tickers:
     name: "Defiance Daily Target 2× Long NVO"
     group: "Spotřebitelé a zdraví"
     variant_of: NVO
+    leverage: 2
+  - symbol: LLY
+    name: "Eli Lilly"
+    group: "Spotřebitelé a zdraví"
+  - symbol: LLYX
+    name: "Defiance Daily Target 2× Long LLY"
+    group: "Spotřebitelé a zdraví"
+    variant_of: LLY
+    leverage: 2
+  - symbol: LLY3.L
+    name: "Leverage Shares 3× Long Eli Lilly (USD)"
+    group: "Spotřebitelé a zdraví"
+    isin: XS3068786626
+    variant_of: LLY
+    leverage: 3
+  - symbol: LLYS.L
+    name: "Leverage Shares 3× Short Eli Lilly (USD)"
+    group: "Spotřebitelé a zdraví"
+    isin: XS3068786972
+    variant_of: LLY
+    leverage: -3
+  - symbol: RACE
+    name: "Ferrari"
+    group: "Spotřebitelé a zdraví"
+  - symbol: RAC3.L
+    name: "Leverage Shares 3× Long Ferrari (USD)"
+    group: "Spotřebitelé a zdraví"
+    isin: XS2595673190
+    variant_of: RACE
+    leverage: 3
+  - symbol: RA3S.L
+    name: "Leverage Shares 3× Short Ferrari (USD)"
+    group: "Spotřebitelé a zdraví"
+    isin: XS2595673786
+    variant_of: RACE
+    leverage: -3
+
+  # === Finance a holdingy – investiční holdingy a finanční firmy ===
+  - symbol: BRK-B
+    name: "Berkshire Hathaway (B)"
+    group: "Finance a holdingy"
+  - symbol: BRK2.L
+    name: "Leverage Shares 2× Long Berkshire Hathaway (USD)"
+    group: "Finance a holdingy"
+    isin: XS2399369110
+    variant_of: BRK-B
     leverage: 2
 
   # === Měny a krypto – kurzy měn a bitcoin ===

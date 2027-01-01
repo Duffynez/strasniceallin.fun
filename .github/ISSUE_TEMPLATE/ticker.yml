@@ -29,6 +29,7 @@ body:
         - "Internet, média a nové trendy"
         - "Obrana, průmysl a energie"
         - "Spotřebitelé a zdraví"
+        - "Finance a holdingy"
         - "Měny a krypto"
         - "Ostatní"
     validations: {required: false}

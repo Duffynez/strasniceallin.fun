@@ -134,7 +134,7 @@ def test_watchlist_edit_auto_group(tmp_path, monkeypatch):
     monkeypatch.setattr(watchlist_edit, "PATH", p)
     assert "Indexy" in watchlist_edit.add("^OMX", None, "OMX Stockholm 30")
     assert "Ostatní" in watchlist_edit.add("KO")
-    assert "Polovodiče a AI" in watchlist_edit.add("ASML", "polovodiče a ai")  # převezme zápis existující skupiny
+    assert "Polovodiče a AI" in watchlist_edit.add("KLAC", "polovodiče a ai")  # převezme zápis existující skupiny
     raw = p.read_bytes()
     assert b"\r\n" in raw and b"\n" not in raw.replace(b"\r\n", b"")  # CRLF zůstane
     tick = yaml.safe_load(raw.decode("utf-8"))["tickers"]
@@ -143,10 +143,10 @@ def test_watchlist_edit_auto_group(tmp_path, monkeypatch):
     # nový ticker jde hned za poslední titul své skupiny
     last_in_group = lambda s: [x for x in syms if by[x].get("group") == by[s]["group"]][-1] == s and by[syms[syms.index(s) - 1]]["group"] == by[s]["group"]
     assert by["^OMX"]["group"] == "Indexy" and last_in_group("^OMX")
-    assert by["ASML"]["group"] == "Polovodiče a AI" and last_in_group("ASML")
+    assert by["KLAC"]["group"] == "Polovodiče a AI" and last_in_group("KLAC")
     assert by["KO"]["group"] == "Ostatní" and syms[-1] == "KO" and b"# === Ostatn" in raw
-    assert "odebrán" in watchlist_edit.remove("ASML")
-    assert "ASML" not in [t["symbol"] for t in yaml.safe_load(p.read_text(encoding="utf-8"))["tickers"]]
+    assert "odebrán" in watchlist_edit.remove("KLAC")
+    assert "KLAC" not in [t["symbol"] for t in yaml.safe_load(p.read_text(encoding="utf-8"))["tickers"]]
     body = "### Akce\n\npřidat\n\n### Co přidat / odebrat\n\nko\n\n### Skupina (nepovinné)\n\nautomaticky\n"
     assert watchlist_edit.parse_issue(body) == {"action": "přidat", "query": "ko"}
 
