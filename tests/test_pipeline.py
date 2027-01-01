@@ -140,8 +140,10 @@ def test_watchlist_edit_auto_group(tmp_path, monkeypatch):
     tick = yaml.safe_load(raw.decode("utf-8"))["tickers"]
     syms = [t["symbol"] for t in tick]
     by = {t["symbol"]: t for t in tick}
-    assert by["^OMX"]["group"] == "Indexy" and syms.index("^OMX") == syms.index("^VIX") + 1
-    assert by["ASML"]["group"] == "Polovodiče a AI" and syms[syms.index("ASML") - 1] == "IREN"
+    # nový ticker jde hned za poslední titul své skupiny
+    last_in_group = lambda s: [x for x in syms if by[x].get("group") == by[s]["group"]][-1] == s and by[syms[syms.index(s) - 1]]["group"] == by[s]["group"]
+    assert by["^OMX"]["group"] == "Indexy" and last_in_group("^OMX")
+    assert by["ASML"]["group"] == "Polovodiče a AI" and last_in_group("ASML")
     assert by["KO"]["group"] == "Ostatní" and syms[-1] == "KO" and b"# === Ostatn" in raw
     assert "odebrán" in watchlist_edit.remove("ASML")
     assert "ASML" not in [t["symbol"] for t in yaml.safe_load(p.read_text(encoding="utf-8"))["tickers"]]

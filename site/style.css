@@ -155,7 +155,8 @@ table.grid th[data-k="listings"] { text-align: left }
 /* mobil: ceny co nejdřív na obrazovce */
 @media (max-width: 760px) {
   header.top { padding: 6px 8px; flex-wrap: nowrap; gap: 2px } header.top .brand { margin: 0 } header.top .brand span, header.top .right { display: none }
-  nav { display: flex; flex: 1; justify-content: space-between } nav a { padding: 8px 7px; white-space: nowrap }
+  nav { display: flex; flex: 1; justify-content: space-between } nav a { padding: 8px 4px; white-space: nowrap }
+  nav { min-width: 0; overflow-x: auto; scrollbar-width: none }
   #movers, #chips, #calcat { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -10px; margin-right: -10px; padding: 0 10px }
   #movers .card { flex: 0 0 118px; padding: 6px 10px } #movers .card .v { font-size: 16px } #movers .k { white-space: nowrap }
   .chip { flex: none; padding: 7px 12px }

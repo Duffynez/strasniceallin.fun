@@ -203,10 +203,10 @@ const errBox = e => `<div class="banner warn">${navigator.onLine === false ? 'Js
 // Načítají se v tomto pořadí (async=false) – glossary_a/_b musí běžet před glossary/terms/tooltip.
 const EXT = ['search', 'live', 'lookthrough', 'dividends', 'risk',
   'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes',
-  'cols_perf', 'cols_fund', 'cols_events', 'variants',
+  'cols_perf', 'cols_fund', 'cols_events', 'variants', 'paky',
   'glossary_a', 'glossary_b', 'glossary', 'cols_custom', 'tooltip', 'terms'];
 // Pořadí odkazů v menu (INV.addView vkládá podle něj); neznámé stránky jdou před Učebnici.
-const NAV_ORDER = { '': 0, kalendar: 20, makro: 30, ucebnice: 90, nastaveni: 100 };
+const NAV_ORDER = { '': 0, kalendar: 20, makro: 30, nasobene: 40, ucebnice: 90, nastaveni: 100 };
 // ---------- registr sloupců tabulky na Přehledu (INV.addColumn) ----------
 const COLGROUPS = ['Základ', 'Výkonnost', 'Riziko a technika', 'Ocenění', 'Fundamenty', 'Dividendy', 'Události a zprávy', 'Analytici', 'ETF', 'Ostatní'];
 const COLTYPES = ['pct', 'pct_plain', 'num', 'px', 'czk', 'big', 'date', 'days', 'text', 'html'];

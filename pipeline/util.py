@@ -167,6 +167,42 @@ def load_config() -> dict:
 LISTING_EXCHANGES = {"xetra": "Xetra", "lse": "Londýn", "nyse": "NYSE", "nyse_arca": "NYSE Arca"}
 
 
+LEV_KEYS = {"lev", "name", "isin", "note", *LISTING_EXCHANGES}
+
+
+def load_leveraged(path: Path | None = None) -> dict[str, list[dict]]:
+    """config/paky.yml → {podklad: [{lev, name, isin, note, items: [{exchange, ticker, currency}]}]}.
+
+    Úplný seznam násobených produktů, i těch, které ve watchlistu nejsou. Vadný řádek se přeskočí a zapíše do logu."""
+    import yaml
+    try:
+        raw = yaml.safe_load((path or CONFIG / "paky.yml").read_text(encoding="utf-8")) or {}
+        out = {}
+        for und, rows in raw.items():
+            good = []
+            for d in rows or []:
+                try:
+                    items = [{"exchange": label, "ticker": tk, "currency": cur}
+                             for k, label in LISTING_EXCHANGES.items() for tk, cur in (str(x).split() for x in d.get(k) or [])]
+                    if set(d) - LEV_KEYS or not items or not d.get("name") or abs(float(d["lev"])) <= 1:
+                        raise ValueError("chybí údaj nebo neznámý klíč")
+                    good.append({"lev": d["lev"], "name": d["name"], "isin": d.get("isin"), "note": d.get("note"), "items": items})
+                except (ValueError, TypeError, KeyError, AttributeError) as e:
+                    log(f"páky: {und} přeskočeno {d!r} ({e})")
+            if good:
+                out[str(und).strip().upper()] = good
+        return out
+    except (OSError, yaml.YAMLError, AttributeError) as e:
+        log(f"páky: soubor nejde načíst ({e})")
+        return {}
+
+
+def product_symbols(p: dict) -> list[str]:
+    """Yahoo symboly kotací produktu z paky.yml (Londýn .L, Xetra .DE, NYSE bez přípony)."""
+    suf = {"Londýn": ".L", "Xetra": ".DE"}
+    return [x["ticker"].rstrip(".") + suf.get(x["exchange"], "") for x in p["items"]]
+
+
 def load_listings(symbols=None, path: Path | None = None) -> dict[str, dict]:
     """config/burzy.yml → {symbol: {"items": [{exchange, ticker, currency}], "note": str | None}}.
 
@@ -203,4 +239,9 @@ def load_listings(symbols=None, path: Path | None = None) -> dict[str, dict]:
             log(f"burzy: {sym} přeskočeno, nerozumím: {', '.join(sorted(map(str, bad)))}")
             continue
         out[sym] = {"items": items, "note": d.get("note") or None}
+    if path is None:      # násobené produkty mají burzy v paky.yml, v burzy.yml se neopakují
+        for p in (p for rows in load_leveraged().values() for p in rows):
+            for s in product_symbols(p):
+                if s not in out and (known is None or s in known):
+                    out[s] = {"items": p["items"], "note": None}
     return out

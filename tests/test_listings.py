@@ -2,8 +2,8 @@
 import re
 
 from pipeline import scope
-from pipeline.build import place_orphans
-from pipeline.util import ORPHAN_GROUP, is_index, load_config, load_listings
+from pipeline.build import build_leveraged, place_orphans
+from pipeline.util import ORPHAN_GROUP, is_index, load_config, load_leveraged, load_listings, product_symbols
 
 
 def test_config_format():
@@ -71,3 +71,35 @@ def test_index_products_stay_with_index():
     assert {t["group"] for t in out} == {"Indexy", "B"}
     assert scope.plain_on_index(tick[1]) and not scope.cfg_leveraged(tick[1])   # běžné ETF má dál zprávy a události
     assert scope.cfg_leveraged(tick[2]) and not scope.plain_on_index(tick[3])
+
+
+def test_leveraged_catalog():
+    """config/paky.yml: každý podklad je ve watchlistu a sledované produkty sedí na podklad, páku i burzy."""
+    cat, tick = load_leveraged(), load_config()["tickers"]
+    wl = {t["symbol"]: t for t in tick}
+    assert set(cat) <= set(wl) and sum(map(len, cat.values())) > 150
+    isins = [p["isin"] for ps in cat.values() for p in ps if p["isin"]]
+    assert len(isins) == len(set(isins))
+    lst = load_listings(wl)
+    for und, ps in cat.items():
+        for p in ps:
+            for s in product_symbols(p):
+                if s in wl:
+                    assert (wl[s].get("variant_of"), wl[s].get("leverage")) == (und, p["lev"]), s
+                    assert {x["ticker"] for x in lst[s]["items"]} == {x["ticker"] for x in p["items"]}, s
+        # každý násobek s londýnským produktem má mezi sledovanými aspoň jeden z Londýna
+        for lev in {p["lev"] for p in ps if any(x["exchange"] == "Londýn" for x in p["items"])}:
+            assert any(s.endswith(".L") and t.get("variant_of") == und and t.get("leverage") == lev for s, t in wl.items()), (und, lev)
+
+
+def test_leveraged_bad_rows_and_build(tmp_path):
+    p = tmp_path / "p.yml"
+    p.write_text("aaa:\n  - {lev: 3, name: A3, lse: [A3 USD], xetra: [A3X EUR]}\n  - {lev: 1, name: A1, lse: [A1 USD]}\n"
+                 "  - {lev: 2, name: A2}\n  - {lev: -2, name: S2, nyse_arca: [S2 USD]}\n", encoding="utf-8")
+    cat = load_leveraged(p)
+    assert [x["name"] for x in cat["AAA"]] == ["A3", "S2"]
+    rows = [{"symbol": "AAA", "name": "A"}, {"symbol": "A3.L", "name": "A3", "variant_of": "AAA", "leverage": 3},
+            {"symbol": "NQ", "name": "N", "variant_of": "AAA", "leverage": 2}, {"symbol": "B", "name": "B"}]
+    out = build_leveraged(rows, cat)["underlyings"]
+    assert [(x["lev"], x["symbol"]) for x in out["AAA"]] == [(2, "NQ"), (3, "A3.L"), (-2, None)] and out["B"] == []
+    assert load_leveraged(tmp_path / "neni.yml") == {}

@@ -19,10 +19,11 @@
 #    alert_pct_from_target (upozornit už při přiblížení na X %, výchozí 3),
 #    variant_of: <SYMBOL> + leverage: 3  = násobený produkt na firmu nebo index – nezobrazí se jako řádek
 #      Přehledu, ale v detailu toho, na co je (záporná páka = short). leverage: 1 = běžné ETF na index.
+#      Úplný seznam násobených produktů (i těch bez ceny) je v config/paky.yml; tady je pro každý násobek jeden, přednost má Londýn.
 #    index_name: "Magnificent 7"  = ETF zastupuje index nebo téma: řádek Přehledu se jmenuje podle indexu
 #      a pod názvem je napsáno, podle kterého ETF má kurz. Použij, když index sám nemá na Yahoo historii cen.
 #    Násobený produkt na firmu, která se nedá koupit na Xetře, v Londýně ani na NYSE (viz burzy.yml), web i s firmou
-#      přesune do skupiny „Násobené s nedostupným podkladem“ na konec Přehledu. Indexů se to netýká.
+#      přesune do skupiny „Násobené s nedostupným podkladem“ na konec Přehledu. Indexů, měn a krypta se to netýká.
 #    leverage bez variant_of/tracks + underlying_name = pákový produkt, jehož podklad ve watchlistu není (např. LABD −3× S&P Biotech),
 #    lookthrough (u ETF zdroj složení: ishares:<id> | vanguard:<id> | xtrackers | amundi | off; justetf jen výslovně – šedá zóna podmínek justETF).
 #  POZOR: repo je veřejné – vše v tomto souboru je vidět.
@@ -76,6 +77,41 @@ tickers:
     isin: XS2399364582
     variant_of: "^GSPC"
     leverage: 5
+  - symbol: XS2D.L
+    name: "Xtrackers S&P 500 2× Leveraged Daily Swap UCITS ETF (USD)"
+    group: Indexy
+    isin: LU0411078552
+    variant_of: "^GSPC"
+    leverage: 2
+  - symbol: 3USL.L
+    name: "WisdomTree S&P 500 3× Daily Leveraged (USD)"
+    group: Indexy
+    isin: IE00B7Y34M31
+    variant_of: "^GSPC"
+    leverage: 3
+  - symbol: SPYU
+    name: "MAX S&P 500 4× Leveraged ETNs"
+    group: Indexy
+    variant_of: "^GSPC"
+    leverage: 4
+  - symbol: XT2D.L
+    name: "Xtrackers S&P 500 2× Inverse Daily Swap UCITS ETF (USD)"
+    group: Indexy
+    isin: LU0411078636
+    variant_of: "^GSPC"
+    leverage: -2
+  - symbol: 3USS.L
+    name: "WisdomTree S&P 500 3× Daily Short (USD)"
+    group: Indexy
+    isin: IE00B8K7KM88
+    variant_of: "^GSPC"
+    leverage: -3
+  - symbol: 5USS.L
+    name: "WisdomTree S&P 500 5× Daily Short (USD)"
+    group: Indexy
+    isin: XS2771642308
+    variant_of: "^GSPC"
+    leverage: -5
   - symbol: "^NDX"
     name: "Nasdaq-100"
     group: Indexy
@@ -97,6 +133,41 @@ tickers:
     group: Indexy
     variant_of: "^NDX"
     leverage: 3
+  - symbol: L8I7.DE
+    name: "Amundi Nasdaq-100 Daily (2×) Leveraged UCITS ETF"
+    group: Indexy
+    isin: FR0010342592
+    variant_of: "^NDX"
+    leverage: 2
+  - symbol: QQQ3.L
+    name: "WisdomTree NASDAQ 100 3× Daily Leveraged (USD)"
+    group: Indexy
+    isin: IE00BLRPRL42
+    variant_of: "^NDX"
+    leverage: 3
+  - symbol: QQQ5.L
+    name: "Leverage Shares 5× Long Nasdaq 100 (USD)"
+    group: Indexy
+    isin: XS2399364152
+    variant_of: "^NDX"
+    leverage: 5
+  - symbol: QID
+    name: "ProShares UltraShort QQQ"
+    group: Indexy
+    variant_of: "^NDX"
+    leverage: -2
+  - symbol: QQQS.L
+    name: "WisdomTree NASDAQ 100 3× Daily Short (USD)"
+    group: Indexy
+    isin: IE00BLRPRJ20
+    variant_of: "^NDX"
+    leverage: -3
+  - symbol: QS5S.L
+    name: "WisdomTree NASDAQ 100 5× Daily Short (USD)"
+    group: Indexy
+    isin: XS2771611840
+    variant_of: "^NDX"
+    leverage: -5
   - symbol: "^DJI"
     name: "Dow Jones"
     group: Indexy
@@ -113,6 +184,21 @@ tickers:
     isin: US74347X8231
     variant_of: "^DJI"
     leverage: 3
+  - symbol: DDM
+    name: "ProShares Ultra Dow 30"
+    group: Indexy
+    variant_of: "^DJI"
+    leverage: 2
+  - symbol: DXD
+    name: "ProShares UltraShort Dow 30"
+    group: Indexy
+    variant_of: "^DJI"
+    leverage: -2
+  - symbol: SDOW
+    name: "ProShares UltraPro Short Dow 30"
+    group: Indexy
+    variant_of: "^DJI"
+    leverage: -3
   - symbol: "^IXIC"
     name: "Nasdaq Composite"
     group: Indexy
@@ -121,6 +207,26 @@ tickers:
     name: "Russell 2000"
     group: Indexy
     note: "2000 malých amerických firem"
+  - symbol: UWM
+    name: "ProShares Ultra Russell 2000"
+    group: Indexy
+    variant_of: "^RUT"
+    leverage: 2
+  - symbol: TNA
+    name: "Direxion Small Cap Bull 3×"
+    group: Indexy
+    variant_of: "^RUT"
+    leverage: 3
+  - symbol: TWM
+    name: "ProShares UltraShort Russell 2000"
+    group: Indexy
+    variant_of: "^RUT"
+    leverage: -2
+  - symbol: TZA
+    name: "Direxion Small Cap Bear 3×"
+    group: Indexy
+    variant_of: "^RUT"
+    leverage: -3
   # Témata a obory (kde index nemá ve zdroji historii, je řádkem běžné ETF a index_name říká, co sleduje)
   - symbol: MAGZ.L
     name: "HANetf Defiance Mag7 (USD)"
@@ -134,6 +240,23 @@ tickers:
     isin: XS2779861249
     variant_of: MAGZ.L
     leverage: 5
+  - symbol: QQQU
+    name: "Direxion Daily Magnificent 7 Bull 2×"
+    group: Indexy
+    variant_of: MAGZ.L
+    leverage: 2
+  - symbol: 3MG7.L
+    name: "WisdomTree Magnificent 7 3× Daily Leveraged (USD)"
+    group: Indexy
+    isin: XS3091654114
+    variant_of: MAGZ.L
+    leverage: 3
+  - symbol: 3M7S.L
+    name: "WisdomTree Magnificent 7 3× Daily Short (USD)"
+    group: Indexy
+    isin: XS3091657307
+    variant_of: MAGZ.L
+    leverage: -3
   - symbol: "^ICESEMI"
     name: "Polovodiče (NYSE Semiconductor)"
     group: Indexy
@@ -155,6 +278,39 @@ tickers:
     isin: XS2779861082
     variant_of: "^ICESEMI"
     leverage: 4
+  - symbol: USD
+    name: "ProShares Ultra Semiconductors"
+    group: Indexy
+    note: "index Dow Jones U.S. Semiconductors"
+    variant_of: "^ICESEMI"
+    leverage: 2
+  - symbol: 3SEM.L
+    name: "WisdomTree PHLX Semiconductor 3× Daily Leveraged (USD)"
+    group: Indexy
+    isin: XS3091657729
+    note: "index PHLX Semiconductor"
+    variant_of: "^ICESEMI"
+    leverage: 3
+  - symbol: SSG
+    name: "ProShares UltraShort Semiconductors"
+    group: Indexy
+    note: "index Dow Jones U.S. Semiconductors"
+    variant_of: "^ICESEMI"
+    leverage: -2
+  - symbol: SC3S.L
+    name: "WisdomTree PHLX Semiconductor 3× Daily Short (USD)"
+    group: Indexy
+    isin: XS3091646797
+    note: "index PHLX Semiconductor"
+    variant_of: "^ICESEMI"
+    leverage: -3
+  - symbol: SOXS.L
+    name: "Leverage Shares 4× Short Semiconductors (USD)"
+    group: Indexy
+    isin: XS3529517578
+    note: "koš výrobců čipů"
+    variant_of: "^ICESEMI"
+    leverage: -4
   - symbol: XLK
     name: "Technology Select Sector SPDR"
     index_name: "Americké technologie"
@@ -173,6 +329,21 @@ tickers:
     group: Indexy
     variant_of: XLK
     leverage: 3
+  - symbol: ROM
+    name: "ProShares Ultra Technology"
+    group: Indexy
+    variant_of: XLK
+    leverage: 2
+  - symbol: REW
+    name: "ProShares UltraShort Technology"
+    group: Indexy
+    variant_of: XLK
+    leverage: -2
+  - symbol: TECS
+    name: "Direxion Technology Bear 3×"
+    group: Indexy
+    variant_of: XLK
+    leverage: -3
   - symbol: QTUP
     name: "Defiance Pure Quantum ETF"
     index_name: "Kvantové technologie"
@@ -200,12 +371,40 @@ tickers:
     group: Indexy
     variant_of: XBI
     leverage: -3
+  - symbol: TBXU
+    name: "Direxion Daily Biotech Top 5 Bull 2×"
+    group: Indexy
+    note: "jen 5 největších biotechnologických firem"
+    variant_of: XBI
+    leverage: 2
   - symbol: XLE
     name: "Energy Select Sector SPDR"
     index_name: "Energetika USA"
     group: Indexy
     isin: US81369Y5069
     note: "ropné a plynárenské firmy z indexu S&P 500 (Energy Select Sector)"
+  - symbol: ERX
+    name: "Direxion Energy Bull 2×"
+    group: Indexy
+    variant_of: XLE
+    leverage: 2
+  - symbol: XLE3.L
+    name: "Leverage Shares 3× Long Oil & Gas (USD)"
+    group: Indexy
+    isin: XS2399370555
+    variant_of: XLE
+    leverage: 3
+  - symbol: ERY
+    name: "Direxion Daily Energy Bear 2×"
+    group: Indexy
+    variant_of: XLE
+    leverage: -2
+  - symbol: XLGS.L
+    name: "Leverage Shares 3× Short Oil & Gas (USD)"
+    group: Indexy
+    isin: XS3308592610
+    variant_of: XLE
+    leverage: -3
   # Evropa
   - symbol: VGK
     name: "Vanguard FTSE Europe ETF"
@@ -218,18 +417,130 @@ tickers:
     group: Indexy
     variant_of: VGK
     leverage: 3
+  - symbol: UPV
+    name: "ProShares Ultra FTSE Europe"
+    group: Indexy
+    variant_of: VGK
+    leverage: 2
+  - symbol: EPV
+    name: "ProShares UltraShort FTSE Europe"
+    group: Indexy
+    variant_of: VGK
+    leverage: -2
   - symbol: "^STOXX50E"
     name: "Euro Stoxx 50"
     group: Indexy
     note: "50 největších firem eurozóny"
+  - symbol: LYMZ.DE
+    name: "Amundi EURO STOXX 50 Daily (2×) Leveraged UCITS ETF Acc"
+    group: Indexy
+    isin: FR0010468983
+    variant_of: "^STOXX50E"
+    leverage: 2
+  - symbol: 3EUL.L
+    name: "WisdomTree EURO STOXX 50 3× Daily Leveraged (EUR)"
+    group: Indexy
+    isin: XS3306518658
+    variant_of: "^STOXX50E"
+    leverage: 3
+  - symbol: 5SX5.L
+    name: "Leverage Shares 5× Long EURO STOXX 50 (USD)"
+    group: Indexy
+    isin: XS3337013166
+    variant_of: "^STOXX50E"
+    leverage: 5
+  - symbol: LSK8.DE
+    name: "Amundi EURO STOXX 50 Daily (-2×) Inverse UCITS ETF Acc"
+    group: Indexy
+    isin: FR0010424143
+    variant_of: "^STOXX50E"
+    leverage: -2
+  - symbol: 3LES.L
+    name: "WisdomTree EURO STOXX 50 3× Daily Short (GBP)"
+    group: Indexy
+    isin: XS3306517502
+    variant_of: "^STOXX50E"
+    leverage: -3
   - symbol: "^GDAXI"
     name: "DAX"
     group: Indexy
     note: "40 největších německých firem (počítá se i s dividendami)"
+  - symbol: XLDX.L
+    name: "Xtrackers LevDAX Daily Swap UCITS ETF (GBP)"
+    group: Indexy
+    isin: LU0411075376
+    variant_of: "^GDAXI"
+    leverage: 2
+  - symbol: 3DEL.L
+    name: "WisdomTree DAX 3× Daily Leveraged (EUR)"
+    group: Indexy
+    isin: XS3306518492
+    variant_of: "^GDAXI"
+    leverage: 3
+  - symbol: DAX5.L
+    name: "Leverage Shares 5× Long DAX (USD)"
+    group: Indexy
+    isin: XS2472331995
+    variant_of: "^GDAXI"
+    leverage: 5
+  - symbol: XSD2.L
+    name: "Xtrackers ShortDAX x2 Daily Swap UCITS ETF (GBP)"
+    group: Indexy
+    isin: LU0411075020
+    variant_of: "^GDAXI"
+    leverage: -2
+  - symbol: 3DES.L
+    name: "WisdomTree DAX 3× Daily Short (EUR)"
+    group: Indexy
+    isin: XS3306517338
+    variant_of: "^GDAXI"
+    leverage: -3
+  - symbol: DAXS.L
+    name: "Leverage Shares 5× Short DAX (USD)"
+    group: Indexy
+    isin: XS2472332290
+    variant_of: "^GDAXI"
+    leverage: -5
   - symbol: "^FTSE"
     name: "FTSE 100"
     group: Indexy
     note: "100 největších firem na londýnské burze"
+  - symbol: LUK2.L
+    name: "L&G FTSE 100 Leveraged (Daily 2×) UCITS ETF (GBP)"
+    group: Indexy
+    isin: IE00B4QNJJ23
+    variant_of: "^FTSE"
+    leverage: 2
+  - symbol: 3UKL.L
+    name: "WisdomTree FTSE 100 3× Daily Leveraged (GBP)"
+    group: Indexy
+    isin: XS3306519896
+    variant_of: "^FTSE"
+    leverage: 3
+  - symbol: UKX5.L
+    name: "Leverage Shares 5× Long FTSE 100 (USD)"
+    group: Indexy
+    isin: XS3068776585
+    variant_of: "^FTSE"
+    leverage: 5
+  - symbol: SUK2.L
+    name: "L&G FTSE 100 Super Short Strategy (Daily 2×) UCITS ETF (GBP)"
+    group: Indexy
+    isin: IE00B4QNK008
+    variant_of: "^FTSE"
+    leverage: -2
+  - symbol: 3UKS.L
+    name: "WisdomTree FTSE 100 3× Daily Short (GBP)"
+    group: Indexy
+    isin: IE00B7VB3908
+    variant_of: "^FTSE"
+    leverage: -3
+  - symbol: SUKX.L
+    name: "Leverage Shares 5× Short FTSE 100 (GBP)"
+    group: Indexy
+    isin: XS3068777393
+    variant_of: "^FTSE"
+    leverage: -5
   - symbol: "^N100"
     name: "Euronext 100"
     group: Indexy
@@ -240,11 +551,49 @@ tickers:
     group: Indexy
     isin: IE0002Y8CX98
     note: "evropské zbrojovky (WisdomTree Europe Defence)"
+  - symbol: 3EDF.L
+    name: "WisdomTree STOXX Europe Aerospace & Defence 3× Daily Leveraged (EUR)"
+    group: Indexy
+    isin: XS2872232850
+    variant_of: EUDF.DE
+    leverage: 3
+  - symbol: 3EDS.L
+    name: "WisdomTree STOXX Europe Aerospace & Defence 3× Daily Short (EUR)"
+    group: Indexy
+    isin: XS3003323741
+    variant_of: EUDF.DE
+    leverage: -3
   # Asie
   - symbol: "^N225"
     name: "Nikkei 225"
     group: Indexy
     note: "225 velkých japonských firem"
+  - symbol: EZJ
+    name: "ProShares Ultra MSCI Japan"
+    group: Indexy
+    note: "MSCI Japan, ne přímo Nikkei 225"
+    variant_of: "^N225"
+    leverage: 2
+  - symbol: JPN3.L
+    name: "Leverage Shares 3× Long Japan (USD)"
+    group: Indexy
+    isin: XS2472196844
+    note: "MSCI Japan (fond EWJ), ne přímo Nikkei 225"
+    variant_of: "^N225"
+    leverage: 3
+  - symbol: EWV
+    name: "ProShares UltraShort MSCI Japan"
+    group: Indexy
+    note: "MSCI Japan, ne přímo Nikkei 225"
+    variant_of: "^N225"
+    leverage: -2
+  - symbol: JPNS.L
+    name: "Leverage Shares 3× Short Japan (USD)"
+    group: Indexy
+    isin: XS2472196927
+    note: "MSCI Japan (fond EWJ), ne přímo Nikkei 225"
+    variant_of: "^N225"
+    leverage: -3
   - symbol: "^HSI"
     name: "Hang Seng"
     group: Indexy
@@ -254,6 +603,12 @@ tickers:
     name: "VIX (index strachu)"
     group: Indexy
     note: "očekávaná kolísavost S&P 500 na 30 dní – vysoký = trh se bojí"
+  - symbol: VIXL.L
+    name: "WisdomTree S&P 500 VIX Short-Term Futures 2.25× Daily Leveraged (USD)"
+    group: Indexy
+    isin: XS2819843736
+    variant_of: "^VIX"
+    leverage: 2.25
 
   # === Polovodiče a AI – čipy, výrobci serverů a datová centra pro umělou inteligenci (+ jejich pákové varianty) ===
   - symbol: NVDA
@@ -270,6 +625,18 @@ tickers:
     isin: XS2820604770
     variant_of: NVDA
     leverage: 3
+  - symbol: NVD2.L
+    name: "Leverage Shares 2× Long NVIDIA (USD)"
+    group: "Polovodiče a AI"
+    isin: XS2820604853
+    variant_of: NVDA
+    leverage: 2
+  - symbol: NV3S.L
+    name: "Leverage Shares 3× Short NVIDIA (USD)"
+    group: "Polovodiče a AI"
+    isin: XS2944874416
+    variant_of: NVDA
+    leverage: -3
   - symbol: AMD
     name: AMD
     group: "Polovodiče a AI"
@@ -279,9 +646,32 @@ tickers:
     isin: IE00BKT6ZG93
     variant_of: AMD
     leverage: 2
+  - symbol: AMD3.L
+    name: "Leverage Shares 3× Long AMD (USD)"
+    group: "Polovodiče a AI"
+    isin: XS2337090422
+    variant_of: AMD
+    leverage: 3
+  - symbol: DAMD
+    name: "Defiance Daily Target 2× Short AMD"
+    group: "Polovodiče a AI"
+    variant_of: AMD
+    leverage: -2
   - symbol: TSM
     name: TSMC (ADR)
     group: "Polovodiče a AI"
+  - symbol: TSM3.L
+    name: "Leverage Shares 3× Long Taiwan Semiconductor (USD)"
+    group: "Polovodiče a AI"
+    isin: XS2399365043
+    variant_of: TSM
+    leverage: 3
+  - symbol: TSMS.L
+    name: "Leverage Shares 3× Short Taiwan Semiconductor (USD)"
+    group: "Polovodiče a AI"
+    isin: XS2944880066
+    variant_of: TSM
+    leverage: -3
   - symbol: INTC
     name: Intel
     group: "Polovodiče a AI"
@@ -290,6 +680,18 @@ tickers:
     group: "Polovodiče a AI"
     variant_of: INTC
     leverage: 2
+  - symbol: INT3.L
+    name: "Leverage Shares 3× Long Intel (USD)"
+    group: "Polovodiče a AI"
+    isin: XS3068788838
+    variant_of: INTC
+    leverage: 3
+  - symbol: INTS.L
+    name: "Leverage Shares 3× Short Intel (USD)"
+    group: "Polovodiče a AI"
+    isin: XS3410202983
+    variant_of: INTC
+    leverage: -3
   - symbol: AMAT
     name: "Applied Materials"
     group: "Polovodiče a AI"
@@ -299,12 +701,24 @@ tickers:
     group: "Polovodiče a AI"
     variant_of: AMAT
     leverage: 2
+  - symbol: AMA3.L
+    name: "Leverage Shares 3× Long Applied Materials (USD)"
+    group: "Polovodiče a AI"
+    isin: XS3299462666
+    variant_of: AMAT
+    leverage: 3
   - symbol: SMCI
     name: Super Micro Computer
     group: "Polovodiče a AI"
   - symbol: SMCL
     name: "GraniteShares 2× Long SMCI"
     group: "Polovodiče a AI"
+    variant_of: SMCI
+    leverage: 2
+  - symbol: SMCI.L
+    name: "Leverage Shares 2× Long Super Micro Computer (USD)"
+    group: "Polovodiče a AI"
+    isin: XS2944889109
     variant_of: SMCI
     leverage: 2
   - symbol: DELL
@@ -324,12 +738,41 @@ tickers:
     leverage: 3
   - symbol: IREN
     name: IREN
-    group: "Polovodiče a AI"
+    group: "Násobené s nedostupným podkladem"
+  - symbol: IRE
+    name: "Defiance Daily Target 2× Long IREN"
+    group: "Násobené s nedostupným podkladem"
+    variant_of: IREN
+    leverage: 2
+  - symbol: IRN3.L
+    name: "Leverage Shares 3× Long IREN (USD)"
+    group: "Násobené s nedostupným podkladem"
+    isin: XS3570712169
+    variant_of: IREN
+    leverage: 3
 
   # === Velké technologie – největší technologické firmy USA a technologické ETF ===
   - symbol: AAPL
     name: Apple
     group: "Velké technologie"
+  - symbol: AAP2.L
+    name: "Leverage Shares 2× Long Apple (USD)"
+    group: "Velké technologie"
+    isin: XS2820605157
+    variant_of: AAPL
+    leverage: 2
+  - symbol: AAP3.L
+    name: "Leverage Shares 3× Long Apple (USD)"
+    group: "Velké technologie"
+    isin: IE00BK5BZS07
+    variant_of: AAPL
+    leverage: 3
+  - symbol: AAPS.L
+    name: "Leverage Shares 3× Short Apple (USD)"
+    group: "Velké technologie"
+    isin: XS3420365036
+    variant_of: AAPL
+    leverage: -3
   - symbol: MSFT
     name: Microsoft
     group: "Velké technologie"
@@ -339,6 +782,18 @@ tickers:
     isin: IE00BK5BZV36
     variant_of: MSFT
     leverage: 3
+  - symbol: MSF2.L
+    name: "Leverage Shares 2× Long Microsoft (USD)"
+    group: "Velké technologie"
+    isin: XS2820605314
+    variant_of: MSFT
+    leverage: 2
+  - symbol: MS3S.L
+    name: "Leverage Shares 3× Short Microsoft (USD)"
+    group: "Velké technologie"
+    isin: XS3541284116
+    variant_of: MSFT
+    leverage: -3
   - symbol: GOOG
     name: Alphabet (C)
     group: "Velké technologie"
@@ -348,9 +803,39 @@ tickers:
     isin: IE00BK5BZX59
     variant_of: GOOG             # index iSTOXX Leveraged 3x GOOG = třída C
     leverage: 3
+  - symbol: GOO2.L
+    name: "Leverage Shares 2× Long Alphabet (USD)"
+    group: "Velké technologie"
+    isin: IE00BF01VY89
+    variant_of: GOOG
+    leverage: 2
+  - symbol: GG3S.L
+    name: "Leverage Shares 3× Short Alphabet (USD)"
+    group: "Velké technologie"
+    isin: XS3196138112
+    variant_of: GOOG
+    leverage: -3
   - symbol: META
     name: Meta
     group: "Velké technologie"
+  - symbol: FB2.L
+    name: "Leverage Shares 2× Long Meta (USD)"
+    group: "Velké technologie"
+    isin: IE00BF03XP94
+    variant_of: META
+    leverage: 2
+  - symbol: FB3.L
+    name: "Leverage Shares 3× Long Meta (USD)"
+    group: "Velké technologie"
+    isin: IE00BK5C1B80
+    variant_of: META
+    leverage: 3
+  - symbol: FB3S.L
+    name: "Leverage Shares 3× Short Meta (USD)"
+    group: "Velké technologie"
+    isin: XS2800709557
+    variant_of: META
+    leverage: -3
   - symbol: TSLA
     name: Tesla
     group: "Velké technologie"
@@ -360,6 +845,24 @@ tickers:
     isin: XS2757381400
     variant_of: TSLA
     leverage: 3
+  - symbol: TSL2.L
+    name: "Leverage Shares 2× Long Tesla (USD)"
+    group: "Velké technologie"
+    isin: IE00BK5BZY66
+    variant_of: TSLA
+    leverage: 2
+  - symbol: TS2S.L
+    name: "Leverage Shares 2× Short Tesla (USD)"
+    group: "Velké technologie"
+    isin: XS2706221277
+    variant_of: TSLA
+    leverage: -2
+  - symbol: TS3S.L
+    name: "Leverage Shares 3× Short Tesla (USD)"
+    group: "Velké technologie"
+    isin: XS3135031279
+    variant_of: TSLA
+    leverage: -3
   - symbol: ORCL
     name: Oracle
     group: "Velké technologie"
@@ -368,6 +871,12 @@ tickers:
     group: "Velké technologie"
     variant_of: ORCL
     leverage: 2
+  - symbol: ORC3.L
+    name: "Leverage Shares 3× Long Oracle (USD)"
+    group: "Velké technologie"
+    isin: XS3299464365
+    variant_of: ORCL
+    leverage: 3
   - symbol: IBM
     name: IBM
     group: "Velké technologie"
@@ -382,9 +891,27 @@ tickers:
     isin: XS2856106302
     variant_of: NFLX
     leverage: 3
+  - symbol: NFL2.L
+    name: "Leverage Shares 2× Long Netflix (USD)"
+    group: "Internet, média a nové trendy"
+    isin: IE00BD09ZW40
+    variant_of: NFLX
+    leverage: 2
+  - symbol: 3SNF.L
+    name: "GraniteShares 3× Short Netflix (USD)"
+    group: "Internet, média a nové trendy"
+    isin: XS3075487986
+    variant_of: NFLX
+    leverage: -3
   - symbol: SPOT
     name: Spotify
     group: "Internet, média a nové trendy"
+  - symbol: LPO3.L
+    name: "GraniteShares 3× Long Spotify (GBP)"
+    group: "Internet, média a nové trendy"
+    isin: XS2435549261
+    variant_of: SPOT
+    leverage: 3
   - symbol: UBER
     name: "Uber"
     group: "Internet, média a nové trendy"
@@ -413,6 +940,18 @@ tickers:
     group: "Internet, média a nové trendy"
     variant_of: MSTR
     leverage: 2
+  - symbol: MST3.L
+    name: "Leverage Shares 3× Long Strategy (MSTR) (USD)"
+    group: "Internet, média a nové trendy"
+    isin: XS3304269429
+    variant_of: MSTR
+    leverage: 3
+  - symbol: MSTS.L
+    name: "Leverage Shares 3× Short Strategy (MSTR) (USD)"
+    group: "Internet, média a nové trendy"
+    isin: XS2970736307
+    variant_of: MSTR
+    leverage: -3
 
   # === Obrana, průmysl a energie – evropská zbrojovka, průmysl a energetika ===
   - symbol: RHM.DE
@@ -430,6 +969,12 @@ tickers:
   - symbol: BA.L
     name: BAE Systems
     group: "Obrana, průmysl a energie"
+  - symbol: 3LBA.L
+    name: "GraniteShares 3× Long BAE Systems (GBP)"
+    group: "Obrana, průmysl a energie"
+    isin: XS2722160020
+    variant_of: BA.L
+    leverage: 3
   - symbol: SIE.DE
     name: Siemens
     group: "Obrana, průmysl a energie"
@@ -444,9 +989,20 @@ tickers:
   - symbol: DIS
     name: Disney
     group: "Spotřebitelé a zdraví"
+  - symbol: DIS3.L
+    name: "Leverage Shares 3× Long Disney (USD)"
+    group: "Spotřebitelé a zdraví"
+    isin: XS3467854462
+    variant_of: DIS
+    leverage: 3
   - symbol: NVO
     name: Novo Nordisk (ADR)
     group: "Spotřebitelé a zdraví"
+  - symbol: NVOX
+    name: "Defiance Daily Target 2× Long NVO"
+    group: "Spotřebitelé a zdraví"
+    variant_of: NVO
+    leverage: 2
 
   # === Měny a krypto – kurzy měn a bitcoin ===
   - symbol: "EURCZK=X"
@@ -458,9 +1014,41 @@ tickers:
   - symbol: "EURUSD=X"
     name: "EUR/USD"
     group: "Měny a krypto"
+  - symbol: ULE
+    name: "ProShares Ultra Euro"
+    group: "Měny a krypto"
+    variant_of: "EURUSD=X"
+    leverage: 2
+  - symbol: LEU3.L
+    name: "WisdomTree Long EUR Short USD 3× Daily (USD)"
+    group: "Měny a krypto"
+    isin: JE00B3Y5F176
+    variant_of: "EURUSD=X"
+    leverage: 3
+  - symbol: EUO
+    name: "ProShares UltraShort Euro"
+    group: "Měny a krypto"
+    variant_of: "EURUSD=X"
+    leverage: -2
+  - symbol: SEU3.L
+    name: "WisdomTree Short EUR Long USD 3× Daily (USD)"
+    group: "Měny a krypto"
+    isin: JE00B3N9C970
+    variant_of: "EURUSD=X"
+    leverage: -3
   - symbol: BTC-USD
     name: Bitcoin
     group: "Měny a krypto"
+  - symbol: BITU
+    name: "ProShares Ultra Bitcoin"
+    group: "Měny a krypto"
+    variant_of: BTC-USD
+    leverage: 2
+  - symbol: SBIT
+    name: "ProShares UltraShort Bitcoin"
+    group: "Měny a krypto"
+    variant_of: BTC-USD
+    leverage: -2
 
 # Makro panel (nepovinné; ve formátu Yahoo nebo fred:<ID>)
 #   Yahoo: ^GSPC (S&P 500), ^GDAXI (DAX), FPXAA.PR (PX – pozor, ^PX je jiný index!), GC=F (zlato)

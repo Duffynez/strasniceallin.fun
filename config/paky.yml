@@ -1,0 +1,246 @@
+# =====================================================================
+#  PÁKOVÉ PRODUKTY – úplný seznam násobených titulů (páka > 1, long i short) ke všem tickerům z watchlistu,
+#  které se obchodují v Londýně, na Xetře nebo na NYSE Arca. Ověřeno 1. 1. 2027.
+#  Ukazuje se na stránce „Násobené“ a v detailu podkladu. Ceny a grafy mají jen produkty, které jsou i ve watchlist.yml:
+#  pro každý násobek jeden, při překryvu londýnský (pak Xetra, pak NYSE).
+#
+#  Klíč = symbol podkladu z watchlist.yml. lev: záporná páka = short. Kotace se píšou jako v burzy.yml (TICKER MĚNA).
+#  Nezapisuje se: páka 1× a −1×, Nasdaq a Cboe, certifikáty, warranty a turba.
+#  Zdroje: leverageshares.com (seznam všech ETP), graniteshares.com a wisdomtree.eu (seznamy produktů), justETF,
+#  Nasdaq Trader (otherlisted.txt, 31. 12. 2026) pro NYSE Arca; tickery zkontrolované proti Yahoo.
+# =====================================================================
+"^GSPC":
+  - {lev: 2, name: "Xtrackers S&P 500 2× Leveraged Daily Swap UCITS ETF", isin: LU0411078552, lse: [XS2D USD], xetra: [DBPG EUR]}
+  - {lev: 2, name: "Amundi MSCI USA Daily (2×) Leveraged UCITS ETF Acc", isin: FR0010755611, xetra: [18MF EUR], note: "index MSCI USA, ne přímo S&P 500"}
+  - {lev: 2, name: "Direxion Daily S&P 500 Bull 2×", nyse_arca: [SPUU USD]}
+  - {lev: 2, name: "ProShares Ultra S&P 500", nyse_arca: [SSO USD]}
+  - {lev: 3, name: "Leverage Shares 3× Long S&P 500", isin: XS2472197149, lse: [SPY3 USD, 3SPY GBP, 3SYE EUR], xetra: [SPL EUR]}
+  - {lev: 3, name: "WisdomTree S&P 500 3× Daily Leveraged", isin: IE00B7Y34M31, lse: [3USL USD, 3LUS GBP], xetra: [US9L EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: 3, name: "Direxion Daily S&P 500 Bull 3×", nyse_arca: [SPXL USD]}
+  - {lev: 3, name: "ProShares UltraPro S&P 500", nyse_arca: [UPRO USD]}
+  - {lev: 4, name: "MAX S&P 500 4× Leveraged ETNs", nyse_arca: [SPYU USD]}
+  - {lev: 5, name: "Leverage Shares 5× Long S&P 500", isin: XS2399364582, lse: [SP5Y USD, 5SPY GBP, 5SPE EUR], xetra: [5SPE EUR]}
+  - {lev: 5, name: "WisdomTree S&P 500 5× Daily Leveraged", isin: XS2771643025, lse: [5USL USD, 5LUS GBP], xetra: [US5L EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -2, name: "Xtrackers S&P 500 2× Inverse Daily Swap UCITS ETF", isin: LU0411078636, lse: [XT2D USD], xetra: [DBPK EUR]}
+  - {lev: -2, name: "ProShares UltraShort S&P 500", nyse_arca: [SDS USD]}
+  - {lev: -3, name: "WisdomTree S&P 500 3× Daily Short", isin: IE00B8K7KM88, lse: [3USS USD, 3ULS GBP], xetra: [US9S EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -3, name: "Direxion Daily S&P 500 Bear 3×", nyse_arca: [SPXS USD]}
+  - {lev: -3, name: "ProShares UltraPro Short S&P 500", nyse_arca: [SPXU USD]}
+  - {lev: -5, name: "Leverage Shares 5× Short S&P 500", isin: XS3408767419, lse: [SPYS USD, SSPY GBP, SSPE EUR], xetra: [SSPY EUR]}
+  - {lev: -5, name: "WisdomTree S&P 500 5× Daily Short", isin: XS2771642308, lse: [5USS USD, 5ULS GBP], xetra: [US5S EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+"^NDX":
+  - {lev: 2, name: "Amundi Nasdaq-100 Daily (2×) Leveraged UCITS ETF", isin: FR0010342592, xetra: [L8I7 EUR]}
+  - {lev: 2, name: "ProShares Ultra QQQ", nyse_arca: [QLD USD]}
+  - {lev: 3, name: "Leverage Shares 3× Long Nasdaq 100", isin: XS2472197065, lse: [QQL3 USD, 3QQQ GBP, 3QQE EUR], xetra: [QQL3 EUR]}
+  - {lev: 3, name: "WisdomTree NASDAQ 100 3× Daily Leveraged", isin: IE00BLRPRL42, lse: [QQQ3 USD, LQQ3 GBP], xetra: [3QQQ EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: 5, name: "Leverage Shares 5× Long Nasdaq 100", isin: XS2399364152, lse: [QQQ5 USD, 5QQQ GBP, 5QQE EUR], xetra: [QQQ5 EUR]}
+  - {lev: 5, name: "WisdomTree NASDAQ 100 5× Daily Leveraged", isin: XS2771642134, lse: [QS5L USD, LQS5 GBP], xetra: [QSL5 EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -2, name: "ProShares UltraShort QQQ", nyse_arca: [QID USD]}
+  - {lev: -3, name: "WisdomTree NASDAQ 100 3× Daily Short", isin: IE00BLRPRJ20, lse: [QQQS USD, LQQS GBP], xetra: [3QSS EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -5, name: "Leverage Shares 5× Short Nasdaq 100", isin: XS3373449761, lse: [QQ3S USD, SQQQ GBP, SQQE EUR], xetra: [QQ3S EUR]}
+  - {lev: -5, name: "WisdomTree NASDAQ 100 5× Daily Short", isin: XS2771611840, lse: [QS5S USD, SQS5 GBP], xetra: [QSS5 EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+"^DJI":
+  - {lev: 2, name: "ProShares Ultra Dow 30", nyse_arca: [DDM USD]}
+  - {lev: 3, name: "ProShares UltraPro Dow 30", nyse_arca: [UDOW USD]}
+  - {lev: -2, name: "ProShares UltraShort Dow 30", nyse_arca: [DXD USD]}
+  - {lev: -3, name: "ProShares UltraPro Short Dow 30", nyse_arca: [SDOW USD]}
+"^RUT":
+  - {lev: 2, name: "ProShares Ultra Russell 2000", nyse_arca: [UWM USD]}
+  - {lev: 3, name: "Direxion Small Cap Bull 3×", nyse_arca: [TNA USD]}
+  - {lev: 3, name: "ProShares UltraPro Russell 2000", nyse_arca: [URTY USD]}
+  - {lev: -2, name: "ProShares UltraShort Russell 2000", nyse_arca: [TWM USD]}
+  - {lev: -3, name: "Direxion Small Cap Bear 3×", nyse_arca: [TZA USD]}
+  - {lev: -3, name: "ProShares UltraPro Short Russell 2000", nyse_arca: [SRTY USD]}
+MAGZ.L:
+  - {lev: 2, name: "Direxion Daily Magnificent 7 Bull 2×", nyse_arca: [QQQU USD]}
+  - {lev: 2, name: "Direxion Daily NYSE FANG+ Bull 2×", nyse_arca: [FNGG USD], note: "index FANG+ (10 firem), ne přesně Magnificent 7"}
+  - {lev: 2, name: "MicroSectors FANG Index 2× Leveraged ETNs", nyse_arca: [FNGO USD], note: "index FANG+ (10 firem), ne přesně Magnificent 7"}
+  - {lev: 3, name: "GraniteShares 3× Long FAANG", isin: XS2679091996, lse: [3FNG USD, 3FNP GBP, 3FNE EUR], xetra: [FA3L EUR], note: "koš FAANG (Alphabet, Amazon, Apple, Meta, Netflix), ne přesně Magnificent 7"}
+  - {lev: 3, name: "WisdomTree Magnificent 7 3× Daily Leveraged", isin: XS3091654114, lse: [3MG7 USD, MAG3 GBP], xetra: [M73L EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: 3, name: "MicroSectors FANG+ 3× Leveraged ETNs", nyse_arca: [FNGU USD], note: "index FANG+ (10 firem), ne přesně Magnificent 7"}
+  - {lev: 5, name: "Leverage Shares 5× Long Magnificent 7", isin: XS2779861249, lse: [MAG7 USD, MAG5 GBP], xetra: [5MAG EUR]}
+  - {lev: -3, name: "WisdomTree Magnificent 7 3× Daily Short", isin: XS3091657307, lse: [3M7S USD, MG3S GBP], xetra: [M73S EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -3, name: "Leverage Shares 3× Short Magnificent 7", isin: XS2779861595, lse: [MAGS USD, SMAG GBP]}
+  - {lev: -3, name: "MicroSectors FANG Index -3× Inverse Leveraged ETNs", nyse_arca: [FNGD USD], note: "index FANG+ (10 firem), ne přesně Magnificent 7"}
+"^ICESEMI":
+  - {lev: 2, name: "Direxion Daily Semiconductors Top 5 Bull 2×", nyse_arca: [TSXU USD], note: "jen 5 největších výrobců čipů"}
+  - {lev: 2, name: "ProShares Ultra Semiconductors", nyse_arca: [USD USD], note: "index Dow Jones U.S. Semiconductors"}
+  - {lev: 3, name: "Leverage Shares 3× Long Semiconductors", isin: XS2399367502, lse: [SMH3 USD, 3SMH GBP, SM3E EUR], xetra: [3SIC EUR], note: "koš výrobců čipů"}
+  - {lev: 3, name: "WisdomTree PHLX Semiconductor 3× Daily Leveraged", isin: XS3091657729, lse: [3SEM USD, 3SMC GBP], xetra: [3SEM EUR], note: "index PHLX Semiconductor; kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: 3, name: "Direxion Daily Semiconductor Bull 3×", nyse_arca: [SOXL USD]}
+  - {lev: 4, name: "Leverage Shares 4× Long Semiconductors", isin: XS2779861082, lse: [SOXL USD, SOX4 GBP], xetra: [SOX4 EUR], note: "koš výrobců čipů"}
+  - {lev: -2, name: "Direxion Daily Semiconductors Top 5 Bear 2×", nyse_arca: [TSXD USD], note: "jen 5 největších výrobců čipů"}
+  - {lev: -2, name: "ProShares UltraShort Semiconductors", nyse_arca: [SSG USD], note: "index Dow Jones U.S. Semiconductors"}
+  - {lev: -3, name: "Leverage Shares 3× Short Semiconductors", isin: XS3005160257, lse: [SMHS USD, SSMH GBP], xetra: [3SSM EUR], note: "koš výrobců čipů (fond SMH)"}
+  - {lev: -3, name: "WisdomTree PHLX Semiconductor 3× Daily Short", isin: XS3091646797, lse: [SC3S USD, 3SSM GBP], xetra: [3SES EUR], note: "index PHLX Semiconductor; kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -3, name: "Direxion Daily Semiconductor Bear 3×", nyse_arca: [SOXS USD]}
+  - {lev: -4, name: "Leverage Shares 4× Short Semiconductors", isin: XS3529517578, lse: [SOXS USD, SX4S GBP], note: "koš výrobců čipů"}
+XLK:
+  - {lev: 2, name: "Direxion Daily Technology Top 5 Bull 2×", nyse_arca: [TTXU USD], note: "jen 5 největších technologických firem"}
+  - {lev: 2, name: "ProShares Ultra Technology", nyse_arca: [ROM USD]}
+  - {lev: 3, name: "Direxion Daily Technology Bull 3×", nyse_arca: [TECL USD]}
+  - {lev: -2, name: "Direxion Daily Technology Top 5 Bear 2×", nyse_arca: [TTXD USD], note: "jen 5 největších technologických firem"}
+  - {lev: -2, name: "ProShares UltraShort Technology", nyse_arca: [REW USD]}
+  - {lev: -3, name: "Direxion Technology Bear 3×", nyse_arca: [TECS USD]}
+XBI:
+  - {lev: 2, name: "Direxion Daily Biotech Top 5 Bull 2×", nyse_arca: [TBXU USD], note: "jen 5 největších biotechnologických firem"}
+  - {lev: 3, name: "Direxion Daily S&P Biotech Bull 3×", nyse_arca: [LABU USD]}
+  - {lev: -3, name: "Direxion Daily S&P Biotech Bear 3×", nyse_arca: [LABD USD]}
+XLE:
+  - {lev: 2, name: "Direxion Daily Energy Top 5 Bull 2×", nyse_arca: [TEXU USD], note: "jen 5 největších energetických firem"}
+  - {lev: 2, name: "Direxion Daily S&P Oil & Gas Exp. & Prod. Bull 2×", nyse_arca: [GUSH USD], note: "jen těžba ropy a plynu"}
+  - {lev: 2, name: "Direxion Energy Bull 2×", nyse_arca: [ERX USD]}
+  - {lev: 2, name: "ProShares Ultra Energy", nyse_arca: [DIG USD]}
+  - {lev: 3, name: "Leverage Shares 3× Long Oil & Gas", isin: XS2399370555, lse: [XLE3 USD, 3XLE GBP, 3XEE EUR], xetra: [3XEE EUR]}
+  - {lev: 3, name: "MicroSectors Energy 3× Leveraged ETNs", nyse_arca: [WTIU USD], note: "MicroSectors Energy"}
+  - {lev: 3, name: "MicroSectors Oil & Gas Exp. & Prod. 3× Leveraged ETN", nyse_arca: [OILU USD], note: "jen těžba ropy a plynu"}
+  - {lev: 3, name: "MicroSectors U.S. Big Oil 3× Leveraged ETNs", nyse_arca: [NRGU USD], note: "koš velkých ropných firem"}
+  - {lev: -2, name: "Direxion Daily Energy Bear 2×", nyse_arca: [ERY USD]}
+  - {lev: -2, name: "Direxion Daily S&P Oil & Gas Exp. & Prod. Bear 2×", nyse_arca: [DRIP USD], note: "jen těžba ropy a plynu"}
+  - {lev: -2, name: "ProShares UltraShort Energy", nyse_arca: [DUG USD]}
+  - {lev: -3, name: "Leverage Shares 3× Short Oil & Gas", isin: XS3308592610, lse: [XLGS USD, SXLG GBP, 3SEE EUR], xetra: [SXLG EUR]}
+  - {lev: -3, name: "MicroSectors Energy 3× Inverse Leveraged ETNs", nyse_arca: [WTID USD], note: "MicroSectors Energy"}
+  - {lev: -3, name: "MicroSectors Oil & Gas Exp. & Prod. -3× Inverse Leveraged ETN", nyse_arca: [OILD USD], note: "jen těžba ropy a plynu"}
+  - {lev: -3, name: "MicroSectors U.S. Big Oil -3× Inverse Leveraged ETNs", nyse_arca: [NRGD USD], note: "koš velkých ropných firem"}
+VGK:
+  - {lev: 2, name: "ProShares Ultra FTSE Europe", nyse_arca: [UPV USD]}
+  - {lev: 3, name: "Direxion Daily FTSE Europe Bull 3×", nyse_arca: [EURL USD]}
+  - {lev: -2, name: "ProShares UltraShort FTSE Europe", nyse_arca: [EPV USD]}
+"^STOXX50E":
+  - {lev: 2, name: "Amundi EURO STOXX 50 Daily (2×) Leveraged UCITS ETF Acc", isin: FR0010468983, xetra: [LYMZ EUR]}
+  - {lev: 3, name: "WisdomTree EURO STOXX 50 3× Daily Leveraged", isin: XS3306518658, lse: [3EUL EUR, 3LEU GBP], xetra: [PCFD EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: 5, name: "Leverage Shares 5× Long EURO STOXX 50", isin: XS3337013166, lse: [5SX5 USD, SXS5 GBP]}
+  - {lev: 5, name: "WisdomTree EURO STOXX 50 5× Daily Leveraged", isin: XS2771503104, xetra: [5LEL EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -2, name: "Amundi EURO STOXX 50 Daily (-2×) Inverse UCITS ETF Acc", isin: FR0010424143, xetra: [LSK8 EUR]}
+  - {lev: -3, name: "WisdomTree EURO STOXX 50 3× Daily Short", isin: XS3306517502, lse: [3EUS EUR, 3LES GBP], xetra: [PCFC EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -3, name: "Leverage Shares 3× Short EURO STOXX 50", isin: XS3337051174, lse: [ST3S USD, SST3 GBP]}
+  - {lev: -5, name: "WisdomTree EURO STOXX 50 5× Daily Short", isin: XS2771502718, xetra: [5LES EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+"^GDAXI":
+  - {lev: 2, name: "L&G DAX Daily 2× Long UCITS ETF", isin: IE00B4QNHH68, lse: [DEL2 EUR, DL2P GBP], xetra: [DEL2 EUR]}
+  - {lev: 2, name: "Xtrackers LevDAX Daily Swap UCITS ETF", isin: LU0411075376, lse: [XLDX GBP], xetra: [DBPE EUR]}
+  - {lev: 2, name: "Amundi LevDax Daily (2×) Leveraged UCITS ETF Acc", isin: LU0252634307, xetra: [LYY8 EUR]}
+  - {lev: 2, name: "Amundi LevDax Daily (2×) Leveraged UCITS ETF Dist", isin: LU2090062600, xetra: [LVDX EUR]}
+  - {lev: 3, name: "WisdomTree DAX 3× Daily Leveraged", isin: XS3306518492, lse: [3DEL EUR, 3LDE GBP], xetra: [3DEL EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: 5, name: "Leverage Shares 5× Long DAX", isin: XS2472331995, lse: [DAX5 USD, 5DAX GBP, 5DXE EUR], xetra: [DXG5 EUR]}
+  - {lev: -2, name: "L&G DAX Daily 2× Short UCITS ETF", isin: IE00B4QNHZ41, lse: [DES2 EUR, DS2P GBP], xetra: [DES2 EUR]}
+  - {lev: -2, name: "Xtrackers ShortDAX x2 Daily Swap UCITS ETF", isin: LU0411075020, lse: [XSD2 GBP], xetra: [DBPD EUR]}
+  - {lev: -2, name: "Amundi ShortDAX Daily (-2×) Inverse UCITS ETF Acc", isin: FR0010869495, xetra: [LYQL EUR]}
+  - {lev: -3, name: "WisdomTree DAX 3× Daily Short", isin: XS3306517338, lse: [3DES EUR, 3SDE GBP], xetra: [3DES EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -5, name: "Leverage Shares 5× Short DAX", isin: XS2472332290, lse: [DAXS USD, SDAX GBP, SGYE EUR], xetra: [SGYE EUR]}
+"^FTSE":
+  - {lev: 2, name: "L&G FTSE 100 Leveraged (Daily 2×) UCITS ETF", isin: IE00B4QNJJ23, lse: [LUK2 GBP]}
+  - {lev: 2, name: "WisdomTree FTSE 100 2× Daily Leveraged", isin: IE00B94QKC83, lse: [2UKL GBP]}
+  - {lev: 3, name: "WisdomTree FTSE 100 3× Daily Leveraged", isin: XS3306519896, lse: [3UKL GBP]}
+  - {lev: 5, name: "Leverage Shares 5× Long FTSE 100", isin: XS3068776585, lse: [UKX5 USD, 5UKX GBP]}
+  - {lev: -2, name: "L&G FTSE 100 Super Short Strategy (Daily 2×) UCITS ETF", isin: IE00B4QNK008, lse: [SUK2 GBP]}
+  - {lev: -2, name: "WisdomTree FTSE 100 2× Daily Short", isin: IE00B94QKF15, lse: [2UKS GBP]}
+  - {lev: -3, name: "WisdomTree FTSE 100 3× Daily Short", isin: IE00B7VB3908, lse: [3UKS GBP]}
+  - {lev: -5, name: "Leverage Shares 5× Short FTSE 100", isin: XS3068777393, lse: [UKXS USD, SUKX GBP]}
+EUDF.DE:
+  - {lev: 3, name: "WisdomTree STOXX Europe Aerospace & Defence 3× Daily Leveraged", isin: XS2872232850, lse: [3EDF EUR, 3EUD GBP], xetra: [3EDF EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -3, name: "WisdomTree STOXX Europe Aerospace & Defence 3× Daily Short", isin: XS3003323741, lse: [3EDS EUR, EDS3 GBP], xetra: [3EDS EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+"^N225":
+  - {lev: 2, name: "ProShares Ultra MSCI Japan", nyse_arca: [EZJ USD], note: "MSCI Japan, ne přímo Nikkei 225"}
+  - {lev: 3, name: "Leverage Shares 3× Long Japan", isin: XS2472196844, lse: [JPN3 USD, 3JPN GBP, 3JPE EUR], xetra: [3JPN EUR], note: "MSCI Japan (fond EWJ), ne přímo Nikkei 225"}
+  - {lev: -2, name: "ProShares UltraShort MSCI Japan", nyse_arca: [EWV USD], note: "MSCI Japan, ne přímo Nikkei 225"}
+  - {lev: -3, name: "Leverage Shares 3× Short Japan", isin: XS2472196927, lse: [JPNS USD, SJPN GBP, SJAP EUR], xetra: [SJAP EUR], note: "MSCI Japan (fond EWJ), ne přímo Nikkei 225"}
+"^VIX":
+  - {lev: 2.25, name: "WisdomTree S&P 500 VIX Short-Term Futures 2.25× Daily Leveraged", isin: XS2819843736, lse: [VIXL USD, VILX GBP], xetra: [VIXL EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: 2.25, name: "Leverage Shares 2.25× Long VIX Futures", isin: XS3299470099, lse: [VIX2 USD, 2VIX GBP]}
+NVDA:
+  - {lev: 2, name: "Leverage Shares 2× Long NVIDIA", isin: XS2820604853, lse: [NVD2 USD, 2NVD GBP, NVDE EUR]}
+  - {lev: 2, name: "ProShares Ultra NVDA", nyse_arca: [NVDB USD]}
+  - {lev: 3, name: "Leverage Shares 3× Long NVIDIA", isin: XS2820604770, lse: [NVD3 USD, 3NVD GBP, 3NVE EUR], xetra: [NVI3 EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long NVIDIA", isin: XS2734938835, lse: [3LNV USD, 3LVP GBP, 3LVE EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short NVIDIA", isin: XS2944874416, lse: [NV3S USD, SNV3 GBP, SNDE EUR], xetra: [NVIS EUR]}
+  - {lev: -3, name: "GraniteShares 3× Short NVIDIA", isin: XS2842095676, lse: [3SNV USD, 3SVP GBP, 3SVE EUR]}
+AMD:
+  - {lev: 2, name: "Leverage Shares 2× Long AMD", isin: IE00BKT6ZG93, lse: [AMD2 USD, 2AMD GBP, 2AME EUR]}
+  - {lev: 3, name: "Leverage Shares 3× Long AMD", isin: XS2337090422, lse: [AMD3 USD, 3AMD GBP, 3ADE EUR], xetra: [AMU3 EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long AMD", isin: XS3075487713, lse: [3LAM USD, LAM3 GBP]}
+  - {lev: -2, name: "Defiance Daily Target 2× Short AMD", nyse_arca: [DAMD USD]}
+TSM:
+  - {lev: 3, name: "Leverage Shares 3× Long Taiwan Semiconductor", isin: XS2399365043, lse: [TSM3 USD, 3TSM GBP, TS3E EUR], xetra: [TS3E EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short Taiwan Semiconductor", isin: XS2944880066, lse: [TSMS USD, STSM GBP, STS3 EUR], xetra: [3TSC EUR]}
+INTC:
+  - {lev: 3, name: "Leverage Shares 3× Long Intel", isin: XS3068788838, lse: [INT3 USD, 3INT GBP]}
+  - {lev: -3, name: "Leverage Shares 3× Short Intel", isin: XS3410202983, lse: [INTS USD, SINT GBP]}
+AMAT:
+  - {lev: 3, name: "Leverage Shares 3× Long Applied Materials", isin: XS3299462666, lse: [AMA3 USD, 3AMA GBP]}
+SMCI:
+  - {lev: 2, name: "Leverage Shares 2× Long Super Micro Computer", isin: XS2944889109, lse: [SMCI USD, SMC2 GBP]}
+CRWV:
+  - {lev: 3, name: "Leverage Shares 3× Long CoreWeave", isin: XS3299464282, lse: [CRW3 USD, 3CRW GBP]}
+IREN:
+  - {lev: 2, name: "Defiance Daily Target 2× Long IREN", nyse_arca: [IRE USD]}
+  - {lev: 3, name: "Leverage Shares 3× Long IREN", isin: XS3570712169, lse: [IRN3 USD, 3IRN GBP]}
+AAPL:
+  - {lev: 2, name: "Leverage Shares 2× Long Apple", isin: XS2820605157, lse: [AAP2 USD, 2AAP GBP, AAPE EUR]}
+  - {lev: 3, name: "Leverage Shares 3× Long Apple", isin: IE00BK5BZS07, lse: [AAP3 USD, 3AAP GBP, 3APE EUR], xetra: [3APE EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Apple", isin: XS2722161424, lse: [3LAP USD, 3LWP GBP, 3LAE EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short Apple", isin: XS3420365036, lse: [AAPS USD, 3SAA GBP, SALE EUR], xetra: [3SAA EUR]}
+  - {lev: -3, name: "GraniteShares 3× Short Apple", isin: XS2662641195, lse: [3SAP USD, 3SWP GBP, 3SAE EUR]}
+MSFT:
+  - {lev: 2, name: "Leverage Shares 2× Long Microsoft", isin: XS2820605314, lse: [MSF2 USD, 2MSF GBP, MSFE EUR]}
+  - {lev: 3, name: "Leverage Shares 3× Long Microsoft", isin: IE00BK5BZV36, lse: [MSF3 USD, 3MSF GBP, 3MSE EUR], xetra: [3MSE EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Microsoft", isin: XS2662640627, lse: [3LMS USD, 3LMP GBP, 3LME EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short Microsoft", isin: XS3541284116, lse: [MS3S USD, 3SMF GBP, 3SMT EUR], xetra: [SMF3 EUR]}
+  - {lev: -3, name: "GraniteShares 3× Short Microsoft", isin: XS2722160707, lse: [3SMS USD, 3SMP GBP, 3SME EUR]}
+GOOG:
+  - {lev: 2, name: "Leverage Shares 2× Long Alphabet", isin: IE00BF01VY89, lse: [GOO2 USD, 2GOO GBP, GOOE EUR]}
+  - {lev: 3, name: "Leverage Shares 3× Long Alphabet", isin: IE00BK5BZX59, lse: [GOO3 USD, 3GOO GBP, 3GOE EUR], xetra: [3GGL EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Alphabet", isin: XS2675292309, lse: [3LAL USD, 3LGP GBP, 3LGE EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short Alphabet", isin: XS3196138112, lse: [GG3S USD, 3SGG GBP, GGES EUR], xetra: [GG3S EUR]}
+  - {lev: -3, name: "GraniteShares 3× Short Alphabet", isin: XS2671672223, lse: [3SAL USD, 3SGP GBP, 3SGE EUR]}
+META:
+  - {lev: 2, name: "Leverage Shares 2× Long Meta", isin: IE00BF03XP94, lse: [FB2 USD, 2FB GBP, FB2E EUR]}
+  - {lev: 3, name: "Leverage Shares 3× Long Meta", isin: IE00BK5C1B80, lse: [FB3 USD, 3FB GBP, 3FBE EUR], xetra: [FB3 EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Meta", isin: XS2656469561, lse: [3LFB USD, 3LFP GBP, 3LFE EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short Meta", isin: XS2800709557, lse: [FB3S USD, SFB3 GBP, FBE EUR], xetra: [FB3S EUR]}
+  - {lev: -3, name: "GraniteShares 3× Short Meta", isin: XS2671672819, lse: [3SFB USD, 3SFP GBP, 3SFE EUR]}
+TSLA:
+  - {lev: 2, name: "Leverage Shares 2× Long Tesla", isin: IE00BK5BZY66, lse: [TSL2 USD, 2TSL GBP, 2TSE EUR]}
+  - {lev: 2, name: "ProShares Ultra TSLA", nyse_arca: [TSLI USD]}
+  - {lev: 3, name: "Leverage Shares 3× Long Tesla", isin: XS2757381400, lse: [TSL3 USD, 3TSL GBP, 3TSE EUR], xetra: [3TSE EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Tesla", isin: XS2656472193, lse: [3LTS USD, 3LTP GBP, 3LTE EUR]}
+  - {lev: -2, name: "Leverage Shares 2× Short Tesla", isin: XS2706221277, lse: [TS2S USD, 2STS GBP, 2STE EUR]}
+  - {lev: -3, name: "Leverage Shares 3× Short Tesla", isin: XS3135031279, lse: [TS3S USD, TSLQ GBP, 3STL EUR], xetra: [TS3S EUR]}
+  - {lev: -3, name: "GraniteShares 3× Short Tesla", isin: XS3075487556, lse: [3STS USD, 3STP GBP, 3STE EUR]}
+ORCL:
+  - {lev: 3, name: "Leverage Shares 3× Long Oracle", isin: XS3299464365, lse: [ORC3 USD, 3ORC GBP]}
+NFLX:
+  - {lev: 2, name: "Leverage Shares 2× Long Netflix", isin: IE00BD09ZW40, lse: [NFL2 USD, 2NFL GBP, NFLE EUR]}
+  - {lev: 3, name: "Leverage Shares 3× Long Netflix", isin: XS2675739135, lse: [NFL3 USD, 3NFL GBP, 3NFE EUR], xetra: [3NFE EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Netflix", isin: XS2856106302, lse: [3LNF USD, 3LNP GBP, 3LNE EUR]}
+  - {lev: -3, name: "GraniteShares 3× Short Netflix", isin: XS3075487986, lse: [3SNF USD, 3SNP GBP, 3SNE EUR]}
+SPOT:
+  - {lev: 3, name: "GraniteShares 3× Long Spotify", isin: XS2435549261, lse: [3LPO USD, LPO3 GBP]}
+UBER:
+  - {lev: 3, name: "Leverage Shares 3× Long Uber", isin: XS2337092550, lse: [UBR3 USD, 3UBR GBP, 3UBE EUR], xetra: [3URE EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Uber", isin: XS2662640973, lse: [3LUB USD, 3LUP GBP, 3LUE EUR]}
+RKLB:
+  - {lev: 3, name: "Leverage Shares 3× Long Rocket Lab", isin: XS3299470768, lse: [RKL3 USD, 3RKL GBP]}
+MSTR:
+  - {lev: 3, name: "Leverage Shares 3× Long Strategy (MSTR)", isin: XS3304269429, lse: [MST3 USD, 3MST GBP], xetra: [MST3 EUR]}
+  - {lev: 3, name: "GraniteShares 3× Long Strategy (MSTR)", isin: XS2617255760, lse: [3LMI USD, LMI3 GBP]}
+  - {lev: -3, name: "Leverage Shares 3× Short Strategy (MSTR)", isin: XS2970736307, lse: [MSTS USD, SMST GBP], xetra: [MSTS EUR]}
+  - {lev: -3, name: "GraniteShares 3× Short Strategy (MSTR)", isin: XS3069873134, lse: [3SMI USD, SMI3 GBP]}
+RHM.DE:
+  - {lev: 3, name: "Leverage Shares 3× Long Rheinmetall", isin: XS3447535397, lse: [RHM3 USD, 3RHM GBP]}
+BA.L:
+  - {lev: 3, name: "GraniteShares 3× Long BAE Systems", isin: XS2722160020, lse: [3LBA GBP]}
+DIS:
+  - {lev: 3, name: "Leverage Shares 3× Long Disney", isin: XS3467854462, lse: [DIS3 USD, 3DIS GBP, 3DIE EUR], xetra: [3DIE EUR]}
+NVO:
+  - {lev: 2, name: "Defiance Daily Target 2× Long NVO", nyse_arca: [NVOX USD]}
+"EURUSD=X":
+  - {lev: 2, name: "ProShares Ultra Euro", nyse_arca: [ULE USD]}
+  - {lev: 3, name: "WisdomTree Long EUR Short USD 3× Daily", isin: JE00B3Y5F176, lse: [LEU3 USD]}
+  - {lev: 5, name: "WisdomTree Short USD Long EUR 5× Daily", isin: JE00BMM1XD84, xetra: [5CH6 EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+  - {lev: -2, name: "ProShares UltraShort Euro", nyse_arca: [EUO USD]}
+  - {lev: -3, name: "WisdomTree Short EUR Long USD 3× Daily", isin: JE00B3N9C970, lse: [SEU3 USD]}
+  - {lev: -5, name: "WisdomTree Long USD Short EUR 5× Daily", isin: JE00BMM1XC77, xetra: [5CH5 EUR], note: "kotace na Xetře je podle seznamu emitenta, aktuální cenu odtamtud Yahoo nemá"}
+BTC-USD:
+  - {lev: 2, name: "Direxion Daily Bitcoin Bull 2×", nyse_arca: [BTCU USD]}
+  - {lev: 2, name: "ProShares Ultra Bitcoin", nyse_arca: [BITU USD]}
+  - {lev: -2, name: "ProShares UltraShort Bitcoin", nyse_arca: [SBIT USD]}
