@@ -1,0 +1,673 @@
+{
+ "firms": {
+  "MC.PA": {
+   "updated": "2027-01-01T14:59:04+00:00",
+   "found": 100,
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-12-08",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-12-04",
+     "title": "Franchissement de seuils",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-12-03",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-12-01",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-12-01",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-27",
+     "title": "LVMH 2026 Interim dividend",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-27",
+     "title": "LVMH Acompte sur dividende 2026",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-24",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-24",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-17",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-17",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-10",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-10",
+     "title": "LVMH :    Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-05",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-03",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-11-03",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-10-27",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-10-27",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-10-20",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-10-20",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-10-12",
+     "title": "LVMH : Poursuite de la croissance au troisième trimestre 2026",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-10-12",
+     "title": "LVMH: Continued growth in the third quarter of 2026",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-10-06",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-09-29",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-09-29",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-09-22",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-09-22",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-09-15",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-09-15",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-09-04",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-09-01",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-09-01",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-08-25",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-08-25",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-08-18",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-08-18",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-08-11",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-08-11",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-08-06",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-08-04",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-08-04",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-07-27",
+     "title": "LVMH Rapport Financier Semestriel 2026",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-07-27",
+     "title": "LVMH 2026 First Half Financial report",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-07-27",
+     "title": "LVMH: Accelerating growth in the second quarter; solid first-half results",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-07-27",
+     "title": "LVMH : Accélération de la croissance au 2ème trimestre ; résultats semestriels solides",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-07-10",
+     "title": "Half yearly report on LVMH’s liquidity contract with ODDO BHF SCA",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-07-10",
+     "title": "Bilan semestriel du contrat de liquidité contracté avec ODDO BHF SCA",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-07-06",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-30",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-30",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-23",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-23",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-16",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-16",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-09",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-09",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-08",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-02",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-06-02",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-05-26",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-05-26",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-05-19",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-05-19",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-05-12",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-05-12",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-05-06",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-05-05",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-05-05",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-28",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-28",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-23",
+     "title": "LVMH Dividende 2025",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-23",
+     "title": "LVMH 2025 Dividend",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-21",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-21",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-13",
+     "title": "LVMH continues to achieve organic growth in the first quarter, in a global environment impacted by the conflict in the Middle East",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-13",
+     "title": "LVMH poursuit sa croissance organique au premier trimestre dans un environnement mondial impacté par le conflit au Moyen-Orient",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-07",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-01",
+     "title": "LVMH : Assemblée générale mixte du jeudi 23 avril 2026 -  Modalités de mise à disposition ou de consultation des documents préparatoires",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-01",
+     "title": "LVMH: Combined Shareholders’ Meeting of Thursday, April 23, 2026 - Procedures for making available and consulting preparatory documents",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-01",
+     "title": "LVMH: AVAILABILITY OF THE 2025 UNIVERSAL REGISTRATION DOCUMENT",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-04-01",
+     "title": "LVMH : MISE A DISPOSITION DU  DOCUMENT D’ENREGISTREMENT UNIVERSEL 2025",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-31",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-31",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-31",
+     "title": "LVMH Document d'enregistrement Universel 2025",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-24",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-24",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-17",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-17",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-10",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-10",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-06",
+     "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-03-02",
+     "title": "Franchissement de seuil",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-02-24",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-02-24",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-02-17",
+     "title": "LVMH: Share transactions disclosure",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-02-17",
+     "title": "LVMH : Déclaration des transactions sur actions propres",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-02-12",
+     "title": "LVMH: availability of the 2025 audited consolidated financial statements",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-02-12",
+     "title": "LVMH : mise à disposition des comptes consolidés audités 2025",
+     "url": "https://www.info-financiere.gouv.fr/"
+    },
+    {
+     "date": "2026-02-12",
+     "title": "LVMH 2025 Consolidated Financial Statements",
+     "url": "https://www.info-financiere.gouv.fr/"
+    }
+   ]
+  },
+  "CSG.AS": {
+   "updated": "2027-01-01T14:59:04+00:00",
+   "found": 10,
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "title": "Update on 2026 guidance following supply chain disruption",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    },
+    {
+     "date": "2026-11-11",
+     "title": "CSG 9M 2026 Trading Statement",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    },
+    {
+     "date": "2026-11-06",
+     "title": "CSG Secures U.S. Army Framework Contract for Ammunition Plant Modernization Under $4.2 Billion Program",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    },
+    {
+     "date": "2026-10-13",
+     "title": "CSG enters the space sector through investment in MDA Space",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    },
+    {
+     "date": "2026-08-07",
+     "title": "CSG H1 2026 Results: Continued Strong Growth Across Core Markets; Position Developed in Advanced Technologies; Leadership Team Strengthened for Global Scale",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    },
+    {
+     "date": "2026-05-20",
+     "title": "CSG Q1 2026 Trading Statement: Strong Start to the Year in Q1. FY 2026 Guidance Reaffirmed",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    },
+    {
+     "date": "2026-04-07",
+     "title": "CSG group Expands in Asia ? $2.5 Billion Air Defense Contracts Confirm Its Global Strength",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    },
+    {
+     "date": "2026-02-10",
+     "title": "CSG N.V. - Notice of Full Year 2025 Results",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    },
+    {
+     "date": "2026-01-23",
+     "title": "CZECHOSLOVAK GROUP announces full exercise of Over-Allotment Option in connection with its Initial Public Offering on Euronext Amsterdam",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    },
+    {
+     "date": "2026-01-23",
+     "title": "CZECHOSLOVAK GROUP announces admission to trading on Euronext Amsterdam",
+     "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/openbaarmaking-voorwetenschap"
+    }
+   ]
+  },
+  "RHM.DE": {
+   "updated": "2027-01-01T14:59:04+00:00",
+   "found": 20,
+   "rows": [
+    {
+     "date": "2026-03-01",
+     "title": "Full year guidance revised following likely delays in the award of the boxer contract and in the acceptance of artillery ammunition batches",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_aktiengesellschaft__full_year_guidance_revised_following_likely_delays_in_the_award_of_the_boxer_contract_and_in_the_acceptance_of_artillery_ammunition_batches/1209979"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Q2 significantly exceeds market expectations with record revenue growth and earnings",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_aktiengesellschaft__q2_significantly_exceeds_market_expectations_with_record_revenue_growth_and_earnings/1113596"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall is assessing the potential impact of the cancellation of the f126 programme",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_is_assessing_the_potential_impact_of_the_cancellation_of_the_f126_programme/1088612"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall signs agreement to sell its automotive business and will focus entirely on its defence business in future",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_signs_agreement_to_sell_its_automotive_business_and_will_focus_entirely_on_its_defence_business_in_future/1062413"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Preliminary operating margin in line with market expectation revenue below market expectation despite growth due to delays into q2 2026 full year forecast reaffirmed",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__preliminary_operating_margin_in_line_with_market_expectation__revenue_below_market_expectation_despite_growth_due_to_delays_into_q2_2026_full_year_forecast_reaffirmed/1047770"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Executive board decides to sell activities of the civil division power systems target is sale in the first quarter of 2026 update of outlook for continuing operation",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__executive_board_decides_to_sell_activities_of_the_civil_division_power_systems_target_is_sale_in_the_first_quarter_of_2026__update_of_outlook_for_continuing_operation/1047773"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall reaches agreement with luerssen group on acquisition of naval vessels luerssen nvl becoming a naval systems provider",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_reaches_agreement_with_luerssen_group_on_acquisition_of_naval_vessels_luerssen__nvl___becoming_a_naval_systems_provider/1047776"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Clearly exceeding market expectations forecast for the full year at least confirmed",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag_significantly_increases_sales_and_operating_profit_in_the_first_quarter_of_2025__clearly_exceeding_market_expectations_forecast_for_the_full_year_at_least_confirmed/1047779"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Strategic acquisition in the usa rheinmetall agrees takeover of vehicle specialist loc performance",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__strategic_acquisition_in_the_usa_rheinmetall_agrees_takeover_of_vehicle_specialist_loc_performance/1047782"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall ag significantly increases sales and operating result in the second quarter of 2024 and clearly exceeds market expectations guidance for the full year 2024 confirmed",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_ag_significantly_increases_sales_and_operating_result_in_the_second_quarter_of_2024_and_clearly_exceeds_market_expectations_guidance_for_the_full_year_2024_confirmed/1047785"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall ag significantly increases operating profit in the third quarter of 2023 and exceeds market expectations full year sales and earnings guidance for 2023 confirmed",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag_significantly_increases_operating_profit_in_the_third_quarter_of_2023_and_exceeds_market_expectations_full_year_sales_and_earnings_guidance_for_2023_confirmed/1047788"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall ag successfully places eur 1 billion convertible bonds",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_ag_successfully_places_eur_1_billion_convertible_bonds/1047791"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall ag launches an offering of eur 1 billion convertible bonds",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_ag_launches_an_offering_of_eur_1_billion_convertible_bonds/1047794"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "A record year for rheinmetall ag based on preliminary figures double digit percentage sales growth with significant increase in operating margin",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__a_record_year_for_rheinmetall_ag__based_on_preliminary_figures__double_digit_percentage_sales_growth_with_significant_increase_in_operating_margin/1047797"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall takes over spain s expal systems s a move brings the group new ammunition production capacity",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_takes_over_spain_s_expal_systems_s_a____move_brings_the_group_new_ammunition_production_capacity/1047800"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall updates annual sales guidance earnings guidance confirmed",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_updates_annual_sales_guidance__earnings_guidance_confirmed/1047803"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Rheinmetall increases dividend for fiscal 2021 to eur 3 30 per share",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_increases_dividend_for_fiscal_2021_to_eur_3_30_per_share/1047806"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Record result for rheinmetall operating margin of 10 5 and cash flow well above target corridor",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__record_result_for_rheinmetall__operating_margin_of_10_5__and_cash_flow_well_above_target_corridor/1047809"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Full year forecast for operating profit margin raised to around 10 despite slightly slower sales growth due to shortage of semiconductors divesting process pistons continues",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__full_year_forecast_for_operating_profit_margin_raised_to_around_10__despite_slightly_slower_sales_growth_due_to_shortage_of_semiconductors__divesting_process_pistons_continues/1047812"
+    },
+    {
+     "date": "2026-03-01",
+     "title": "Record first half result further value adjustment in piston business",
+     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__record_first_half_result_further_value_adjustment_in_piston_business/1047815"
+    }
+   ]
+  }
+ },
+ "halts": []
+}
