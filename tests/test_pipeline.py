@@ -95,7 +95,12 @@ def test_watchlist_groups():
               "^STOXX50E", "^GDAXI", "^FTSE", "^N225", "^HSI"):
         assert by[s]["group"] == "Indexy" and by[s].get("name"), s
     assert all(t["group"] == "Indexy" for t in tick if t["symbol"].startswith("^"))
-    assert all(t["symbol"].startswith("^") for t in tick if t["group"] == "Indexy")
+    # ve skupině Indexy je index, ETF zastupující index (index_name), nebo produkt na některý z nich
+    idx = {t["symbol"] for t in tick if t["symbol"].startswith("^") or t.get("index_name")}
+    assert all(t["symbol"] in idx or t.get("variant_of") in idx for t in tick if t["group"] == "Indexy")
+    assert all(t.get("note") for t in tick if t["symbol"] in idx)
+    names = [t.get("index_name") or t["name"] for t in tick if t["symbol"] in idx]
+    assert len(names) == len(set(names))
     for t in tick:
         for k in ("variant_of", "tracks"):
             if t.get(k):
@@ -106,7 +111,7 @@ def test_watchlist_groups():
     for t in tick:
         counts[t["group"]] = counts.get(t["group"], 0) + 1
     assert min(counts.values()) >= 2, counts
-    assert 6 <= len(counts) <= 10
+    assert 5 <= len(counts) <= 10
     assert not {"Další", "Leverege NYSE", "Europe", "LEV", "Firmy", "Money", "S and P", "My List"} & set(counts)
     assert b"\r\n" in (CONFIG / "watchlist.yml").read_bytes()
 

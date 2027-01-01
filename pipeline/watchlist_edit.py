@@ -1,6 +1,6 @@
 """Přidání / odebrání tickeru ve watchlist.yml se zachováním komentářů (textová úprava).
 
-    python -m pipeline.watchlist_edit add VWCE.DE --group "Indexové ETF a futures" --name "Vanguard All-World"
+    python -m pipeline.watchlist_edit add VWCE.DE --group "Indexy" --name "Vanguard All-World"
     python -m pipeline.watchlist_edit add ^DJI        # bez --group: index → „Indexy“, jinak „Ostatní“
     python -m pipeline.watchlist_edit remove KO
     BODY="..." python -m pipeline.watchlist_edit --issue-body     # z GitHub Issue Formu (jen přesný symbol)

@@ -79,9 +79,9 @@
     if (!m?.q_time && !(m && d.m && m.last_date > d.m.last_date)) return '';
     const p = document.querySelector('.price'); if (!p) return '';
     const c = p.nextElementSibling, dt = c?.nextElementSibling;
-    p.innerHTML = `${U.fmtPx(m.price)} <span class="small muted">${U.esc(d.currency || '')}</span>`;
+    p.innerHTML = `${U.fmtPx(m.price)} <span class="small muted">${U.esc(U.unitOf(d))}</span>`;
     if (c) { c.className = U.cls(m.chg_1d); c.textContent = U.pct(m.chg_1d, 2); }
-    if (dt) dt.innerHTML = `⏱ ${U.esc(m.q_time ? hhmm(m.q_time) : U.dcz(m.last_date))} ${src === 'worker' ? '' : ' · zpožděno ~15 min'}${m.price_czk ? ` · ${U.fmt(m.price_czk, 2)} Kč` : ''}`;
+    if (dt) dt.innerHTML = `⏱ ${U.esc(m.q_time ? hhmm(m.q_time) : U.dcz(m.last_date))} ${src === 'worker' ? '' : ' · zpožděno ~15 min'}${m.price_czk && !U.isIndex(d) ? ` · ${U.fmt(m.price_czk, 2)} Kč` : ''}`;
     return '';
   }, 1);
 

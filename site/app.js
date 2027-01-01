@@ -158,9 +158,9 @@ async function route() {
 const EXT = ['search', 'live', 'lookthrough', 'dividends', 'risk',
   'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes',
   'cols_perf', 'cols_fund', 'cols_events', 'variants',
-  'glossary_a', 'glossary_b', 'glossary', 'indices', 'cols_custom', 'terms', 'tooltip'];
+  'glossary_a', 'glossary_b', 'glossary', 'cols_custom', 'terms', 'tooltip'];
 // Pořadí odkazů v menu (INV.addView vkládá podle něj); neznámé stránky jdou před Učebnici.
-const NAV_ORDER = { '': 0, indexy: 10, kalendar: 20, makro: 30, ucebnice: 90, nastaveni: 100 };
+const NAV_ORDER = { '': 0, kalendar: 20, makro: 30, ucebnice: 90, nastaveni: 100 };
 // ---------- registr sloupců tabulky na Přehledu (INV.addColumn) ----------
 const COLGROUPS = ['Základ', 'Výkonnost', 'Riziko a technika', 'Ocenění', 'Fundamenty', 'Dividendy', 'Události a zprávy', 'Analytici', 'ETF', 'Ostatní'];
 const COLTYPES = ['pct', 'pct_plain', 'num', 'px', 'czk', 'big', 'date', 'days', 'text', 'html'];
@@ -244,7 +244,7 @@ async function init() {
   $('#gen').textContent = `Aktualizováno ${new Date(S.generated_at).toLocaleString('cs-CZ')} (${ago(S.generated_at)}).`;
   document.body.classList.toggle('blur', localStorage.getItem(LS.blur) === '1');
   $('#blur').onclick = () => { const b = document.body.classList.toggle('blur'); localStorage.setItem(LS.blur, b ? '1' : '0'); };
-  Object.assign(INV.util, { $, esc, safe, fmt, fmtPx, pct, cls, pctTd, czk, big, ago, dcz, spark, getJSON, fwdPe, repo, route, fxAt, xirr, addYears, addDays, download, computePortfolio, splitAdjust, loadTx, staleBanner, LS, encryptText, decryptBlob, isIndex, periodPicker, rangeFrom, isoDate });
+  Object.assign(INV.util, { $, esc, safe, fmt, fmtPx, pct, cls, pctTd, czk, big, ago, dcz, spark, getJSON, fwdPe, repo, route, fxAt, xirr, addYears, addDays, download, computePortfolio, splitAdjust, loadTx, staleBanner, LS, encryptText, decryptBlob, isIndex, isIndexRow, unitOf, listingsCell, periodPicker, rangeFrom, isoDate });
   await loadExt();
   for (const f of INV.initHooks) { try { await f(S); } catch (e) { console.error(e); } }
   window.addEventListener('hashchange', route);
@@ -306,11 +306,20 @@ function listingsByExchange(t) {
   for (const x of t.listings?.items || []) by.set(x.exchange, [...(by.get(x.exchange) || []), x]);
   return [...by];
 }
-const listingsText = t => listingsByExchange(t).map(([ex, xs]) => `${ex} ${xs.map(x => x.ticker).join(', ')}`).join('; ');
-function listingsCell(t) {
+/** Index sám koupit nejde → burzy běžných ETF na něj; když žádné koupit nejde, tak násobených (lev: true). */
+function indexListings(t) {
+  if (!isIndexRow(t)) return { t };
+  const items = xs => xs.flatMap(x => x.listings?.items || []), all = productsOf(t);
+  const plain = items([...(t.index_name ? [t] : []), ...all.filter(x => x.leverage === 1)]), lev = items(all.filter(x => x.leverage !== 1));
+  if (!all.length && isIndex(t)) return { t: {} };
+  return { t: { listings: { items: plain.length ? plain : lev } }, lev: !plain.length && !!lev.length };
+}
+const listingsText = t => listingsByExchange(indexListings(t).t).map(([ex, xs]) => `${ex} ${xs.map(x => x.ticker).join(', ')}`).join('; ');
+function listingsCell(row) {
+  const { t, lev } = indexListings(row);
   if (!t.listings) return '–';
   if (!t.listings.items.length) return '<span class="muted small" title="Neobchoduje se na Xetře, v Londýně ani na NYSE">na žádné z nich</span>';
-  return `<div class="lst">${listingsByExchange(t).map(([ex, xs]) => `<div><span class="muted">${esc(ex)}</span> ${xs.map(x => `<b title="${esc(`${ex}, ${x.currency}`)}">${esc(x.ticker)}</b>`).join(', ')}</div>`).join('')}</div>`;
+  return `<div class="lst">${lev ? '<div class="muted" title="Běžné ETF na tento index se na Xetře, v Londýně ani na NYSE neprodává">jen násobené:</div>' : ''}${listingsByExchange(t).map(([ex, xs]) => `<div><span class="muted">${esc(ex)}</span> ${xs.map(x => `<b title="${esc(`${ex}, ${x.currency}`)}">${esc(x.ticker)}</b>`).join(', ')}</div>`).join('')}</div>`;
 }
 function listingsDetail(t) {
   if (!t.listings) return '';
@@ -320,9 +329,11 @@ function listingsDetail(t) {
 // základní sloupce (výchozí tabulka)
 [
   { key: 'symbol', label: 'Ticker', title: 'Ticker a název (vždy zobrazen)', group: 'Základ', type: 'text', get: t => t.symbol,
-    html: t => `<span class="sym">${esc(t.symbol)}</span><div class="nm">${esc(t.name)}</div>`, def: true, order: 0, mobile: true },
+    html: t => isIndexRow(t)
+      ? `<span class="sym" title="${esc(t.note || '')}">${esc(t.index_name || t.name)}</span><div class="nm">${isIndex(t) ? esc(t.symbol) : `kurz podle ETF ${esc(t.symbol)}`}</div>`
+      : `<span class="sym">${esc(t.symbol)}</span><div class="nm">${esc(t.name)}</div>`, def: true, order: 0, mobile: true },
   { key: 'price', label: 'Cena', title: 'Poslední cena v měně titulu', group: 'Základ', type: 'px', get: t => t.m.price,
-    html: t => `${fmtPx(t.m.price)} <span class="muted small">${esc(t.currency || '')}</span>`, def: true, order: 10, mobile: true },
+    html: t => `${fmtPx(t.m.price)} <span class="muted small">${esc(unitOf(t))}</span>`, def: true, order: 10, mobile: true },
   { key: 'listings', label: 'Kde koupit', title: 'Pod jakým tickerem se titul obchoduje na Xetře, v Londýně a na NYSE (včetně NYSE Arca)', group: 'Základ', type: 'text',
     get: t => listingsText(t) || null, html: listingsCell, def: true, order: 15 },
   { key: 'chg_1d', label: '1D', title: 'Změna za poslední obchodní den', group: 'Výkonnost', type: 'pct', digits: 2, get: t => t.m.chg_1d, def: true, order: 20, mobile: true },
@@ -377,11 +388,15 @@ const narrow = () => matchMedia('(max-width: 760px)').matches;
 
 // Páková varianta firmy z watchlistu (variant_of) není řádkem Přehledu – ukáže se na detailu firmy (ext/variants.js).
 const isListed = t => !t.variant_of || !S.tickers.some(x => x.symbol === t.variant_of);
-/** Čistý index (^GSPC…, Yahoo type INDEX) – na Přehledu není, má vlastní záložku Indexy (ext/indices.js). */
+/** Čistý index (^GSPC…, Yahoo type INDEX) – hodnota je v bodech, ne v penězích. */
 const isIndex = t => !!t && (String(t.symbol || '').startsWith('^') || String(t.type).toUpperCase() === 'INDEX');
 const grpOf = t => t.group || 'Ostatní';
+/** Řádek „index v širším smyslu“: čistý index, nebo ETF, které index či téma zastupuje (index_name ve watchlistu). */
+const isIndexRow = t => isIndex(t) || !!t?.index_name;
+const unitOf = t => isIndex(t) ? 'bodů' : t.currency || '';
+const productsOf = t => S.tickers.filter(x => x.variant_of === t.symbol);
 function viewList(app) {
-  const listed = S.tickers.filter(t => isListed(t) && !isIndex(t));
+  const listed = S.tickers.filter(isListed);
   const groups = [...new Set(listed.map(grpOf))];   // jen skupiny, které mají na Přehledu aspoň jeden řádek
   let g = localStorage.getItem(LS.group) || 'Vše';
   if (g !== 'Vše' && !groups.includes(g)) g = 'Vše';
@@ -475,7 +490,7 @@ function viewList(app) {
           <b>${esc(c.label)}</b> <span class="muted small">${esc(c.title)}</span></label>`).join('')}</fieldset>`;
       }).join('') || '<p class="muted">Nic nenalezeno.</p>'}</div></div></div>`;
   };
-  const movers = listed.filter(t => t.m.chg_1d != null).sort((a, b) => Math.abs(b.m.chg_1d) - Math.abs(a.m.chg_1d)).slice(0, 4);
+  const movers = listed.filter(t => t.m.chg_1d != null && !isIndexRow(t)).sort((a, b) => Math.abs(b.m.chg_1d) - Math.abs(a.m.chg_1d)).slice(0, 4);
   app.innerHTML = staleBanner() + `
     <div class="cards">${movers.map(t => `<a class="card" href="#/t/${encodeURIComponent(t.symbol)}"><div class="k">${esc(t.symbol)} · dnes</div><div class="v ${cls(t.m.chg_1d)}">${pct(t.m.chg_1d, 2)}</div><div class="small muted">${fmtPx(t.m.price)} ${esc(t.currency || '')}</div></a>`).join('')}
       ${S.macro.slice(0, 2).map(x => `<a class="card" href="#/makro"><div class="k">${esc(x.name)}</div><div class="v">${fmt(x.value, x.unit === '%' ? 2 : 0)}${x.unit === '%' ? ' %' : ''}</div><div class="small ${cls(x.chg)}">${x.unit === '%' ? fmt(x.chg, 2) + ' p.b.' : pct(x.chg, 2)}</div></a>`).join('')}</div>
@@ -547,12 +562,13 @@ async function viewTicker(app, sym) {
   const kv = pairs => `<div class="kv">${pairs.filter(p => p[1] != null && p[1] !== '–').map(([k, v]) => `<div><span>${k}</span><span class="num">${v}</span></div>`).join('')}</div>`;
   app.innerHTML = staleBanner() + `
     <p class="small"><a href="#/">← přehled</a></p>
-    <div class="detail-head"><h1>${esc(d.symbol)}</h1><span class="muted">${esc(d.name)}</span>
-      <span class="price">${fmtPx(m.price)} <span class="small muted">${esc(d.currency || '')}</span></span>
+    <div class="detail-head"><h1>${esc(isIndexRow(d) ? d.index_name || d.name : d.symbol)}</h1><span class="muted">${isIndex(d) ? `index ${esc(d.symbol)}` : d.index_name ? `kurz podle ETF ${esc(d.symbol)} (${esc(d.name)})` : esc(d.name)}</span>
+      <span class="price">${fmtPx(m.price)} <span class="small muted">${esc(unitOf(d))}</span></span>
       <span class="${cls(m.chg_1d)}">${pct(m.chg_1d, 2)}</span>
-      <span class="small muted">k ${dcz(m.last_date)}${m.price_czk ? ` · ${fmt(m.price_czk, 2)} Kč` : ''}</span>
+      <span class="small muted">k ${dcz(m.last_date)}${m.price_czk && !isIndex(d) ? ` · ${fmt(m.price_czk, 2)} Kč` : ''}</span>
       ${(d.warn || []).map(w => `<span class="badge warn">⚠ ${esc(w)}</span>`).join('')}
       ${d.src && d.src !== 'yahoo' ? `<span class="badge" title="poslední ceny ze záložního zdroje (Yahoo nedodalo data)">zdroj: ${esc(d.src)}</span>` : ''}</div>
+    ${d.note && (isIndexRow(d) || d.variant_of) ? `<p class="small muted">${esc(d.note)}</p>` : ''}
     ${listingsDetail(d)}
     <div class="toolbar" id="rng"><span id="rngp"></span>
       <span style="width:12px"></span><button id="mode">Svíčky</button><button id="cmp" title="porovnání s benchmarkem v %">vs ${esc(S.benchmark || '')}</button>
