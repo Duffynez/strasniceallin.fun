@@ -48,13 +48,17 @@ TOPICS: dict[str, tuple[str, str, int, str]] = {
     "insolvence": ("Insolvence nebo nesplácení dluhů",
                    "Akcionáři při úpadku často přijdou o většinu peněz.", 3,
                    r"\binsolven|bankrupt|chapter 11|default on|redressement judiciaire"),
-    "vyhled_dolu": ("Firma zhoršila nebo upravila výhled",
-                    "Firma čeká jiný rok, než dosud slibovala. Na snížení výhledu cena často reaguje prudce.", 2,
-                    r"(?:guidance|outlook|forecast|prévisions?).{0,60}(?:revis|lower|cut|reduc|adjust|withdraw|abaiss)|"
-                    r"update on .{0,20}(?:guidance|outlook)|(?:revis|lower|cut|reduc|adjust|withdraw|narrow)\w*.{0,60}(?:guidance|outlook|forecast)|profit warning"),
     "vyhled_nahoru": ("Firma zlepšila výhled", "Firma čeká lepší rok, než dosud slibovala.", 0,
-                      r"(?:guidance|outlook|forecast).{0,60}(?:rais|increas|upgrad)|"
-                      r"(?:rais|increas|upgrad)\w*.{0,60}(?:guidance|outlook|forecast)"),
+                      r"(?:guidance|outlook|forecast)\b[^.]{0,60}\b(?:rais|increas|upgrad|lift)\w*|"
+                      r"\b(?:rais|increas|upgrad|lift)\w*\b[^.]{0,40}\b(?:guidance|outlook|forecast)"),
+    "vyhled_dolu": ("Firma zhoršila výhled",
+                    "Firma čeká horší rok, než dosud slibovala. Cena na to často reaguje prudce.", 2,
+                    r"(?:guidance|outlook|forecast|prévisions?)\b[^.]{0,60}\b(?:lower|cut|reduc|withdraw|abaiss)\w*|"
+                    r"\b(?:lower|cut|reduc|withdraw)\w*\b[^.]{0,40}\b(?:guidance|outlook|forecast)|profit warning"),
+    "vyhled_zmena": ("Firma upravila výhled",
+                     "Firma změnila, jaký rok čeká. Jestli k lepšímu, nebo k horšímu, je v oznámení.", 1,
+                     r"(?:guidance|outlook|forecast)\b[^.]{0,60}\b(?:revis\w+|narrow\w*|adjusts?)\b|"
+                     r"\b(?:revis\w+|narrow\w*|adjusts?|update (?:on|of))\b[^.]{0,40}\b(?:guidance|outlook|forecast)"),
     "propousteni": ("Propouštění nebo velká reorganizace",
                     "Jednorázově to stojí peníze, později to může snížit náklady. Často to ukazuje na slabší poptávku.", 1,
                     r"layoffs?|job cuts|workforce reduction|restructuring|reduc\w+ .{0,30}(?:workforce|positions)|"
@@ -81,7 +85,7 @@ TOPICS: dict[str, tuple[str, str, int, str]] = {
                 r"contract|framework agreement|\border\b|cancellation of"),
     "vysledky": ("Hospodářské výsledky", "Ukazují, jak firma skutečně vydělává.", 0,
                  r"(?:financial|annual|half.year|interim|quarter\w*|first.half|full.year|Q[1-4]|H[12]|9M).{0,50}(?:results?|report|figures|expectations)|"
-                 r"trading statement|preliminary .{0,40}(?:figures|results|margin)|results for|chiffre d.affaires|résultats|ventes"),
+                 r"trading statement|\bQ[1-4] 20\d\d update|preliminary .{0,40}(?:figures|results|margin)|results for|chiffre d.affaires|résultats|ventes"),
     "dividenda": ("Dividenda", "Kolik peněz firma vyplatí akcionářům.", 0, r"dividend"),
 }
 _T = {k: re.compile(v[3], re.I | re.S) for k, v in TOPICS.items()}
@@ -91,7 +95,8 @@ def topic(title: str) -> str | None:
     """Kód tématu podle titulku; rutina a nerozpoznané → None."""
     if ROUTINE.search(title or ""):
         return None
-    return next((k for k, rx in _T.items() if rx.search(title or "")), None)
+    same = re.search(r"\b(?:reaffirm|confirm|maintain|unchanged|reiterat)", title or "", re.I)   # výhled beze změny
+    return next((k for k, rx in _T.items() if rx.search(title or "") and not (same and k.startswith("vyhled"))), None)
 
 
 def event(code: str, d: str, url: str | None, src: str, title: str, acc: str | None = None, form: str | None = None) -> dict:

@@ -335,6 +335,8 @@ def k6_title(text: str) -> str:
 
 def short_title(head: str, n: int = 150) -> str:
     """Začátek textu oznámení jako titulek: po první odrážku / místo vydání, nejvýš n znaků."""
+    head = re.sub(r"^\s*EX-99\S*\s+\d+\s+\S+\s+|(?:\bexhibit\s+99\S*\s+)+", "", head, flags=re.I)
+    head = re.sub(r"^.{0,300}?company announcement no\.?\s*\d+\s*/\s*\d{4}\s+(?:company announcement\s+)?", "", head, flags=re.I | re.S)
     t = re.split(r"\s[·•]\s|\s(?=[A-ZÆØÅ][\wæøå]+ ?, (?:Denmark|Taiwan|Luxembourg))", head.strip(), maxsplit=1)[0].strip()
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
