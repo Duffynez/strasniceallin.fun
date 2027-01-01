@@ -8,7 +8,7 @@
 
   // běžné názvy, které v názvu titulu nejsou (bez mezer a diakritiky)
   const ALIAS = { google: ['GOOG', 'GOOGL'], youtube: ['GOOG', 'GOOGL'], facebook: ['META'], instagram: ['META'], whatsapp: ['META'], mag7: ['MAGZ.L'], magnificent7: ['MAGZ.L'],
-    sp500: ['^GSPC'], snp500: ['^GSPC'], nasdaq100: ['^NDX'], louisvuitton: ['MC.PA'], lvmh: ['MC.PA'], ozempic: ['NVO'], btc: ['BTC-USD'], iphone: ['AAPL'], windows: ['MSFT'] };
+    sp500: ['^GSPC'], snp500: ['^GSPC'], nasdaq100: ['^NDX'], louisvuitton: ['MC.PA'], lvmh: ['MC.PA'], ozempic: ['NVO'], mounjaro: ['LLY'], exxonmobil: ['XOM'], buffett: ['BRK-B'], aws: ['AMZN'], btc: ['BTC-USD'], iphone: ['AAPL'], windows: ['MSFT'] };
 
   const css = `<style>
     .x-search { position: relative; max-width: 520px; margin: 10px 0 }

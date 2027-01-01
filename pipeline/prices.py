@@ -209,6 +209,31 @@ def _validate(symbol: str, df: pd.DataFrame) -> list[str]:
     return warn
 
 
+# Sloučení akcií podle oznámení emitenta, která Yahoo nehlásí a která jsou větší než pojistka 200× ve fix_jumps:
+# symbol -> (první den s novou cenou, kolik starých za jeden nový). CON3: oznámení Leverage Shares ze 17. 12. 2026.
+CONSOLIDATIONS = {"CON3.L": ("2026-12-23", 1811)}
+
+
+def apply_consolidation(symbol: str, df: pd.DataFrame) -> pd.DataFrame:
+    """Přepočítá ceny před sloučením z CONSOLIDATIONS; už přepočtenou řadu vrátí beze změny."""
+    if symbol not in CONSOLIDATIONS:
+        return df
+    day, n = CONSOLIDATIONS[symbol]
+    before, after = df.index < day, df.index >= day
+    if not before.any() or not after.any():
+        return df
+    ref = float(df["close"][after].iloc[0])
+    if float(df["close"][before].iloc[-1]) * 200 > ref:
+        return df
+    # v posledním týdnu před sloučením může mít Yahoo některý den už v nové ceně
+    new = (df.index >= pd.Timestamp(day) - pd.Timedelta(days=7)) & (df["close"] * 200 > ref).to_numpy()
+    df = df.copy()
+    cols = ["open", "high", "low", "close", "adj_close", "dividend"]
+    df[cols] = df[cols].astype(float)
+    df.loc[before & ~new, cols] *= n
+    return df
+
+
 def fix_jumps(df: pd.DataFrame, und: pd.Series | None, lev: float) -> pd.DataFrame:
     """Neoznámené sloučení/rozdělení akcií u pákového produktu (Yahoo split nepošle a starší ceny nepřepočítá).
 
@@ -228,6 +253,9 @@ def fix_jumps(df: pd.DataFrame, und: pd.Series | None, lev: float) -> pd.DataFra
         return 1 + lev * float(u1.iloc[-1] / u0.iloc[-1] - 1) if len(u0) and len(u1) else 1.0
 
     near = lambda x, tol: 1 / (1 + tol) < x < 1 + tol
+    # první den bez obchodů s cenou úplně mimo (emisní cena v jiné výši než první kotace) -> historie začne až druhým dnem
+    if len(df) > 5 and not float(df["volume"].iloc[0] or 0) and not near(float(r.iloc[1]) / max(expected(0, 1), 0.01), 0.6):
+        return fix_jumps(df.iloc[1:].copy(), und, lev)
     for i in np.flatnonzero((r > 1.9) | (r < 0.5)):
         n = float(df["split"].iloc[i] or 0)
         if n > 0 and n != 1 and near(float(r.iloc[i]) * n / max(expected(i - 1, i), 0.01), 0.25):
@@ -273,7 +301,7 @@ def repair_leveraged(tick: list[dict]) -> list[str]:
         if df is None or len(df) < 2:
             continue
         u = load(t.get("variant_of") or t.get("tracks") or "")
-        new = fix_jumps(df, u["close"] if u is not None else None, float(lev))
+        new = fix_jumps(apply_consolidation(t["symbol"], df), u["close"] if u is not None else None, float(lev))
         if new is not df:
             _save(t["symbol"], new)
             done.append(t["symbol"])

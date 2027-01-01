@@ -352,7 +352,8 @@ NEWS_SKIP = re.compile(r"\b(?:could|may|might|warns?|warned|should you|what if|l
 # jak se firmě říká v titulcích, když to není první slovo názvu z watchlistu ani ticker
 NEWS_NAMES = {"GOOG": ["google", "alphabet"], "SMCI": ["super micro", "supermicro"], "MSTR": ["microstrategy", "strategy inc"],
               "MC.PA": ["lvmh"], "HPE": ["hewlett packard enterprise"], "CSG.AS": ["csg", "czechoslovak group"],
-              "AMAT": ["applied materials"], "RKLB": ["rocket lab"]}
+              "AMAT": ["applied materials"], "RKLB": ["rocket lab"], "XOM": ["exxon", "exxonmobil"], "LLY": ["eli lilly", "lilly"],
+              "BRK-B": ["berkshire"]}
 
 
 def _name_rx(symbol: str, name: str | None) -> re.Pattern:

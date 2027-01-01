@@ -152,6 +152,16 @@ def test_fix_jumps_unadjusted_split_and_bad_day():
     assert list(z["close"]) == [23.0, 23.5, 24.0, 24.5]
 
 
+def test_consolidation_from_notice_and_first_day():
+    x = _px([0.03, 0.02, 0.021, 42.0, 0.0207, 42.5, 46.0], start="2026-12-16")   # 23. 12. sloučení 1811:1, 21. 12. už v nové ceně
+    y = prices.apply_consolidation("CON3.L", x)
+    assert abs(y["close"].iloc[0] - 54.33) < 1e-6 and y["close"].iloc[3] == 42.0 and y["close"].iloc[-1] == 46.0
+    assert prices.apply_consolidation("CON3.L", y) is y and prices.apply_consolidation("XXX", x) is x
+    z = _px([10.0, 20.0, 20.1, 20.2, 20.0, 20.3, 20.1])
+    z["volume"] = 0
+    assert prices.fix_jumps(z, None, 3)["close"].iloc[0] == 20.0                 # první den s emisní cenou se vyřadí
+
+
 def test_fix_pence_keeps_consolidation():
     old, new = [0.17] * 40, [24.0] * 15
     x = _px(old + new)

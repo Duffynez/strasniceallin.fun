@@ -87,3 +87,14 @@ XBI: {nyse_arca: XBI USD}   # SPDR S&P Biotech ETF
 CNDX.L: {xetra: SXRV EUR, lse: [CNDX USD, CNX1 GBP]}   # iShares Nasdaq 100
 CIND.L: {xetra: SXRU EUR, lse: CIND USD}   # iShares Dow Jones Industrial Average
 VGK: {nyse_arca: VGK USD}   # Vanguard FTSE Europe ETF
+# --- deset firem přidaných 1. 1. 2027 (ověřeno týž den) ---
+AMZN: {xetra: AMZ EUR}   # Amazon
+AVGO: {xetra: 1YD EUR}   # Broadcom
+ASML: {xetra: ASME EUR, note: "Na Xetře je to nizozemská akcie, kurz na webu je z amerického Nasdaqu v dolarech – stejná firma, jiný papír."}   # ASML
+MU: {xetra: MTE EUR}   # Micron
+PLTR: {xetra: PTX EUR}   # Palantir
+COIN: {xetra: 1QZ EUR}   # Coinbase
+LLY: {xetra: LLY EUR, nyse: LLY USD}   # Eli Lilly
+RACE: {xetra: 2FE EUR, nyse: RACE USD}   # Ferrari
+XOM: {xetra: 7DZ EUR, nyse: XOM USD}   # Exxon (od července 2026 ExxonMobil Holdings, nový ISIN US30233Q1085)
+BRK-B: {xetra: BRYN EUR, nyse: BRK.B USD}   # Berkshire Hathaway (B)

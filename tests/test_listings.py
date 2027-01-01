@@ -19,7 +19,7 @@ def test_config_format():
     for s, d in got.items():
         assert not is_index(s)
         for x in d["items"]:
-            assert re.fullmatch(r"[A-Z0-9]+\.?", x["ticker"]), (s, x)
+            assert re.fullmatch(r"[A-Z0-9]+(\.[A-Z]?)?", x["ticker"]), (s, x)
             assert x["currency"] in {"EUR", "USD", "GBP", "GBX"}, (s, x)
             assert not (x["exchange"] == "Londýn" and x["ticker"].startswith("0")), (s, x)
 
