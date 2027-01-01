@@ -915,5 +915,111 @@
   "name": "CBOE Volatility Index",
   "short_name": "CBOE Volatility Index",
   "updated": "2026-12-29T00:19:15+00:00"
+ },
+ "AMAT": {
+  "currency": "USD",
+  "exchange": "NMS",
+  "quote_type": "EQUITY",
+  "name": "Applied Materials, Inc.",
+  "short_name": "Applied Materials, Inc.",
+  "sector": "Technology",
+  "industry": "Semiconductor Equipment & Materials",
+  "country": "United States",
+  "website": "https://www.appliedmaterials.com",
+  "summary": "Applied Materials, Inc. provides materials engineering solutions, equipment, services, and software to the semiconductor and related industries in the United States, China, Korea, Taiwan, Japan, Southeast Asia, Europe, and internationally. The company operates through Semiconductor Systems and Applied Global Services (AGS) segments. The Semiconductor Systems segment includes semiconductor capital equipment to enable materials engineering steps, including etch, rapid thermal processing, deposition, chemical mechanical planarization, metrology and inspection, wafer packaging, and ion implantation. The AGS segment offers integrated solutions to optimize equipment and fab performance and productivity comprising spares, upgrades, services, and 200 millimeter and other equipment and factory automation software for semiconductor and other products. It serves manufacturers of semiconductor wafers and chips, and other electronic devices. Applied Materials, Inc. was incorporated in 1967 and is headquartered in Santa Clara, California.",
+  "updated": "2027-01-01T09:08:49+00:00"
+ },
+ "MAGZ.L": {
+  "currency": "USD",
+  "exchange": "LSE",
+  "quote_type": "EQUITY",
+  "name": "Defiance Mag7 UCITS ETF",
+  "updated": "2027-01-01T09:08:49+00:00"
+ },
+ "XLK": {
+  "currency": "USD",
+  "exchange": "PCX",
+  "quote_type": "ETF",
+  "name": "State Street Technology Select Sector SPDR ETF",
+  "short_name": "State Street Technology Select ",
+  "summary": "In seeking to track the performance of the index, the fund employs a replication strategy, which means that the fund typically invests in substantially all of the securities represented in the index in approximately the same proportions as the index. It generally invests substantially all, but at least 95%, of its total assets in the securities comprising the index. The fund is non-diversified.",
+  "fund_family": "State Street Investment Management",
+  "category": "Technology",
+  "ter": 0.08,
+  "fund_aum": 110050762752,
+  "updated": "2027-01-01T09:08:50+00:00"
+ },
+ "UBER": {
+  "currency": "USD",
+  "exchange": "NYQ",
+  "quote_type": "EQUITY",
+  "name": "Uber Technologies, Inc.",
+  "short_name": "Uber Technologies, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "country": "United States",
+  "website": "https://www.uber.com",
+  "summary": "Uber Technologies, Inc. develops and operates proprietary technology applications in the United States, Canada, Latin America, Europe, the Middle East, Africa, and the Asia Pacific. The company operates through three segments: Mobility, Delivery, and Freight. The Mobility segment connects consumers with a range of transportation modalities, such as ridesharing, carsharing, micromobility, rentals, public transit, taxis, and other modalities; and offers riders in a variety of vehicle types, as well as financial partnerships products and advertising services. The Delivery segment allows consumers to search for and discover restaurants to grocery, alcohol, convenience, and other retailers, as well as order a meal or other items, and either pick-up at the restaurant or have it delivered; and provides Uber direct, a white-label delivery-as-a-service for retailers and restaurants, as well as advertising services. The Freight segment manages transportation and logistics networks, which connects shippers and carriers in digital marketplace, including carriers upfronts, pricing, and shipment booking; and offers on-demand platform to automate logistics end-to-end transactions for small-and medium-sized businesses to global enterprises. Uber Technologies, Inc. has strategic partnership with Mews to embed ride booking, real-time tracking and integrated billing directly into the Mews platform. The company was formerly known as Ubercab, Inc. and changed its name to Uber Technologies, Inc. in February 2011. Uber Technologies, Inc. was founded in 2009 and is headquartered in San Francisco, California.",
+  "updated": "2027-01-01T09:08:50+00:00"
+ },
+ "MSTR": {
+  "currency": "USD",
+  "exchange": "NMS",
+  "quote_type": "EQUITY",
+  "name": "Strategy Inc",
+  "short_name": "Strategy Inc",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "country": "United States",
+  "website": "https://www.strategy.com",
+  "summary": "Strategy Inc, together with its subsidiaries, operates as a bitcoin treasury company in the United States, Europe, the Middle East, Africa, and internationally. It offers investors varying degrees of economic exposure to Bitcoin by offering a range of securities, including equity and fixed income instruments. The company also provides AI-powered enterprise analytics software, including Strategy One, which provides non-technical users with the ability to directly access novel and actionable insights for decision-making. In addition, the company provides Strategy Mosaic, a universal intelligence layer that offers enterprises with consistent definitions and governance across data sources, regardless of where that data resides or which tools access it. The company was formerly known as MicroStrategy Incorporated and changed its name to Strategy Inc in August 2025. The company was incorporated in 1989 and is headquartered in Tysons Corner, Virginia.",
+  "updated": "2027-01-01T09:08:51+00:00"
+ },
+ "XBI": {
+  "currency": "USD",
+  "exchange": "PCX",
+  "quote_type": "ETF",
+  "name": "State Street SPDR S&P Biotech ETF",
+  "short_name": "State Street SPDR S&P Biotech E",
+  "summary": "In seeking to track the performance of the S&P Biotechnology Select Industry Index (the \"index\"), the fund employs a sampling strategy. Under normal market conditions, it will invest at least 80% of its net assets (plus the amount of borrowings for investment purposes) in the securities comprising the index it seeks to track.",
+  "fund_family": "State Street Investment Management",
+  "category": "Health",
+  "ter": 0.35,
+  "fund_aum": 10864179200,
+  "updated": "2027-01-01T09:08:51+00:00"
+ },
+ "CNDX.L": {
+  "currency": "USD",
+  "exchange": "LSE",
+  "quote_type": "ETF",
+  "name": "iShares NASDAQ 100 UCITS ETF USD (Acc)",
+  "short_name": "ISHARES VII PLC ISHRS NASDAQ 10",
+  "fund_family": "BlackRock Asset Management Ireland - ETF",
+  "ter": 0.3,
+  "updated": "2027-01-01T09:08:51+00:00"
+ },
+ "CIND.L": {
+  "currency": "USD",
+  "exchange": "LSE",
+  "quote_type": "ETF",
+  "name": "iShares VII PLC - iShares Dow Jones Indust Avg ETF USD Acc",
+  "short_name": "ISHARES VII PLC ISHRS DOW JONES",
+  "fund_family": "BlackRock Asset Management Ireland - ETF",
+  "ter": 0.33,
+  "fund_aum": 1821747968,
+  "updated": "2027-01-01T09:08:52+00:00"
+ },
+ "VGK": {
+  "currency": "USD",
+  "exchange": "PCX",
+  "quote_type": "ETF",
+  "name": "Vanguard FTSE Europe ETF",
+  "short_name": "Vanguard FTSEEuropean ETF",
+  "summary": "The fund employs an indexing investment approach designed to track the performance of the FTSE Developed Europe All Cap Index, a market-capitalization weighted index that is made up of common stocks of companies located in European countries. Under normal circumstances, the fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in the stocks that make up the target Index.",
+  "fund_family": "Vanguard",
+  "category": "Europe Stock",
+  "ter": 0.06,
+  "fund_aum": 36321267712,
+  "updated": "2027-01-01T09:08:52+00:00"
  }
 }

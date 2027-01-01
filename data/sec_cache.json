@@ -7791,5 +7791,801 @@
     }
    ]
   }
+ },
+ "AMAT": {
+  "updated": "2027-01-01T09:08:55+00:00",
+  "cik": "0000006951",
+  "fundamentals": {
+   "ticker": "AMAT",
+   "cik": "0000006951",
+   "name": "APPLIED MATERIALS INC /DE",
+   "sic": "3674",
+   "industry": "Semiconductors & Related Devices",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "fiscal_year_end": "1026",
+   "last_10x": "10-K 2026-12-11",
+   "src": {
+    "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax | FY (10-K) | do 2026-10-25",
+    "gross_profit": "GrossProfit | FY (10-K) | do 2026-10-25",
+    "operating_income": "OperatingIncomeLoss | FY (10-K) | do 2026-10-25",
+    "net_income": "NetIncomeLoss | FY (10-K) | do 2026-10-25",
+    "eps_diluted": "EarningsPerShareDiluted | FY (10-K) | do 2026-10-25",
+    "ocf": "NetCashProvidedByUsedInOperatingActivities | FY (10-K) | do 2026-10-25",
+    "capex": "PaymentsToAcquirePropertyPlantAndEquipment | FY (10-K) | do 2026-10-25",
+    "dna": "DepreciationAndAmortization | FY (10-K) | do 2026-10-25",
+    "dividends_paid": "PaymentsOfDividends | FY (10-K) | do 2026-10-25",
+    "dps": "CommonStockDividendsPerShareDeclared | FY (10-K) | do 2026-10-25",
+    "cash": "CashAndCashEquivalentsAtCarryingValue | instant | do 2026-10-25",
+    "st_investments": "ShortTermInvestments | instant | do 2026-10-25",
+    "debt_lt": "LongTermDebtNoncurrent | instant | do 2026-10-25",
+    "debt_current": "LongTermDebtCurrent | instant | do 2026-10-25",
+    "commercial_paper": "ShortTermBorrowings | instant | do 2026-10-25",
+    "equity": "StockholdersEquity | instant | do 2026-10-25",
+    "shares": "dei cover (1 tridy) | k 2026-12-04"
+   },
+   "metrics": {
+    "revenue": 34446000000,
+    "gross_profit": 17219000000,
+    "operating_income": 11087000000,
+    "net_income": 10088000000,
+    "eps_diluted": 12.62,
+    "ocf": 8868000000,
+    "capex": 2672000000,
+    "dna": 571000000,
+    "shares": 787127571,
+    "equity": 26106000000,
+    "fcf": 6196000000,
+    "ebitda": 11658000000,
+    "total_debt": 7732000000,
+    "cash_and_st_inv": 9339000000,
+    "gross_margin": 0.4999,
+    "operating_margin": 0.3219,
+    "net_margin": 0.2929,
+    "fcf_margin": 0.1799
+   }
+  },
+  "filings": [
+   {
+    "date": "2026-12-11",
+    "form": "10-K",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm"
+   },
+   {
+    "date": "2026-11-12",
+    "form": "8-K",
+    "desc": "výsledky hospodaření",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026073360/amat-20261112.htm"
+   },
+   {
+    "date": "2026-10-26",
+    "form": "8-K",
+    "desc": "jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026067303/amat-20261026.htm"
+   },
+   {
+    "date": "2026-08-27",
+    "form": "8-K",
+    "desc": "změna ve vedení, Reg FD",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026059257/amat-20260827.htm"
+   },
+   {
+    "date": "2026-08-20",
+    "form": "10-Q",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026058235/amat-20260726.htm"
+   },
+   {
+    "date": "2026-08-13",
+    "form": "8-K",
+    "desc": "výsledky hospodaření",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026056699/amat-20260813.htm"
+   },
+   {
+    "date": "2026-05-21",
+    "form": "10-Q",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026037227/amat-20260426.htm"
+   },
+   {
+    "date": "2026-05-14",
+    "form": "8-K",
+    "desc": "výsledky hospodaření",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026035071/amat-20260514.htm"
+   },
+   {
+    "date": "2026-03-13",
+    "form": "8-K",
+    "desc": "hlasování akcionářů",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000119312526106339/d114932d8k.htm"
+   },
+   {
+    "date": "2026-02-19",
+    "form": "10-Q",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026009694/amat-20260125.htm"
+   },
+   {
+    "date": "2026-02-12",
+    "form": "8-K",
+    "desc": "výsledky hospodaření",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026007661/amat-20260212.htm"
+   },
+   {
+    "date": "2026-02-12",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026007444/amat-20260211.htm"
+   },
+   {
+    "date": "2026-01-28",
+    "form": "DEF 14A",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000119312526027307/d71992ddef14a.htm"
+   },
+   {
+    "date": "2025-12-12",
+    "form": "10-K",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828025056742/amat-20251026.htm"
+   },
+   {
+    "date": "2025-11-13",
+    "form": "8-K",
+    "desc": "výsledky hospodaření",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828025051998/amat-20251113.htm"
+   }
+  ],
+  "insiders": {
+   "days": 120,
+   "filings_checked": 17,
+   "buys": 0,
+   "sells": 2,
+   "buy_usd": 0,
+   "sell_usd": 859807.0,
+   "sells_10b5_1": 0,
+   "tx": [
+    {
+     "date": "2026-10-02",
+     "owner": "Sanders Adam",
+     "title": "Corp. Controller & CAO",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 725.0,
+     "price": 544.562,
+     "after": 3181.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026065097/wk-form4_1791237572.xml"
+    },
+    {
+     "date": "2026-09-08",
+     "owner": "BRUNER JUDY",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 1000.0,
+     "price": 465.0,
+     "after": 25544.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026061408/wk-form4_1789074224.xml"
+    }
+   ]
+  }
+ },
+ "UBER": {
+  "updated": "2027-01-01T09:08:59+00:00",
+  "cik": "0001543151",
+  "fundamentals": {
+   "ticker": "UBER",
+   "cik": "0001543151",
+   "name": "Uber Technologies, Inc",
+   "sic": "7389",
+   "industry": "Services-Business Services, NEC",
+   "exchanges": [
+    "NYSE"
+   ],
+   "fiscal_year_end": "1231",
+   "last_10x": "10-Q 2026-11-04",
+   "src": {
+    "revenue": "Revenues | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "operating_income": "OperatingIncomeLoss | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "net_income": "NetIncomeLoss | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "eps_diluted": "EarningsPerShareDiluted | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "ocf": "NetCashProvidedByUsedInOperatingActivities | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "capex": "PaymentsToAcquirePropertyPlantAndEquipment | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "dna": "DepreciationDepletionAndAmortization | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "dps": "ZAHOZENO (zastarale) CommonStockDividendsPerShareDeclared do 2025-12-31",
+    "cash": "CashAndCashEquivalentsAtCarryingValue | instant | do 2026-09-30",
+    "st_investments": "MarketableSecuritiesCurrent | instant | do 2026-09-30",
+    "debt_lt": "LongTermDebtNoncurrent | instant | do 2026-09-30",
+    "debt_current": "ZAHOZENO (zastarale) LongTermDebtCurrent do 2025-12-31",
+    "commercial_paper": "CommercialPaper | instant | do 2026-09-30",
+    "equity": "StockholdersEquity | instant | do 2026-09-30",
+    "shares": "dei cover (1 tridy) | k 2026-10-30"
+   },
+   "metrics": {
+    "revenue": 56526000000,
+    "gross_profit": null,
+    "operating_income": 7034000000,
+    "net_income": 3465000000,
+    "eps_diluted": 1.7,
+    "ocf": 10735000000,
+    "capex": 314000000,
+    "dna": 769000000,
+    "shares": 2041898070,
+    "equity": 27659000000,
+    "fcf": 10421000000,
+    "ebitda": 7803000000,
+    "total_debt": 15664000000,
+    "cash_and_st_inv": 10068000000,
+    "operating_margin": 0.1244,
+    "net_margin": 0.0613,
+    "fcf_margin": 0.1844
+   }
+  },
+  "filings": [
+   {
+    "date": "2026-11-04",
+    "form": "10-Q",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm"
+   },
+   {
+    "date": "2026-11-04",
+    "form": "8-K",
+    "desc": "výsledky hospodaření, změna ve vedení",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uber-20261104.htm"
+   },
+   {
+    "date": "2026-09-15",
+    "form": "8-K",
+    "desc": "jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000486/e26383_uber-8k.htm"
+   },
+   {
+    "date": "2026-08-07",
+    "form": "8-K",
+    "desc": "významná smlouva, 1.02, 2.03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000414/e26328_uber-8k.htm"
+   },
+   {
+    "date": "2026-08-05",
+    "form": "10-Q",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm"
+   },
+   {
+    "date": "2026-08-05",
+    "form": "8-K",
+    "desc": "výsledky hospodaření",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000027/uber-20260805.htm"
+   },
+   {
+    "date": "2026-07-16",
+    "form": "8-K",
+    "desc": "významná smlouva, 2.03, Reg FD",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000382/e26302_uber-8k.htm"
+   },
+   {
+    "date": "2026-05-11",
+    "form": "8-K",
+    "desc": "změna ve vedení",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000320/e26247_uber-8k.htm"
+   },
+   {
+    "date": "2026-05-08",
+    "form": "8-K",
+    "desc": "hlasování akcionářů",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000314/e26243_uber-8k.htm"
+   },
+   {
+    "date": "2026-05-06",
+    "form": "10-Q",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000022/uber-20260331.htm"
+   },
+   {
+    "date": "2026-05-06",
+    "form": "8-K",
+    "desc": "výsledky hospodaření",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000019/uber-20260506.htm"
+   },
+   {
+    "date": "2026-03-23",
+    "form": "DEF 14A",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000130817926000125/uber014597-def14a.htm"
+   },
+   {
+    "date": "2026-02-13",
+    "form": "10-K",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm"
+   },
+   {
+    "date": "2026-02-09",
+    "form": "8-K",
+    "desc": "Reg FD",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000043/e26049_uber-8k.htm"
+   },
+   {
+    "date": "2026-02-04",
+    "form": "8-K",
+    "desc": "výsledky hospodaření, změna ve vedení",
+    "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000011/uber-20260130.htm"
+   }
+  ],
+  "insiders": {
+   "days": 120,
+   "filings_checked": 25,
+   "buys": 0,
+   "sells": 3,
+   "buy_usd": 0,
+   "sell_usd": 184721000.0,
+   "sells_10b5_1": 0,
+   "tx": [
+    {
+     "date": "2026-11-12",
+     "owner": "West Tony",
+     "title": "See Remarks",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 34900.0,
+     "price": 69.3255,
+     "after": 227224.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000162620126000024/primarydocument.xml"
+    },
+    {
+     "date": "2026-11-12",
+     "owner": "West Tony",
+     "title": "See Remarks",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 900.0,
+     "price": 69.9867,
+     "after": 226324.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000162620126000024/primarydocument.xml"
+    },
+    {
+     "date": "2026-09-15",
+     "owner": "Uber Technologies, Inc",
+     "title": "10% owner",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 29369600.0,
+     "price": 6.205,
+     "after": 157104000.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000495/ownership.xml"
+    }
+   ]
+  }
+ },
+ "MSTR": {
+  "updated": "2027-01-01T09:09:05+00:00",
+  "cik": "0001050446",
+  "fundamentals": {
+   "ticker": "MSTR",
+   "cik": "0001050446",
+   "name": "Strategy Inc",
+   "sic": "6199",
+   "industry": "Finance Services",
+   "exchanges": [
+    "Nasdaq",
+    "Nasdaq",
+    "Nasdaq",
+    "Nasdaq",
+    "Nasdaq"
+   ],
+   "fiscal_year_end": "1231",
+   "last_10x": "10-Q 2026-11-02",
+   "src": {
+    "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "gross_profit": "GrossProfit | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "operating_income": "OperatingIncomeLoss | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "net_income": "NetIncomeLoss | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "eps_diluted": "EarningsPerShareDiluted | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "ocf": "NetCashProvidedByUsedInOperatingActivities | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "capex": "PaymentsToAcquirePropertyPlantAndEquipment | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "dna": "DepreciationDepletionAndAmortization | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "dividends_paid": "ZAHOZENO (zastarale) PaymentsOfDividendsCommonStock do 2021-03-31",
+    "cash": "CashAndCashEquivalentsAtCarryingValue | instant | do 2026-09-30",
+    "st_investments": "AvailableForSaleSecuritiesDebtSecuritiesCurrent | instant | do 2026-09-30",
+    "debt_lt": "LongTermDebtNoncurrent | instant | do 2026-09-30",
+    "debt_current": "LongTermDebtCurrent | instant | do 2026-09-30",
+    "equity": "StockholdersEquity | instant | do 2026-09-30"
+   },
+   "metrics": {
+    "revenue": 495083000,
+    "gross_profit": 335843000,
+    "operating_income": -19337382000,
+    "net_income": -13665978000,
+    "eps_diluted": -49.21,
+    "ocf": -7362000,
+    "capex": 3765000,
+    "dna": 38009000,
+    "shares": null,
+    "equity": 55441226000,
+    "fcf": -11127000,
+    "ebitda": -19299373000,
+    "total_debt": 6715414000,
+    "cash_and_st_inv": 5905913000,
+    "gross_margin": 0.6784,
+    "operating_margin": -39.0589,
+    "net_margin": -27.6034,
+    "fcf_margin": -0.0225
+   }
+  },
+  "filings": [
+   {
+    "date": "2026-12-28",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm"
+   },
+   {
+    "date": "2026-12-21",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm"
+   },
+   {
+    "date": "2026-12-16",
+    "form": "8-K",
+    "desc": "jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526498519/mstr-20261215.htm"
+   },
+   {
+    "date": "2026-12-14",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm"
+   },
+   {
+    "date": "2026-12-07",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm"
+   },
+   {
+    "date": "2026-11-30",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
+   },
+   {
+    "date": "2026-11-23",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm"
+   },
+   {
+    "date": "2026-11-16",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526462151/mstr-20261116.htm"
+   },
+   {
+    "date": "2026-11-09",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526452693/mstr-20261109.htm"
+   },
+   {
+    "date": "2026-11-02",
+    "form": "10-Q",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm"
+   },
+   {
+    "date": "2026-11-02",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526442707/mstr-20261102.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "form": "8-K",
+    "desc": "3.03, 5.03, hlasování akcionářů, Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526437776/mstr-20261028.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "form": "8-K",
+    "desc": "výsledky hospodaření, změna ve vedení, Reg FD",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000047/mstr-20261026.htm"
+   },
+   {
+    "date": "2026-10-28",
+    "form": "8-K",
+    "desc": "jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526435451/mstr-20261028.htm"
+   },
+   {
+    "date": "2026-10-26",
+    "form": "8-K",
+    "desc": "Reg FD, jiné události",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526431146/mstr-20261026.htm"
+   }
+  ],
+  "insiders": {
+   "days": 120,
+   "filings_checked": 12,
+   "buys": 0,
+   "sells": 22,
+   "buy_usd": 0,
+   "sell_usd": 1826070.0,
+   "sells_10b5_1": 2,
+   "tx": [
+    {
+     "date": "2026-12-15",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 57.045,
+     "after": 28406.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526501532/ownership.xml"
+    },
+    {
+     "date": "2026-12-16",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 53.025,
+     "after": 29356.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526501532/ownership.xml"
+    },
+    {
+     "date": "2026-12-16",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 52.535,
+     "after": 28406.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526501532/ownership.xml"
+    },
+    {
+     "date": "2026-12-11",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 61.355,
+     "after": 28406.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526497483/ownership.xml"
+    },
+    {
+     "date": "2026-12-08",
+     "owner": "Chow Thomas C.",
+     "title": "EVP & General Counsel",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 89.0,
+     "price": 64.99,
+     "after": 2854.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526492054/ownership.xml"
+    },
+    {
+     "date": "2026-12-08",
+     "owner": "Chow Thomas C.",
+     "title": "EVP & General Counsel",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 817.0,
+     "price": 63.566,
+     "after": 2037.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526492054/ownership.xml"
+    },
+    {
+     "date": "2026-11-04",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 143.0,
+     "after": 32206.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526451813/ownership.xml"
+    },
+    {
+     "date": "2026-11-04",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 145.0,
+     "after": 31256.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526451813/ownership.xml"
+    },
+    {
+     "date": "2026-11-04",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 137.0,
+     "after": 30306.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526451813/ownership.xml"
+    },
+    {
+     "date": "2026-11-04",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 139.0,
+     "after": 29356.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526451813/ownership.xml"
+    },
+    {
+     "date": "2026-11-04",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 141.0,
+     "after": 28406.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526451813/ownership.xml"
+    },
+    {
+     "date": "2026-11-03",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 136.04,
+     "after": 28406.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526447181/ownership.xml"
+    },
+    {
+     "date": "2026-10-08",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 950.0,
+     "price": 150.54,
+     "after": 28856.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526420388/ownership.xml"
+    },
+    {
+     "date": "2026-10-08",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 450.0,
+     "price": 152.0,
+     "after": 28406.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526420388/ownership.xml"
+    },
+    {
+     "date": "2026-10-09",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 450.0,
+     "price": 154.47,
+     "after": 29306.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526420388/ownership.xml"
+    },
+    {
+     "date": "2026-10-09",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 450.0,
+     "price": 156.0,
+     "after": 28856.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526420388/ownership.xml"
+    },
+    {
+     "date": "2026-10-09",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 450.0,
+     "price": 158.0,
+     "after": 28406.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526420388/ownership.xml"
+    },
+    {
+     "date": "2026-09-22",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 475.0,
+     "price": 171.0,
+     "after": 28406.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526399364/ownership.xml"
+    },
+    {
+     "date": "2026-09-21",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 475.0,
+     "price": 165.984,
+     "after": 29356.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526398168/ownership.xml"
+    },
+    {
+     "date": "2026-09-21",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 475.0,
+     "price": 167.0,
+     "after": 28881.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526398168/ownership.xml"
+    },
+    {
+     "date": "2026-09-21",
+     "owner": "Patten Jarrod M",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 475.0,
+     "price": 169.0,
+     "after": 28406.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526398168/ownership.xml"
+    },
+    {
+     "date": "2026-09-04",
+     "owner": "Chow Thomas C.",
+     "title": "EVP & General Counsel",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 106.0,
+     "price": 138.75,
+     "after": 0.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526385183/ownership.xml"
+    }
+   ]
+  }
  }
 }

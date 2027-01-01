@@ -84,7 +84,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:UDOW:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:SOXL:20": {
@@ -92,11 +92,11 @@
   "fired": "2026-12-14"
  },
  "drawdown:MSTX:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:EURL:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:CSG.AS:20": {
@@ -108,11 +108,11 @@
   "fired": "2026-12-14"
  },
  "drawdown:SP5Y.L:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:MAG7.L:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:SOXL.L:20": {
@@ -120,11 +120,11 @@
   "fired": "2026-12-14"
  },
  "drawdown:UBR3.L:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:AMA:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:NKE:20": {
@@ -188,23 +188,23 @@
   "fired": "2026-12-14"
  },
  "drawdown:TECL:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:UPRO:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-29"
  },
  "drawdown:TQQQ:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:LABD:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:LABU:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "new_high_52w:CZK=X:": {
@@ -236,7 +236,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:UDOW::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:SOXL::below": {
@@ -244,11 +244,11 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:MSTX::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:EURL::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:CSG.AS::below": {
@@ -272,11 +272,11 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:SP5Y.L::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:MAG7.L::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:SOXL.L::below": {
@@ -284,7 +284,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:UBR3.L::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:IBM::above": {
@@ -396,11 +396,11 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:TECL::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:UPRO::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:QQQ::below": {
@@ -408,11 +408,11 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:TQQQ::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:LABD::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:LABU::above": {
@@ -756,7 +756,7 @@
   "fired": "2026-12-22"
  },
  "sma200_cross:LABU::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-29"
  },
  "new_high_52w:DIS:": {
@@ -794,5 +794,53 @@
  "new_high_52w:SXR8.DE:": {
   "active": true,
   "fired": "2026-12-30"
+ },
+ "drawdown:AMAT:20": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "drawdown:UBER:20": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "drawdown:MSTR:20": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:AMAT::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:XLK::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:UBER::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:MSTR::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:XBI::above": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:CNDX.L::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:CIND.L::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:VGK::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "eps_revision:MSTR:+1y:up": {
+  "active": true,
+  "fired": "2027-01-01"
  }
 }
