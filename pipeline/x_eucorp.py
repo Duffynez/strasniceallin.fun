@@ -26,6 +26,7 @@ UA = "invest-dashboard/1.0 (personal, non-commercial)"
 CACHE_NAME = "eucorp.json"
 EVERY_H = 6
 KEEP_DAYS = 400
+ROWS_V = 2             # změna parseru → zdroj se stáhne znovu
 NEWS_DAYS, NEWS_MIN_OUTLETS, NEWS_MAX = 30, 3, 4
 
 FR_API = "https://www.info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod"
@@ -50,7 +51,7 @@ TOPICS: dict[str, tuple[str, str, int, str]] = {
     "vyhled_dolu": ("Firma zhoršila nebo upravila výhled",
                     "Firma čeká jiný rok, než dosud slibovala. Na snížení výhledu cena často reaguje prudce.", 2,
                     r"(?:guidance|outlook|forecast|prévisions?).{0,60}(?:revis|lower|cut|reduc|adjust|withdraw|abaiss)|"
-                    r"(?:revis|lower|cut|reduc|adjust|withdraw|narrow)\w*.{0,60}(?:guidance|outlook|forecast)|profit warning"),
+                    r"update on .{0,20}(?:guidance|outlook)|(?:revis|lower|cut|reduc|adjust|withdraw|narrow)\w*.{0,60}(?:guidance|outlook|forecast)|profit warning"),
     "vyhled_nahoru": ("Firma zlepšila výhled", "Firma čeká lepší rok, než dosud slibovala.", 0,
                       r"(?:guidance|outlook|forecast).{0,60}(?:rais|increas|upgrad)|"
                       r"(?:rais|increas|upgrad)\w*.{0,60}(?:guidance|outlook|forecast)"),
@@ -69,7 +70,7 @@ TOPICS: dict[str, tuple[str, str, int, str]] = {
     "akvizice": ("Nákup, prodej nebo spojení firmy",
                  "Mění velikost firmy, její dluh i to, na čem vydělává.", 0,
                  r"acqui(?:re|res|red|sition)|merger|takeover|spin.?off|divest|(?:sell|sale|disposal) of|"
-                 r"to sell|sells? (?:its|activities)|joint venture|cession|rachat de"),
+                 r"to sell|sells? (?:its|activities)|joint venture|invest(?:ment|s) in\b|cession|rachat de"),
     "vedeni": ("Změna ve vedení firmy", "Nový šéf často mění strategii, náhlý odchod bývá varování.", 1,
                r"(?:chief executive|chief financial|\bCEO\b|\bCFO\b|chair(?:man|woman)?|executive board|executive management)"
                r".{0,80}(?:step|resign|appoint|succe|depart|leav|new|change)|"
@@ -79,8 +80,8 @@ TOPICS: dict[str, tuple[str, str, int, str]] = {
     "zakazka": ("Velká zakázka nebo její zrušení", "Ovlivní tržby na několik let dopředu.", 0,
                 r"contract|framework agreement|\border\b|cancellation of"),
     "vysledky": ("Hospodářské výsledky", "Ukazují, jak firma skutečně vydělává.", 0,
-                 r"(?:financial|annual|half.year|interim|quarter\w*|first.half|full.year|Q[1-4]).{0,50}(?:results?|report|figures|expectations)|"
-                 r"preliminary .{0,40}(?:figures|results|margin)|results for|chiffre d.affaires|résultats|ventes"),
+                 r"(?:financial|annual|half.year|interim|quarter\w*|first.half|full.year|Q[1-4]|H[12]|9M).{0,50}(?:results?|report|figures|expectations)|"
+                 r"trading statement|preliminary .{0,40}(?:figures|results|margin)|results for|chiffre d.affaires|résultats|ventes"),
     "dividenda": ("Dividenda", "Kolik peněz firma vyplatí akcionářům.", 0, r"dividend"),
 }
 _T = {k: re.compile(v[3], re.I | re.S) for k, v in TOPICS.items()}
@@ -162,7 +163,7 @@ def parse_afm(raw: bytes, company: str) -> list[dict]:
 
 def parse_rhm(raw: bytes) -> list[dict]:
     """Stránka ad hoc oznámení: odkazy /ir-data/… a k nim nejbližší datum DD/MM/YYYY."""
-    s = text_of(raw)
+    s = re.sub(r"<!--.*?-->", "", htmlmod.unescape(text_of(raw)), flags=re.S)   # datum bývá rozsekané komentáři / entitami
     dates = [(m.start(), iso(m[0])) for m in re.finditer(r"\b\d{2}[/.]\d{2}[/.]20\d\d\b", s)]
     links = [(m.start(), m.end(), m[1], m[2]) for m in re.finditer(
         r'<a\b[^>]*href="([^"]*/ir-data/[^"]+)"[^>]*>(.*?)</a>', s, re.S | re.I)]
@@ -188,6 +189,9 @@ def parse_rhm(raw: bytes) -> list[dict]:
             t = slug[:1].upper() + slug[1:]
         seen.add(href)
         out.append({"date": ds[0], "title": t, "url": up.urljoin(RHM_PAGE, href)})
+    if len(out) > 2 and len({r["date"] for r in out}) == 1:    # chytili jsme datum odjinud ze stránky – radši nic než špatné datum
+        a = links[0][0]
+        raise ValueError(f"Rheinmetall: data u oznámení nenalezena, okolí odkazu: {s[max(0, a - 500):links[0][1] + 500]!r}")
     return out
 
 
@@ -210,6 +214,8 @@ def parse_fr(data: dict, f: dict) -> list[dict]:
     out = []
     for r in data.get("results") or []:
         d, t, u = iso(str(r.get(f["date"]) or "")), str(r.get(f["title"]) or "").strip(), r.get(f["url"]) if f["url"] else None
+        if not (isinstance(u, str) and u.startswith("http")):
+            u = next((v for v in r.values() if isinstance(v, str) and v.startswith("http")), None)
         if d and t:
             out.append({"date": d, "title": t, "url": u if isinstance(u, str) and u.startswith("http")
                         else "https://www.info-financiere.gouv.fr/"})
@@ -243,7 +249,9 @@ def _get(url: str) -> bytes:
 
 
 def _fr() -> list[dict]:
-    f = fr_fields(json.loads(_get(FR_API)))
+    sch = json.loads(_get(FR_API))
+    f = fr_fields(sch)
+    log(f"info-financiere: {f}; pole: {[x.get('name') for x in sch.get('fields') or []]}")
     q = up.urlencode({"where": f'{f["isin"]}="FR0000121014"', "order_by": f'{f["date"]} desc', "limit": 100})
     return parse_fr(json.loads(_get(f"{FR_API}/records?{q}")), f)
 
@@ -267,6 +275,7 @@ def refresh(cache: dict, symbols: set[str], halt_symbols: set[str], now: datetim
     firms = cache.setdefault("firms", {})
     for s, (fn, _, _) in SOURCES.items():
         e = firms.get(s) or {}
+        e = e if e.get("v") == ROWS_V else {}
         try:
             fresh = (now - datetime.fromisoformat(e["updated"])).total_seconds() < EVERY_H * 3600
         except Exception:
@@ -275,9 +284,10 @@ def refresh(cache: dict, symbols: set[str], halt_symbols: set[str], now: datetim
             continue
         try:
             rows = fn()
-            firms[s] = {"updated": now.replace(microsecond=0).isoformat(), "found": len(rows),
+            firms[s] = {"v": ROWS_V, "updated": now.replace(microsecond=0).isoformat(), "found": len(rows),
                         "rows": sorted((r for r in rows if r["date"] >= cut), key=lambda r: r["date"], reverse=True)[:150]}
         except Exception as ex:
+            firms[s] = e            # staré řádky nechat, řádky ze staré verze parseru zahodit
             errs.append(f"{s}: {ex}")
     halts = [h for h in cache.get("halts") or [] if h["date"] >= cut]
     if halt_symbols:
@@ -299,6 +309,8 @@ def firm_events(cache: dict, symbols: set[str], today: date, show_days: int = 36
             if r["date"] < cut:
                 continue
             code = topic(r["title"])
+            if code and any(e["date"] == r["date"] and e["code"] == code for e in out.get(s, [])):
+                continue                 # totéž oznámení v druhém jazyce
             if code:
                 out.setdefault(s, []).append(event(code, r["date"], r["url"], src, r["title"]))
             elif keep_all and not ROUTINE.search(r["title"]):
