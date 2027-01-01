@@ -25,7 +25,7 @@
 #      „Násobené s nedostupným podkladem“ na konci Přehledu. Podklad uveď i tak, ať produkty na stejný index drží pohromadě.
 #    leverage bez variant_of/tracks + underlying_name = pákový produkt, jehož podklad ve watchlistu není (např. LABD −3× S&P Biotech),
 #    lookthrough (u ETF zdroj složení: ishares:<id> | vanguard:<id> | xtrackers | amundi | off; justetf jen výslovně – šedá zóna podmínek justETF).
-#  POZOR: repo je veřejné – vše v tomto souboru je vidět. Soukromé poznámky piš na webu (jen v prohlížeči).
+#  POZOR: repo je veřejné – vše v tomto souboru je vidět.
 #  Tip: symbol najdeš tak, že ho zkusíš na finance.yahoo.com/quote/<SYMBOL>.
 # =====================================================================
 

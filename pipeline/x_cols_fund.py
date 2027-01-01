@@ -18,7 +18,7 @@ import math
 from .util import read_json
 
 # klíče, které tohle rozšíření zapisuje do row["c"] (prefix f_ = bez kolizí s ostatními sloupci)
-KEYS = ("f_mcap", "f_mcap_ccy", "f_mcap_czk", "f_pe", "f_pe_fwd", "f_ps", "f_pb", "f_ev_ebitda", "f_fcf_yield",
+KEYS = ("f_mcap", "f_mcap_ccy", "f_mcap_czk", "f_pe", "f_pe_fwd", "f_pe_fwd_st", "f_ps", "f_pb", "f_ev_ebitda", "f_fcf_yield",
         "f_ey", "f_peg", "f_rev", "f_ni", "f_fcf", "f_gm", "f_om", "f_nm", "f_fcf_m", "f_roe", "f_de",
         "f_nd_ebitda", "f_rev_yoy", "f_eps_yoy", "f_rev_c3", "f_rev_c5", "f_rev_c10", "f_eps_c3", "f_eps_c5",
         "f_eps_c10", "f_fcf_c5", "f_shy", "f_bby", "f_sh_1y", "f_sh_5y", "a_up", "a_tgt", "a_n", "a_buy",
@@ -162,6 +162,9 @@ def columns(row: dict, sec_entry: dict | None, hist: dict | None, an: dict | Non
         o.update({k: v for k, v in sec_ratios(fm, price).items() if v is not None})
         src.append("SEC")
     an = an or {}
+    fwd = an.get("fwd") or {}
+    # stav místo čísla: "loss" = analytici čekají ztrátu, "high" = P/E přes 300
+    o["f_pe_fwd"], o["f_pe_fwd_st"] = num(fwd.get("pe")), fwd.get("state")
     if an.get("fund"):
         for k, v in from_fund(an["fund"], price).items():
             if v is not None and o.get(k) is None:
@@ -173,8 +176,8 @@ def columns(row: dict, sec_entry: dict | None, hist: dict | None, an: dict | Non
             src.append("SEC")
     if an.get("cons"):
         co = from_cons(an["cons"], price)
-        fin = (an.get("fund") or {}).get("fin_ccy")
-        if fin and fin != row.get("currency"):
+        fin = fwd.get("fin_ccy") or (an.get("fund") or {}).get("fin_ccy")
+        if fwd.get("state") or (fin and fin != row.get("currency")):
             co.pop("f_pe_fwd", None)   # odhad EPS v jiné měně než cena → nesrovnatelné
         for k, v in co.items():
             if v is not None and o.get(k) is None:

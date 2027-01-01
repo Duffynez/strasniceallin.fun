@@ -530,7 +530,7 @@
     see: ['form-4'] });
   T({ id: 'alert-targets', cat: U, term: 'Alert: cenové cíle', al: ['targets', 'price_below', 'price_above', 'near_pct', 'Kupní cíl', 'Od kup. cíle', 'Prodejní cíl', 'Cenové cíle'],
     s: 'Tvoje vlastní cenové hranice z watchlistu: „kup pod“ a „prodej nad“. Alert zazvoní i při přiblížení na 3 %.',
-    l: 'Cíle zapíšeš k tickeru do watchlist.yml (buy_below / sell_above) a uvidíš je i v grafu. price_below / price_above v alerts.yml znamenají totéž. near_pct určuje, jak blízko cíle tě to upozorní předem.',
+    l: 'Cíle zapíšeš k tickeru do watchlist.yml (buy_below / sell_above). price_below / price_above v alerts.yml znamenají totéž. near_pct určuje, jak blízko cíle tě to upozorní předem.',
     ex: 'Kupní cíl NVDA 120 USD, near_pct 3 → alert už při ceně 123,60 USD a znovu při 120 USD.',
     w: 'Cíle jsou tvoje rozhodnutí, web je jen hlídá. Pokud je repozitář veřejný, vidí je ve watchlistu každý.',
     see: ['an-cilova-cena'] });
