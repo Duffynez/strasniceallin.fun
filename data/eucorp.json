@@ -1,513 +1,515 @@
 {
  "firms": {
   "MC.PA": {
-   "updated": "2027-01-01T14:59:04+00:00",
+   "v": 2,
+   "updated": "2027-01-01T15:24:43+00:00",
    "found": 100,
    "rows": [
     {
      "date": "2026-12-08",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/12/FCMKW117266_20261208.pdf"
     },
     {
      "date": "2026-12-08",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/12/FCMKW137266_20261208.pdf"
     },
     {
      "date": "2026-12-04",
      "title": "Franchissement de seuils",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/307/8888/01/FC307657654_20261204.pdf"
     },
     {
      "date": "2026-12-03",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/12/FCMKW136773_20261203.pdf"
     },
     {
      "date": "2026-12-01",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/12/FCMKW116332_20261201.pdf"
     },
     {
      "date": "2026-12-01",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/12/FCMKW136332_20261201.pdf"
     },
     {
      "date": "2026-11-27",
      "title": "LVMH 2026 Interim dividend",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW115771_20261127.pdf"
     },
     {
      "date": "2026-11-27",
      "title": "LVMH Acompte sur dividende 2026",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW135771_20261127.pdf"
     },
     {
      "date": "2026-11-24",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW115275_20261124.pdf"
     },
     {
      "date": "2026-11-24",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW135275_20261124.pdf"
     },
     {
      "date": "2026-11-17",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW114146_20261117.pdf"
     },
     {
      "date": "2026-11-17",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW134146_20261117.pdf"
     },
     {
      "date": "2026-11-10",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW112892_20261110.pdf"
     },
     {
      "date": "2026-11-10",
      "title": "LVMH :    Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW132892_20261110.pdf"
     },
     {
      "date": "2026-11-05",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW131993_20261105.pdf"
     },
     {
      "date": "2026-11-03",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW111535_20261103.pdf"
     },
     {
      "date": "2026-11-03",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/11/FCMKW131535_20261103.pdf"
     },
     {
      "date": "2026-10-27",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/10/FCMKW110139_20261027.pdf"
     },
     {
      "date": "2026-10-27",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/10/FCMKW130139_20261027.pdf"
     },
     {
      "date": "2026-10-20",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/10/FCMKW118915_20261020.pdf"
     },
     {
      "date": "2026-10-20",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/10/FCMKW138915_20261020.pdf"
     },
     {
      "date": "2026-10-12",
      "title": "LVMH : Poursuite de la croissance au troisième trimestre 2026",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/10/FCMKW137556_20261012.pdf"
     },
     {
      "date": "2026-10-12",
      "title": "LVMH: Continued growth in the third quarter of 2026",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/10/FCMKW117556_20261012.pdf"
     },
     {
      "date": "2026-10-06",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/10/FCMKW136495_20261006.pdf"
     },
     {
      "date": "2026-09-29",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/09/FCMKW115214_20260929.pdf"
     },
     {
      "date": "2026-09-29",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/09/FCMKW135214_20260929.pdf"
     },
     {
      "date": "2026-09-22",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/09/FCMKW114044_20260922.pdf"
     },
     {
      "date": "2026-09-22",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/09/FCMKW134044_20260922.pdf"
     },
     {
      "date": "2026-09-15",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/09/FCMKW132846_20260915.pdf"
     },
     {
      "date": "2026-09-15",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/09/FCMKW112846_20260915.pdf"
     },
     {
      "date": "2026-09-04",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/09/FCMKW131115_20260904.pdf"
     },
     {
      "date": "2026-09-01",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/09/FCMKW110486_20260901.pdf"
     },
     {
      "date": "2026-09-01",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/09/FCMKW130486_20260901.pdf"
     },
     {
      "date": "2026-08-25",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/08/FCMKW116585_20260825.pdf"
     },
     {
      "date": "2026-08-25",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/08/FCMKW136585_20260825.pdf"
     },
     {
      "date": "2026-08-18",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/08/FCMKW116583_20260818.pdf"
     },
     {
      "date": "2026-08-18",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/08/FCMKW136583_20260818.pdf"
     },
     {
      "date": "2026-08-11",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/08/FCMKW136581_20260811.pdf"
     },
     {
      "date": "2026-08-11",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/08/FCMKW116581_20260811.pdf"
     },
     {
      "date": "2026-08-06",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/08/FCMKW136368_20260806.pdf"
     },
     {
      "date": "2026-08-04",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/08/FCMKW135976_20260804.pdf"
     },
     {
      "date": "2026-08-04",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/08/FCMKW115976_20260804.pdf"
     },
     {
      "date": "2026-07-27",
      "title": "LVMH Rapport Financier Semestriel 2026",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/8888/01/FCMKW134648_20260727.pdf"
     },
     {
      "date": "2026-07-27",
      "title": "LVMH 2026 First Half Financial report",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/8888/01/FCMKW114648_20260727.pdf"
     },
     {
      "date": "2026-07-27",
      "title": "LVMH: Accelerating growth in the second quarter; solid first-half results",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/07/FCMKW114651_20260727.pdf"
     },
     {
      "date": "2026-07-27",
      "title": "LVMH : Accélération de la croissance au 2ème trimestre ; résultats semestriels solides",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/07/FCMKW134651_20260727.pdf"
     },
     {
      "date": "2026-07-10",
      "title": "Half yearly report on LVMH’s liquidity contract with ODDO BHF SCA",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/07/FCMKW112216_20260710.pdf"
     },
     {
      "date": "2026-07-10",
      "title": "Bilan semestriel du contrat de liquidité contracté avec ODDO BHF SCA",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/07/FCMKW132216_20260710.pdf"
     },
     {
      "date": "2026-07-06",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/07/FCMKW131447_20260706.pdf"
     },
     {
      "date": "2026-06-30",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW130415_20260630.pdf"
     },
     {
      "date": "2026-06-30",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW110415_20260630.pdf"
     },
     {
      "date": "2026-06-23",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW139176_20260623.pdf"
     },
     {
      "date": "2026-06-23",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW119176_20260623.pdf"
     },
     {
      "date": "2026-06-16",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW118066_20260616.pdf"
     },
     {
      "date": "2026-06-16",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW138066_20260616.pdf"
     },
     {
      "date": "2026-06-09",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW136751_20260609.pdf"
     },
     {
      "date": "2026-06-09",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW116751_20260609.pdf"
     },
     {
      "date": "2026-06-08",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW136434_20260608.pdf"
     },
     {
      "date": "2026-06-02",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW135488_20260602.pdf"
     },
     {
      "date": "2026-06-02",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/06/FCMKW115488_20260602.pdf"
     },
     {
      "date": "2026-05-26",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/05/FCMKW113992_20260526.pdf"
     },
     {
      "date": "2026-05-26",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/05/FCMKW133992_20260526.pdf"
     },
     {
      "date": "2026-05-19",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/05/FCMKW112827_20260519.pdf"
     },
     {
      "date": "2026-05-19",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/05/FCMKW132827_20260519.pdf"
     },
     {
      "date": "2026-05-12",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/05/FCMKW111489_20260512.pdf"
     },
     {
      "date": "2026-05-12",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/05/FCMKW131489_20260512.pdf"
     },
     {
      "date": "2026-05-06",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/05/FCMKW130280_20260506.pdf"
     },
     {
      "date": "2026-05-05",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/05/FCMKW130060_20260505.pdf"
     },
     {
      "date": "2026-05-05",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/05/FCMKW110060_20260505.pdf"
     },
     {
      "date": "2026-04-28",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW118479_20260428.pdf"
     },
     {
      "date": "2026-04-28",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW138479_20260428.pdf"
     },
     {
      "date": "2026-04-23",
      "title": "LVMH Dividende 2025",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW137614_20260423.pdf"
     },
     {
      "date": "2026-04-23",
      "title": "LVMH 2025 Dividend",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW117614_20260423.pdf"
     },
     {
      "date": "2026-04-21",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW116984_20260421.pdf"
     },
     {
      "date": "2026-04-21",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW136984_20260421.pdf"
     },
     {
      "date": "2026-04-13",
      "title": "LVMH continues to achieve organic growth in the first quarter, in a global environment impacted by the conflict in the Middle East",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW115572_20260413.pdf"
     },
     {
      "date": "2026-04-13",
      "title": "LVMH poursuit sa croissance organique au premier trimestre dans un environnement mondial impacté par le conflit au Moyen-Orient",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW135572_20260413.pdf"
     },
     {
      "date": "2026-04-07",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW134412_20260407.pdf"
     },
     {
      "date": "2026-04-01",
      "title": "LVMH : Assemblée générale mixte du jeudi 23 avril 2026 -  Modalités de mise à disposition ou de consultation des documents préparatoires",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW133718_20260401.pdf"
     },
     {
      "date": "2026-04-01",
      "title": "LVMH: Combined Shareholders’ Meeting of Thursday, April 23, 2026 - Procedures for making available and consulting preparatory documents",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW113718_20260401.pdf"
     },
     {
      "date": "2026-04-01",
      "title": "LVMH: AVAILABILITY OF THE 2025 UNIVERSAL REGISTRATION DOCUMENT",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW113642_20260401.pdf"
     },
     {
      "date": "2026-04-01",
      "title": "LVMH : MISE A DISPOSITION DU  DOCUMENT D’ENREGISTREMENT UNIVERSEL 2025",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/04/FCMKW133642_20260401.pdf"
     },
     {
      "date": "2026-03-31",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/03/FCMKW113140_20260331.pdf"
     },
     {
      "date": "2026-03-31",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/03/FCMKW133140_20260331.pdf"
     },
     {
      "date": "2026-03-31",
      "title": "LVMH Document d'enregistrement Universel 2025",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/156/8888/01/FC156622038_20260331.xbri"
     },
     {
      "date": "2026-03-24",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/03/FCMKW111908_20260324.pdf"
     },
     {
      "date": "2026-03-24",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/03/FCMKW131908_20260324.pdf"
     },
     {
      "date": "2026-03-17",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/03/FCMKW110649_20260317.pdf"
     },
     {
      "date": "2026-03-17",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/03/FCMKW130649_20260317.pdf"
     },
     {
      "date": "2026-03-10",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/03/FCMKW119332_20260310.pdf"
     },
     {
      "date": "2026-03-10",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/03/FCMKW139332_20260310.pdf"
     },
     {
      "date": "2026-03-06",
      "title": "LVMH : INFORMATION MENSUELLE RELATIVE AU NOMBRE TOTAL DE DROITS DE VOTE ET D’ACTIONS COMPOSANT LE CAPITAL SOCIAL",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/03/FCMKW138611_20260306.pdf"
     },
     {
      "date": "2026-03-02",
      "title": "Franchissement de seuil",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/307/8888/01/FC307616509_20260302.pdf"
     },
     {
      "date": "2026-02-24",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/02/FCMKW116441_20260224.pdf"
     },
     {
      "date": "2026-02-24",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/02/FCMKW136441_20260224.pdf"
     },
     {
      "date": "2026-02-17",
      "title": "LVMH: Share transactions disclosure",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/02/FCMKW115048_20260217.pdf"
     },
     {
      "date": "2026-02-17",
      "title": "LVMH : Déclaration des transactions sur actions propres",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/02/FCMKW135048_20260217.pdf"
     },
     {
      "date": "2026-02-12",
      "title": "LVMH: availability of the 2025 audited consolidated financial statements",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/02/FCMKW114472_20260212.pdf"
     },
     {
      "date": "2026-02-12",
      "title": "LVMH : mise à disposition des comptes consolidés audités 2025",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/02/FCMKW134472_20260212.pdf"
     },
     {
      "date": "2026-02-12",
      "title": "LVMH 2025 Consolidated Financial Statements",
-     "url": "https://www.info-financiere.gouv.fr/"
+     "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/8888/01/FCMKW114471_20260212.pdf"
     }
    ]
   },
   "CSG.AS": {
-   "updated": "2027-01-01T14:59:04+00:00",
+   "v": 2,
+   "updated": "2027-01-01T15:24:43+00:00",
    "found": 10,
    "rows": [
     {
@@ -563,108 +565,39 @@
    ]
   },
   "RHM.DE": {
-   "updated": "2027-01-01T14:59:04+00:00",
+   "v": 2,
+   "updated": "2027-01-01T15:24:43+00:00",
    "found": 20,
    "rows": [
     {
-     "date": "2026-03-01",
+     "date": "2026-11-04",
      "title": "Full year guidance revised following likely delays in the award of the boxer contract and in the acceptance of artillery ammunition batches",
      "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_aktiengesellschaft__full_year_guidance_revised_following_likely_delays_in_the_award_of_the_boxer_contract_and_in_the_acceptance_of_artillery_ammunition_batches/1209979"
     },
     {
-     "date": "2026-03-01",
+     "date": "2026-07-29",
      "title": "Q2 significantly exceeds market expectations with record revenue growth and earnings",
      "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_aktiengesellschaft__q2_significantly_exceeds_market_expectations_with_record_revenue_growth_and_earnings/1113596"
     },
     {
-     "date": "2026-03-01",
+     "date": "2026-07-02",
      "title": "Rheinmetall is assessing the potential impact of the cancellation of the f126 programme",
      "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_is_assessing_the_potential_impact_of_the_cancellation_of_the_f126_programme/1088612"
     },
     {
-     "date": "2026-03-01",
+     "date": "2026-06-03",
      "title": "Rheinmetall signs agreement to sell its automotive business and will focus entirely on its defence business in future",
      "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_signs_agreement_to_sell_its_automotive_business_and_will_focus_entirely_on_its_defence_business_in_future/1062413"
     },
     {
-     "date": "2026-03-01",
+     "date": "2026-05-04",
      "title": "Preliminary operating margin in line with market expectation revenue below market expectation despite growth due to delays into q2 2026 full year forecast reaffirmed",
      "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__preliminary_operating_margin_in_line_with_market_expectation__revenue_below_market_expectation_despite_growth_due_to_delays_into_q2_2026_full_year_forecast_reaffirmed/1047770"
     },
     {
-     "date": "2026-03-01",
+     "date": "2025-12-17",
      "title": "Executive board decides to sell activities of the civil division power systems target is sale in the first quarter of 2026 update of outlook for continuing operation",
      "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__executive_board_decides_to_sell_activities_of_the_civil_division_power_systems_target_is_sale_in_the_first_quarter_of_2026__update_of_outlook_for_continuing_operation/1047773"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Rheinmetall reaches agreement with luerssen group on acquisition of naval vessels luerssen nvl becoming a naval systems provider",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_reaches_agreement_with_luerssen_group_on_acquisition_of_naval_vessels_luerssen__nvl___becoming_a_naval_systems_provider/1047776"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Clearly exceeding market expectations forecast for the full year at least confirmed",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag_significantly_increases_sales_and_operating_profit_in_the_first_quarter_of_2025__clearly_exceeding_market_expectations_forecast_for_the_full_year_at_least_confirmed/1047779"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Strategic acquisition in the usa rheinmetall agrees takeover of vehicle specialist loc performance",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__strategic_acquisition_in_the_usa_rheinmetall_agrees_takeover_of_vehicle_specialist_loc_performance/1047782"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Rheinmetall ag significantly increases sales and operating result in the second quarter of 2024 and clearly exceeds market expectations guidance for the full year 2024 confirmed",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_ag_significantly_increases_sales_and_operating_result_in_the_second_quarter_of_2024_and_clearly_exceeds_market_expectations_guidance_for_the_full_year_2024_confirmed/1047785"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Rheinmetall ag significantly increases operating profit in the third quarter of 2023 and exceeds market expectations full year sales and earnings guidance for 2023 confirmed",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag_significantly_increases_operating_profit_in_the_third_quarter_of_2023_and_exceeds_market_expectations_full_year_sales_and_earnings_guidance_for_2023_confirmed/1047788"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Rheinmetall ag successfully places eur 1 billion convertible bonds",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_ag_successfully_places_eur_1_billion_convertible_bonds/1047791"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Rheinmetall ag launches an offering of eur 1 billion convertible bonds",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_ag_launches_an_offering_of_eur_1_billion_convertible_bonds/1047794"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "A record year for rheinmetall ag based on preliminary figures double digit percentage sales growth with significant increase in operating margin",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__a_record_year_for_rheinmetall_ag__based_on_preliminary_figures__double_digit_percentage_sales_growth_with_significant_increase_in_operating_margin/1047797"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Rheinmetall takes over spain s expal systems s a move brings the group new ammunition production capacity",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_takes_over_spain_s_expal_systems_s_a____move_brings_the_group_new_ammunition_production_capacity/1047800"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Rheinmetall updates annual sales guidance earnings guidance confirmed",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_updates_annual_sales_guidance__earnings_guidance_confirmed/1047803"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Rheinmetall increases dividend for fiscal 2021 to eur 3 30 per share",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__rheinmetall_increases_dividend_for_fiscal_2021_to_eur_3_30_per_share/1047806"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Record result for rheinmetall operating margin of 10 5 and cash flow well above target corridor",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__record_result_for_rheinmetall__operating_margin_of_10_5__and_cash_flow_well_above_target_corridor/1047809"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Full year forecast for operating profit margin raised to around 10 despite slightly slower sales growth due to shortage of semiconductors divesting process pistons continues",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__full_year_forecast_for_operating_profit_margin_raised_to_around_10__despite_slightly_slower_sales_growth_due_to_shortage_of_semiconductors__divesting_process_pistons_continues/1047812"
-    },
-    {
-     "date": "2026-03-01",
-     "title": "Record first half result further value adjustment in piston business",
-     "url": "https://www.rheinmetall.com/en/ir-data/rheinmetall_ag__record_first_half_result_further_value_adjustment_in_piston_business/1047815"
     }
    ]
   }
