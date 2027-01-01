@@ -26,7 +26,7 @@ UA = "invest-dashboard/1.0 (personal, non-commercial)"
 CACHE_NAME = "eucorp.json"
 EVERY_H = 6
 KEEP_DAYS = 400
-ROWS_V = 2             # změna parseru → zdroj se stáhne znovu
+ROWS_V = 3             # změna parseru → zdroj se stáhne znovu
 NEWS_DAYS, NEWS_MIN_OUTLETS, NEWS_MAX = 30, 3, 4
 
 FR_API = "https://www.info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod"
@@ -67,6 +67,10 @@ TOPICS: dict[str, tuple[str, str, int, str]] = {
                "U farmaceutických firem rozhoduje o budoucích tržbách.", 0,
                r"phase [123]|clinical trial|\btrial\b.{0,60}(?:result|endpoint|achiev|demonstrat|fail)|"
                r"(?:FDA|EMA|CHMP|European Commission).{0,60}(?:approv|reject|opinion|submi)|complete response letter"),
+    "utok": ("Kybernetický útok nebo únik dat", "Může zastavit provoz, stát peníze nebo vést k žalobám.", 2,
+             r"unauthori[sz]ed access|data breach|cyber.?(?:attack|security incident|incident)|ransomware"),
+    "investice": ("Velká investice do výroby", "Stojí hodně peněz předem, tržby přinese až za několik let.", 0,
+                  r"plan to build|investment plan|(?:new|build\w*) .{0,40}(?:\bfab\b|factory|plant)\b"),
     "akcie": ("Vydání nových akcií nebo dluhopisů",
               "Nové akcie zmenší podíl těch dosavadních, nové dluhopisy zvýší dluh.", 1,
               r"capital increase|new shares|share offering|convertible|rights issue|augmentation de capital|"
@@ -209,7 +213,7 @@ def fr_fields(schema: dict) -> dict:
     out = {"isin": pick(r"cd_isi", r"isin"), "title": pick(r"inf_tit", r"titre", r"title"),
            "date": next((n for n in dates if re.search(r"amf|emt|dif|pub", n, re.I)), dates[0] if dates else None)
            or pick(r"dat_amf", r"date"),
-           "url": pick(r"url")}
+           "url": pick(r"url_de_recup", r"^url", r"url")}   # ostatní url_* jsou weby firmy
     if not (out["isin"] and out["title"] and out["date"]):
         raise ValueError(f"info-financiere: neznámá pole {names[:40]}")
     return out
