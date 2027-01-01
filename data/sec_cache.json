@@ -1,7 +1,8 @@
 {
  "AAPL": {
-  "updated": "2026-12-31T21:33:46+00:00",
+  "updated": "2027-01-01T15:10:18+00:00",
   "cik": "0000320193",
+  "v": 2,
   "fundamentals": {
    "ticker": "AAPL",
    "cik": "0000320193",
@@ -626,8 +627,9 @@
   }
  },
  "MSFT": {
-  "updated": "2026-12-31T21:33:52+00:00",
+  "updated": "2027-01-01T15:10:23+00:00",
   "cik": "0000789019",
+  "v": 2,
   "fundamentals": {
    "ticker": "MSFT",
    "cik": "0000789019",
@@ -783,8 +785,9 @@
   }
  },
  "NVDA": {
-  "updated": "2026-12-31T21:33:04+00:00",
+  "updated": "2027-01-01T15:09:37+00:00",
   "cik": "0001045810",
+  "v": 2,
   "fundamentals": {
    "ticker": "NVDA",
    "cik": "0001045810",
@@ -1265,8 +1268,9 @@
   }
  },
  "NFLX": {
-  "updated": "2026-12-31T21:34:21+00:00",
+  "updated": "2027-01-01T15:10:49+00:00",
   "cik": "0001065280",
+  "v": 2,
   "fundamentals": {
    "ticker": "NFLX",
    "cik": "0001065280",
@@ -1467,8 +1471,9 @@
   }
  },
  "RKLB": {
-  "updated": "2026-12-31T21:34:32+00:00",
+  "updated": "2027-01-01T15:11:06+00:00",
   "cik": "0001819994",
+  "v": 2,
   "fundamentals": {
    "ticker": "RKLB",
    "cik": "0001819994",
@@ -1611,7 +1616,7 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 15,
+   "filings_checked": 14,
    "buys": 0,
    "sells": 52,
    "buy_usd": 0,
@@ -2102,8 +2107,9 @@
   }
  },
  "ORCL": {
-  "updated": "2026-12-31T21:34:11+00:00",
+  "updated": "2027-01-01T15:10:40+00:00",
   "cik": "0001341439",
+  "v": 2,
   "fundamentals": {
    "ticker": "ORCL",
    "cik": "0001341439",
@@ -2148,7 +2154,7 @@
     "equity": 81235000000,
     "fcf": -43171000000,
     "ebitda": 37649000000,
-    "total_debt": 0,
+    "total_debt": null,
     "cash_and_st_inv": 34738000000,
     "operating_margin": 0.331,
     "net_margin": 0.228,
@@ -2308,8 +2314,9 @@
   }
  },
  "CRWV": {
-  "updated": "2026-12-31T21:33:39+00:00",
+  "updated": "2027-01-01T15:10:12+00:00",
   "cik": "0001769628",
+  "v": 2,
   "fundamentals": {
    "ticker": "CRWV",
    "cik": "0001769628",
@@ -2349,7 +2356,7 @@
     "equity": 4025000000,
     "fcf": -20421000000,
     "ebitda": 5174000000,
-    "total_debt": 0,
+    "total_debt": null,
     "cash_and_st_inv": 4184000000,
     "operating_margin": -0.0077,
     "net_margin": -0.2556,
@@ -2737,8 +2744,9 @@
   }
  },
  "IBM": {
-  "updated": "2026-12-31T21:34:17+00:00",
+  "updated": "2027-01-01T15:10:46+00:00",
   "cik": "0000051143",
+  "v": 2,
   "fundamentals": {
    "ticker": "IBM",
    "cik": "0000051143",
@@ -2892,8 +2900,9 @@
   }
  },
  "NKE": {
-  "updated": "2026-12-31T21:34:36+00:00",
+  "updated": "2027-01-01T15:11:12+00:00",
   "cik": "0000320187",
+  "v": 2,
   "fundamentals": {
    "ticker": "NKE",
    "cik": "0000320187",
@@ -3084,8 +3093,9 @@
   }
  },
  "IREN": {
-  "updated": "2026-12-31T21:33:45+00:00",
+  "updated": "2027-01-01T15:10:17+00:00",
   "cik": "0001878848",
+  "v": 2,
   "fundamentals": {
    "ticker": "IREN",
    "cik": "0001878848",
@@ -3237,8 +3247,9 @@
   }
  },
  "HPE": {
-  "updated": "2026-12-31T21:33:33+00:00",
+  "updated": "2027-01-01T15:10:06+00:00",
   "cik": "0001645590",
+  "v": 2,
   "fundamentals": {
    "ticker": "HPE",
    "cik": "0001645590",
@@ -3645,8 +3656,9 @@
   }
  },
  "DELL": {
-  "updated": "2026-12-31T21:33:28+00:00",
+  "updated": "2027-01-01T15:10:01+00:00",
   "cik": "0001571996",
+  "v": 2,
   "fundamentals": {
    "ticker": "DELL",
    "cik": "0001571996",
@@ -4282,8 +4294,9 @@
   }
  },
  "TSM": {
-  "updated": "2026-12-31T21:33:15+00:00",
+  "updated": "2027-01-01T15:09:46+00:00",
   "cik": "0001046179",
+  "v": 2,
   "fundamentals": {
    "ticker": "TSM",
    "cik": "0001046179",
@@ -4312,8 +4325,8 @@
     "equity": null,
     "fcf": null,
     "ebitda": null,
-    "total_debt": 0,
-    "cash_and_st_inv": 0
+    "total_debt": null,
+    "cash_and_st_inv": null
    }
   },
   "filings": [
@@ -4733,8 +4746,9 @@
   }
  },
  "SPOT": {
-  "updated": "2026-12-31T21:34:26+00:00",
+  "updated": "2027-01-01T15:10:54+00:00",
   "cik": "0001639920",
+  "v": 2,
   "fundamentals": {
    "ticker": "SPOT",
    "cik": "0001639920",
@@ -4762,8 +4776,8 @@
     "equity": null,
     "fcf": null,
     "ebitda": null,
-    "total_debt": 0,
-    "cash_and_st_inv": 0
+    "total_debt": null,
+    "cash_and_st_inv": null
    }
   },
   "filings": [
@@ -5351,8 +5365,9 @@
   }
  },
  "NVO": {
-  "updated": "2026-12-31T21:34:48+00:00",
+  "updated": "2027-01-01T15:11:24+00:00",
   "cik": "0000353278",
+  "v": 2,
   "fundamentals": {
    "ticker": "NVO",
    "cik": "0000353278",
@@ -5379,8 +5394,8 @@
     "equity": null,
     "fcf": null,
     "ebitda": null,
-    "total_debt": 0,
-    "cash_and_st_inv": 0
+    "total_debt": null,
+    "cash_and_st_inv": null
    }
   },
   "filings": [
@@ -5487,8 +5502,9 @@
   }
  },
  "GOOG": {
-  "updated": "2026-12-31T21:33:58+00:00",
+  "updated": "2027-01-01T15:10:28+00:00",
   "cik": "0001652044",
+  "v": 2,
   "fundamentals": {
    "ticker": "GOOG",
    "cik": "0001652044",
@@ -5637,11 +5653,23 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 1,
+   "sells": 2,
    "buy_usd": 0,
-   "sell_usd": 23916.9,
-   "sells_10b5_1": 0,
+   "sell_usd": 46650.6,
+   "sells_10b5_1": 1,
    "tx": [
+    {
+     "date": "2026-12-31",
+     "owner": "ARNOLD FRANCES",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 82.0,
+     "price": 277.24,
+     "after": 19319.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526516472/ownership.xml"
+    },
     {
      "date": "2026-12-01",
      "owner": "ARNOLD FRANCES",
@@ -5658,8 +5686,9 @@
   }
  },
  "DIS": {
-  "updated": "2026-12-31T21:34:42+00:00",
+  "updated": "2027-01-01T15:11:19+00:00",
   "cik": "0001744489",
+  "v": 2,
   "fundamentals": {
    "ticker": "DIS",
    "cik": "0001744489",
@@ -5956,8 +5985,9 @@
   }
  },
  "META": {
-  "updated": "2026-12-31T21:34:04+00:00",
+  "updated": "2027-01-01T15:10:33+00:00",
   "cik": "0001326801",
+  "v": 2,
   "fundamentals": {
    "ticker": "META",
    "cik": "0001326801",
@@ -6591,8 +6621,9 @@
   }
  },
  "SMCI": {
-  "updated": "2026-12-31T21:33:22+00:00",
+  "updated": "2027-01-01T15:09:56+00:00",
   "cik": "0001375365",
+  "v": 2,
   "fundamentals": {
    "ticker": "SMCI",
    "cik": "0001375365",
@@ -6635,7 +6666,7 @@
     "equity": 16068632000,
     "fcf": -6497701000,
     "ebitda": 4708422000,
-    "total_debt": 0,
+    "total_debt": null,
     "cash_and_st_inv": 6912596000,
     "gross_margin": 0.1167,
     "operating_margin": 0.0862,
@@ -6784,8 +6815,9 @@
   }
  },
  "TSLA": {
-  "updated": "2026-12-31T21:34:09+00:00",
+  "updated": "2027-01-01T15:10:39+00:00",
   "cik": "0001318605",
+  "v": 2,
   "fundamentals": {
    "ticker": "TSLA",
    "cik": "0001318605",
@@ -6987,8 +7019,9 @@
   }
  },
  "AMD": {
-  "updated": "2026-12-31T21:33:11+00:00",
+  "updated": "2027-01-01T15:09:42+00:00",
   "cik": "0000002488",
+  "v": 2,
   "fundamentals": {
    "ticker": "AMD",
    "cik": "0000002488",
@@ -7623,8 +7656,9 @@
   }
  },
  "INTC": {
-  "updated": "2026-12-31T21:33:21+00:00",
+  "updated": "2027-01-01T15:09:51+00:00",
   "cik": "0000050863",
+  "v": 2,
   "fundamentals": {
    "ticker": "INTC",
    "cik": "0000050863",
@@ -7793,8 +7827,9 @@
   }
  },
  "AMAT": {
-  "updated": "2027-01-01T09:08:55+00:00",
+  "updated": "2027-01-01T15:09:52+00:00",
   "cik": "0000006951",
+  "v": 2,
   "fundamentals": {
    "ticker": "AMAT",
    "cik": "0000006951",
@@ -7975,8 +8010,9 @@
   }
  },
  "UBER": {
-  "updated": "2027-01-01T09:08:59+00:00",
+  "updated": "2027-01-01T15:11:00+00:00",
   "cik": "0001543151",
+  "v": 2,
   "fundamentals": {
    "ticker": "UBER",
    "cik": "0001543151",
@@ -8166,8 +8202,9 @@
   }
  },
  "MSTR": {
-  "updated": "2027-01-01T09:09:05+00:00",
+  "updated": "2027-01-01T15:11:09+00:00",
   "cik": "0001050446",
+  "v": 2,
   "fundamentals": {
    "ticker": "MSTR",
    "cik": "0001050446",
