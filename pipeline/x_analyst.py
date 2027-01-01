@@ -245,6 +245,8 @@ def fundamentals(raw: dict, price: float | None, trade_ccy: str | None, fx_now: 
     if mcap is not None and mcap <= 0:
         mcap = None
 
+    if fac is None:          # účetní hodnota v neověřitelné měně nebo na domácí akcii místo ADR (TSMC: P/B 67) -> raději nic
+        pb = None
     out = {"pe": pe, "pe_fwd": forward_pe(raw, price).get("pe"), "loss": loss or None, "pb": pb,
            "div_yield": dy, "roe": roe, "roe_src": roe_src, "payout": payout,
            "mcap": mcap, "mcap_ccy": mcap_ccy, "fin_ccy": fin,

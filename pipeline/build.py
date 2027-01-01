@@ -72,6 +72,13 @@ def fill_from_meta(m: dict, mt: dict) -> dict:
     return m
 
 
+def sec_usable(f: dict | None, mt: dict) -> bool:
+    """Dají se z výkazů SEC počítat poměry? Ne, když v nich chybí zisk i tržby (výkazy podle IFRS: Ferrari, TSMC)
+    nebo když firma vykazuje v jiné měně než USD (ASML: jen roční výkaz v eurech) -> použije se Yahoo jako u evropských akcií."""
+    m = (f or {}).get("metrics") or {}
+    return mt.get("fin_ccy") in (None, "", "USD") and any(m.get(k) is not None for k in ("eps_diluted", "net_income", "revenue"))
+
+
 def _ratios(f: dict, price: float) -> dict:
     """Valuační poměry z cachovaných SEC fundamentů a aktuální ceny."""
     m = dict(f.get("metrics") or {})
@@ -82,6 +89,8 @@ def _ratios(f: dict, price: float) -> dict:
     if not (price and sh):
         return m
     mcap = price * sh
+    if eps is None and (m.get("net_income") or 0) > 0:      # zisk na akcii SEC neudává jedním číslem (Berkshire: třídy A a B)
+        m["pe"] = mcap / m["net_income"]
     debt, cash = m.get("total_debt"), m.get("cash_and_st_inv") or 0
     ev = None if debt is None else mcap + debt - cash      # neznámý dluh -> EV se nepočítá
     div = lambda a, b: (a / b) if (a is not None and b) else None
@@ -402,6 +411,8 @@ def main(argv=None) -> int:
         name = t.get("name") or mt.get("name") or mt.get("short_name") or s
         secd = sec_cache.get(s, {})
         fund = None
+        if secd.get("fundamentals") and not sec_usable(secd["fundamentals"], mt):
+            secd = sec_cache[s] = {k: v for k, v in secd.items() if k != "fundamentals"}   # jen v paměti, cache na disku zůstává
         if secd.get("fundamentals"):        # platí i pro sloupce Přehledu (x_cols_fund čte ctx["sec"])
             secd["fundamentals"] = {**secd["fundamentals"],
                                     "metrics": fill_from_meta(secd["fundamentals"].get("metrics"), mt)}
