@@ -83,3 +83,16 @@ def test_misc():
     assert c == {"a": 1.5}
     assert x_marketcal.market_of({"symbol": "MC.PA", "type": "EQUITY"}) == "EURONEXT"
     assert "2027-03-26" in x_marketcal.holidays("EURONEXT", 2027)[0]
+
+
+def test_ytd_one_year():
+    fx = pd.DataFrame({"USD": [20.0, 22.0]}, index=pd.to_datetime(["2025-12-31", "2026-12-31"]))
+    btc = pd.DataFrame({"adj_close": [100.0, 150.0, 155.0]}, index=pd.to_datetime(["2025-12-31", "2026-12-31", "2027-01-01"]))
+    rows = [{"symbol": s, "type": "EQUITY", "m": {"last_date": "2026-12-31", "ret_ytd": .1}} for s in "AB"]
+    rows += [{"symbol": "BTC-USD", "type": "CRYPTOCURRENCY", "currency": "USD", "m": {"last_date": "2027-01-01", "ret_ytd": .03}}]
+    assert build.align_ytd(rows, fx, load=lambda s: btc) == 2026
+    assert abs(rows[2]["m"]["ret_ytd"] - .5) < 1e-9 and abs(rows[2]["m"]["ret_ytd_czk"] - .65) < 1e-9
+    for r in rows[:2]:
+        r["m"]["last_date"] = "2027-01-04"
+    rows.append({"symbol": "C", "type": "EQUITY", "m": {"last_date": "2026-12-31", "ret_ytd": .2}})
+    assert build.align_ytd(rows, fx, load=lambda s: btc) == 2027 and rows[3]["m"]["ret_ytd"] is None

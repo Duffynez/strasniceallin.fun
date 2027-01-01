@@ -1,7 +1,6 @@
-/* Rozšíření „Dividendy“: sekce na detailu tickeru a v portfoliu (data/x_dividends.json z pipeline/x_dividends.py).
- * Soubor s daty obsahuje jen údaje o tickerech; kusy se berou z lokálního portfolia a nikam neodcházejí. */
+/* Rozšíření „Dividendy“: sekce na detailu tickeru (data/x_dividends.json z pipeline/x_dividends.py). */
 (() => {
-  const { esc, fmt, pct, cls, czk, dcz, getJSON, fxAt } = INV.util;
+  const { esc, fmt, pct, cls, dcz, getJSON } = INV.util;
   const U = () => INV.util;
   // ---------- výběr období (INV.util.periodPicker; bez něj původní tlačítka) ----------
   const PER = (() => {
@@ -65,48 +64,6 @@
   let D = null;
   const load = async () => D ??= await getJSON('data/x_dividends.json');
 
-  // CZK za 1 jednotku měny: S.fx (aktuální ČNB), jinak data/fx.json; GBp = GBP/100
-  async function rate(cur) {
-    if (!cur || cur === 'CZK') return 1;
-    const S = INV.S, pence = cur === 'GBp' || cur === 'GBX', c = pence ? 'GBP' : cur;
-    if (S?.fx?.[c]) return S.fx[c] * (pence ? 0.01 : 1);
-    return await fxAt(cur, today());
-  }
-  // kusy držené na konci dne před ex-date (nárok na dividendu)
-  const qtyBefore = (txs, s, ex) => txs.filter(t => t.symbol === s && t.date < ex)
-    .reduce((q, t) => q + (t.type === 'BUY' ? t.qty : t.type === 'SELL' ? -t.qty : 0), 0);
-
-  /** Očekávané výplaty pro portfolio: [{s, ex, pay, amt, q, gross, net, netCz, it}] v Kč */
-  async function income(P, txs) {
-    await load();
-    const out = [], t0 = today();
-    for (const p of P.pos) {
-      const r = D.tickers[p.symbol]; if (!r?.items?.length) continue;
-      const fx = await rate(r.cur || p.currency); if (!fx) continue;
-      for (const it of r.items) {
-        const q = it.past ? qtyBefore(txs, p.symbol, it.ex) : p.qty;
-        if (!(q > 1e-9) || it.pay < t0) continue;
-        const gross = q * it.amt * fx;
-        out.push({ s: p.symbol, ex: it.ex, pay: it.pay, amt: it.amt, cur: r.cur, q, gross,
-          net: gross * (1 - (r.wht ?? 0)), netCz: gross * (1 - (r.wht ?? 0) - (r.cz_topup ?? 0)), it, r });
-      }
-    }
-    return out.sort((a, b) => a.pay.localeCompare(b.pay));
-  }
-  const months12 = () => { const d = new Date(), a = []; for (let i = 0; i < 12; i++) { const x = new Date(d.getFullYear(), d.getMonth() + i, 1); a.push(`${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`); } return a; };
-
-  const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
-
-  // ---------- sekce v portfoliu ----------
-  INV.addPortfolioSection(async ({ P, txs }) => {
-    const rows = await income(P, txs); if (!rows.length) return '';
-    const last = months12()[11], in12 = rows.filter(x => x.pay.slice(0, 7) <= last);
-    return `${css}<div class="x-dividends"><h2>Dividendy</h2>
-      <div class="cards"><div class="card"><div class="k">Očekávaný příjem 12M</div><div class="v">${czk(sum(in12, 'net'))}</div><div class="small muted">čistě po srážce · hrubě ${czk(sum(in12, 'gross'))}</div></div>
-      ${in12.slice(0, 3).map(x => `<div class="card"><div class="k">${esc(x.s)} · ${dcz(x.pay)}${x.it.pay_k ? '' : ' (odhad)'}</div><div class="v">${czk(x.net)}</div>
-        <div class="small ${days(x.ex) >= 0 && days(x.ex) <= NEAR ? 'warn' : 'muted'}">ex-date ${dcz(x.ex)}</div></div>`).join('')}</div></div>`;
-  }, 40);
-
   // ---------- sekce na detailu tickeru ----------
   function yearsSvg(r, range) {
     let ys = (r.years || []).slice(-10), withFwd = true;
@@ -149,6 +106,7 @@
         `<tr><td>${dcz(it.ex)}</td><td>${dcz(it.pay)}${it.pay_k ? '' : ' <span class="muted">~</span>'}</td><td class="num">${fmt(it.amt, 4)} ${esc(r.cur || '')}</td><td>${status(it)}</td></tr>`).join('')}</tbody></table>` : ''}
       </div></div></div>`;
     return { html, mount: box => {
+      const hist = document.getElementById('d-divs'); if (hist) box.querySelector('.x-dividends').append(hist);   // vše o dividendách na jednom místě
       const slot = box.querySelector('.x-dv-slot'), yb = box.querySelector('.x-dv-years'), gs = box.querySelector('.x-dv-gsel');
       if (!slot || !yb) return;
       PER.picker(slot, { presets: ['1R', '3R', '5R', 'Max'], value: 'Max', key: 'inv.per.dividends.detail', onChange: rg => {

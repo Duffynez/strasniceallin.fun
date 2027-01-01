@@ -213,6 +213,38 @@ def build_variants(rows: list[dict], load=None, stamp: str | None = None) -> dic
             "underlyings": out}
 
 
+def align_ytd(rows: list[dict], fxdf: pd.DataFrame, load=None) -> int:
+    """Sloupec „od začátku roku“ drží ve všech řádcích stejný rok: ten, ve kterém už obchodovala většina akcií a fondů.
+
+    Bez toho by se začátkem ledna míchalo (krypto a Evropa už nový rok, USA ještě starý). Řádky, které jsou o rok
+    napřed, dostanou výnos za celý uplynulý rok; řádky pozadu prázdnou hodnotu. Vrací zvolený rok."""
+    load = load or prices.load
+    yr = lambda r: int(r["m"]["last_date"][:4])
+    core = [yr(r) for r in rows if (r.get("type") or "").upper() in ("EQUITY", "ETF")] or [yr(r) for r in rows]
+    if not core:
+        return pd.Timestamp.now().year
+    year = max(set(core), key=lambda y: (core.count(y), y))
+    end, start = pd.Timestamp(year, 12, 31), pd.Timestamp(year - 1, 12, 31)
+    for r in rows:
+        if yr(r) == year:
+            continue
+        m = r["m"]
+        m["ret_ytd"] = m["ret_ytd_czk"] = None
+        df = load(r["symbol"]) if yr(r) > year else None
+        if df is None:
+            continue
+        adj = df.loc[df.index <= end, "adj_close"]
+        if len(adj) < 2:
+            continue
+        m["ret_ytd"] = metrics._ret_since(adj, start)
+        try:
+            if r.get("currency"):
+                m["ret_ytd_czk"] = metrics._ret_since(adj * fx.series_czk(fxdf, r["currency"], adj.index), start)
+        except KeyError:
+            pass
+    return year
+
+
 def run_sec(symbols: list[str], meta: dict, max_age_h: float = 20) -> dict:
     cache = read_json(SEC_CACHE, {}) or {}
     now = pd.Timestamp.now(tz="UTC")
@@ -387,6 +419,8 @@ def main(argv=None) -> int:
         # alerty potřebují i detail insiderů
         row["_ins"] = secd.get("insiders")
 
+    ytd_year = align_ytd(rows, fxdf)
+
     # 4b) pákové varianty: pole z watchlistu, vazby firma ↔ varianta, detail, x_variants.json
     link_variants(rows, tick, meta)
     news_by = {r["symbol"]: d.get("news") for r, d in details}
@@ -459,7 +493,7 @@ def main(argv=None) -> int:
     summary = {"generated_at": stamp, "base_currency": st.get("base_currency", "CZK"),
                "benchmark": bench_sym, "fx": fx_now, "fx_date": sources.get("fx", {}).get("date"),
                "tickers": rows, "macro": mac, "sources": sources, "alerts_fired": fired,
-               "repo": os.environ.get("GITHUB_REPOSITORY"), "quotes_worker": st.get("quotes_worker"),
+               "ytd_year": ytd_year, "repo": os.environ.get("GITHUB_REPOSITORY"), "quotes_worker": st.get("quotes_worker"),
                **ctx["extra"]}
     run_ext("post", ctx, summary)
     summary["build_seconds"] = round(time.time() - t0, 1)

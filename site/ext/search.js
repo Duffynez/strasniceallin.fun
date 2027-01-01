@@ -4,7 +4,11 @@
 //   (pipeline/resolve.py) a ticker přidá. Prohlížeč Yahoo volat nemůže (CORS).
 (() => {
   const { esc, repo } = INV.util;
-  const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/(\d)×/g, '$1x').trim();
+
+  // běžné názvy, které v názvu titulu nejsou (bez mezer a diakritiky)
+  const ALIAS = { google: ['GOOG', 'GOOGL'], youtube: ['GOOG', 'GOOGL'], facebook: ['META'], instagram: ['META'], whatsapp: ['META'], mag7: ['MAGZ.L'], magnificent7: ['MAGZ.L'],
+    sp500: ['^GSPC'], snp500: ['^GSPC'], nasdaq100: ['^NDX'], louisvuitton: ['MC.PA'], lvmh: ['MC.PA'], ozempic: ['NVO'], btc: ['BTC-USD'], iphone: ['AAPL'], windows: ['MSFT'] };
 
   const css = `<style>
     .x-search { position: relative; max-width: 520px; margin: 10px 0 }
@@ -27,11 +31,15 @@
     const f = fold(q);
     if (!f) return [];
     const score = t => {
+      const at = (t.listings?.items || []).map(x => fold(x.ticker));   // pod čím se obchoduje na Xetře, v Londýně…
+      if (at.includes(f) || (ALIAS[f.replace(/[\s&.-]/g, '')] || []).includes(t.symbol)) return 0.5;
       const sym = fold(t.symbol), base = sym.split(/[.\-=]/)[0], nm = fold(`${t.index_name || ''} ${t.name}`).trim();
       if (sym === f || base === f || fold(t.isin) === f) return 0;
       if (sym.startsWith(f)) return 1;
       if (nm.startsWith(f) || nm.split(/\s+/).some(w => w.startsWith(f))) return 2;
-      if (nm.includes(f) || sym.includes(f)) return 3;
+      if (nm.includes(f) || sym.includes(f) || at.some(a => a.startsWith(f))) return 3;
+      const ws = f.split(/\s+/), hay = `${nm} ${sym} ${at.join(' ')} ${fold(t.note)}`;   // víc slov v libovolném pořadí
+      if (ws.length > 1 && ws.every(w => hay.includes(w))) return 4;
       return 9;
     };
     return S.tickers.map(t => [score(t), t]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]);

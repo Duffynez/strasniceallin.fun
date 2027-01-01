@@ -32,13 +32,20 @@
     let X; try { X = await load(); } catch { return ''; }
     const n = X.news?.[d.symbol];
     if (!n?.top?.length) return '';
-    return `<div class="x-newsbtc"><h2>Nejdůležitější zprávy (30 dní)</h2>
+    const html = `<div class="x-newsbtc"><h2>Zprávy <span class="small muted">nejdůležitější za 30 dní</span></h2>
       ${n.hot ? `<div class="banner">🔥 ${esc(hotTitle(n))}</div>` : ''}
       <ul class="news">${n.top.map(x => `<li><span class="x-nb-sc ${x.score >= 4 ? 'hi' : ''}" title="skóre důležitosti">${fmt(x.score, 1)}</span>
         <a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a>${x.kw?.length ? `<span class="x-nb-kw">${esc(x.kw.join(', '))}</span>` : ''}<br>
         <span class="pill-time">${esc(x.source || '')}${x.n_src > 1 ? ` · <span title="${esc((x.outlets || []).join(', '))}">píše o tom ${x.n_src} médií</span>` : ''} · ${dcz(x.published)}</span></li>`).join('')}</ul>
       <p class="small muted">Skóre bez AI: počet médií se stejným příběhem, klíčová slova (výsledky, dividenda, akvizice, žaloba, vedení…) a váha zdroje. Archiv ${n.n30} zpráv za 30 dní (Google News, Yahoo, u pražských titulů Patria a E15).</p></div>`;
-  }, 60);
+    return { html, mount(el) {   // jeden blok zpráv: důležité nahoře, zbytek rozbalovací
+      const old = document.getElementById('d-news'); if (!old) return;
+      const ul = old.querySelector('ul.news'), seen = new Set([...el.querySelectorAll('ul.news a')].map(a => a.href));
+      ul?.querySelectorAll('li').forEach(li => { if (seen.has(li.querySelector('a')?.href)) li.remove(); });
+      old.replaceWith(el);
+      if (ul?.children.length) { const dt = document.createElement('details'); dt.innerHTML = `<summary>Další zprávy (${ul.children.length})</summary>`; dt.append(ul); el.append(dt); }
+    } };
+  }, 3);
 
   // ---------- Detail BTC + Makro: ukazatele ----------
   function btcHtml(b, compact) {

@@ -250,6 +250,7 @@
     const rm = (rowOf(sym) || {}).m || {}, bm = baseM(sym, d.m || rm);
     if (rm.q_time) for (const k of ['price', 'chg_1d']) bm[k] = num(rm[k]) ?? bm[k];   // stejné průběžné číslo jako v hlavičce
     const td = (v, d2 = 1) => `<td class="num ${cls(v)}">${pct(v, d2)}</td>`;
+    const czk1 = s => num(((rowOf(s) || {}).m || {}).ret_1y_czk), ccy = new Set([d.currency, ...list.map(v => v.currency)].filter(Boolean));
     const lev = l => `<span class="x-var-lev${l < 0 ? ' short' : ''}">${levTxt(l)}</span>`;
     const theo = v => (isNum(v.leverage) && isNum(bm.vol_1y) ? (v.leverage * v.leverage - v.leverage) / 2 * bm.vol_1y * bm.vol_1y : null);
     const rows = list.map(v => {
@@ -258,20 +259,21 @@
         (th != null ? `; teoretická ztráta z denního rebalancování ≈ ${pct(-th, 1)} (L·(L−1)/2·σ², σ = ${pct(bm.vol_1y, 0, false)})` : '');
       return `<tr><td class="sym"><a href="#/t/${encodeURIComponent(v.symbol)}">${esc(v.symbol)}</a><div class="nm">${esc(v.name)}</div></td>
         <td>${plain(v) ? 'bez páky' : lev(v.leverage)}</td>${where(v.symbol)}<td class="num">${fmtPx(v.price)} <span class="muted small">${esc(v.currency)}</span></td>
-        ${td(v.chg_1d, 2)}${td(v.ret_1m)}${td(v.ret_ytd)}${td(v.ret_1y)}
+        ${td(v.chg_1d, 2)}${td(v.ret_1m)}${td(v.ret_ytd)}${td(v.ret_1y)}${td(czk1(v.symbol))}
         ${plain(v) ? '<td class="num muted hide-m">–</td><td class="num">–</td>' : `<td class="num muted hide-m">${pct(v.naive_1y)}</td><td class="num ${cls(v.decay_1y)}" title="${esc(tip)}">${pct(v.decay_1y)}</td>`}
         <td class="num x-var-p" data-s="${esc(v.symbol)}">…</td></tr>`;
     }).join('');
     const html = `<section class="x-var-sec"><h2>${title} <span class="small muted">${count} ${count === 1 ? 'produkt' : count < 5 ? 'produkty' : 'produktů'} · srovnání s ${esc(isIdx ? d.index_name || d.name : sym)}</span></h2>
       <div class="scroll"><table class="grid small">
-        <tr><th>Ticker</th><th>Páka</th>${isIdx ? '<th>Kde koupit</th>' : ''}<th>Cena</th><th>1D</th><th>1M</th><th>YTD</th><th>1R</th>
+        <tr><th>Ticker</th><th>Páka</th>${isIdx ? '<th>Kde koupit</th>' : ''}<th>Cena</th><th>1D</th><th>1M</th><th>YTD</th><th>1R</th><th title="Výnos za 1 rok v korunách (kurz ČNB) – jediné číslo, podle kterého jde porovnat fond v eurech s fondem v dolarech">1R v Kč</th>
           <th class="hide-m" title="páka × výnos podkladu za 1 rok">Naivně 1R</th><th title="skutečný výnos 1R minus naivní páka × podklad (záporné = varianta zaostala)">Rozdíl (decay)</th>
           <th class="x-var-pth" title="Výnos za období zvolené u grafu níže (najeď myší na číslo: naivní páka × podklad a rozdíl)">Období</th></tr>
         <tr class="base"><td class="sym">${esc(sym)}<div class="nm">${esc(d.name || '')}</div></td><td>${isIdx ? (d.index_name ? 'bez páky' : 'index') : lev(1)}</td>${isIdx ? (d.index_name ? where(sym) : '<td class="muted small">přímo nejde</td>') : ''}
           <td class="num">${fmtPx(bm.price)} <span class="muted small">${esc(U().unitOf ? U().unitOf(d) : d.currency || '')}</span></td>
-          ${td(bm.chg_1d, 2)}${td(bm.ret_1m)}${td(bm.ret_ytd)}${td(bm.ret_1y)}<td class="num muted hide-m">–</td><td class="num">–</td>
+          ${td(bm.chg_1d, 2)}${td(bm.ret_1m)}${td(bm.ret_ytd)}${td(bm.ret_1y)}${td(num(bm.ret_1y_czk))}<td class="num muted hide-m">–</td><td class="num">–</td>
           <td class="num x-var-p" data-s="${esc(sym)}">…</td></tr>
         ${rows}</table></div>
+      ${ccy.size > 1 ? `<p class="small muted">Produkty jsou v různých měnách (${esc([...ccy].join(', '))}). Sloupce bez „v Kč“ i graf ukazují výnos v měně produktu, takže část rozdílu dělá jen kurz. Porovnávej podle „1R v Kč“.</p>` : ''}
       <div class="x-var-tb"><span class="small muted">Vývoj v % od začátku období:</span><span class="x-var-per"></span></div>
       <div class="x-var-chart"></div><div class="x-var-legend"></div>
       <details><summary class="small">Proč ×3 produkt za rok neudělá ×3 výnosu podkladu?</summary><p class="small muted">

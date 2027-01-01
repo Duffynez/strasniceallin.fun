@@ -29,18 +29,22 @@
     const r = t.result, rs = r && r.eps != null
       ? `EPS <b>${U.fmt(r.eps, 2)}</b>${r.est != null ? ` vs. odhad ${U.fmt(r.est, 2)}` : ''}${r.surprise_pct != null ? ` → <span class="${U.cls(r.surprise_pct)}">${r.surprise_pct >= 0 ? '+' : ''}${U.fmt(r.surprise_pct, 1)} %</span>` : ''}`
       : 'EPS zatím není k dispozici';
-    return `<div class="x-secwarn">
-      <h2>Důležité události</h2>
-      ${r ? `<div class="banner">📊 Výsledky vyhlášeny ${U.dcz(r.date)}: ${rs}${r.url ? ` · <a href="${U.esc(r.url)}" target="_blank" rel="noopener">8-K 2.02</a>` : ''}</div>` : ''}
+    // nahoře jen to podstatné z posledních 3 měsíců, celý rok se rozbalí
+    const cut = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10), top = ws.filter(w => w.sev >= 2 && w.date >= cut).slice(0, 2);
+    const html = `<div class="x-secwarn">
+      ${top.map(w => `<div class="banner ${w.sev >= 3 ? 'warn' : ''}">${w.sev >= 3 ? '🚨' : '⚠️'} <b>${U.esc(w.label)}</b> <span class="small muted">${U.dcz(w.date)}</span><div class="small">${U.esc(w.why || w.title || '')}</div></div>`).join('')}
+      ${r ? `<div class="banner">📊 Výsledky vyhlášeny ${U.dcz(r.date)}: ${rs}${r.url ? ` · <a href="${U.esc(r.url)}" target="_blank" rel="noopener">hlášení</a>` : ''}</div>` : ''}
+      <details><summary>Důležité události za 12 měsíců (${ws.length})</summary>
       ${ws.length ? `<div class="scroll"><table class="grid small"><thead><tr><th>Datum</th><th>Co se stalo a proč na tom záleží</th><th>Zdroj</th></tr></thead><tbody>
         ${ws.map(w => `<tr><td>${U.dcz(w.date)}</td>
           <td class="x-secwarn-t"><span class="${w.info ? '' : SEV[w.sev] || ''}">${w.sev >= 3 ? '🚨 ' : w.sev >= 2 ? '⚠️ ' : ''}${U.esc(w.label)}</span>${w.title ? `<div>${U.esc(w.title)}</div>` : ''}<div class="small muted">${U.esc(w.why || '')}</div></td>
           <td>${/^https:/.test(w.url || '') ? `<a href="${U.esc(w.url)}" target="_blank" rel="noopener">${srcOf(w)}</a>` : srcOf(w)}</td></tr>`).join('')}
         </tbody></table></div>`
       : `<p class="small muted">Za posledních 12 měsíců nic důležitého.</p>`}
-      <p class="small muted">Úřední hlášení za 12 měsíců, zprávy z aspoň 3 médií za 30 dní. Druh události pozná web sám podle textu a může se splést.${t.updated ? ' Hlášení SEC staženo ' + U.dcz(t.updated) + '.' : ''} Jen informace, ne doporučení.</p>
+      <p class="small muted">Úřední hlášení za 12 měsíců, zprávy z aspoň 3 médií za 30 dní. Druh události pozná web sám podle textu a může se splést.${t.updated ? ' Hlášení SEC staženo ' + U.dcz(t.updated) + '.' : ''} Jen informace, ne doporučení.</p></details>
     </div>`;
-  }, 45);
+    return { html, mount(el) { document.getElementById('d-top')?.append(el); } };
+  }, 2);
 
   // ---------- přehled: ⚠ varování / ℹ jiná událost za 30 dní ----------
   INV.addListHook(async app => {

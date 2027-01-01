@@ -30,7 +30,7 @@
 
   // „štítkové“ prvky v obsahu stránky
   const SEL = ['th', '.card .k', '.kv > div > span:first-child', 'h1', 'h2', 'h3', 'summary', 'legend',
-    '#colpanel .lab', '#colpanel label > b', '.chip'].join(',');
+    '.tl', '#colpanel .lab', '#colpanel label > b', '.chip'].join(',');
   // části štítku, které do názvu pojmu nepatří (počty, zdroje, ikonky řazení/skrytí…)
   const SKIP_CHILD = '.colx,.term-i,.small,.muted,.badge,.nm,input,button,select,svg,canvas,img,code,.pill-time';
   // časové zkratky, které se zkusí odtrhnout („Volatilita 1R“ → „Volatilita“)

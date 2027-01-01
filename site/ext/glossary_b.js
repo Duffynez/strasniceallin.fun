@@ -134,8 +134,8 @@
     s: 'Index zhruba 1 400 velkých firem z 23 vyspělých zemí. MSCI ACWI k nim přidává i rozvíjející se trhy.',
     l: 'MSCI World je oblíbený základ „světových“ ETF. Obsahuje jen vyspělé trhy (USA, Evropa, Japonsko…), USA v něm tvoří kolem 70 %. MSCI ACWI („All Country World Index“) přidává rozvíjející se země jako Čína, Indie či Tchaj-wan.',
     ex: 'Při váze USA 70 % se z každých 10 000 Kč v ETF na MSCI World investuje asi 7 000 Kč do amerických firem.',
-    w: '„Celý svět“ v praxi znamená hlavně USA a pár amerických gigantů. Skutečné složení najdeš v sekci Složení fondu / Co skutečně držím.',
-    see: ['idx-ftse-all-world', 'idx-msci-em', 'etf-lookthrough'] });
+    w: '„Celý svět“ v praxi znamená hlavně USA a pár amerických gigantů. Skutečné složení najdeš v detailu fondu v části Složení fondu.',
+    see: ['idx-ftse-all-world', 'idx-msci-em'] });
   T({ id: 'idx-ftse-all-world', cat: Z, term: 'FTSE All-World', al: ['FTSE All-World', 'FTSE All World', 'All-World'],
     s: 'Index přes 4 000 velkých a středních firem z vyspělých i rozvíjejících se zemí. Kopíruje ho např. ETF VWCE.',
     l: 'FTSE All-World pokrývá asi 90 % hodnoty světových akciových trhů. Na rozdíl od MSCI World obsahuje i rozvíjející se trhy (asi 10 %). Proto se často používá jako „jediný fond na celý svět“.',
@@ -206,23 +206,12 @@
     l: 'Fond nikdy nekopíruje index dokonale – platí poplatky, daně z dividend a obchodní náklady. Rozdíl za rok se jmenuje tracking difference. Někdy je dokonce lepší než TER, protože fond půjčuje akcie a vydělá navíc.',
     ex: 'Index +10,00 %, fond +9,85 % → tracking difference −0,15 %.',
     see: ['etf-ter', 'etf-replikace'] });
-  T({ id: 'etf-lookthrough', cat: E, term: 'Look-through (co skutečně držím)', al: ['Look-through', 'look-through', 'Co skutečně držím', 'Top firem napříč portfoliem'],
-    s: 'Pohled „skrz“ ETF: kolik peněz máš ve skutečnosti v jednotlivých firmách, zemích a sektorech přes všechny fondy.',
-    l: 'Když máš víc ETF, často drží stejné firmy. Look-through sečte váhy všech fondů a přímých akcií. Ukáže tak skutečné rozložení – a třeba i to, že máš v jedné firmě víc, než sis myslela. Počítá se jen v tvém prohlížeči.',
-    ex: '50 % ve VWCE (Apple ~4 %) a 50 % v CSPX (Apple ~7 %) → přes ETF máš v Applu ~5,5 % peněz, plus případné přímé akcie.',
-    w: 'U některých fondů jsou k dispozici jen top 10 pozic, takže čísla jsou přibližná.',
-    see: [] });
   T({ id: 'etf-meny-podkladu', cat: E, term: 'Měny podkladových aktiv', al: ['Měny podkladových akcií', 'Měny podkladových aktiv', 'měna podkladu'],
     s: 'V jakých měnách vydělávají firmy uvnitř fondu. Rozhoduje o měnovém riziku víc než měna, ve které fond kupuješ.',
     l: 'ETF na S&amp;P 500 můžeš koupit v eurech na Xetře, ale uvnitř jsou americké akcie v dolarech. Když dolar oslabí, fond v eurech zlevní, ať je obchodován v jakékoli měně. Měna obchodování je jen „cenovka“.',
     ex: 'S&amp;P 500 v USD +10 %, dolar k euru −5 % → ETF v eurech vydělá zhruba +4,5 %.',
     w: 'Měnově zajištěné (hedged) třídy fondu tento vliv omezují, ale stojí něco navíc.',
     see: ['kurzove-riziko'] });
-  T({ id: 'etf-cilove-vahy', cat: E, term: 'Cílové váhy', al: ['Cílové váhy z watchlistu', 'cílová váha', 'cílové váhy'],
-    s: 'Kolik % portfolia chceš mít v každé investici podle svého plánu (zapsáno ve watchlistu).',
-    l: 'Cílové váhy jsou tvůj plán rozložení peněz. Když se trh pohne, skutečné váhy se od plánu vzdálí. Vrátit je zpět se nazývá rebalancování – prodáš část toho, co vyrostlo, nebo přikoupíš to, co zaostalo.',
-    ex: 'Plán 80 % VWCE a 20 % EIMI. Po roce je to 85/15 → při dalším nákupu přikoupíš EIMI.',
-    see: ['etf-lookthrough'] });
 
   // =====================================================================
   // DIVIDENDY

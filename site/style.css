@@ -41,7 +41,7 @@ h1 { font-size: 20px; margin: 4px 0 } h2 { font-size: 16px; margin: 22px 0 8px }
 .chip.active { border-color: var(--acc); color: var(--acc); font-weight: 600 }
 
 table.grid { width: 100%; border-collapse: collapse }
-table.grid th { position: sticky; top: 49px; background: var(--bg); font-weight: 600; font-size: 12px; color: var(--muted);
+table.grid th { position: sticky; top: var(--hh, 49px); background: var(--bg); font-weight: 600; font-size: 12px; color: var(--muted);
   text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; white-space: nowrap }
 table.grid th:first-child, table.grid td:first-child, table.grid.txt th { text-align: left }
 table.grid th.sorted::after { content: " ▾" } table.grid th.sorted.asc::after { content: " ▴" }
@@ -61,6 +61,7 @@ svg.spark { display: block }
 .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 18px }
 .kv div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 4px 0; gap: 8px }
 .kv span:first-child { color: var(--muted) }
+.kv .num { white-space: normal; text-align: right }
 .kv div.kv-wide { grid-column: 1 / -1 }
 #rng { align-items: flex-start }
 
@@ -78,14 +79,12 @@ details summary { cursor: pointer; color: var(--acc) }
 .alloc span { display: block; height: 100% }
 .legend-row { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px }
-.blur .money { filter: blur(6px) }
 footer.foot { max-width: 1400px; margin: 0 auto; padding: 18px 16px 40px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line) }
 
 @media (max-width: 760px) {
   main { padding: 8px 10px 40px }
   .two { grid-template-columns: 1fr }
   table.grid .hide-m { display: none }
-  table.grid th { top: 89px }
   #chart { height: 340px }
   .fxbar { display: none }
 }
@@ -144,3 +143,23 @@ ol.colvis li button.off { opacity: .35 }
 .lst { font-size: 12px; line-height: 1.35; white-space: nowrap }
 .lst-d { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; margin: 4px 0 8px }
 th[data-k="listings"] { text-align: left }
+
+/* tabulka, která se vejde na šířku: bez posuvníku, záhlaví drží nahoře pod hlavičkou webu */
+.scroll.fit { overflow: visible }
+.scroll.fit table.grid th { top: var(--hh, 49px); z-index: 5 }
+.cal-d { white-space: nowrap }
+#cal td { vertical-align: top }
+#cal tr.grp td { font-size: 13px; padding: 8px }
+.chip:focus-visible, tr.click:focus-visible, th:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px }
+
+/* mobil: ceny co nejdřív na obrazovce */
+@media (max-width: 760px) {
+  header.top { padding: 6px 8px; flex-wrap: nowrap; gap: 2px } header.top .brand { margin: 0 } header.top .brand span, header.top .right { display: none }
+  nav { display: flex; flex: 1; justify-content: space-between } nav a { padding: 8px 7px; white-space: nowrap }
+  #movers, #chips, #calcat { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -10px; margin-right: -10px; padding: 0 10px }
+  #movers .card { flex: 0 0 118px; padding: 6px 10px } #movers .card .v { font-size: 16px } #movers .k { white-space: nowrap }
+  .chip { flex: none; padding: 7px 12px }
+  .x-search { margin: 6px 0 } .x-quotes, .x-live-bar { margin: 4px 0 !important }
+  #tbl td, #tbl th { padding: 7px 4px } #tbl td:first-child { white-space: normal; max-width: 150px } #tbl .nm { max-width: 140px }
+  #tbl .sym { overflow-wrap: anywhere } #tbl td.num { font-size: 13px }
+}
