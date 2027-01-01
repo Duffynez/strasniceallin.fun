@@ -21,7 +21,8 @@
 #      řádek Přehledu, ale na detailu podkladu v sekci „Pákové varianty“ (záporná páka = short),
 #    tracks: <SYMBOL> + leverage  = pákový produkt na index, jehož podklad se nedá koupit – zůstává řádkem,
 #    Každý pákový produkt má mít variant_of na titul, který se dá koupit na Xetře, v Londýně nebo na NYSE (viz burzy.yml).
-#      Bez něj ho web sám zařadí do skupiny „Násobené bez podkladového titulu“ na konci Přehledu.
+#      Když se podklad koupit nedá, web sám dá podklad i jeho pákové produkty do skupiny
+#      „Násobené s nedostupným podkladem“ na konci Přehledu. Podklad uveď i tak, ať produkty na stejný index drží pohromadě.
 #    leverage bez variant_of/tracks + underlying_name = pákový produkt, jehož podklad ve watchlistu není (např. LABD −3× S&P Biotech),
 #    lookthrough (u ETF zdroj složení: ishares:<id> | vanguard:<id> | xtrackers | amundi | off; justetf jen výslovně – šedá zóna podmínek justETF).
 #  POZOR: repo je veřejné – vše v tomto souboru je vidět. Soukromé poznámky piš na webu (jen v prohlížeči).
@@ -110,10 +111,6 @@ tickers:
   - symbol: IREN
     name: IREN
     group: "Polovodiče a AI"
-  - symbol: SOXX
-    name: iShares Semiconductor ETF
-    group: "Polovodiče a AI"
-    isin: US4642875235
 
   # === Velké technologie – největší technologické firmy USA a technologické ETF ===
   - symbol: AAPL
@@ -217,9 +214,6 @@ tickers:
     isin: XS3299470768
     variant_of: RKLB
     leverage: 3
-  - symbol: QTUP
-    name: Defiance Pure Quantum ETF
-    group: "Internet, média a nové trendy"
   - symbol: MSTR
     name: "Strategy (MicroStrategy)"
     group: "Internet, média a nové trendy"
@@ -356,25 +350,34 @@ tickers:
     name: Bitcoin
     group: "Měny a krypto"
 
-  # === Násobené bez podkladového titulu – podklad se nedá koupit na Xetře, v Londýně ani na NYSE ===
-  #     Skupina zůstává na Přehledu poslední. Jakmile podklad přibude, přesuň produkt k němu přes variant_of.
+  # === Násobené s nedostupným podkladem – podklad se nedá koupit na Xetře, v Londýně ani na NYSE ===
+  #     Skupina zůstává na Přehledu poslední. I tady jsou násobené schované pod svým podkladem (variant_of).
+  - symbol: SOXX
+    name: iShares Semiconductor ETF
+    group: "Násobené s nedostupným podkladem"
+    isin: US4642875235
   - symbol: SOXL
     name: "Direxion 3× Semiconductor Bull"
-    group: "Násobené bez podkladového titulu"
+    group: "Násobené s nedostupným podkladem"
+    variant_of: SOXX
     tracks: "^ICESEMI"            # NYSE (ICE) Semiconductor Index – stejný index sleduje i SOXX
     leverage: 3
   - symbol: SOXL.L
     name: "Leverage Shares 4× Long Semiconductors (USD)"
-    group: "Násobené bez podkladového titulu"
+    group: "Násobené s nedostupným podkladem"
     isin: XS2779861082
+    variant_of: SOXX
     tracks: "^ICESEMI"            # pozor: 4×, ne 3× (NYSE Semiconductor Leverage 4x)
     leverage: 4
+  - symbol: QTUP
+    name: Defiance Pure Quantum ETF
+    group: "Násobené s nedostupným podkladem"
   - symbol: QPUX
     name: "Defiance 2× Long Pure Quantum"
-    group: "Násobené bez podkladového titulu"
+    group: "Násobené s nedostupným podkladem"
     isin: US88636W1302
+    variant_of: QTUP
     leverage: 2
-    underlying_name: "koš kvantových firem (Defiance Pure Quantum)"
 
   # === Indexy – čisté indexy (symbol začíná ^): nedají se koupit přímo, jen přes ETF/futures. ===
   #     Na webu mají vlastní záložku „Indexy“, na Přehledu se neukazují.

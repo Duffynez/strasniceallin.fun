@@ -114,19 +114,21 @@ def link_variants(rows: list[dict], tick: list[dict], meta: dict | None = None) 
 
 
 def place_orphans(tick: list[dict], listings: dict[str, dict]) -> list[dict]:
-    """Pákový produkt bez podkladového titulu, který se dá koupit na Xetře, v Londýně nebo na NYSE, přeřadí do
-    ORPHAN_GROUP a tu dá na konec seznamu. Podklad zatím chybějící v burzy.yml se bere jako koupitelný."""
+    """Pákové produkty, jejichž podklad se nedá koupit na Xetře, v Londýně ani na NYSE, přeřadí i s podkladem do
+    ORPHAN_GROUP a tu dá na konec seznamu; varianty zůstávají u podkladu. Produkt bez podkladu ve watchlistu
+    tam jde sám. Podklad zatím chybějící v burzy.yml se bere jako koupitelný."""
     have = {t["symbol"] for t in tick}
+    move = set()
     for t in tick:
-        lev = t.get("leverage")
         und = t.get("variant_of")
-        if lev in (None, "", 1, 1.0) and not und:
-            continue
-        if und in have and (und not in listings or listings[und]["items"]):
-            continue
-        t["group"] = ORPHAN_GROUP
-        if und:                      # jako variant_of by se na Přehledu schoval pod podklad
-            t["tracks"] = t.pop("variant_of")
+        if und not in have:
+            if und or t.get("leverage") not in (None, "", 1, 1.0):
+                move.add(t["symbol"])
+        elif und in listings and not listings[und]["items"]:
+            move.add(und)
+    for t in tick:
+        if t["symbol"] in move or t.get("variant_of") in move:
+            t["group"] = ORPHAN_GROUP
     return sorted(tick, key=lambda t: t["group"] == ORPHAN_GROUP)
 
 

@@ -136,7 +136,7 @@ def test_watchlist_edit_auto_group(tmp_path, monkeypatch):
     syms = [t["symbol"] for t in tick]
     by = {t["symbol"]: t for t in tick}
     assert by["^OMX"]["group"] == "Indexy" and syms.index("^OMX") == syms.index("^VIX") + 1
-    assert by["ASML"]["group"] == "Polovodiče a AI" and syms[syms.index("ASML") - 1] == "SOXX"
+    assert by["ASML"]["group"] == "Polovodiče a AI" and syms[syms.index("ASML") - 1] == "IREN"
     assert by["KO"]["group"] == "Ostatní" and syms[-1] == "KO" and b"# === Ostatn" in raw
     assert "odebrán" in watchlist_edit.remove("ASML")
     assert "ASML" not in [t["symbol"] for t in yaml.safe_load(p.read_text(encoding="utf-8"))["tickers"]]
