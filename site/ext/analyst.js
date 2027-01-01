@@ -19,7 +19,17 @@
 
   let D = null;
   const load = async () => D ??= await getJSON('data/x_analyst.json').catch(() => ({ tickers: {} }));
-  const img = src => `<img class="x-analyst-logo" src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`;
+  const img = src => `<img class="x-analyst-logo" src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()" onload="INV.logoBg(this)">`;
+  /** Bílé logo na průhledném podkladu (IBM, Uber, IREN) by na bílé dlaždici nebylo vidět → tmavá dlaždice. */
+  INV.logoBg = im => {
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 24;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24);
+      const p = x.getImageData(0, 0, 24, 24).data; let n = 0, s = 0;
+      for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 128) { n++; s += (p[i] + p[i + 1] + p[i + 2]) / 3; }
+      if (n && s / n > 235) im.style.background = '#15181d';
+    } catch { }
+  };
   const kv = pairs => `<div class="kv">${pairs.filter(p => p[1] != null && p[1] !== '–').map(([k, v, h]) => `<div${h ? ' class="hl"' : ''}><span>${k}</span><span class="num">${v}</span></div>`).join('')}</div>`;
 
   // ---------- přehled: logo před symbolem (i po přetřídění tabulky) ----------

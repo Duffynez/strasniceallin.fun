@@ -48,7 +48,7 @@ def _sub(src: dict, part: str, s: str) -> dict | None:
 
 
 def _put(c: dict, k: str, v) -> None:
-    if v is None or v == "" or v == []:
+    if v is None or (isinstance(v, (str, list)) and not len(v)):
         return
     c[k] = _r(v) if isinstance(v, float) else v
 

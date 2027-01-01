@@ -20,6 +20,8 @@ from .util import DATA, log, read_json, safe_name, write_json, now_iso
 
 PRICES = DATA / "prices"
 META = DATA / "meta.json"
+BACKFILL = DATA / "backfill.json"   # {symbol: kdy se stahovala celá historie}
+META_V = 2                         # zvýšit, když přibude pole z Yahoo info -> jednorázová obnova
 COLS = ["open", "high", "low", "close", "adj_close", "volume", "dividend", "split"]
 
 
@@ -59,9 +61,23 @@ def _download(symbols: list[str], period: str) -> dict[str, pd.DataFrame]:
     import yfinance as yf
     if not symbols:
         return {}
-    raw = yf.download(symbols, period=period, interval="1d", auto_adjust=False,
-                      actions=True, group_by="ticker", threads=True, progress=False,
-                      timeout=30)
+    get = lambda syms, threads: _split(yf.download(
+        syms, period=period, interval="1d", auto_adjust=False, actions=True, group_by="ticker",
+        threads=threads, progress=False, timeout=30), syms)
+    out = get(symbols, True)
+    # yfinance si při souběžném stahování občas zamkne vlastní cache („database is locked“) a náhodný
+    # ticker vynechá -> pár chybějících zkusit ještě jednou po jednom; při výpadku Yahoo ne
+    miss = [s for s in symbols if s not in out]
+    if miss and len(miss) <= max(5, len(symbols) // 5):
+        for s in miss:
+            try:
+                out.update(get([s], False))
+            except Exception as e:
+                log(f"ceny {s}: {e}")
+    return out
+
+
+def _split(raw: pd.DataFrame, symbols: list[str]) -> dict[str, pd.DataFrame]:
     out = {}
     for s in symbols:
         try:
@@ -148,6 +164,57 @@ def _validate(symbol: str, df: pd.DataFrame) -> list[str]:
     return warn
 
 
+def fix_jumps(df: pd.DataFrame, und: pd.Series | None, lev: float) -> pd.DataFrame:
+    """Neoznámené sloučení/rozdělení akcií u pákového produktu (Yahoo split nepošle a starší ceny nepřepočítá).
+
+    Skok, který nejde vysvětlit pákou × pohybem podkladu, se bere jako sloučení N:1 (nebo split 1:N) a starší
+    ceny se přepočítají celým N. Skok víc než 200× = jiný (předchozí) produkt pod stejným tickerem → starší
+    historie se zahodí. Skok, který nesedí na žádné celé N, zůstane beze změny."""
+    c = df["close"].astype(float)
+    r = c / c.shift()
+    for d in df.index[((r > 2.5) | (r < 0.4)) & df["split"].fillna(0).isin([0, 1])]:
+        i = df.index.get_loc(d)
+        exp = 1.0
+        if und is not None:
+            u0, u1 = und[und.index <= df.index[i - 1]], und[und.index <= d]
+            if len(u0) and len(u1):
+                exp = 1 + lev * float(u1.iloc[-1] / u0.iloc[-1] - 1)
+            # velký skutečný pohyb podkladu v těch dnech (burzy zavírají v jinou dobu) -> skok je nejspíš pravý
+            if (und.pct_change()[und.index <= d].tail(3).abs() * abs(lev)).max() > 0.3:
+                continue
+        f = float(r.iloc[i]) / exp
+        if f > 200 or f < 1 / 200:
+            return fix_jumps(df.iloc[i:].copy(), und, lev)
+        n = round(f if f > 1 else 1 / f)
+        if n < 2 or abs((f if f > 1 else 1 / f) / n - 1) > 0.2:
+            continue
+        df = df.copy()
+        cols = ["open", "high", "low", "close", "adj_close", "dividend"]
+        df[cols] = df[cols].astype(float)
+        df.iloc[:i, [df.columns.get_loc(x) for x in cols]] *= n if f > 1 else 1 / n
+    return df
+
+
+def repair_leveraged(tick: list[dict]) -> list[str]:
+    """Projde pákové produkty watchlistu a opraví skoky v historii (viz fix_jumps). Vrací opravené symboly."""
+    done = []
+    for t in tick:
+        lev = t.get("leverage")
+        if not isinstance(lev, (int, float)) or lev in (0, 1):
+            continue
+        df = load(t["symbol"])
+        if df is None or len(df) < 2:
+            continue
+        u = load(t.get("variant_of") or t.get("tracks") or "")
+        new = fix_jumps(df, u["close"] if u is not None else None, float(lev))
+        if new is not df:
+            _save(t["symbol"], new)
+            done.append(t["symbol"])
+    if done:
+        log(f"opraven skok v historii: {', '.join(done)}")
+    return done
+
+
 def _save(symbol: str, df: pd.DataFrame) -> None:
     df.to_csv(_csv(symbol), float_format="%.6g")
 
@@ -163,6 +230,10 @@ def update(symbols: list[str], years: int = 10, use_fallback: bool = True) -> di
     have = {s: load(s) for s in symbols}
     full = [s for s, df in have.items() if df is None]
     incr = [s for s, df in have.items() if df is not None]
+    # kratší historie, než chceme (např. kdysi stažená jen pro makro panel) -> jednou zkusit celou
+    tried = read_json(BACKFILL, {}) or {}
+    want = pd.Timestamp.now().normalize() - pd.DateOffset(years=years) + pd.Timedelta(days=30)
+    short = [s for s in incr if years > 2 and have[s].index[0] > want and s not in tried]
     status: dict[str, dict] = {}
     fbm = fallback.fb_meta()
 
@@ -186,7 +257,7 @@ def update(symbols: list[str], years: int = 10, use_fallback: bool = True) -> di
             drift = abs(new.at[d0, "adj_close"] / old.at[d0, "adj_close"] - 1) > 0.002
         # fallback řádky starší než okno 1mo by jinak zůstaly s adj_close bez dividend
         gap = bool(fbd) and pd.Timestamp(min(fbd)) < new.index[0]
-        if events or drift or gap:
+        if events or drift or gap or s in short:
             refetch.append(s)
             continue
         merged = pd.concat([old[~old.index.isin(new.index)], new]).sort_index()
@@ -205,6 +276,7 @@ def update(symbols: list[str], years: int = 10, use_fallback: bool = True) -> di
                              "warn": ["zdroj nevrátil data" + (" – ponechána stará" if have[s] is not None else "")]}
                 continue
             fallback.clear_dates(fbm, s, df.index)
+            tried[s] = now_iso()[:10]
             left = set((fbm.get(s) or {}).get("dates", []))
             if left and have[s] is not None:      # fallback má novější dny než Yahoo -> ponech je
                 df, kept = fallback.splice(df, have[s][have[s].index > df.index[-1]], set())
@@ -212,6 +284,7 @@ def update(symbols: list[str], years: int = 10, use_fallback: bool = True) -> di
             status[s] = {"ok": True, "src": "yahoo", "warn": _validate(s, df), "rows": len(df)}
             _save(s, df)
     fallback.save_meta(fbm)
+    write_json(BACKFILL, tried, compact=False)
 
     if use_fallback:
         try:
@@ -234,7 +307,7 @@ def update_meta(symbols: list[str], max_age_days: int = 7) -> dict:
     for s in symbols:
         m = meta.get(s, {})
         fresh = m.get("updated") and (today - pd.Timestamp(m["updated"])).days < max_age_days
-        if fresh and m.get("currency"):
+        if fresh and m.get("currency") and m.get("v") == META_V:
             continue
         try:
             t = yf.Ticker(s)
@@ -251,9 +324,13 @@ def update_meta(symbols: list[str], max_age_days: int = 7) -> dict:
                              ("country", "country"), ("website", "website"),
                              ("longBusinessSummary", "summary"), ("quoteType", "quote_type"),
                              ("fundFamily", "fund_family"), ("category", "category"),
-                             ("netExpenseRatio", "ter"), ("totalAssets", "fund_aum")):
+                             ("netExpenseRatio", "ter"), ("totalAssets", "fund_aum"),
+                             ("impliedSharesOutstanding", "shares"), ("totalDebt", "total_debt"),
+                             ("financialCurrency", "fin_ccy")):
                 if info.get(k_src) not in (None, ""):
                     m[k] = info[k_src]
+            if info:
+                m["v"] = META_V
             m["updated"] = now_iso()
         except Exception as e:  # meta nejsou kritická
             log(f"meta {s}: {e}")

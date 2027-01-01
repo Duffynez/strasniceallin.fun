@@ -107,6 +107,15 @@ def dr_windows(live_rows: list[dict] | None) -> list[dict]:
     return sorted(win.values(), key=lambda w: w["start"])
 
 
+def cz_date(iso: str | None) -> str:
+    """'2027-01-15' → '15. 1. 2027' (texty událostí čte člověk)."""
+    try:
+        d = date.fromisoformat(str(iso)[:10])
+        return f"{d.day}. {d.month}. {d.year}"
+    except ValueError:
+        return "?"
+
+
 def refresh_dr(cache_path, today: date, fast: bool, max_age_h: int = 20) -> dict:
     """1× denně stáhne emisní kalendáře DR pro letošní a příští rok; ukládá řádky a hash obsahu."""
     c = read_json(cache_path, {}) or {}
@@ -150,7 +159,7 @@ def dr_events(windows: list[dict]) -> list[dict]:
                    "uid": f"dr-start-{w['start']}"})
         ev.append({"date": w["end"], "kind": "bond", "symbol": None, "url": w.get("url") or DR_INFO,
                    "title": "Dluhopisy Republiky – poslední den upisování",
-                   "note": f"{prods}; emise {w.get('issue') or '?'}", "uid": f"dr-end-{w['start']}"})
+                   "note": f"{prods}; emise {cz_date(w.get('issue'))}", "uid": f"dr-end-{w['start']}"})
     return ev
 
 

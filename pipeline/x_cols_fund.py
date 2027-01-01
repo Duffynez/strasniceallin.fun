@@ -96,13 +96,13 @@ def sec_ratios(metrics: dict, price) -> dict:
          "f_nm": in_rng(m.get("net_margin"), -50, 5), "f_fcf_m": in_rng(m.get("fcf_margin"), -50, 5),
          "f_roe": in_rng(div(ni, eq), -5, 5),
          "f_de": in_rng(div(debt, eq), 0, 100) if debt is not None else None,
-         "f_nd_ebitda": in_rng(div((debt or 0) - (cash or 0), ebitda), -100, 100)
-         if (debt is not None or cash is not None) else None}
+         "f_nd_ebitda": in_rng(div(debt - (cash or 0), ebitda), -100, 100) if debt is not None else None}
+    if price:
+        o.update(f_pe=in_rng(div(price, eps), 0, 2000), f_ey=div(eps, price))
     if price and sh:
         mcap = price * sh
-        ev = mcap + (debt or 0) - (cash or 0)
+        ev = mcap + debt - (cash or 0) if debt is not None else None
         o.update(f_mcap=mcap, f_mcap_ccy="USD",
-                 f_pe=in_rng(div(price, eps), 0, 2000),
                  f_ps=div(mcap, rev), f_pb=div(mcap, eq),
                  f_ev_ebitda=in_rng(div(ev, ebitda), 0, 2000),
                  f_fcf_yield=div(fcf, mcap),

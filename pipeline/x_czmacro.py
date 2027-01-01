@@ -25,6 +25,7 @@ from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
+from .macro import nyfed_effr
 from .util import http_get, log, now_iso, read_json, write_json
 
 UA = {"User-Agent": "invest-dashboard/1.0 (personal, non-commercial)"}
@@ -47,7 +48,7 @@ UST_COLS = {"1 Mo": "1M", "3 Mo": "3M", "6 Mo": "6M", "1 Yr": "1Y", "2 Yr": "2Y"
             "5 Yr": "5Y", "7 Yr": "7Y", "10 Yr": "10Y", "20 Yr": "20Y", "30 Yr": "30Y"}
 MONTHS_CZ = {m: i + 1 for i, m in enumerate(
     ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"])}
-FED_LABEL = {"Hold": "beze změny", "Cut 25bps": "snížení o 0,25 p.b.", "Cut >25bps": "snížení o víc než 0,25",
+FED_LABEL = {"Hold": "beze změny", "Fed maintains rate": "beze změny", "Cut 25bps": "snížení o 0,25 p.b.", "Cut >25bps": "snížení o víc než 0,25",
              "Hike 25bps": "zvýšení o 0,25 p.b.", "Hike >25bps": "zvýšení o víc než 0,25"}
 POLICY = {"cnb": "ČNB (2T repo)", "ecb": "ECB (depozitní)", "fed": "Fed (horní mez)"}
 
@@ -123,7 +124,7 @@ def parse_ust(raw: bytes) -> pd.DataFrame:
     """US Treasury CSV -> DataFrame (index datum, sloupce 1M…30Y)."""
     df = pd.read_csv(io.BytesIO(raw))
     df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%Y")
-    df = df.set_index("Date").rename(columns=UST_COLS)
+    df = df.set_index("Date").rename(columns=lambda c: UST_COLS.get(c.replace(" YR", " Yr"), c))
     cols = [c for c in UST_COLS.values() if c in df.columns]
     return df[cols].apply(pd.to_numeric, errors="coerce").sort_index()
 
@@ -289,7 +290,7 @@ def cape_summary(sh: pd.DataFrame, us10: float | None, real10: float | None) -> 
     out = {"value": round(v, 2), "date": c.index[-1].strftime("%Y-%m"), "pct": round(pct), "median": round(float(c.median()), 1),
            "max": round(float(c.max()), 1), "ey": round(ey, 2), "since": c.index[0].year,
            "spark": [round(float(x), 2) for x in sp.iloc[::3]],
-           "src": "Robert J. Shiller, ie_data.xls (shillerdata.com); US 10Y: FRED DGS10, reálný 10Y: FRED DFII10",
+           "src": "Robert J. Shiller, ie_data.xls (shillerdata.com); US 10Y a reálný 10Y: US Treasury",
            "note": ("Vysoké CAPE historicky souviselo s nižšími výnosy akcií v dalších ~10 letech. "
                     "Není to časovač trhu – drahý trh může zdražovat roky. Jen USA (S&P 500).")}
     if us10 is not None:
@@ -376,8 +377,29 @@ def _fred(sid: str, start: str) -> pd.Series:
     return parse_fred(_get(FRED.format(sid=sid, start=start)))
 
 
-def fetch_ust(years: list[int]) -> pd.DataFrame:
-    return pd.concat([parse_ust(_get(UST.format(y=y))) for y in years]).sort_index()
+def fetch_ust(years: list[int], kind: str = "daily_treasury_yield_curve") -> pd.DataFrame:
+    got, err = [], None
+    for y in years:
+        try:
+            got.append(parse_ust(_get(UST.format(y=y).replace("daily_treasury_yield_curve", kind))))
+        except Exception as e:          # začátkem ledna soubor nového roku ještě není
+            err = e
+    if not got:
+        raise err or ValueError("prázdná data")
+    return pd.concat(got).sort_index()
+
+
+def first(*fetchers) -> pd.Series:
+    """První zdroj, který vrátí data (vydavatel, pak FRED – ten z GitHub Actions většinou neodpovídá)."""
+    err = None
+    for f in fetchers:
+        try:
+            s = f().dropna()
+            if len(s):
+                return s
+        except Exception as e:
+            err = e
+    raise err or ValueError("prázdná data")
 
 
 def fetch_shiller() -> pd.Series:
@@ -426,8 +448,9 @@ def run(ctx: dict) -> dict:
     add("cnb", "Repo sazba ČNB (2T)", cnb, "ČNB – vývoj 2T repo sazby", "change", policy=True)
     dfr = st.series("ecb_dfr", lambda: parse_ecb_csv(_ecb("FM/B.U2.EUR.4F.KR.DFR.LEV", "1999-01")).popitem()[1])
     add("ecb", "Depozitní sazba ECB", dfr, "ECB Data Portal FM.B.U2.EUR.4F.KR.DFR.LEV", "change", policy=True)
-    fed = st.series("fed_upper", lambda: _fred("DFEDTARU", y5 + "-01-01"))
-    add("fed", "Fed – horní mez sazby", fed, "FRED DFEDTARU", "change", policy=True)
+    fed = st.series("fed_upper", lambda: first(lambda: nyfed_effr(y5 + "-01-01")["upper"],
+                                                 lambda: _fred("DFEDTARU", y5 + "-01-01")))
+    add("fed", "Fed – horní mez sazby", fed, "New York Fed (EFFR, cílové pásmo), záloha FRED DFEDTARU", "change", policy=True)
     estr = st.series("estr", lambda: parse_ecb_csv(_ecb("EST/B.EU000A2X2A25.WT", y5)).popitem()[1])
     add("estr", "€STR (přes noc, EUR)", estr, "ECB Data Portal EST.B.EU000A2X2A25.WT", "D")
 
@@ -441,8 +464,10 @@ def run(ctx: dict) -> dict:
     add("cpi_cz", "Inflace ČR (CPI, meziročně)", cz_yy, "ČSÚ DataStat CEN0101HT02", "M")
     ea = st.series("hicp_ea", lambda: parse_eurostat(_get(EUROSTAT.format(geo="EA", unit="RCH_A", since=str(today_ts.year - 3) + "-01"))))
     add("hicp_ea", "Inflace eurozóny (HICP, meziročně)", ea, "Eurostat prc_hicp_minr (EA, RCH_A)", "M")
-    cz10 = st.series("cz10y", lambda: _fred("IRLTLT01CZM156N", "2010-01-01"))
-    add("cz10y", "Výnos 10Y dluhopisu ČR", cz10, "FRED IRLTLT01CZM156N (OECD, měsíční průměr)", "M")
+    cz10 = st.series("cz10y", lambda: first(
+        lambda: parse_ecb_csv(_ecb("IRS/M.CZ.L.L40.CI.0000.CZK.N.Z", "2010-01")).popitem()[1],
+        lambda: _fred("IRLTLT01CZM156N", "2010-01-01")))
+    add("cz10y", "Výnos 10Y dluhopisu ČR", cz10, "ECB Data Portal IRS (měsíční průměr), záloha FRED", "M")
 
     # --- vklady domácností ---
     dep, dep_src = empty(), None
@@ -464,10 +489,10 @@ def run(ctx: dict) -> dict:
     out["deposit_rate_cz_src"] = dep_src
 
     # --- výnosové křivky ---
-    curves = {}
+    curves, ust = {}, pd.DataFrame()
     try:
         ust = st.frame("curve_us", lambda: fetch_ust(
-            [today_ts.year - 1, today_ts.year] if not (st.d / "curve_us.csv").exists() else [today_ts.year]))
+            [today_ts.year - 1, today_ts.year] if today_ts.month == 1 or not (st.d / "curve_us.csv").exists() else [today_ts.year]))
         c = curve_snapshot(ust) if not ust.empty else None
         if c:
             curves["us"] = {**c, "name": "USA – Treasury (par yield)", "src": "U.S. Department of the Treasury"}
@@ -497,8 +522,10 @@ def run(ctx: dict) -> dict:
                 log(f"czmacro shiller: {e}")
                 st.err["shiller"] = str(e)[:200]
                 st.meta["shiller"] = st.today  # neopakovat každý build; zkusí se za týden
-        us10 = st.series("us10y", lambda: _fred("DGS10", y5 + "-01-01"))
-        r10 = st.series("us10y_real", lambda: _fred("DFII10", y5 + "-01-01"))
+        us10 = st.series("us10y", lambda: ust["10Y"] if not ust.empty else _fred("DGS10", y5 + "-01-01"))
+        r10 = st.series("us10y_real", lambda: first(
+            lambda: fetch_ust([today_ts.year - 1, today_ts.year], "daily_treasury_real_yield_curve")["10Y"],
+            lambda: _fred("DFII10", y5 + "-01-01")))
         if len(sh):
             out["cape"] = cape_summary(sh, float(us10.iloc[-1]) if len(us10) else None,
                                        float(r10.iloc[-1]) if len(r10) else None)

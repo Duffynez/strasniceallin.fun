@@ -43,7 +43,7 @@ h1 { font-size: 20px; margin: 4px 0 } h2 { font-size: 16px; margin: 22px 0 8px }
 table.grid { width: 100%; border-collapse: collapse }
 table.grid th { position: sticky; top: 49px; background: var(--bg); font-weight: 600; font-size: 12px; color: var(--muted);
   text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; white-space: nowrap }
-table.grid th:first-child, table.grid td:first-child { text-align: left }
+table.grid th:first-child, table.grid td:first-child, table.grid.txt th { text-align: left }
 table.grid th.sorted::after { content: " ▾" } table.grid th.sorted.asc::after { content: " ▴" }
 table.grid td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle }
 table.grid tr.click:hover td { background: var(--card); cursor: pointer }

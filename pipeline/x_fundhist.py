@@ -358,11 +358,18 @@ def fund_positions(funds: list[dict], name: str | None, cusip: str | None, min_c
     return rows
 
 
+def us_closed(y: int) -> dict:
+    from .x_marketcal import holidays
+    return holidays("US", y)[0]
+
+
 def next_13f_deadline(today: date) -> tuple[date, str]:
     """Nejbližší zákonná lhůta 13F (45 dní po konci čtvrtletí)."""
     for y in (today.year - 1, today.year, today.year + 1):
         for m, d in ((3, 31), (6, 30), (9, 30), (12, 31)):
             dl = date(y, m, d) + timedelta(days=45)
+            while dl.weekday() >= 5 or dl.isoformat() in us_closed(dl.year):   # lhůta SEC se posouvá na další pracovní den
+                dl += timedelta(days=1)
             if dl >= today:
                 return dl, f"Q{(m - 1) // 3 + 1} {y}"
     raise AssertionError

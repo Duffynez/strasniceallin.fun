@@ -30,7 +30,7 @@
       POZOR('Vymazání dat prohlížeče nastavení smaže.')),
     []);
 
-  add('udalosti', 'Události', 'Události a zprávy', ['Události', 'Událost'],
+  add('udalosti', 'Události', 'Události a zprávy', ['Události'],
     'Sloupec s nejbližšími důležitými termíny: výsledky 📊, ex-dividenda 💰, nákupy insiderů 👤, varování ⚠.',
     P('Odznaky ve sloupci Události upozorní, že se u titulu brzy něco děje. Kolem výsledků se cena často hýbe víc než obvykle.',
       EX('„📊 28. 1.“ znamená, že firma 28. ledna zveřejní hospodářské výsledky.')),

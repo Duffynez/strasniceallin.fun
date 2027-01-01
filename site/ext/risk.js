@@ -44,18 +44,18 @@
       <div class="x-risk-mark" style="left:${Math.min(98, Math.max(2, R.score))}%">${R.score} · ${esc(R.zone)}</div></div>
       <div class="x-risk-scale">${[[0, 'klid'], [25, 25], [75, 75], [90, 90], [100, 'stres']].map(([p, l]) => `<span style="left:${p}%">${l}</span>`).join('')}</div>`;
     const rows = ind.map(i => `<tr>
-      <td><b>${esc(i.name)}</b>${i.in_score ? '' : ' <span class="badge" title="nezapočítává se do skóre">info</span>'}<div class="small muted">${esc(i.text || '')}</div></td>
+      <td><b>${esc(i.name)}</b>${i.stale ? ' <span class="badge warn" title="Zdroj teď nedodává nová čísla, proto se tenhle ukazatel do skóre nepočítá.">starý údaj</span>' : i.in_score ? '' : ' <span class="badge" title="nezapočítává se do skóre">info</span>'}<div class="small muted">${esc(i.text || '')}</div></td>
       <td class="num">${val(i.value, i.unit)}<div class="small muted">${i.date ? U.dcz(i.date) : ''}</div></td>
       <td class="num" title="percentil hodnoty v historii ${esc(i.window || '')}; pruh = rizikový percentil">${i.pct == null ? '–' : i.pct + '. pct.'}
         ${i.risk_pct == null ? '' : `<br><span class="x-risk-pbar"><b style="width:${i.risk_pct}%;background:${ZC[i.zone] || 'var(--muted)'}"></b></span>`}</td>
-      <td>${zoneTag(i.zone)}</td>
+      <td>${i.stale ? '<span class="muted small">–</span>' : zoneTag(i.zone)}</td>
       <td class="hide-m">${spark(i.spark)}</td></tr>`).join('');
     return `<div class="x-risk"><h2>Teploměr tržního rizika</h2>
       <div class="card">${gauge}
         <p class="small">Skóre = průměr rizikových percentilů ${R.n || ''} ukazatelů (zaokrouhleno na 5). <b>${esc(R.disclaimer || '')}</b></p></div>
-      <div class="scroll"><table class="grid"><thead><tr><th>Ukazatel</th><th class="num">Hodnota</th><th class="num">Percentil</th><th>Zóna</th><th class="hide-m">1 rok</th></tr></thead>
+      <div class="scroll"><table class="grid"><thead><tr><th>Ukazatel</th><th class="num">Hodnota</th><th class="num">Percentil</th><th style="text-align:left">Zóna</th><th class="hide-m">1 rok</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-      <p class="small muted">${esc(R.method || '')} Zóny: pod 25 klid, 25–75 normál, 75–90 napětí, nad 90 stres. Zdroj: FRED (St. Louis Fed), vlastní watchlist.</p></div>`;
+      <p class="small muted">${esc(R.method || '')} Zóny: pod 25 klid, 25–75 normál, 75–90 napětí, nad 90 stres. Zdroj: FRED (St. Louis Fed), US Treasury, Chicago Fed, Yahoo, vlastní watchlist.</p></div>`;
   }, 10);
 
   // ---------- tržní kalendář: data ----------
@@ -107,7 +107,7 @@
       <div class="banner">📅 Odběr tržního kalendáře: <code>${esc(ics)}</code> <button data-a="cp">Kopírovat</button>
         <a class="btn" href="${esc(ics.replace(/^https?:/, 'webcal:'))}">Otevřít v kalendáři</a></div>
       <div class="chips"><span class="chip active" data-a="mine">Moje burzy</span><span class="chip" data-a="all">Všechny burzy</span></div>
-      <div class="scroll"><table class="grid"><thead><tr><th>Datum</th><th>Typ</th><th>Událost</th><th class="hide-m">Pozn.</th></tr></thead><tbody></tbody></table></div>
+      <div class="scroll"><table class="grid txt"><thead><tr><th>Datum</th><th>Typ</th><th>Událost</th><th class="hide-m">Pozn.</th></tr></thead><tbody></tbody></table></div>
       <p class="small muted">Svátky burz: pravidla ověřená proti oficiálním kalendářům NYSE, Xetra, LSE a BCPP; mimořádné uzavírky se mohou lišit.
       Termíny FOMC/ECB/ČNB a BLS ověřeny ${esc(U.dcz(C.verified))}${C.live_fetched ? `, FOMC a ECB naposledy staženy ${esc(U.dcz(C.live_fetched))}` : ''}.
       ${(C.warnings || []).length ? '<br>⚠ ' + esc(C.warnings.join('; ')) : ''}</p></div>`;

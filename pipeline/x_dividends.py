@@ -28,11 +28,13 @@ TAX = {
     "NL": (0.15, 0.0, "Nizozemsko: 15 %"),
     "AT": (0.275, 0.0, "Rakousko: 27,5 % (smlouva 10 %, rozdíl lze reklamovat)"),
     "CH": (0.35, 0.0, "Švýcarsko: 35 % (smlouva 15 %, 20 % lze reklamovat)"),
+    "DK": (0.27, 0.0, "Dánsko: 27 %; smlouva dovoluje 15 %, rozdíl 12 % lze reklamovat u dánského úřadu"),
+    "TW": (0.21, None, "Tchaj-wan: 21 %; kolik z toho jde započíst v ČR, určuje smlouva"),
     "FR": (0.128, 0.022, "Francie: 12,8 % pro fyzické osoby; doplatek v ČR do 15 %"),
 }
 COUNTRY = {"United States": "US", "Czech Republic": "CZ", "Czechia": "CZ", "Germany": "DE",
            "United Kingdom": "GB", "Ireland": "IE", "Netherlands": "NL", "Austria": "AT",
-           "Switzerland": "CH", "France": "FR"}
+           "Switzerland": "CH", "France": "FR", "Denmark": "DK", "Taiwan": "TW"}
 SUFFIX = {"PR": "CZ", "DE": "DE", "F": "DE", "L": "GB", "AS": "NL", "VI": "AT", "SW": "CH", "PA": "FR"}
 # (počet výplat za rok, popisek, typický interval ve dnech)
 FREQS = [(12, "měsíční", 30.4), (4, "čtvrtletní", 91.3), (2, "pololetní", 182.6), (1, "roční", 365.2)]
@@ -44,11 +46,15 @@ DIST_RE = re.compile(r"\b(dist|distributing|distribution|aussch\w+|\(d\)|inc|inc
 
 def country_of(symbol: str, isin: str | None = None, meta: dict | None = None) -> str | None:
     """Země emitenta: ISIN prefix (= sídlo pro daň) > meta.country > přípona burzy > bez přípony = US."""
-    if isin and re.match(r"^[A-Z]{2}[A-Z0-9]{9}\d$", isin):
+    land = (meta or {}).get("country") or ""
+    c = COUNTRY.get(land)
+    adr = isin and isin.startswith("US") and (c or "US") != "US"     # ADR má americký ISIN, daň je podle země firmy
+    if isin and re.match(r"^[A-Z]{2}[A-Z0-9]{9}\d$", isin) and not adr:
         return isin[:2]
-    c = COUNTRY.get((meta or {}).get("country") or "")
     if c:
         return c
+    if land:
+        return None      # známá země, kterou v tabulce nemáme – netvrdit, že je to USA
     if "-" in symbol and symbol.endswith(("USD", "EUR")):
         return None  # krypto
     if "." in symbol:
@@ -123,9 +129,11 @@ def analyze(divs: pd.Series, *, today: date | str | None = None, symbol: str = "
     n, lab, irregular = _freq(list(recent.index))
     # mimořádná dividenda (akcie s ≥ 2 výplatami/rok): > 2× předchozí i následující výplata
     # (trvalé zvýšení, např. NVDA 0,01 -> 0,25, mimořádné není)
+    # střídání velké a malé výplaty (BAE, Novo Nordisk) není mimořádnost: podobně velká byla i zhruba o rok dřív či později
     a = divs.to_numpy()
+    yearly = [any(330 <= abs((d - e).days) <= 400 and 0.5 <= y / x <= 2 for e, y in divs.items()) for d, x in divs.items()]
     special = pd.Series([(n or 0) >= 2 and not is_etf and 0 < i < len(a) - 1
-                         and a[i] > 2 * a[i - 1] and a[i] > 2 * a[i + 1] for i in range(len(a))],
+                         and a[i] > 2 * a[i - 1] and a[i] > 2 * a[i + 1] and not yearly[i] for i in range(len(a))],
                         index=divs.index, dtype=bool)
     regular = divs[~special]
     last_d, last_a = divs.index[-1], float(divs.iloc[-1])
@@ -182,13 +190,14 @@ def analyze(divs: pd.Series, *, today: date | str | None = None, symbol: str = "
     items = []
     if not stopped and n:
         slots = regular[regular.index > today - pd.Timedelta(days=365)].tail(n)
-        use_last = not is_etf and not irregular
+        use_last = not is_etf and not irregular and n != 2     # u pololetních se jarní a podzimní výplata liší
+        cap = 5 * float(recent.median()) if is_etf else None      # jednorázově obří výplata ETF se sama neopakuje
         last_reg = float(regular.iloc[-1]) if len(regular) else last_a
         for d, a in slots.items():
             ex = _add_years(d)
             if ex <= today:
                 continue
-            items.append({"ex": ex, "amt": last_reg if use_last else float(a)})
+            items.append({"ex": ex, "amt": last_reg if use_last else float(recent.median()) if cap and a > cap else float(a)})
     end = today + pd.Timedelta(days=365)
     if ev_ex and pd.Timestamp(ev_ex) >= today:
         k = pd.Timestamp(ev_ex)

@@ -272,8 +272,12 @@ def fundamentals(ticker: str, price: float | None = None, sub: dict | None = Non
     if so:
         v["shares"] = so[0]
         out["src"]["shares"] = f"{so[2]} | k {so[1]}"
-    debt = sum(v.get(k, 0) for k in ("debt_lt", "debt_current", "commercial_paper"))
-    cash = v.get("cash", 0) + v.get("st_investments", 0)
+    # žádný použitelný štítek = nevíme (None), ne nula; doplní se z Yahoo (build.fill_from_meta)
+    dk = [k for k in ("debt_lt", "debt_current", "commercial_paper") if k in v]
+    had_lt = bool(picked.get("debt_lt"))                # firma dluh má, ale štítek je zastaralý -> součet by byl neúplný
+    debt = sum(v[k] for k in dk) if dk and ("debt_lt" in v or not had_lt) else None
+    ck = [k for k in ("cash", "st_investments") if k in v]
+    cash = sum(v[k] for k in ck) if ck else None
     m = {k: v.get(k) for k in ("revenue", "gross_profit", "operating_income", "net_income",
                                "eps_diluted", "ocf", "capex", "dna", "shares", "equity")}
     m["fcf"] = (v["ocf"] - v["capex"]) if "ocf" in v and "capex" in v else None
@@ -289,7 +293,7 @@ def fundamentals(ticker: str, price: float | None = None, sub: dict | None = Non
             m["fcf_margin"] = round(m["fcf"] / rev, 4)
     if price and v.get("shares"):
         mcap = price * v["shares"]
-        ev = mcap + debt - cash
+        ev = mcap + (debt or 0) - (cash or 0)
         m.update(price=price, market_cap=mcap, enterprise_value=ev,
                  pe=round(price / v["eps_diluted"], 2) if v.get("eps_diluted") else None,
                  ps=round(mcap / rev, 2) if rev else None,
