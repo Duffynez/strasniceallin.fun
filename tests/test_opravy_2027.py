@@ -162,6 +162,20 @@ def test_consolidation_from_notice_and_first_day():
     assert prices.fix_jumps(z, None, 3)["close"].iloc[0] == 20.0                 # první den s emisní cenou se vyřadí
 
 
+def test_sec_usable_and_predecessor():
+    from pipeline import sec, x_fundhist
+    usd, eur = {"fin_ccy": "USD"}, {"fin_ccy": "EUR"}
+    f = {"metrics": {"net_income": 100, "eps_diluted": None, "shares": 10}}
+    assert build.sec_usable(f, usd) and not build.sec_usable(f, eur) and not build.sec_usable({"metrics": {"shares": 5}}, usd)
+    assert build._ratios(f, 160)["pe"] == 16                                     # bez EPS: tržní kapitalizace / zisk
+    fact = lambda v: {"label": "x", "units": {"USD": [v]}}
+    m = sec.merge_facts({"facts": {"us-gaap": {"A": fact(2)}}}, {"facts": {"us-gaap": {"A": fact(1), "B": fact(3)}, "dei": {"C": fact(4)}}})
+    assert m["facts"]["us-gaap"]["A"]["units"]["USD"] == [1, 2] and m["facts"]["us-gaap"]["B"]["units"]["USD"] == [3] and "C" in m["facts"]["dei"]
+    c = {**{k: None for k in ("name", "years", "fy_end", "dps_est")}, "ttm_end": "2026-09-30", "shares": [["2010-01-01", 5], ["2011-04-29", 4]],
+         "s": {k: [] for k in ("revenue", "eps", "fcf", "dps")}}
+    assert x_fundhist.enrich(c, 10, 7)["shares_cagr"]["1"] is None
+
+
 def test_fix_pence_keeps_consolidation():
     old, new = [0.17] * 40, [24.0] * 15
     x = _px(old + new)

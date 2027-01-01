@@ -244,9 +244,31 @@ def pick_simple(us_gaap, tag):
     return latest_instant(f) if f else None
 
 
+# firma se přestěhovala do nové holdingové společnosti (nové CIK) a starší výkazy zůstaly pod původním číslem
+PREDECESSORS = {"0002115436": "0000034088"}      # ExxonMobil Holdings (od 7/2026) ← Exxon Mobil Corp
+
+
+def merge_facts(new: dict, old: dict) -> dict:
+    """Spojí companyfacts nástupce a předchůdce (stejný tvar; duplicitní období řeší až _dedupe podle data podání)."""
+    for ns, tags in (old.get("facts") or {}).items():
+        dst = new.setdefault("facts", {}).setdefault(ns, {})
+        for tag, node in tags.items():
+            units = dst.setdefault(tag, {**node, "units": {}})["units"]
+            for u, xs in node["units"].items():
+                units[u] = xs + units.get(u, [])
+    return new
+
+
+def company_facts(cik: str) -> dict:
+    url = "https://data.sec.gov/api/xbrl/companyfacts/CIK{}.json"
+    facts = get_json(url.format(cik))
+    old = PREDECESSORS.get(cik)
+    return merge_facts(facts, get_json(url.format(old))) if old else facts
+
+
 def fundamentals(ticker: str, price: float | None = None, sub: dict | None = None) -> dict:
     cik = ticker_to_cik(ticker)
-    facts = get_json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json")
+    facts = company_facts(cik)
     sub = sub or submissions(cik)
     ug = facts["facts"].get("us-gaap", {})
     out = {"ticker": ticker.upper(), "cik": cik, "name": sub.get("name"),

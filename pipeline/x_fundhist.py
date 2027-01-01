@@ -204,6 +204,9 @@ def enrich(c: dict, price: float | None, shares_now: float | None, div_yield: fl
     out = {k: c[k] for k in ("name", "years", "fy_end", "s", "dps_est", "ttm_end", "shares")}
     out["cagr"] = {k: {str(n): cagr(s[k], n) for n in (3, 5, 10)} for k in ("revenue", "eps", "fcf", "dps")}
     sh = c["shares"]
+    # firma počet akcií do výkazů přestala psát jedním číslem (Berkshire: třídy A a B od 2011) -> stará řada nic neříká
+    if sh and c.get("ttm_end") and (_d(c["ttm_end"]) - _d(sh[-1][0])).days > 730:
+        sh = out["shares"] = []
     if not shares_now and sh:
         shares_now = sh[-1][1]
     def sh_chg(years):
@@ -420,7 +423,7 @@ def run(ctx: dict) -> dict:
         stale = not c or c.get("v") != CACHE_V or (_d(today) - _d(c.get("updated", "2000-01-01"))).days >= REFRESH_DAYS
         if stale and not ctx.get("fast") and budget.take():
             try:
-                facts = sec.get_json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{sc['cik']}.json")
+                facts = sec.company_facts(sc["cik"])
                 c = {**extract(facts, _splits(sym)), "updated": today, "cik": sc["cik"], "v": CACHE_V}
                 write_json(p, c, compact=False)
                 fetched += 1
