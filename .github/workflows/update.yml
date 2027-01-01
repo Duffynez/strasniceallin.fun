@@ -18,11 +18,6 @@ on:
         description: "Rychlý běh (bez zpráv a SEC)"
         type: boolean
         default: false
-      weekly:
-        description: "Poslat týdenní souhrn hned (force = i když už tento týden odešel)"
-        type: choice
-        options: ["", "1", "force"]
-        default: ""
 
 permissions:
   contents: write      # commit dat (historie cen, stav alertů)
@@ -64,7 +59,6 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}           # nepovinné – push notifikace
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}           # nepovinné – další záložní zdroj cen
-          WEEKLY_REPORT: ${{ inputs.weekly }}                   # prázdné = souhrn jen o víkendu
           SITE_URL: ${{ vars.SITE_URL }}                        # nepovinné
         run: python -m pipeline.build ${{ inputs.fast && '--fast' || '' }}
 

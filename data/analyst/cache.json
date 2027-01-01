@@ -2,22 +2,22 @@
  "AAPL": {
   "raw": {
    "info": {
-    "currentPrice": 342.01,
-    "regularMarketPrice": 342.01,
+    "currentPrice": 343.76,
+    "regularMarketPrice": 343.76,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 4970151673856,
+    "marketCap": 4995582787584,
     "sharesOutstanding": 14532182000,
-    "trailingPE": 37.0542,
-    "forwardPE": 32.3477,
-    "trailingEps": 9.23,
+    "trailingPE": 38.2806,
+    "forwardPE": 32.5132,
+    "trailingEps": 8.98,
     "forwardEps": 10.5729,
-    "priceToBook": 44.342,
+    "priceToBook": 44.5689,
     "bookValue": 7.713,
     "dividendRate": 1.08,
-    "dividendYield": 0.33,
+    "dividendYield": 0.31,
     "trailingAnnualDividendRate": 1.06,
-    "trailingAnnualDividendYield": 0.00313832,
+    "trailingAnnualDividendYield": 0.00306651,
     "payoutRatio": 0.118,
     "returnOnEquity": 1.42257,
     "returnOnAssets": 0.25868,
@@ -36,7 +36,7 @@
     "website": "https://www.apple.com"
    },
    "targets": {
-    "current": 342.01,
+    "current": 343.76,
     "high": 425.0,
     "low": 250.0,
     "mean": 350.332,
@@ -153,7 +153,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:07+00:00",
+  "updated": "2026-12-29T00:26:02+00:00",
   "logo": {
    "updated": "2026-12-14T17:02:51+00:00",
    "file": "AAPL.png",
@@ -163,22 +163,22 @@
  "MSFT": {
   "raw": {
    "info": {
-    "currentPrice": 458.76,
-    "regularMarketPrice": 458.76,
+    "currentPrice": 463.73,
+    "regularMarketPrice": 463.73,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 3406840987648,
+    "marketCap": 3443749289984,
     "sharesOutstanding": 7426194552,
-    "trailingPE": 23.9436,
-    "forwardPE": 18.9541,
+    "trailingPE": 24.203,
+    "forwardPE": 19.1404,
     "trailingEps": 19.16,
-    "forwardEps": 24.2038,
-    "priceToBook": 7.24156,
+    "forwardEps": 24.2278,
+    "priceToBook": 7.32001,
     "bookValue": 63.351,
     "dividendRate": 3.92,
-    "dividendYield": 0.89,
+    "dividendYield": 0.84,
     "trailingAnnualDividendRate": 3.71,
-    "trailingAnnualDividendYield": 0.00820524,
+    "trailingAnnualDividendYield": 0.00795062,
     "payoutRatio": 0.19,
     "returnOnEquity": 0.34221,
     "returnOnAssets": 0.14408,
@@ -187,7 +187,7 @@
     "numberOfAnalystOpinions": 54,
     "recommendationMean": 1.34483,
     "recommendationKey": "strong_buy",
-    "targetMeanPrice": 634.139,
+    "targetMeanPrice": 635.325,
     "targetMedianPrice": 630.0,
     "targetHighPrice": 870.0,
     "targetLowPrice": 440.0,
@@ -197,10 +197,10 @@
     "website": "https://www.microsoft.com"
    },
    "targets": {
-    "current": 458.76,
+    "current": 463.73,
     "high": 870.0,
     "low": 440.0,
-    "mean": 634.139,
+    "mean": 635.325,
     "median": 630.0
    },
    "rec": [
@@ -314,7 +314,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:07+00:00",
+  "updated": "2026-12-29T00:26:02+00:00",
   "logo": {
    "updated": "2026-12-14T17:02:51+00:00",
    "file": "MSFT.png",
@@ -324,33 +324,33 @@
  "NVDA": {
   "raw": {
    "info": {
-    "currentPrice": 141.44,
-    "regularMarketPrice": 141.44,
+    "currentPrice": 141.85,
+    "regularMarketPrice": 141.85,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 3394560065536,
+    "marketCap": 3404400164864,
     "sharesOutstanding": 24000000000,
-    "trailingPE": 14.826,
-    "forwardPE": 8.50898,
-    "trailingEps": 9.54,
-    "forwardEps": 16.6224,
-    "priceToBook": 12.763,
+    "trailingPE": 15.2363,
+    "forwardPE": 8.52432,
+    "trailingEps": 9.31,
+    "forwardEps": 16.6406,
+    "priceToBook": 12.8,
     "bookValue": 11.082,
     "dividendRate": 1.0,
-    "dividendYield": 0.73,
+    "dividendYield": 0.71,
     "trailingAnnualDividendRate": 0.52,
-    "trailingAnnualDividendYield": 0.0036822,
+    "trailingAnnualDividendYield": 0.00366636,
     "payoutRatio": 0.0559,
     "returnOnEquity": 1.17364,
     "returnOnAssets": 0.56036,
     "industry": "Semiconductors",
     "sector": "Technology",
-    "numberOfAnalystOpinions": 58,
+    "numberOfAnalystOpinions": 59,
     "recommendationMean": 1.66154,
     "recommendationKey": "buy",
-    "targetMeanPrice": 231.211,
+    "targetMeanPrice": 233.394,
     "targetMedianPrice": 230.0,
-    "targetHighPrice": 350.0,
+    "targetHighPrice": 360.0,
     "targetLowPrice": 135.0,
     "mostRecentQuarter": 1792886400,
     "lastFiscalYearEnd": 1769299200,
@@ -358,10 +358,10 @@
     "website": "https://www.nvidia.com"
    },
    "targets": {
-    "current": 141.44,
-    "high": 350.0,
+    "current": 141.85,
+    "high": 360.0,
     "low": 135.0,
-    "mean": 231.211,
+    "mean": 233.394,
     "median": 230.0
    },
    "rec": [
@@ -404,36 +404,36 @@
    ],
    "eps_trend": {
     "0q": {
-     "current": 2.86706,
-     "7daysAgo": 2.86961,
-     "30daysAgo": 2.7613,
+     "current": 2.87212,
+     "7daysAgo": 2.86706,
+     "30daysAgo": 2.88028,
      "60daysAgo": 2.74622,
      "90daysAgo": 2.74295,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 3.29979,
-     "7daysAgo": 3.30379,
-     "30daysAgo": 3.20634,
+     "current": 3.30564,
+     "7daysAgo": 3.29979,
+     "30daysAgo": 3.33106,
      "60daysAgo": 3.20003,
      "90daysAgo": 3.17003,
      "currency": null,
      "methodology": null
     },
     "0y": {
-     "current": 9.64922,
-     "7daysAgo": 9.65568,
-     "30daysAgo": 9.34836,
+     "current": 9.65313,
+     "7daysAgo": 9.64922,
+     "30daysAgo": 9.65289,
      "60daysAgo": 9.31242,
      "90daysAgo": 9.30713,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 16.6224,
-     "7daysAgo": 16.6531,
-     "30daysAgo": 15.8351,
+     "current": 16.6406,
+     "7daysAgo": 16.6224,
+     "30daysAgo": 16.6829,
      "60daysAgo": 15.9146,
      "90daysAgo": 15.6826,
      "currency": null,
@@ -475,7 +475,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:07+00:00",
+  "updated": "2026-12-29T00:26:01+00:00",
   "logo": {
    "updated": "2026-12-14T17:02:51+00:00",
    "file": "NVDA.png",
@@ -485,17 +485,17 @@
  "NFLX": {
   "raw": {
    "info": {
-    "currentPrice": 63.07,
-    "regularMarketPrice": 63.07,
+    "currentPrice": 64.6,
+    "regularMarketPrice": 64.6,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 258985984000,
+    "marketCap": 265268658176,
     "sharesOutstanding": 4106325903,
-    "trailingPE": 17.9176,
-    "forwardPE": 16.7852,
-    "trailingEps": 3.52,
-    "forwardEps": 3.75747,
-    "priceToBook": 8.84324,
+    "trailingPE": 18.6705,
+    "forwardPE": 17.1882,
+    "trailingEps": 3.46,
+    "forwardEps": 3.7584,
+    "priceToBook": 9.05777,
     "bookValue": 7.132,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -518,7 +518,7 @@
     "website": "https://www.netflix.com"
    },
    "targets": {
-    "current": 63.07,
+    "current": 64.6,
     "high": 126.0,
     "low": 57.0,
     "mean": 83.2409,
@@ -565,37 +565,37 @@
    "eps_trend": {
     "0q": {
      "current": 0.67632,
-     "7daysAgo": 0.67584,
-     "30daysAgo": 0.67616,
-     "60daysAgo": 0.72752,
+     "7daysAgo": 0.67638,
+     "30daysAgo": 0.67603,
+     "60daysAgo": 0.67557,
      "90daysAgo": 0.72954,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 0.92286,
-     "7daysAgo": 0.92429,
+     "current": 0.92333,
+     "7daysAgo": 0.92286,
      "30daysAgo": 0.9245,
-     "60daysAgo": 0.93625,
-     "90daysAgo": 0.93857,
+     "60daysAgo": 0.9245,
+     "90daysAgo": 0.93643,
      "currency": null,
      "methodology": null
     },
     "0y": {
      "current": 3.58454,
-     "7daysAgo": 3.57226,
-     "30daysAgo": 3.58373,
-     "60daysAgo": 3.58305,
-     "90daysAgo": 3.58437,
+     "7daysAgo": 3.58459,
+     "30daysAgo": 3.57206,
+     "60daysAgo": 3.58166,
+     "90daysAgo": 3.58362,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 3.75637,
-     "7daysAgo": 3.7624,
-     "30daysAgo": 3.76666,
-     "60daysAgo": 3.795,
-     "90daysAgo": 3.81626,
+     "current": 3.75724,
+     "7daysAgo": 3.75648,
+     "30daysAgo": 3.76484,
+     "60daysAgo": 3.76462,
+     "90daysAgo": 3.80891,
      "currency": null,
      "methodology": null
     }
@@ -635,7 +635,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:08+00:00",
+  "updated": "2026-12-29T00:26:03+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:02+00:00",
    "file": "NFLX.png",
@@ -645,16 +645,16 @@
  "RKLB": {
   "raw": {
    "info": {
-    "currentPrice": 61.12,
-    "regularMarketPrice": 61.12,
+    "currentPrice": 54.205,
+    "regularMarketPrice": 54.205,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 41132056576,
+    "marketCap": 36478455808,
     "sharesOutstanding": 632020915,
-    "forwardPE": 853.87,
+    "forwardPE": 757.265,
     "trailingEps": -0.37,
     "forwardEps": 0.07158,
-    "priceToBook": 6.73276,
+    "priceToBook": 5.97103,
     "bookValue": 9.078,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -667,7 +667,7 @@
     "numberOfAnalystOpinions": 22,
     "recommendationMean": 1.77273,
     "recommendationKey": "buy",
-    "targetMeanPrice": 90.3182,
+    "targetMeanPrice": 89.7727,
     "targetMedianPrice": 95.0,
     "targetHighPrice": 127.0,
     "targetLowPrice": 40.0,
@@ -677,10 +677,10 @@
     "website": "https://rocketlabcorp.com"
    },
    "targets": {
-    "current": 61.12,
+    "current": 54.205,
     "high": 127.0,
     "low": 40.0,
-    "mean": 90.3182,
+    "mean": 89.7727,
     "median": 95.0
    },
    "rec": [
@@ -725,7 +725,7 @@
     "0q": {
      "current": -0.02831,
      "7daysAgo": -0.02908,
-     "30daysAgo": -0.03138,
+     "30daysAgo": -0.029,
      "60daysAgo": -0.05136,
      "90daysAgo": -0.04727,
      "currency": null,
@@ -741,18 +741,18 @@
      "methodology": null
     },
     "0y": {
-     "current": -0.30714,
+     "current": -0.314,
      "7daysAgo": -0.30786,
-     "30daysAgo": -0.30786,
+     "30daysAgo": -0.30846,
      "60daysAgo": -0.27483,
      "90daysAgo": -0.27385,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": -0.06841,
+     "current": -0.07135,
      "7daysAgo": -0.06841,
-     "30daysAgo": -0.07488,
+     "30daysAgo": -0.07644,
      "60daysAgo": -0.0912,
      "90daysAgo": -0.08733,
      "currency": null,
@@ -794,7 +794,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:08+00:00",
+  "updated": "2026-12-29T00:26:04+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:02+00:00",
    "file": "RKLB.png",
@@ -804,31 +804,31 @@
  "ORCL": {
   "raw": {
    "info": {
-    "currentPrice": 120.98,
-    "regularMarketPrice": 120.98,
+    "currentPrice": 117.71,
+    "regularMarketPrice": 117.71,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 379810316288,
+    "marketCap": 369544298496,
     "sharesOutstanding": 3139447000,
-    "trailingPE": 20.5748,
-    "forwardPE": 11.1313,
-    "trailingEps": 5.88,
+    "trailingPE": 20.087,
+    "forwardPE": 10.8305,
+    "trailingEps": 5.86,
     "forwardEps": 10.8684,
-    "priceToBook": 4.9784,
+    "priceToBook": 4.84383,
     "bookValue": 24.301,
     "dividendRate": 2.0,
     "dividendYield": 1.67,
     "trailingAnnualDividendRate": 2.0,
-    "trailingAnnualDividendYield": 0.016603,
+    "trailingAnnualDividendYield": 0.0166611,
     "payoutRatio": 0.3413,
     "returnOnEquity": 0.31636,
     "returnOnAssets": 0.06299,
     "industry": "Software - Infrastructure",
     "sector": "Technology",
-    "numberOfAnalystOpinions": 40,
+    "numberOfAnalystOpinions": 41,
     "recommendationMean": 1.48837,
     "recommendationKey": "strong_buy",
-    "targetMeanPrice": 204.359,
+    "targetMeanPrice": 204.253,
     "targetMedianPrice": 200.0,
     "targetHighPrice": 400.0,
     "targetLowPrice": 100.0,
@@ -838,10 +838,10 @@
     "website": "https://www.oracle.com"
    },
    "targets": {
-    "current": 120.98,
+    "current": 117.71,
     "high": 400.0,
     "low": 100.0,
-    "mean": 204.359,
+    "mean": 204.253,
     "median": 200.0
    },
    "rec": [
@@ -884,37 +884,37 @@
    ],
    "eps_trend": {
     "0q": {
-     "current": 2.06944,
-     "7daysAgo": 2.01908,
+     "current": 2.06946,
+     "7daysAgo": 2.02098,
      "30daysAgo": 2.02056,
-     "60daysAgo": 2.02243,
+     "60daysAgo": 2.02247,
      "90daysAgo": 2.02198,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 2.14563,
-     "7daysAgo": 2.29966,
+     "current": 2.14642,
+     "7daysAgo": 2.3003,
      "30daysAgo": 2.30643,
-     "60daysAgo": 2.30205,
+     "60daysAgo": 2.30209,
      "90daysAgo": 2.30012,
      "currency": null,
      "methodology": null
     },
     "0y": {
-     "current": 8.20074,
-     "7daysAgo": 8.14745,
+     "current": 8.20201,
+     "7daysAgo": 8.15156,
      "30daysAgo": 8.15047,
-     "60daysAgo": 8.14059,
+     "60daysAgo": 8.14069,
      "90daysAgo": 8.1414,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 10.8535,
-     "7daysAgo": 11.0459,
+     "current": 10.8684,
+     "7daysAgo": 11.0399,
      "30daysAgo": 11.0588,
-     "60daysAgo": 10.9916,
+     "60daysAgo": 10.9955,
      "90daysAgo": 10.9972,
      "currency": null,
      "methodology": null
@@ -955,7 +955,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:07+00:00",
+  "updated": "2026-12-29T00:26:02+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:02+00:00",
    "file": "ORCL.png",
@@ -965,16 +965,16 @@
  "CRWV": {
   "raw": {
    "info": {
-    "currentPrice": 54.86,
-    "regularMarketPrice": 54.86,
+    "currentPrice": 57.79,
+    "regularMarketPrice": 57.79,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 30893076480,
+    "marketCap": 32543035392,
     "sharesOutstanding": 472847732,
-    "forwardPE": -33.7958,
-    "trailingEps": -5.1,
+    "forwardPE": -35.6008,
+    "trailingEps": -4.74,
     "forwardEps": -1.62328,
-    "priceToBook": 7.55127,
+    "priceToBook": 7.95458,
     "bookValue": 7.265,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -986,8 +986,8 @@
     "numberOfAnalystOpinions": 41,
     "recommendationMean": 1.81395,
     "recommendationKey": "buy",
-    "targetMeanPrice": 106.098,
-    "targetMedianPrice": 101.0,
+    "targetMeanPrice": 105.683,
+    "targetMedianPrice": 104.0,
     "targetHighPrice": 268.0,
     "targetLowPrice": 39.0,
     "mostRecentQuarter": 1790726400,
@@ -996,11 +996,11 @@
     "website": "https://www.coreweave.com"
    },
    "targets": {
-    "current": 54.86,
+    "current": 57.79,
     "high": 268.0,
     "low": 39.0,
-    "mean": 106.098,
-    "median": 101.0
+    "mean": 105.683,
+    "median": 104.0
    },
    "rec": [
     {
@@ -1042,38 +1042,38 @@
    ],
    "eps_trend": {
     "0q": {
-     "current": -0.89206,
-     "7daysAgo": -0.89256,
-     "30daysAgo": -0.94206,
-     "60daysAgo": -1.0644,
-     "90daysAgo": -1.03806,
+     "current": -0.88056,
+     "7daysAgo": -0.89206,
+     "30daysAgo": -0.95056,
+     "60daysAgo": -1.08384,
+     "90daysAgo": -1.03681,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": -0.86316,
-     "7daysAgo": -0.88066,
-     "30daysAgo": -0.93629,
-     "60daysAgo": -1.11652,
-     "90daysAgo": -1.07852,
+     "current": -0.85754,
+     "7daysAgo": -0.86316,
+     "30daysAgo": -0.95316,
+     "60daysAgo": -1.15718,
+     "90daysAgo": -1.07185,
      "currency": null,
      "methodology": null
     },
     "0y": {
-     "current": -4.66432,
-     "7daysAgo": -4.66712,
-     "30daysAgo": -4.75159,
-     "60daysAgo": -5.15058,
-     "90daysAgo": -5.18167,
+     "current": -4.65272,
+     "7daysAgo": -4.66432,
+     "30daysAgo": -4.74909,
+     "60daysAgo": -5.17624,
+     "90daysAgo": -5.16077,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": -3.25876,
-     "7daysAgo": -3.33261,
-     "30daysAgo": -3.64231,
-     "60daysAgo": -4.48711,
-     "90daysAgo": -4.23612,
+     "current": -3.26991,
+     "7daysAgo": -3.25876,
+     "30daysAgo": -3.63831,
+     "60daysAgo": -4.58755,
+     "90daysAgo": -4.22498,
      "currency": null,
      "methodology": null
     }
@@ -1113,7 +1113,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:08+00:00",
+  "updated": "2026-12-29T00:26:03+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:02+00:00",
    "file": "CRWV.png",
@@ -1123,17 +1123,17 @@
  "CSG.AS": {
   "raw": {
    "info": {
-    "currentPrice": 8.0,
-    "regularMarketPrice": 8.0,
+    "currentPrice": 8.833,
+    "regularMarketPrice": 8.833,
     "currency": "EUR",
     "financialCurrency": "EUR",
-    "marketCap": 8000000000,
+    "marketCap": 8833000448,
     "sharesOutstanding": 1000000000,
-    "trailingPE": 7.92079,
-    "forwardPE": 6.53131,
-    "trailingEps": 1.01,
-    "forwardEps": 1.22487,
-    "priceToBook": 2.40168,
+    "trailingPE": 9.01327,
+    "forwardPE": 8.17129,
+    "trailingEps": 0.98,
+    "forwardEps": 1.08098,
+    "priceToBook": 2.65176,
     "bookValue": 3.331,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -1142,10 +1142,10 @@
     "industry": "Aerospace & Defense",
     "sector": "Industrials",
     "numberOfAnalystOpinions": 14,
-    "recommendationMean": 2.21429,
+    "recommendationMean": 2.35714,
     "recommendationKey": "buy",
-    "targetMeanPrice": 17.3643,
-    "targetMedianPrice": 14.8,
+    "targetMeanPrice": 16.3929,
+    "targetMedianPrice": 13.0,
     "targetHighPrice": 32.0,
     "targetLowPrice": 8.0,
     "mostRecentQuarter": 1790726400,
@@ -1154,19 +1154,19 @@
     "website": "https://csg.com"
    },
    "targets": {
-    "current": 8.0,
+    "current": 8.833,
     "high": 32.0,
     "low": 8.0,
-    "mean": 17.3643,
-    "median": 14.8
+    "mean": 16.3929,
+    "median": 13.0
    },
    "rec": [
     {
      "index": 0.0,
      "period": "0m",
      "strongBuy": 1.0,
-     "buy": 6.0,
-     "hold": 5.0,
+     "buy": 5.0,
+     "hold": 6.0,
      "sell": 0.0,
      "strongSell": 2.0
     },
@@ -1218,20 +1218,20 @@
      "methodology": null
     },
     "0y": {
-     "current": 0.88622,
-     "7daysAgo": 0.94442,
+     "current": 0.82568,
+     "7daysAgo": 0.92442,
      "30daysAgo": 0.96345,
      "60daysAgo": 1.10153,
-     "90daysAgo": 1.10179,
+     "90daysAgo": 1.09799,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 1.12569,
-     "7daysAgo": 1.17214,
+     "current": 1.07189,
+     "7daysAgo": 1.14578,
      "30daysAgo": 1.26078,
-     "60daysAgo": 1.37534,
-     "90daysAgo": 1.37628,
+     "60daysAgo": 1.36952,
+     "90daysAgo": 1.37298,
      "currency": null,
      "methodology": null
     }
@@ -1276,7 +1276,7 @@
     "fy": "2025-12-31"
    }
   },
-  "updated": "2026-12-21T22:52:09+00:00",
+  "updated": "2026-12-29T00:26:05+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:02+00:00",
    "file": "CSG.AS.png",
@@ -1286,22 +1286,22 @@
  "RHM.DE": {
   "raw": {
    "info": {
-    "currentPrice": 791.5,
-    "regularMarketPrice": 791.5,
+    "currentPrice": 850.6,
+    "regularMarketPrice": 850.6,
     "currency": "EUR",
     "financialCurrency": "EUR",
-    "marketCap": 36937773056,
+    "marketCap": 39695855616,
     "sharesOutstanding": 46668063,
-    "trailingPE": 27.8501,
-    "forwardPE": 17.117,
+    "trailingPE": 29.9296,
+    "forwardPE": 18.3951,
     "trailingEps": 28.42,
     "forwardEps": 46.2407,
-    "priceToBook": 6.91514,
+    "priceToBook": 7.43148,
     "bookValue": 114.459,
     "dividendRate": 11.5,
-    "dividendYield": 1.46,
+    "dividendYield": 1.4,
     "trailingAnnualDividendRate": 11.5,
-    "trailingAnnualDividendYield": 0.014812,
+    "trailingAnnualDividendYield": 0.0139512,
     "payoutRatio": 0.3976,
     "returnOnEquity": 0.26709,
     "returnOnAssets": 0.06934,
@@ -1320,7 +1320,7 @@
     "website": "https://www.rheinmetall.com"
    },
    "targets": {
-    "current": 791.5,
+    "current": 850.6,
     "high": 1735.0,
     "low": 880.0,
     "mean": 1146.91,
@@ -1437,7 +1437,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:09+00:00",
+  "updated": "2026-12-29T00:26:04+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:03+00:00",
    "file": "RHM.DE.png",
@@ -1447,22 +1447,22 @@
  "IBM": {
   "raw": {
    "info": {
-    "currentPrice": 281.44,
-    "regularMarketPrice": 281.44,
+    "currentPrice": 281.79,
+    "regularMarketPrice": 281.79,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 265994813440,
+    "marketCap": 266325606400,
     "sharesOutstanding": 945120805,
-    "trailingPE": 23.5121,
-    "forwardPE": 21.2266,
-    "trailingEps": 11.97,
+    "trailingPE": 24.0435,
+    "forwardPE": 21.253,
+    "trailingEps": 11.72,
     "forwardEps": 13.2588,
-    "priceToBook": 7.48511,
+    "priceToBook": 7.49442,
     "bookValue": 37.6,
     "dividendRate": 6.76,
-    "dividendYield": 2.5,
+    "dividendYield": 2.38,
     "trailingAnnualDividendRate": 6.74,
-    "trailingAnnualDividendYield": 0.0243691,
+    "trailingAnnualDividendYield": 0.0236882,
     "payoutRatio": 0.5751,
     "returnOnEquity": 0.34769,
     "returnOnAssets": 0.05328,
@@ -1481,7 +1481,7 @@
     "website": "https://www.ibm.com"
    },
    "targets": {
-    "current": 281.44,
+    "current": 281.79,
     "high": 345.0,
     "low": 174.0,
     "mean": 276.354,
@@ -1598,7 +1598,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:08+00:00",
+  "updated": "2026-12-29T00:26:03+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:03+00:00",
    "file": "IBM.png",
@@ -1608,22 +1608,22 @@
  "NKE": {
   "raw": {
    "info": {
-    "currentPrice": 32.39,
-    "regularMarketPrice": 32.39,
+    "currentPrice": 33.69,
+    "regularMarketPrice": 33.69,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 48109150208,
+    "marketCap": 50040049664,
     "sharesOutstanding": 1203921077,
-    "trailingPE": 18.1966,
-    "forwardPE": 25.1594,
+    "trailingPE": 18.927,
+    "forwardPE": 26.2819,
     "trailingEps": 1.78,
-    "forwardEps": 1.28739,
-    "priceToBook": 3.09567,
+    "forwardEps": 1.28187,
+    "priceToBook": 3.21992,
     "bookValue": 10.463,
     "dividendRate": 1.64,
-    "dividendYield": 4.82,
+    "dividendYield": 4.93,
     "trailingAnnualDividendRate": 1.64,
-    "trailingAnnualDividendYield": 0.0516535,
+    "trailingAnnualDividendYield": 0.049264,
     "payoutRatio": 0.7885,
     "returnOnEquity": 0.19189,
     "returnOnAssets": 0.06625,
@@ -1632,7 +1632,7 @@
     "numberOfAnalystOpinions": 38,
     "recommendationMean": 2.97727,
     "recommendationKey": "hold",
-    "targetMeanPrice": 35.8026,
+    "targetMeanPrice": 35.4079,
     "targetMedianPrice": 34.4,
     "targetHighPrice": 60.0,
     "targetLowPrice": 19.0,
@@ -1642,10 +1642,10 @@
     "website": "https://www.nike.com"
    },
    "targets": {
-    "current": 32.39,
+    "current": 33.69,
     "high": 60.0,
     "low": 19.0,
-    "mean": 35.8026,
+    "mean": 35.4079,
     "median": 34.4
    },
    "rec": [
@@ -1688,38 +1688,38 @@
    ],
    "eps_trend": {
     "0q": {
-     "current": 0.23695,
-     "7daysAgo": 0.2498,
+     "current": 0.23351,
+     "7daysAgo": 0.24864,
      "30daysAgo": 0.25569,
-     "60daysAgo": 0.25518,
-     "90daysAgo": 0.42578,
+     "60daysAgo": 0.25494,
+     "90daysAgo": 0.42088,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 0.14475,
-     "7daysAgo": 0.15471,
+     "current": 0.14101,
+     "7daysAgo": 0.15286,
      "30daysAgo": 0.15607,
-     "60daysAgo": 0.15459,
-     "90daysAgo": 0.2672,
+     "60daysAgo": 0.15231,
+     "90daysAgo": 0.26364,
      "currency": null,
      "methodology": null
     },
     "0y": {
-     "current": 1.22224,
-     "7daysAgo": 1.25284,
+     "current": 1.21282,
+     "7daysAgo": 1.24995,
      "30daysAgo": 1.25579,
-     "60daysAgo": 1.24825,
-     "90daysAgo": 1.68985,
+     "60daysAgo": 1.24901,
+     "90daysAgo": 1.68294,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 1.2573,
-     "7daysAgo": 1.3115,
-     "30daysAgo": 1.35698,
-     "60daysAgo": 1.55556,
-     "90daysAgo": 2.18725,
+     "current": 1.22315,
+     "7daysAgo": 1.29638,
+     "30daysAgo": 1.35339,
+     "60daysAgo": 1.54604,
+     "90daysAgo": 2.13602,
      "currency": null,
      "methodology": null
     }
@@ -1759,7 +1759,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:10+00:00",
+  "updated": "2026-12-29T00:26:06+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:03+00:00",
    "file": "NKE.png",
@@ -1769,16 +1769,16 @@
  "IREN": {
   "raw": {
    "info": {
-    "currentPrice": 13.5,
-    "regularMarketPrice": 13.5,
+    "currentPrice": 13.97,
+    "regularMarketPrice": 13.97,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 5728824320,
+    "marketCap": 5928272896,
     "sharesOutstanding": 424357381,
-    "forwardPE": 50.0,
-    "trailingEps": -4.1,
-    "forwardEps": 0.27,
-    "priceToBook": 1.07364,
+    "forwardPE": 31.0444,
+    "trailingEps": -4.08,
+    "forwardEps": 0.45,
+    "priceToBook": 1.11102,
     "bookValue": 12.574,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -1791,7 +1791,7 @@
     "numberOfAnalystOpinions": 21,
     "recommendationMean": 1.54545,
     "recommendationKey": "buy",
-    "targetMeanPrice": 49.2409,
+    "targetMeanPrice": 48.1457,
     "targetMedianPrice": 55.0,
     "targetHighPrice": 80.0,
     "targetLowPrice": 20.0,
@@ -1801,10 +1801,10 @@
     "website": "https://iren.com"
    },
    "targets": {
-    "current": 13.5,
+    "current": 13.97,
     "high": 80.0,
     "low": 20.0,
-    "mean": 49.2409,
+    "mean": 48.1457,
     "median": 55.0
    },
    "rec": [
@@ -1918,7 +1918,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:10+00:00",
+  "updated": "2026-12-29T00:26:06+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:03+00:00",
    "file": "IREN.png",
@@ -1928,32 +1928,32 @@
  "HPE": {
   "raw": {
    "info": {
-    "currentPrice": 48.46,
-    "regularMarketPrice": 48.46,
+    "currentPrice": 49.92,
+    "regularMarketPrice": 49.92,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 63655931904,
+    "marketCap": 65573752832,
     "sharesOutstanding": 1313576841,
-    "trailingPE": 15.785,
-    "forwardPE": 8.1081,
+    "trailingPE": 16.2606,
+    "forwardPE": 8.35238,
     "trailingEps": 3.07,
     "forwardEps": 5.97674,
-    "priceToBook": 2.31434,
+    "priceToBook": 2.38407,
     "bookValue": 20.939,
     "dividendRate": 0.68,
-    "dividendYield": 1.44,
+    "dividendYield": 1.34,
     "trailingAnnualDividendRate": 0.57,
-    "trailingAnnualDividendYield": 0.0117964,
+    "trailingAnnualDividendYield": 0.011194,
     "payoutRatio": 0.1857,
     "returnOnEquity": 0.16928,
     "returnOnAssets": 0.03935,
     "industry": "Communication Equipment",
     "sector": "Technology",
     "numberOfAnalystOpinions": 21,
-    "recommendationMean": 1.95833,
+    "recommendationMean": 2.0,
     "recommendationKey": "buy",
-    "targetMeanPrice": 64.3924,
-    "targetMedianPrice": 65.0,
+    "targetMeanPrice": 63.8109,
+    "targetMedianPrice": 60.0,
     "targetHighPrice": 88.0,
     "targetLowPrice": 50.0,
     "mostRecentQuarter": 1793404800,
@@ -1962,19 +1962,19 @@
     "website": "https://www.hpe.com"
    },
    "targets": {
-    "current": 48.46,
+    "current": 49.92,
     "high": 88.0,
     "low": 50.0,
-    "mean": 64.3924,
-    "median": 65.0
+    "mean": 63.8109,
+    "median": 60.0
    },
    "rec": [
     {
      "index": 0.0,
      "period": "0m",
-     "strongBuy": 5.0,
+     "strongBuy": 4.0,
      "buy": 10.0,
-     "hold": 9.0,
+     "hold": 10.0,
      "sell": 0.0,
      "strongSell": 0.0
     },
@@ -2026,18 +2026,18 @@
      "methodology": null
     },
     "0y": {
-     "current": 5.24077,
-     "7daysAgo": 5.22173,
-     "30daysAgo": 4.73535,
+     "current": 5.26506,
+     "7daysAgo": 5.26506,
+     "30daysAgo": 5.27414,
      "60daysAgo": 4.70878,
-     "90daysAgo": 4.59731,
+     "90daysAgo": 4.59744,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 5.97674,
-     "7daysAgo": 5.97306,
-     "30daysAgo": 5.47602,
+     "current": 5.9878,
+     "7daysAgo": 5.9878,
+     "30daysAgo": 5.94401,
      "60daysAgo": 5.28729,
      "90daysAgo": 4.97004,
      "currency": null,
@@ -2079,7 +2079,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:09+00:00",
+  "updated": "2026-12-29T00:26:04+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:03+00:00",
    "file": "HPE.png",
@@ -2089,28 +2089,28 @@
  "DELL": {
   "raw": {
    "info": {
-    "currentPrice": 355.68,
-    "regularMarketPrice": 355.68,
+    "currentPrice": 357.63,
+    "regularMarketPrice": 357.63,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 221777920000,
+    "marketCap": 222993809408,
     "sharesOutstanding": 305575956,
-    "trailingPE": 14.8077,
-    "forwardPE": 10.1826,
-    "trailingEps": 24.02,
+    "trailingPE": 15.0771,
+    "forwardPE": 10.2385,
+    "trailingEps": 23.72,
     "forwardEps": 34.9301,
-    "priceToBook": -491.95,
+    "priceToBook": -494.647,
     "bookValue": -0.723,
     "dividendRate": 2.52,
-    "dividendYield": 0.72,
+    "dividendYield": 0.68,
     "trailingAnnualDividendRate": 2.415,
-    "trailingAnnualDividendYield": 0.00681722,
+    "trailingAnnualDividendYield": 0.00653215,
     "payoutRatio": 0.1018,
     "returnOnAssets": 0.10894,
     "industry": "Computer Hardware",
     "sector": "Technology",
     "numberOfAnalystOpinions": 26,
-    "recommendationMean": 1.8,
+    "recommendationMean": 1.83333,
     "recommendationKey": "buy",
     "targetMeanPrice": 474.654,
     "targetMedianPrice": 500.0,
@@ -2122,7 +2122,7 @@
     "website": "https://www.dell.com"
    },
    "targets": {
-    "current": 355.68,
+    "current": 357.63,
     "high": 700.0,
     "low": 325.0,
     "mean": 474.654,
@@ -2132,9 +2132,9 @@
     {
      "index": 0.0,
      "period": "0m",
-     "strongBuy": 6.0,
+     "strongBuy": 5.0,
      "buy": 15.0,
-     "hold": 9.0,
+     "hold": 10.0,
      "sell": 0.0,
      "strongSell": 0.0
     },
@@ -2188,9 +2188,9 @@
     "0y": {
      "current": 29.8678,
      "7daysAgo": 29.8678,
-     "30daysAgo": 25.9171,
+     "30daysAgo": 25.8235,
      "60daysAgo": 25.8966,
-     "90daysAgo": 25.9148,
+     "90daysAgo": 25.9142,
      "currency": null,
      "methodology": null
     },
@@ -2244,7 +2244,7 @@
     "fy": "2026-01-31"
    }
   },
-  "updated": "2026-12-21T22:52:11+00:00",
+  "updated": "2026-12-29T00:26:07+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:04+00:00",
    "file": "DELL.png",
@@ -2254,22 +2254,22 @@
  "TSM": {
   "raw": {
    "info": {
-    "currentPrice": 358.04,
-    "regularMarketPrice": 358.04,
+    "currentPrice": 348.03,
+    "regularMarketPrice": 348.03,
     "currency": "USD",
     "financialCurrency": "TWD",
-    "marketCap": 1856964788224,
+    "marketCap": 1805048217600,
     "sharesOutstanding": 5186472994,
-    "trailingPE": 23.3403,
-    "forwardPE": 15.2848,
-    "trailingEps": 15.34,
+    "trailingPE": 22.5554,
+    "forwardPE": 14.8575,
+    "trailingEps": 15.43,
     "forwardEps": 23.4245,
-    "priceToBook": 68.7729,
+    "priceToBook": 66.8502,
     "bookValue": 5.20612,
     "dividendRate": 4.03,
-    "dividendYield": 1.13,
+    "dividendYield": 1.16,
     "trailingAnnualDividendRate": 28.0,
-    "trailingAnnualDividendYield": 0.0788599,
+    "trailingAnnualDividendYield": 0.0804344,
     "payoutRatio": 0.2446,
     "returnOnEquity": 0.4186,
     "returnOnAssets": 0.20581,
@@ -2288,7 +2288,7 @@
     "website": "https://www.tsmc.com"
    },
    "targets": {
-    "current": 358.04,
+    "current": 348.03,
     "high": 1000.0,
     "low": 440.0,
     "mean": 592.093,
@@ -2405,7 +2405,7 @@
     }
    }
   },
-  "updated": "2026-12-21T22:52:10+00:00",
+  "updated": "2026-12-29T00:26:05+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:04+00:00",
    "file": "TSM.png",
@@ -2415,17 +2415,17 @@
  "SPOT": {
   "raw": {
    "info": {
-    "currentPrice": 611.14,
-    "regularMarketPrice": 611.14,
+    "currentPrice": 619.51,
+    "regularMarketPrice": 619.51,
     "currency": "USD",
     "financialCurrency": "EUR",
-    "marketCap": 125604831232,
+    "marketCap": 127325077504,
     "sharesOutstanding": 205525454,
-    "trailingPE": 36.2264,
-    "forwardPE": 35.5688,
-    "trailingEps": 16.87,
-    "forwardEps": 17.1819,
-    "priceToBook": 12.791,
+    "trailingPE": 37.752,
+    "forwardPE": 36.078,
+    "trailingEps": 16.41,
+    "forwardEps": 17.1714,
+    "priceToBook": 12.9661,
     "bookValue": 47.7791,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -2438,21 +2438,21 @@
     "numberOfAnalystOpinions": 39,
     "recommendationMean": 1.72093,
     "recommendationKey": "buy",
-    "targetMeanPrice": 642.659,
-    "targetMedianPrice": 646.168,
-    "targetHighPrice": 752.168,
-    "targetLowPrice": 438.825,
+    "targetMeanPrice": 640.538,
+    "targetMedianPrice": 644.443,
+    "targetHighPrice": 750.16,
+    "targetLowPrice": 437.653,
     "mostRecentQuarter": 1790726400,
     "lastFiscalYearEnd": 1767139200,
     "quoteType": "EQUITY",
     "website": "https://www.spotify.com"
    },
    "targets": {
-    "current": 611.14,
-    "high": 752.168,
-    "low": 438.825,
-    "mean": 642.659,
-    "median": 646.168
+    "current": 619.51,
+    "high": 750.16,
+    "low": 437.653,
+    "mean": 640.538,
+    "median": 644.443
    },
    "rec": [
     {
@@ -2494,38 +2494,38 @@
    ],
    "eps_trend": {
     "0q": {
-     "current": 3.20489,
-     "7daysAgo": 3.26734,
+     "current": 3.20441,
+     "7daysAgo": 3.24925,
      "30daysAgo": 3.27759,
-     "60daysAgo": 3.33097,
-     "90daysAgo": 3.40641,
+     "60daysAgo": 3.30652,
+     "90daysAgo": 3.40364,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 3.52307,
-     "7daysAgo": 3.5214,
+     "current": 3.5164,
+     "7daysAgo": 3.52807,
      "30daysAgo": 3.49968,
-     "60daysAgo": 3.52382,
+     "60daysAgo": 3.4824,
      "90daysAgo": 3.61734,
      "currency": null,
      "methodology": null
     },
     "0y": {
-     "current": 11.7901,
-     "7daysAgo": 11.8451,
+     "current": 11.7888,
+     "7daysAgo": 11.82,
      "30daysAgo": 11.8587,
-     "60daysAgo": 12.2235,
-     "90daysAgo": 12.2843,
+     "60daysAgo": 12.0042,
+     "90daysAgo": 12.2791,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 15.2943,
-     "7daysAgo": 15.2937,
+     "current": 15.285,
+     "7daysAgo": 15.3031,
      "30daysAgo": 15.2355,
-     "60daysAgo": 15.3101,
-     "90daysAgo": 15.4266,
+     "60daysAgo": 15.3258,
+     "90daysAgo": 15.4277,
      "currency": null,
      "methodology": null
     }
@@ -2565,7 +2565,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:15+00:00",
+  "updated": "2026-12-29T00:42:51+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:04+00:00",
    "file": "SPOT.png",
@@ -2575,33 +2575,33 @@
  "SIE.DE": {
   "raw": {
    "info": {
-    "currentPrice": 257.95,
-    "regularMarketPrice": 257.95,
+    "currentPrice": 264.9,
+    "regularMarketPrice": 264.9,
     "currency": "EUR",
     "financialCurrency": "EUR",
-    "marketCap": 197129207808,
+    "marketCap": 202440491008,
     "sharesOutstanding": 764214809,
-    "trailingPE": 24.0401,
-    "forwardPE": 19.3327,
+    "trailingPE": 24.6878,
+    "forwardPE": 20.1017,
     "trailingEps": 10.73,
-    "forwardEps": 13.3427,
-    "priceToBook": 2.86582,
+    "forwardEps": 13.178,
+    "priceToBook": 2.94304,
     "bookValue": 90.009,
     "dividendRate": 5.5,
-    "dividendYield": 2.16,
+    "dividendYield": 2.09,
     "trailingAnnualDividendRate": 5.5,
-    "trailingAnnualDividendYield": 0.0215054,
+    "trailingAnnualDividendYield": 0.0208689,
     "payoutRatio": 0.4986,
     "returnOnEquity": 0.12983,
     "returnOnAssets": 0.04087,
     "industry": "Specialty Industrial Machinery",
     "sector": "Industrials",
-    "numberOfAnalystOpinions": 24,
-    "recommendationMean": 2.0,
+    "numberOfAnalystOpinions": 22,
+    "recommendationMean": 1.95652,
     "recommendationKey": "buy",
-    "targetMeanPrice": 306.871,
+    "targetMeanPrice": 306.587,
     "targetMedianPrice": 309.0,
-    "targetHighPrice": 345.0,
+    "targetHighPrice": 340.0,
     "targetLowPrice": 240.0,
     "mostRecentQuarter": 1790726400,
     "lastFiscalYearEnd": 1790726400,
@@ -2609,19 +2609,19 @@
     "website": "https://www.siemens.com"
    },
    "targets": {
-    "current": 257.95,
-    "high": 345.0,
+    "current": 264.9,
+    "high": 340.0,
     "low": 240.0,
-    "mean": 306.871,
+    "mean": 306.587,
     "median": 309.0
    },
    "rec": [
     {
      "index": 0.0,
      "period": "0m",
-     "strongBuy": 3.0,
+     "strongBuy": 2.0,
      "buy": 12.0,
-     "hold": 8.0,
+     "hold": 7.0,
      "sell": 0.0,
      "strongSell": 2.0
     },
@@ -2673,20 +2673,20 @@
      "methodology": null
     },
     "0y": {
-     "current": 11.2486,
-     "7daysAgo": 11.2411,
-     "30daysAgo": 11.1486,
+     "current": 11.1295,
+     "7daysAgo": 11.2436,
+     "30daysAgo": 11.1744,
      "60daysAgo": 13.11,
-     "90daysAgo": 13.0768,
+     "90daysAgo": 13.0996,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 13.3427,
-     "7daysAgo": 13.3443,
-     "30daysAgo": 13.006,
+     "current": 13.178,
+     "7daysAgo": 13.3733,
+     "30daysAgo": 13.3041,
      "60daysAgo": 15.1665,
-     "90daysAgo": 15.0438,
+     "90daysAgo": 15.0814,
      "currency": null,
      "methodology": null
     }
@@ -2726,7 +2726,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:15+00:00",
+  "updated": "2026-12-29T00:42:51+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:04+00:00",
    "file": "SIE.DE.png",
@@ -2736,22 +2736,22 @@
  "MC.PA": {
   "raw": {
    "info": {
-    "currentPrice": 369.8,
-    "regularMarketPrice": 369.8,
+    "currentPrice": 375.5,
+    "regularMarketPrice": 375.5,
     "currency": "EUR",
     "financialCurrency": "EUR",
-    "marketCap": 181435039744,
+    "marketCap": 184231624704,
     "sharesOutstanding": 490630174,
-    "trailingPE": 16.8551,
-    "forwardPE": 15.8355,
+    "trailingPE": 17.1149,
+    "forwardPE": 16.124,
     "trailingEps": 21.94,
-    "forwardEps": 23.3525,
-    "priceToBook": 2.67785,
+    "forwardEps": 23.2883,
+    "priceToBook": 2.71912,
     "bookValue": 138.096,
     "dividendRate": 13.0,
-    "dividendYield": 3.58,
+    "dividendYield": 3.48,
     "trailingAnnualDividendRate": 13.0,
-    "trailingAnnualDividendYield": 0.0353213,
+    "trailingAnnualDividendYield": 0.0348339,
     "payoutRatio": 0.5925,
     "returnOnEquity": 0.16586,
     "returnOnAssets": 0.07667,
@@ -2760,7 +2760,7 @@
     "numberOfAnalystOpinions": 27,
     "recommendationMean": 2.25926,
     "recommendationKey": "buy",
-    "targetMeanPrice": 468.281,
+    "targetMeanPrice": 467.911,
     "targetMedianPrice": 460.0,
     "targetHighPrice": 590.0,
     "targetLowPrice": 350.0,
@@ -2770,10 +2770,10 @@
     "website": "https://www.lvmh.com"
    },
    "targets": {
-    "current": 369.8,
+    "current": 375.5,
     "high": 590.0,
     "low": 350.0,
-    "mean": 468.281,
+    "mean": 467.911,
     "median": 460.0
    },
    "rec": [
@@ -2834,20 +2834,20 @@
      "methodology": null
     },
     "0y": {
-     "current": 21.8429,
+     "current": 21.8382,
      "7daysAgo": 21.8529,
      "30daysAgo": 22.1962,
-     "60daysAgo": 22.2637,
-     "90daysAgo": 22.3556,
+     "60daysAgo": 22.2732,
+     "90daysAgo": 22.2937,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 23.2971,
+     "current": 23.2883,
      "7daysAgo": 23.3153,
      "30daysAgo": 23.9047,
-     "60daysAgo": 24.1442,
-     "90daysAgo": 25.0105,
+     "60daysAgo": 24.1398,
+     "90daysAgo": 24.7723,
      "currency": null,
      "methodology": null
     }
@@ -2887,7 +2887,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:16+00:00",
+  "updated": "2026-12-29T00:42:53+00:00",
   "logo": {
    "updated": "2026-12-14T18:08:05+00:00",
    "file": "MC.PA.png",
@@ -2902,22 +2902,22 @@
   },
   "raw": {
    "info": {
-    "currentPrice": 38.14,
-    "regularMarketPrice": 38.14,
+    "currentPrice": 40.55,
+    "regularMarketPrice": 40.55,
     "currency": "USD",
     "financialCurrency": "DKK",
-    "marketCap": 167928397824,
+    "marketCap": 178539495424,
     "sharesOutstanding": 3328074869,
-    "trailingPE": 9.6557,
-    "forwardPE": 10.8585,
-    "trailingEps": 3.95,
-    "forwardEps": 3.51244,
-    "priceToBook": 5.13792,
+    "trailingPE": 10.2399,
+    "forwardPE": 11.6263,
+    "trailingEps": 3.96,
+    "forwardEps": 3.48778,
+    "priceToBook": 5.46258,
     "bookValue": 7.42323,
     "dividendRate": 1.8,
-    "dividendYield": 4.47,
+    "dividendYield": 4.54,
     "trailingAnnualDividendRate": 11.7,
-    "trailingAnnualDividendYield": 0.303975,
+    "trailingAnnualDividendYield": 0.29538,
     "payoutRatio": 0.4536,
     "returnOnEquity": 0.58384,
     "returnOnAssets": 0.19054,
@@ -2926,21 +2926,21 @@
     "numberOfAnalystOpinions": 13,
     "recommendationMean": 2.85714,
     "recommendationKey": "hold",
-    "targetMeanPrice": 44.9162,
-    "targetMedianPrice": 44.0794,
-    "targetHighPrice": 62.4103,
-    "targetLowPrice": 38.4063,
+    "targetMeanPrice": 44.9435,
+    "targetMedianPrice": 43.9683,
+    "targetHighPrice": 62.2531,
+    "targetLowPrice": 38.3096,
     "mostRecentQuarter": 1790726400,
     "lastFiscalYearEnd": 1767139200,
     "quoteType": "EQUITY",
     "website": "https://www.novonordisk.com"
    },
    "targets": {
-    "current": 38.14,
-    "high": 62.4103,
-    "low": 38.4063,
-    "mean": 44.9162,
-    "median": 44.0794
+    "current": 40.55,
+    "high": 62.2531,
+    "low": 38.3096,
+    "mean": 44.9435,
+    "median": 43.9683
    },
    "rec": [
     {
@@ -3004,7 +3004,7 @@
      "7daysAgo": 23.7593,
      "30daysAgo": 23.6576,
      "60daysAgo": 22.4061,
-     "90daysAgo": 23.2378,
+     "90daysAgo": 22.7494,
      "currency": null,
      "methodology": null
     },
@@ -3013,7 +3013,7 @@
      "7daysAgo": 23.209,
      "30daysAgo": 23.3666,
      "60daysAgo": 22.9039,
-     "90daysAgo": 21.9137,
+     "90daysAgo": 22.0429,
      "currency": null,
      "methodology": null
     }
@@ -3053,7 +3053,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:16+00:00"
+  "updated": "2026-12-29T00:42:53+00:00"
  },
  "GOOG": {
   "logo": {
@@ -3063,22 +3063,22 @@
   },
   "raw": {
    "info": {
-    "currentPrice": 285.87,
-    "regularMarketPrice": 285.87,
+    "currentPrice": 285.76,
+    "regularMarketPrice": 285.76,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 3514485702656,
+    "marketCap": 3513133563904,
     "sharesOutstanding": 5579000000,
-    "trailingPE": 14.7508,
-    "forwardPE": 18.5649,
-    "trailingEps": 19.38,
-    "forwardEps": 15.3984,
-    "priceToBook": 5.32882,
+    "trailingPE": 14.9144,
+    "forwardPE": 18.4762,
+    "trailingEps": 19.16,
+    "forwardEps": 15.4664,
+    "priceToBook": 5.32677,
     "bookValue": 53.646,
     "dividendRate": 0.88,
-    "dividendYield": 0.32,
+    "dividendYield": 0.3,
     "trailingAnnualDividendRate": 0.86,
-    "trailingAnnualDividendYield": 0.00308675,
+    "trailingAnnualDividendYield": 0.00297372,
     "payoutRatio": 0.0449,
     "returnOnEquity": 0.44286,
     "returnOnAssets": 0.12743,
@@ -3087,7 +3087,7 @@
     "numberOfAnalystOpinions": 15,
     "recommendationMean": 1.43548,
     "recommendationKey": "strong_buy",
-    "targetMeanPrice": 389.2,
+    "targetMeanPrice": 389.867,
     "targetMedianPrice": 380.0,
     "targetHighPrice": 460.0,
     "targetLowPrice": 320.0,
@@ -3097,10 +3097,10 @@
     "website": "https://abc.xyz"
    },
    "targets": {
-    "current": 285.87,
+    "current": 285.76,
     "high": 460.0,
     "low": 320.0,
-    "mean": 389.2,
+    "mean": 389.867,
     "median": 380.0
    },
    "rec": [
@@ -3144,18 +3144,18 @@
    "eps_trend": {
     "0q": {
      "current": 3.24875,
-     "7daysAgo": 3.25312,
+     "7daysAgo": 3.24875,
      "30daysAgo": 3.25312,
-     "60daysAgo": 3.34389,
+     "60daysAgo": 3.34436,
      "90daysAgo": 3.40948,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 3.3726,
-     "7daysAgo": 3.36822,
+     "current": 3.38624,
+     "7daysAgo": 3.3726,
      "30daysAgo": 3.36822,
-     "60daysAgo": 3.47178,
+     "60daysAgo": 3.47119,
      "90daysAgo": 3.57601,
      "currency": null,
      "methodology": null
@@ -3164,16 +3164,16 @@
      "current": 12.8696,
      "7daysAgo": 12.8696,
      "30daysAgo": 12.8745,
-     "60daysAgo": 11.9071,
+     "60daysAgo": 11.8917,
      "90daysAgo": 11.81,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 15.3984,
-     "7daysAgo": 15.4072,
-     "30daysAgo": 15.4141,
-     "60daysAgo": 15.1257,
+     "current": 15.4664,
+     "7daysAgo": 15.4092,
+     "30daysAgo": 15.4158,
+     "60daysAgo": 15.1882,
      "90daysAgo": 15.0715,
      "currency": null,
      "methodology": null
@@ -3214,7 +3214,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:16+00:00"
+  "updated": "2026-12-29T00:42:52+00:00"
  },
  "DIS": {
   "logo": {
@@ -3224,22 +3224,22 @@
   },
   "raw": {
    "info": {
-    "currentPrice": 130.73,
-    "regularMarketPrice": 130.73,
+    "currentPrice": 135.3,
+    "regularMarketPrice": 135.3,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 223290720256,
+    "marketCap": 231096418304,
     "sharesOutstanding": 1708029668,
-    "trailingPE": 22.7357,
-    "forwardPE": 15.2327,
-    "trailingEps": 5.75,
-    "forwardEps": 8.5822,
-    "priceToBook": 2.0324,
+    "trailingPE": 24.032,
+    "forwardPE": 15.7358,
+    "trailingEps": 5.63,
+    "forwardEps": 8.59825,
+    "priceToBook": 2.10345,
     "bookValue": 64.323,
     "dividendRate": 2.0,
-    "dividendYield": 1.58,
+    "dividendYield": 1.47,
     "trailingAnnualDividendRate": 2.0,
-    "trailingAnnualDividendYield": 0.0154895,
+    "trailingAnnualDividendYield": 0.0146767,
     "payoutRatio": 0.2664,
     "returnOnEquity": 0.09127,
     "returnOnAssets": 0.0525,
@@ -3248,8 +3248,8 @@
     "numberOfAnalystOpinions": 32,
     "recommendationMean": 1.57576,
     "recommendationKey": "buy",
-    "targetMeanPrice": 138.427,
-    "targetMedianPrice": 138.0,
+    "targetMeanPrice": 139.895,
+    "targetMedianPrice": 140.0,
     "targetHighPrice": 195.0,
     "targetLowPrice": 86.0,
     "mostRecentQuarter": 1790985600,
@@ -3258,11 +3258,11 @@
     "website": "https://thewaltdisneycompany.com"
    },
    "targets": {
-    "current": 130.73,
+    "current": 135.3,
     "high": 195.0,
     "low": 86.0,
-    "mean": 138.427,
-    "median": 138.0
+    "mean": 139.895,
+    "median": 140.0
    },
    "rec": [
     {
@@ -3304,38 +3304,38 @@
    ],
    "eps_trend": {
     "0q": {
-     "current": 2.0791,
-     "7daysAgo": 2.0751,
-     "30daysAgo": 2.05035,
+     "current": 2.07911,
+     "7daysAgo": 2.0791,
+     "30daysAgo": 2.06455,
      "60daysAgo": 1.96466,
      "90daysAgo": 1.91384,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 1.84148,
-     "7daysAgo": 1.84198,
-     "30daysAgo": 1.84996,
+     "current": 1.83326,
+     "7daysAgo": 1.84148,
+     "30daysAgo": 1.83331,
      "60daysAgo": 1.84604,
      "90daysAgo": 1.82396,
      "currency": null,
      "methodology": null
     },
     "0y": {
-     "current": 7.62373,
-     "7daysAgo": 7.62225,
-     "30daysAgo": 7.57664,
-     "60daysAgo": 7.48956,
-     "90daysAgo": 7.48257,
+     "current": 7.62722,
+     "7daysAgo": 7.62373,
+     "30daysAgo": 7.60198,
+     "60daysAgo": 7.49525,
+     "90daysAgo": 7.48355,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 8.5822,
-     "7daysAgo": 8.56374,
-     "30daysAgo": 8.37462,
-     "60daysAgo": 8.34223,
-     "90daysAgo": 8.3022,
+     "current": 8.59825,
+     "7daysAgo": 8.5822,
+     "30daysAgo": 8.54519,
+     "60daysAgo": 8.37924,
+     "90daysAgo": 8.30863,
      "currency": null,
      "methodology": null
     }
@@ -3375,7 +3375,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:17+00:00"
+  "updated": "2026-12-29T00:42:55+00:00"
  },
  "BA.L": {
   "logo": {
@@ -3385,32 +3385,32 @@
   },
   "raw": {
    "info": {
-    "currentPrice": 2147.0,
-    "regularMarketPrice": 2147.0,
+    "currentPrice": 2163.0,
+    "regularMarketPrice": 2163.0,
     "currency": "GBp",
     "financialCurrency": "GBP",
-    "marketCap": 62708932608,
+    "marketCap": 63176257536,
     "sharesOutstanding": 2920769998,
-    "trailingPE": 30.6714,
-    "forwardPE": 22.4218,
+    "trailingPE": 30.9,
+    "forwardPE": 22.6753,
     "trailingEps": 0.7,
-    "forwardEps": 0.95755,
-    "priceToBook": 5.19226,
+    "forwardEps": 0.9539,
+    "priceToBook": 5.23095,
     "bookValue": 4.135,
     "dividendRate": 0.38,
-    "dividendYield": 1.86,
+    "dividendYield": 1.75,
     "trailingAnnualDividendRate": 0.378,
-    "trailingAnnualDividendYield": 0.000185294,
+    "trailingAnnualDividendYield": 0.000175081,
     "payoutRatio": 0.5201,
     "returnOnEquity": 0.18626,
     "returnOnAssets": 0.04795,
     "industry": "Aerospace & Defense",
     "sector": "Industrials",
-    "numberOfAnalystOpinions": 21,
-    "recommendationMean": 2.33333,
+    "numberOfAnalystOpinions": 20,
+    "recommendationMean": 2.4,
     "recommendationKey": "buy",
-    "targetMeanPrice": 2309.43,
-    "targetMedianPrice": 2350.0,
+    "targetMeanPrice": 2308.9,
+    "targetMedianPrice": 2357.5,
     "targetHighPrice": 2670.0,
     "targetLowPrice": 1700.0,
     "mostRecentQuarter": 1782777600,
@@ -3419,18 +3419,18 @@
     "website": "https://www.baesystems.com"
    },
    "targets": {
-    "current": 2147.0,
+    "current": 2163.0,
     "high": 2670.0,
     "low": 1700.0,
-    "mean": 2309.43,
-    "median": 2350.0
+    "mean": 2308.9,
+    "median": 2357.5
    },
    "rec": [
     {
      "index": 0.0,
      "period": "0m",
      "strongBuy": 4.0,
-     "buy": 7.0,
+     "buy": 6.0,
      "hold": 8.0,
      "sell": 2.0,
      "strongSell": 0.0
@@ -3483,19 +3483,19 @@
      "methodology": null
     },
     "0y": {
-     "current": 0.83731,
-     "7daysAgo": 0.83939,
-     "30daysAgo": 0.8399,
-     "60daysAgo": 0.8429,
+     "current": 0.83673,
+     "7daysAgo": 0.83731,
+     "30daysAgo": 0.83784,
+     "60daysAgo": 0.84208,
      "90daysAgo": 0.83985,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 0.95494,
-     "7daysAgo": 0.96091,
-     "30daysAgo": 0.95953,
-     "60daysAgo": 0.96008,
+     "current": 0.9539,
+     "7daysAgo": 0.95494,
+     "30daysAgo": 0.95835,
+     "60daysAgo": 0.95747,
      "90daysAgo": 0.95845,
      "currency": null,
      "methodology": null
@@ -3536,7 +3536,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:17+00:00"
+  "updated": "2026-12-29T00:42:54+00:00"
  },
  "META": {
   "logo": {
@@ -3546,22 +3546,22 @@
   },
   "raw": {
    "info": {
-    "currentPrice": 722.49,
-    "regularMarketPrice": 722.49,
+    "currentPrice": 729.11,
+    "regularMarketPrice": 729.11,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 1846858612736,
+    "marketCap": 1863780925440,
     "sharesOutstanding": 2214472367,
-    "trailingPE": 24.6499,
-    "forwardPE": 20.3186,
+    "trailingPE": 24.8758,
+    "forwardPE": 20.5048,
     "trailingEps": 29.31,
     "forwardEps": 35.558,
-    "priceToBook": 6.77968,
+    "priceToBook": 6.8418,
     "bookValue": 106.567,
     "dividendRate": 2.1,
-    "dividendYield": 0.3,
+    "dividendYield": 0.29,
     "trailingAnnualDividendRate": 2.1,
-    "trailingAnnualDividendYield": 0.00294753,
+    "trailingAnnualDividendYield": 0.00284981,
     "payoutRatio": 0.0716,
     "returnOnEquity": 0.32264,
     "returnOnAssets": 0.14577,
@@ -3570,7 +3570,7 @@
     "numberOfAnalystOpinions": 59,
     "recommendationMean": 1.39683,
     "recommendationKey": "strong_buy",
-    "targetMeanPrice": 841.307,
+    "targetMeanPrice": 840.883,
     "targetMedianPrice": 850.0,
     "targetHighPrice": 1050.0,
     "targetLowPrice": 685.0,
@@ -3580,10 +3580,10 @@
     "website": "https://www.meta.com"
    },
    "targets": {
-    "current": 722.49,
+    "current": 729.11,
     "high": 1050.0,
     "low": 685.0,
-    "mean": 841.307,
+    "mean": 840.883,
     "median": 850.0
    },
    "rec": [
@@ -3626,10 +3626,10 @@
    ],
    "eps_trend": {
     "0q": {
-     "current": 8.31031,
-     "7daysAgo": 8.31348,
+     "current": 8.32055,
+     "7daysAgo": 8.31031,
      "30daysAgo": 8.33113,
-     "60daysAgo": 8.21674,
+     "60daysAgo": 8.34602,
      "90daysAgo": 8.22131,
      "currency": null,
      "methodology": null
@@ -3644,20 +3644,20 @@
      "methodology": null
     },
     "0y": {
-     "current": 28.9913,
-     "7daysAgo": 28.9936,
-     "30daysAgo": 29.0735,
-     "60daysAgo": 29.3405,
-     "90daysAgo": 31.2714,
+     "current": 28.9988,
+     "7daysAgo": 28.9913,
+     "30daysAgo": 29.0085,
+     "60daysAgo": 29.196,
+     "90daysAgo": 31.2107,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 33.7093,
-     "7daysAgo": 33.73,
-     "30daysAgo": 33.9006,
-     "60daysAgo": 33.6019,
-     "90daysAgo": 33.8317,
+     "current": 33.6861,
+     "7daysAgo": 33.7093,
+     "30daysAgo": 33.7359,
+     "60daysAgo": 33.9592,
+     "90daysAgo": 33.9939,
      "currency": null,
      "methodology": null
     }
@@ -3697,22 +3697,22 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:17+00:00"
+  "updated": "2026-12-29T00:42:54+00:00"
  },
  "SMCI": {
   "raw": {
    "info": {
-    "currentPrice": 26.45,
-    "regularMarketPrice": 26.45,
+    "currentPrice": 26.73,
+    "regularMarketPrice": 26.73,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 17436565504,
+    "marketCap": 17621147648,
     "sharesOutstanding": 659227367,
-    "trailingPE": 5.76253,
-    "forwardPE": 3.80846,
+    "trailingPE": 5.82353,
+    "forwardPE": 3.84878,
     "trailingEps": 4.59,
     "forwardEps": 6.94506,
-    "priceToBook": 1.47231,
+    "priceToBook": 1.48789,
     "bookValue": 17.965,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -3723,8 +3723,9 @@
     "industry": "Computer Hardware",
     "sector": "Technology",
     "numberOfAnalystOpinions": 15,
-    "recommendationKey": "none",
-    "targetMeanPrice": 43.6,
+    "recommendationMean": 2.94444,
+    "recommendationKey": "hold",
+    "targetMeanPrice": 43.0667,
     "targetMedianPrice": 45.0,
     "targetHighPrice": 65.0,
     "targetLowPrice": 18.0,
@@ -3734,10 +3735,10 @@
     "website": "https://www.supermicro.com"
    },
    "targets": {
-    "current": 26.45,
+    "current": 26.73,
     "high": 65.0,
     "low": 18.0,
-    "mean": 43.6,
+    "mean": 43.0667,
     "median": 45.0
    },
    "rec": [
@@ -3763,6 +3764,15 @@
      "index": 2.0,
      "period": "-2m",
      "strongBuy": 2.0,
+     "buy": 2.0,
+     "hold": 11.0,
+     "sell": 2.0,
+     "strongSell": 1.0
+    },
+    {
+     "index": 3.0,
+     "period": "-3m",
+     "strongBuy": 2.0,
      "buy": 3.0,
      "hold": 11.0,
      "sell": 2.0,
@@ -3773,35 +3783,35 @@
     "0q": {
      "current": 1.78109,
      "7daysAgo": 1.78109,
-     "30daysAgo": 1.12404,
-     "60daysAgo": 1.02904,
-     "90daysAgo": 1.03342,
+     "30daysAgo": 1.78109,
+     "60daysAgo": 1.12404,
+     "90daysAgo": 1.02904,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 1.45409,
+     "current": 1.45645,
      "7daysAgo": 1.45409,
-     "30daysAgo": 1.12934,
-     "60daysAgo": 1.06434,
-     "90daysAgo": 1.06308,
+     "30daysAgo": 1.45409,
+     "60daysAgo": 1.12934,
+     "90daysAgo": 1.06434,
      "currency": null,
      "methodology": null
     },
     "0y": {
-     "current": 6.5223,
+     "current": 6.54119,
      "7daysAgo": 6.5223,
-     "30daysAgo": 4.66045,
-     "60daysAgo": 4.31045,
-     "90daysAgo": 4.31104,
+     "30daysAgo": 6.5223,
+     "60daysAgo": 4.66045,
+     "90daysAgo": 4.31045,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 6.94506,
+     "current": 6.99895,
      "7daysAgo": 6.94506,
-     "30daysAgo": 5.58768,
-     "60daysAgo": 5.32592,
+     "30daysAgo": 6.94506,
+     "60daysAgo": 5.58768,
      "90daysAgo": 5.32592,
      "currency": null,
      "methodology": null
@@ -3842,7 +3852,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:19+00:00",
+  "updated": "2026-12-29T00:42:56+00:00",
   "logo": {
    "updated": "2026-12-14T18:22:10+00:00",
    "file": "SMCI.png",
@@ -3852,17 +3862,17 @@
  "TSLA": {
   "raw": {
    "info": {
-    "currentPrice": 391.54,
-    "regularMarketPrice": 391.54,
+    "currentPrice": 385.83,
+    "regularMarketPrice": 385.83,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 1547662917632,
+    "marketCap": 1525092581376,
     "sharesOutstanding": 3952757946,
-    "trailingPE": 435.044,
-    "forwardPE": 180.851,
+    "trailingPE": 428.7,
+    "forwardPE": 178.213,
     "trailingEps": 0.9,
     "forwardEps": 2.16499,
-    "priceToBook": 17.334,
+    "priceToBook": 17.0812,
     "bookValue": 22.588,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -3875,7 +3885,7 @@
     "numberOfAnalystOpinions": 43,
     "recommendationMean": 2.31915,
     "recommendationKey": "buy",
-    "targetMeanPrice": 406.908,
+    "targetMeanPrice": 407.373,
     "targetMedianPrice": 430.0,
     "targetHighPrice": 600.0,
     "targetLowPrice": 128.11,
@@ -3885,10 +3895,10 @@
     "website": "https://www.tesla.com"
    },
    "targets": {
-    "current": 391.54,
+    "current": 385.83,
     "high": 600.0,
     "low": 128.11,
-    "mean": 406.908,
+    "mean": 407.373,
     "median": 430.0
    },
    "rec": [
@@ -3931,38 +3941,38 @@
    ],
    "eps_trend": {
     "0q": {
-     "current": 0.50146,
+     "current": 0.50388,
      "7daysAgo": 0.5033,
      "30daysAgo": 0.49897,
-     "60daysAgo": 0.4856,
+     "60daysAgo": 0.49431,
      "90daysAgo": 0.49376,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 0.45533,
+     "current": 0.45933,
      "7daysAgo": 0.45533,
      "30daysAgo": 0.46,
-     "60daysAgo": 0.53091,
+     "60daysAgo": 0.46,
      "90daysAgo": 0.52414,
      "currency": null,
      "methodology": null
     },
     "0y": {
-     "current": 1.72576,
+     "current": 1.72755,
      "7daysAgo": 1.72745,
      "30daysAgo": 1.72424,
-     "60daysAgo": 1.74386,
+     "60daysAgo": 1.75579,
      "90daysAgo": 1.77518,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 2.15426,
+     "current": 2.16031,
      "7daysAgo": 2.16499,
      "30daysAgo": 2.15922,
-     "60daysAgo": 2.2644,
-     "90daysAgo": 2.29264,
+     "60daysAgo": 2.18911,
+     "90daysAgo": 2.29233,
      "currency": null,
      "methodology": null
     }
@@ -4002,7 +4012,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:19+00:00",
+  "updated": "2026-12-29T00:42:57+00:00",
   "logo": {
    "updated": "2026-12-14T18:22:10+00:00",
    "file": "TSLA.png",
@@ -4012,17 +4022,17 @@
  "AMD": {
   "raw": {
    "info": {
-    "currentPrice": 504.94,
-    "regularMarketPrice": 504.94,
+    "currentPrice": 484.13,
+    "regularMarketPrice": 484.13,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 835708846080,
+    "marketCap": 801266925568,
     "sharesOutstanding": 1655065573,
-    "trailingPE": 107.893,
-    "forwardPE": 28.6237,
+    "trailingPE": 103.447,
+    "forwardPE": 27.444,
     "trailingEps": 4.68,
     "forwardEps": 17.6406,
-    "priceToBook": 12.1086,
+    "priceToBook": 11.6096,
     "bookValue": 41.701,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -4035,7 +4045,7 @@
     "numberOfAnalystOpinions": 49,
     "recommendationMean": 1.35185,
     "recommendationKey": "strong_buy",
-    "targetMeanPrice": 643.131,
+    "targetMeanPrice": 643.335,
     "targetMedianPrice": 650.0,
     "targetHighPrice": 1250.0,
     "targetLowPrice": 500.0,
@@ -4045,10 +4055,10 @@
     "website": "https://www.amd.com"
    },
    "targets": {
-    "current": 504.94,
+    "current": 484.13,
     "high": 1250.0,
     "low": 500.0,
-    "mean": 643.131,
+    "mean": 643.335,
     "median": 650.0
    },
    "rec": [
@@ -4091,35 +4101,35 @@
    ],
    "eps_trend": {
     "0q": {
-     "current": 2.93236,
+     "current": 2.93762,
      "7daysAgo": 2.93078,
      "30daysAgo": 2.92794,
-     "60daysAgo": 2.65307,
+     "60daysAgo": 2.65405,
      "90daysAgo": 2.65183,
      "currency": null,
      "methodology": null
     },
     "+1q": {
-     "current": 3.30092,
-     "7daysAgo": 3.30481,
+     "current": 3.30481,
+     "7daysAgo": 3.30092,
      "30daysAgo": 3.29648,
-     "60daysAgo": 3.02268,
+     "60daysAgo": 3.01934,
      "90daysAgo": 2.96022,
      "currency": null,
      "methodology": null
     },
     "0y": {
-     "current": 8.08494,
-     "7daysAgo": 8.08363,
-     "30daysAgo": 8.08438,
+     "current": 8.09416,
+     "7daysAgo": 8.08838,
+     "30daysAgo": 8.08925,
      "60daysAgo": 7.57694,
      "90daysAgo": 7.58778,
      "currency": null,
      "methodology": null
     },
     "+1y": {
-     "current": 17.6406,
-     "7daysAgo": 17.6388,
+     "current": 17.6529,
+     "7daysAgo": 17.6382,
      "30daysAgo": 17.6382,
      "60daysAgo": 15.856,
      "90daysAgo": 15.5707,
@@ -4162,7 +4172,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:18+00:00",
+  "updated": "2026-12-29T00:42:55+00:00",
   "logo": {
    "updated": "2026-12-14T18:22:10+00:00",
    "file": "AMD.png",
@@ -4172,16 +4182,16 @@
  "INTC": {
   "raw": {
    "info": {
-    "currentPrice": 59.2,
-    "regularMarketPrice": 59.2,
+    "currentPrice": 58.44,
+    "regularMarketPrice": 58.44,
     "currency": "USD",
     "financialCurrency": "USD",
-    "marketCap": 314648002560,
+    "marketCap": 310608592896,
     "sharesOutstanding": 5315000000,
-    "forwardPE": 32.9987,
+    "forwardPE": 32.5751,
     "trailingEps": -2.36,
     "forwardEps": 1.79401,
-    "priceToBook": 2.73555,
+    "priceToBook": 2.70043,
     "bookValue": 21.641,
     "dividendYield": 0.0,
     "trailingAnnualDividendRate": 0.0,
@@ -4204,7 +4214,7 @@
     "website": "https://www.intel.com"
    },
    "targets": {
-    "current": 59.2,
+    "current": 58.44,
     "high": 160.0,
     "low": 50.0,
     "mean": 86.8095,
@@ -4321,7 +4331,7 @@
     }
    }
   },
-  "updated": "2026-12-21T23:07:18+00:00",
+  "updated": "2026-12-29T00:42:56+00:00",
   "logo": {
    "updated": "2026-12-14T18:22:11+00:00",
    "file": "INTC.png",

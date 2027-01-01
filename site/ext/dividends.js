@@ -1,7 +1,7 @@
-/* Rozšíření „Dividendy“: kalendář a odhad příjmu v Kč (data/x_dividends.json z pipeline/x_dividends.py).
+/* Rozšíření „Dividendy“: sekce na detailu tickeru a v portfoliu (data/x_dividends.json z pipeline/x_dividends.py).
  * Soubor s daty obsahuje jen údaje o tickerech; kusy se berou z lokálního portfolia a nikam neodcházejí. */
 (() => {
-  const { esc, fmt, pct, cls, pctTd, czk, dcz, getJSON, fxAt, computePortfolio, loadTx } = INV.util;
+  const { esc, fmt, pct, cls, czk, dcz, getJSON, fxAt } = INV.util;
   const U = () => INV.util;
   // ---------- výběr období (INV.util.periodPicker; bez něj původní tlačítka) ----------
   const PER = (() => {
@@ -19,7 +19,6 @@
     };
     const end = r => (r && r.key === 'custom' && r.to) || null;
     const dcz = x => (U().dcz ? U().dcz(x) : x);
-    const label = r => (r && r.key === 'custom' ? `${r.from ? dcz(r.from) : 'od začátku'} – ${r.to ? dcz(r.to) : 'dnes'}` : (r && r.key) || '');
     const picker = (el, o) => {
       const P = U().periodPicker;
       if (typeof P === 'function') { try { return P(el, o); } catch (e) { console.error(e); } }
@@ -32,7 +31,7 @@
     /** index základního bodu: poslední datum <= from (jinak první bod) */
     const i0Of = (t, from) => { if (!from) return 0; let k = -1; for (let i = 0; i < t.length && t[i] <= from; i++) k = i; return Math.max(k, 0); };
     const i1Of = (t, to) => { if (!to) return t.length - 1; let k = -1; for (let i = 0; i < t.length && t[i] <= to; i++) k = i; return k; };
-    return { start, end, label, picker, i0Of, i1Of };
+    return { start, end, picker, i0Of, i1Of };
   })();
   // roky (úplné) ve zvoleném období: [rokOd, rokDo]
   const yearSpan = (r, range) => {
@@ -50,29 +49,15 @@
     if (!(a[1] > 0 && b[1] > 0)) return null;
     return { g: Math.pow(b[1] / a[1], 1 / (b[0] - a[0])) - 1, y0: a[0], y1: b[0] };
   }
-  const gTd = (r, range, c = '') => {
-    const x = growthSel(r, range);
-    return x ? `<td class="num ${c} ${cls(x.g)}" title="průměrný roční růst ${x.y0}–${x.y1}">${pct(x.g)}</td>` : `<td class="num ${c} muted">–</td>`;
-  };
   const MES = ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'];
   const NEAR = 14; // dní: upozornění na blízkou ex-date
   const css = `<style>
-    .x-dividends .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:170px;margin:8px 0 2px}
-    .x-dividends .bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
-    .x-dividends .bar i{display:block;border-radius:3px 3px 0 0;min-height:0}
-    .x-dividends .bar i.net{background:var(--acc);border-radius:0}
-    .x-dividends .bar i.tax{background:color-mix(in srgb,var(--acc) 35%,transparent)}
-    .x-dividends .bar b{font-size:10px;font-weight:500;text-align:center;color:var(--muted);white-space:nowrap;overflow:hidden}
-    .x-dividends .mlab{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-size:11px;color:var(--muted);text-align:center;white-space:nowrap}
-    .x-dividends .near{color:var(--warn);font-weight:600}
     .x-dividends svg text{fill:var(--muted);font-size:10px}
     .x-dividends .x-dv-per{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
     .x-dividends .x-dv-per button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
   </style>`;
   const today = () => new Date().toISOString().slice(0, 10);
   const days = iso => Math.round((new Date(iso) - new Date(today())) / 864e5);
-  const mon = ym => `${MES[+ym.slice(5, 7) - 1]} ${ym.slice(2, 4)}`;
-  const sym = s => `<a href="#/t/${encodeURIComponent(s)}">${esc(s)}</a>`;
   const status = it => it.past ? '<span class="badge" title="ex-date proběhla, čeká se na výplatu">vyhlášeno</span>'
     : it.ex_k ? '<span class="badge b-up" title="termín z kalendáře Yahoo">potvrzeno</span>' : '<span class="badge" title="odhad z historie">odhad</span>';
   const taxTxt = r => r.wht == null ? '?' : pct(r.wht, r.wht * 1000 % 10 ? 3 : 0, false) + (r.cz_topup ? ` + ${pct(r.cz_topup, 0, false)} v ČR` : '');
@@ -110,75 +95,13 @@
   }
   const months12 = () => { const d = new Date(), a = []; for (let i = 0; i < 12; i++) { const x = new Date(d.getFullYear(), d.getMonth() + i, 1); a.push(`${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`); } return a; };
 
-  function barsHtml(rows) {
-    const ms = months12(), by = Object.fromEntries(ms.map(m => [m, { g: 0, n: 0 }]));
-    for (const x of rows) { const b = by[x.pay.slice(0, 7)]; if (b) { b.g += x.gross; b.n += x.net; } }
-    const mx = Math.max(1, ...ms.map(m => by[m].g));
-    return `<div class="bars">${ms.map(m => { const b = by[m]; return `<div class="bar" title="${mon(m)}: hrubě ${fmt(b.g, 0)} Kč, po srážce ${fmt(b.n, 0)} Kč">
-        <b class="money">${b.g ? fmt(b.g, 0) : ''}</b><i class="tax" style="height:${(b.g - b.n) / mx * 140}px"></i><i class="net" style="height:${b.n / mx * 140}px"></i></div>`; }).join('')}</div>
-      <div class="mlab">${ms.map((m, i) => `<span>${MES[+m.slice(5, 7) - 1]}${i === 0 || m.endsWith('-01') ? `<br>${m.slice(0, 4)}` : ''}</span>`).join('')}</div>
-      <div class="legend-row small"><span><i class="dot" style="background:var(--acc)"></i>čistě po srážce</span><span><i class="dot" style="background:color-mix(in srgb,var(--acc) 35%,transparent)"></i>srážková daň</span></div>`;
-  }
   const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
-
-  function tickerTable(range) {
-    const all = Object.entries(D.tickers), pay = all.filter(([, r]) => r.status === 'ok' || r.status === 'stopped');
-    const rest = all.filter(([, r]) => !(r.status === 'ok' || r.status === 'stopped'));
-    pay.sort((a, b) => (b[1].fwd_yld ?? b[1].yld ?? 0) - (a[1].fwd_yld ?? a[1].yld ?? 0));
-    return `<div class="scroll"><table class="grid"><thead><tr><th>Ticker</th><th>Výnos 12M</th><th class="hide-m">Odhad 12M</th><th>Frekvence</th>
-      <th class="hide-m">Výplaty</th><th>Růst 1R</th><th class="hide-m">5R p.a.</th><th title="průměrný roční růst dividendy v období zvoleném nad tabulkou (celé kalendářní roky)">Růst p.a. ${esc(PER.label(range || { key: '5R' }))}</th><th class="hide-m">Bez snížení</th><th>Další ex-date</th><th class="hide-m">Srážka</th><th class="hide-m">Jistota</th></tr></thead><tbody>
-      ${pay.map(([s, r]) => { const n = r.next, d = n ? days(n.ex) : null; return `<tr>
-        <td>${sym(s)}</td><td class="num">${pct(r.yld, 2, false)}</td><td class="num hide-m">${pct(r.fwd_yld, 2, false)}</td>
-        <td>${esc(r.status === 'stopped' ? 'pozastaveno?' : r.freq_label)}${r.etf === 'dist' ? ' <span class="badge">ETF dist.</span>' : ''}</td>
-        <td class="hide-m small">${(r.months_pay || []).map(m => MES[m - 1]).join(', ')}</td>
-        ${pctTd(r.g1)}${pctTd(r.g5, 1, 'hide-m')}${gTd(r, range || { key: '5R' })}
-        <td class="num hide-m">${r.streak != null ? (r.streak_from_start ? '≥ ' : '') + r.streak + ' let' : '–'}</td>
-        <td class="${d != null && d <= NEAR ? 'near' : ''}">${n ? `${dcz(n.ex)} ${status(n)}<div class="small muted">${fmt(n.amt, 4)} ${esc(r.cur || '')}${d <= NEAR ? ` · za ${d} d` : ''}</div>` : '–'}</td>
-        <td class="num hide-m" title="${esc(r.tax_note)}">${taxTxt(r)}</td><td class="hide-m small">${esc(r.conf || '')}</td></tr>`; }).join('')}
-      </tbody></table></div>
-      ${rest.length ? `<p class="small muted">Bez výplat: ${rest.map(([s, r]) => `${sym(s)} (${esc(r.freq_label)})`).join(', ')}.</p>` : ''}`;
-  }
-  const NOTE = `<p class="small muted">Nárok na dividendu má, kdo akcie drží na konci obchodního dne <b>před ex-date</b> – nákup v den ex-date už nárok nedává, prodej v den ex-date ho neztratí.
-    Odhad = loňské termíny posunuté o rok, částka = poslední výplata (u ETF stejné období loni); termíny z kalendáře Yahoo mají přednost. Výplata ±dny podle brokera.
-    Srážka u zdroje podle země emitenta (US 15 % jen s W-8BEN). Kurz ČNB dnes. Orientačně, nejde o daňové poradenství.</p>`;
-
-  // ---------- stránka #/dividendy ----------
-  INV.addView('dividendy', 'Dividendy', async app => {
-    await load();
-    const txs = null;   // portfolio se zatím vede mimo web
-    let top = '';
-    if (txs?.length) {
-      const P = await computePortfolio(txs), rows = await income(P, txs);
-      const ms = months12(), in12 = rows.filter(x => x.pay.slice(0, 7) <= ms[11]);
-      const held = new Set(P.pos.filter(p => p.qty > 1e-9).map(p => p.symbol));
-      const near = Object.entries(D.tickers).filter(([s, r]) => held.has(s) && r.next && days(r.next.ex) >= 0 && days(r.next.ex) <= NEAR);
-      top = `${near.map(([s, r]) => `<div class="banner warn">⏰ ${sym(s)}: ex-date ${dcz(r.next.ex)} (za ${days(r.next.ex)} d${r.next.ex_k ? '' : ', odhad'}) – pro nárok na ${fmt(r.next.amt, 4)} ${esc(r.cur)}/akcii je musíš držet do konce dne před ex-date; neprodávej dřív.</div>`).join('')}
-        <div class="cards">
-          <div class="card"><div class="k">Odhad příštích 12 měsíců (hrubě)</div><div class="v">${czk(sum(in12, 'gross'))}</div><div class="small muted">${in12.length} výplat</div></div>
-          <div class="card"><div class="k">Čistě po srážce u zdroje</div><div class="v">${czk(sum(in12, 'net'))}</div></div>
-          <div class="card"><div class="k">Čistě po dani v ČR</div><div class="v">${czk(sum(in12, 'netCz'))}</div><div class="small muted">vč. doplatku 15 % u UK/IE</div></div>
-          <div class="card"><div class="k">Nejbližší výplata</div><div class="v">${in12[0] ? czk(in12[0].net) : '–'}</div><div class="small muted">${in12[0] ? `${esc(in12[0].s)} · ${dcz(in12[0].pay)}` : ''}</div></div>
-        </div>
-        <h2>Kalendář příjmů <span class="small muted">podle data výplaty, Kč</span></h2>${barsHtml(in12)}
-        ${in12.length ? `<details ${in12.length <= 12 ? 'open' : ''}><summary>Výplaty (${in12.length})</summary><div class="scroll"><table class="grid small"><thead><tr><th>Výplata</th><th>Ticker</th><th>Ex-date</th><th>Kusy</th><th>Na akcii</th><th>Hrubě</th><th>Čistě</th><th></th></tr></thead><tbody>
-          ${in12.map(x => `<tr><td>${dcz(x.pay)}${x.it.pay_k ? '' : ' <span class="muted">~</span>'}</td><td>${sym(x.s)}</td><td class="${days(x.ex) >= 0 && days(x.ex) <= NEAR ? 'near' : ''}">${dcz(x.ex)}</td>
-            <td class="num money">${fmt(x.q, x.q % 1 ? 3 : 0)}</td><td class="num">${fmt(x.amt, 4)} ${esc(x.cur || '')}</td><td class="num">${czk(x.gross)}</td><td class="num">${czk(x.net)}</td><td>${status(x.it)}</td></tr>`).join('')}
-          </tbody></table></div></details>` : '<p class="muted">V portfoliu nejsou žádné dividendové tituly (akumulační ETF nevyplácejí).</p>'}`;
-    } else top = '';
-    app.innerHTML = `${css}<div class="x-dividends"><h1>Dividendy</h1>${top}<h2>Tickery</h2>
-      <div class="x-dv-per small"><span class="muted">Růst dividendy za období:</span><span class="x-dv-slot"></span></div>
-      <div class="x-dv-tbl">${tickerTable()}</div>${NOTE}
-      <p class="small muted">Data k ${dcz(D.asof)}.</p></div>`;
-    const slot = app.querySelector('.x-dv-slot'), tb = app.querySelector('.x-dv-tbl');
-    if (slot && tb) PER.picker(slot, { presets: ['1R', '3R', '5R', 'Max'], value: '5R', key: 'inv.per.dividends',
-      onChange: r => { if (r && tb.isConnected) tb.innerHTML = tickerTable(r); } });
-  });
 
   // ---------- sekce v portfoliu ----------
   INV.addPortfolioSection(async ({ P, txs }) => {
     const rows = await income(P, txs); if (!rows.length) return '';
     const last = months12()[11], in12 = rows.filter(x => x.pay.slice(0, 7) <= last);
-    return `${css}<div class="x-dividends"><h2>Dividendy <span class="small muted"><a href="#/dividendy">kalendář →</a></span></h2>
+    return `${css}<div class="x-dividends"><h2>Dividendy</h2>
       <div class="cards"><div class="card"><div class="k">Očekávaný příjem 12M</div><div class="v">${czk(sum(in12, 'net'))}</div><div class="small muted">čistě po srážce · hrubě ${czk(sum(in12, 'gross'))}</div></div>
       ${in12.slice(0, 3).map(x => `<div class="card"><div class="k">${esc(x.s)} · ${dcz(x.pay)}${x.it.pay_k ? '' : ' (odhad)'}</div><div class="v">${czk(x.net)}</div>
         <div class="small ${days(x.ex) >= 0 && days(x.ex) <= NEAR ? 'warn' : 'muted'}">ex-date ${dcz(x.ex)}</div></div>`).join('')}</div></div>`;
@@ -206,7 +129,7 @@
     if (r.status === 'acc') return `${css}<div class="x-dividends"><h2>Dividendy</h2><p class="small muted">Akumulační ETF – výnosy reinvestuje, nic nevyplácí (bez srážkové daně i bez daně z dividend v ČR).</p></div>`;
     const n = r.next, dn = n ? days(n.ex) : null;
     const kv = pairs => `<div class="kv">${pairs.filter(p => p[1] != null).map(([k, v]) => `<div><span>${k}</span><span class="num">${v}</span></div>`).join('')}</div>`;
-    const html = `${css}<div class="x-dividends"><h2>Dividendy <span class="small muted"><a href="#/dividendy">kalendář →</a></span></h2>
+    const html = `${css}<div class="x-dividends"><h2>Dividendy</h2>
       ${n && dn >= 0 && dn <= NEAR ? `<div class="banner warn">⏰ Ex-date ${dcz(n.ex)} za ${dn} d${n.ex_k ? '' : ' (odhad)'} – nárok má, kdo drží akcie do konce dne před ex-date.</div>` : ''}
       <div class="two"><div>${kv([
         ['Frekvence', esc(r.status === 'stopped' ? 'pozastaveno?' : r.freq_label) + (r.etf === 'dist' ? ' (distribuční ETF)' : '')],

@@ -25,11 +25,11 @@ SEC_CACHE = DATA / "sec_cache.json"
 # Rozšíření: moduly pipeline/x_<jmeno>.py. Každý může mít
 #   run(ctx)  -> dict|None   po výpočtu řádků, před alerty (smí doplnit pole do ctx["rows"],
 #                            zapisovat do ctx["out"]/ctx["data"], přidat klíče do ctx["extra"] → summary.json)
-#   post(ctx, summary) -> dict|None   po zápisu summary.json (např. týdenní report)
+#   post(ctx, summary) -> dict|None   po zápisu summary.json
 # Vrácený dict se uloží do summary["sources"][jmeno]; výjimka rozšíření nikdy neshodí build.
 EXTENSIONS: list[str] = ["lookthrough", "dividends", "risk", "marketcal",
                          "secwarn", "fundhist", "czcorp", "czmacro", "smartalerts", "etfprofile", "heatmap",
-                         "analyst", "newsbtc", "gold", "weekly",
+                         "analyst", "newsbtc", "gold",
                          "cols_perf", "cols_fund", "cols_events",  # sloupce Přehledu – až po zdrojích, které čtou
                          "closes", "calendar"]  # calendar musí být poslední (sbírá ctx["cal_events"] ostatních)
 

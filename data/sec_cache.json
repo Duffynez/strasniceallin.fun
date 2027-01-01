@@ -1,6 +1,6 @@
 {
  "AAPL": {
-  "updated": "2026-12-22T21:03:13+00:00",
+  "updated": "2026-12-31T21:33:46+00:00",
   "cik": "0000320193",
   "fundamentals": {
    "ticker": "AAPL",
@@ -149,11 +149,35 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 37,
+   "sells": 39,
    "buy_usd": 0,
-   "sell_usd": 169161000.0,
-   "sells_10b5_1": 33,
+   "sell_usd": 170870000.0,
+   "sells_10b5_1": 35,
    "tx": [
+    {
+     "date": "2026-12-29",
+     "owner": "Newstead Jennifer",
+     "title": "SVP, GC and Government Affairs",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 2480.0,
+     "price": 344.24,
+     "after": 24536.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049908/form4.xml"
+    },
+    {
+     "date": "2026-12-22",
+     "owner": "Newstead Jennifer",
+     "title": "SVP, GC and Government Affairs",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 2480.0,
+     "price": 345.04,
+     "after": 27016.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/form4.xml"
+    },
     {
      "date": "2026-12-16",
      "owner": "Borders Ben",
@@ -602,7 +626,7 @@
   }
  },
  "MSFT": {
-  "updated": "2026-12-22T21:03:19+00:00",
+  "updated": "2026-12-31T21:33:52+00:00",
   "cik": "0000789019",
   "fundamentals": {
    "ticker": "MSFT",
@@ -759,7 +783,7 @@
   }
  },
  "NVDA": {
-  "updated": "2026-12-22T21:02:29+00:00",
+  "updated": "2026-12-31T21:33:04+00:00",
   "cik": "0001045810",
   "fundamentals": {
    "ticker": "NVDA",
@@ -908,9 +932,9 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 34,
+   "sells": 27,
    "buy_usd": 0,
-   "sell_usd": 559715000.0,
+   "sell_usd": 324078000.0,
    "sells_10b5_1": 25,
    "tx": [
     {
@@ -1236,96 +1260,12 @@
      "after": 765103.0,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000014/wk-form4_1789765959.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 198707.0,
-     "price": 227.695,
-     "after": 3160060.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 1293.0,
-     "price": 228.27,
-     "after": 3158770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-03",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 200000.0,
-     "price": 229.87,
-     "after": 2958770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 197180.0,
-     "price": 230.404,
-     "after": 2761590.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 237820.0,
-     "price": 231.168,
-     "after": 2523770.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 182628.0,
-     "price": 233.462,
-     "after": 2341140.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
-    },
-    {
-     "date": "2026-09-04",
-     "owner": "STEVENS MARK A",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 4611.0,
-     "price": 234.004,
-     "after": 2336530.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
     }
    ]
   }
  },
  "NFLX": {
-  "updated": "2026-12-22T21:03:50+00:00",
+  "updated": "2026-12-31T21:34:21+00:00",
   "cik": "0001065280",
   "fundamentals": {
    "ticker": "NFLX",
@@ -1527,7 +1467,7 @@
   }
  },
  "RKLB": {
-  "updated": "2026-12-22T21:04:05+00:00",
+  "updated": "2026-12-31T21:34:32+00:00",
   "cik": "0001819994",
   "fundamentals": {
    "ticker": "RKLB",
@@ -1671,12 +1611,12 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 22,
+   "filings_checked": 15,
    "buys": 0,
-   "sells": 72,
+   "sells": 52,
    "buy_usd": 0,
-   "sell_usd": 48855100.0,
-   "sells_10b5_1": 69,
+   "sell_usd": 40594900.0,
+   "sells_10b5_1": 52,
    "tx": [
     {
      "date": "2026-12-02",
@@ -2162,7 +2102,7 @@
   }
  },
  "ORCL": {
-  "updated": "2026-12-22T21:03:39+00:00",
+  "updated": "2026-12-31T21:34:11+00:00",
   "cik": "0001341439",
   "fundamentals": {
    "ticker": "ORCL",
@@ -2368,7 +2308,7 @@
   }
  },
  "CRWV": {
-  "updated": "2026-12-22T21:03:05+00:00",
+  "updated": "2026-12-31T21:33:39+00:00",
   "cik": "0001769628",
   "fundamentals": {
    "ticker": "CRWV",
@@ -2512,11 +2452,47 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 24,
+   "sells": 23,
    "buy_usd": 0,
-   "sell_usd": 12112700.0,
-   "sells_10b5_1": 10,
+   "sell_usd": 12172200.0,
+   "sells_10b5_1": 9,
    "tx": [
+    {
+     "date": "2026-12-22",
+     "owner": "Agrawal Nitin",
+     "title": "Chief Financial Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 21300.0,
+     "price": 51.6113,
+     "after": 91925.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000504/form4.xml"
+    },
+    {
+     "date": "2026-12-22",
+     "owner": "Agrawal Nitin",
+     "title": "Chief Financial Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 32102.0,
+     "price": 52.4374,
+     "after": 59823.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000504/form4.xml"
+    },
+    {
+     "date": "2026-12-22",
+     "owner": "Agrawal Nitin",
+     "title": "Chief Financial Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 4081.0,
+     "price": 53.2609,
+     "after": 55742.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000504/form4.xml"
+    },
     {
      "date": "2026-12-11",
      "owner": "Agrawal Nitin",
@@ -2756,60 +2732,12 @@
      "after": 110017.0,
      "plan": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000449/form4.xml"
-    },
-    {
-     "date": "2026-10-12",
-     "owner": "Jones Jonathan",
-     "title": "Chief Revenue Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 15811.0,
-     "price": 80.365,
-     "after": 26961.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000448/form4.xml"
-    },
-    {
-     "date": "2026-10-13",
-     "owner": "Jones Jonathan",
-     "title": "Chief Revenue Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 15100.0,
-     "price": 77.1789,
-     "after": 11861.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000448/form4.xml"
-    },
-    {
-     "date": "2026-10-13",
-     "owner": "Jones Jonathan",
-     "title": "Chief Revenue Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 5969.0,
-     "price": 77.9183,
-     "after": 5892.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000448/form4.xml"
-    },
-    {
-     "date": "2026-10-13",
-     "owner": "Jones Jonathan",
-     "title": "Chief Revenue Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 500.0,
-     "price": 78.744,
-     "after": 5392.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000448/form4.xml"
     }
    ]
   }
  },
  "IBM": {
-  "updated": "2026-12-22T21:03:46+00:00",
+  "updated": "2026-12-31T21:34:17+00:00",
   "cik": "0000051143",
   "fundamentals": {
    "ticker": "IBM",
@@ -2954,30 +2882,17 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 15,
+   "filings_checked": 13,
    "buys": 0,
-   "sells": 1,
+   "sells": 0,
    "buy_usd": 0,
-   "sell_usd": 5758090.0,
+   "sell_usd": 0,
    "sells_10b5_1": 0,
-   "tx": [
-    {
-     "date": "2026-08-26",
-     "owner": "Thomas Robert David",
-     "title": "Senior Vice President",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 25000.0,
-     "price": 230.323,
-     "after": 47800.3,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/51143/000200500726000005/primarydocument.xml"
-    }
-   ]
+   "tx": []
   }
  },
  "NKE": {
-  "updated": "2026-12-22T21:04:11+00:00",
+  "updated": "2026-12-31T21:34:36+00:00",
   "cik": "0000320187",
   "fundamentals": {
    "ticker": "NKE",
@@ -2989,46 +2904,52 @@
     "NYSE"
    ],
    "fiscal_year_end": "0531",
-   "last_10x": "10-Q 2026-10-02",
+   "last_10x": "10-Q 2026-12-30",
    "src": {
-    "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax | FY + YTD(91d) - YTD_prev | do 2026-08-31",
-    "gross_profit": "GrossProfit | FY + YTD(91d) - YTD_prev | do 2026-08-31",
-    "net_income": "NetIncomeLoss | FY + YTD(91d) - YTD_prev | do 2026-08-31",
-    "eps_diluted": "EarningsPerShareDiluted | FY + YTD(91d) - YTD_prev | do 2026-08-31",
-    "ocf": "NetCashProvidedByUsedInOperatingActivities | FY + YTD(91d) - YTD_prev | do 2026-08-31",
-    "capex": "PaymentsToAcquirePropertyPlantAndEquipment | FY + YTD(91d) - YTD_prev | do 2026-08-31",
-    "dna": "DepreciationDepletionAndAmortization | FY + YTD(91d) - YTD_prev | do 2026-08-31",
-    "dividends_paid": "PaymentsOfDividendsCommonStock | FY + YTD(91d) - YTD_prev | do 2026-08-31",
-    "dps": "CommonStockDividendsPerShareDeclared | FY + YTD(91d) - YTD_prev | do 2026-08-31",
-    "cash": "CashAndCashEquivalentsAtCarryingValue | instant | do 2026-08-31",
+    "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax | FY + YTD(182d) - YTD_prev | do 2026-11-30",
+    "gross_profit": "GrossProfit | FY + YTD(182d) - YTD_prev | do 2026-11-30",
+    "net_income": "NetIncomeLoss | FY + YTD(182d) - YTD_prev | do 2026-11-30",
+    "eps_diluted": "EarningsPerShareDiluted | FY + YTD(182d) - YTD_prev | do 2026-11-30",
+    "ocf": "NetCashProvidedByUsedInOperatingActivities | FY + YTD(182d) - YTD_prev | do 2026-11-30",
+    "capex": "PaymentsToAcquirePropertyPlantAndEquipment | FY + YTD(182d) - YTD_prev | do 2026-11-30",
+    "dna": "DepreciationDepletionAndAmortization | FY + YTD(182d) - YTD_prev | do 2026-11-30",
+    "dividends_paid": "PaymentsOfDividendsCommonStock | FY + YTD(182d) - YTD_prev | do 2026-11-30",
+    "dps": "CommonStockDividendsPerShareDeclared | FY + YTD(182d) - YTD_prev | do 2026-11-30",
+    "cash": "CashAndCashEquivalentsAtCarryingValue | instant | do 2026-11-30",
     "st_investments": "ZAHOZENO (zastarale) AvailableForSaleSecuritiesDebtSecuritiesCurrent do 2022-02-28",
-    "debt_lt": "LongTermDebtNoncurrent | instant | do 2026-08-31",
-    "debt_current": "LongTermDebtCurrent | instant | do 2026-08-31",
+    "debt_lt": "LongTermDebtNoncurrent | instant | do 2026-11-30",
+    "debt_current": "LongTermDebtCurrent | instant | do 2026-11-30",
     "commercial_paper": "ZAHOZENO (zastarale) ShortTermBorrowings do 2026-02-28",
-    "equity": "StockholdersEquity | instant | do 2026-08-31",
+    "equity": "StockholdersEquity | instant | do 2026-11-30",
     "shares": "dei cover (1 tridy) | k 2015-07-17"
    },
    "metrics": {
-    "revenue": 45891000000,
-    "gross_profit": 19766000000,
+    "revenue": 44487000000,
+    "gross_profit": 19220000000,
     "operating_income": null,
-    "net_income": 3093000000,
-    "eps_diluted": 2.09,
-    "ocf": 2781000000,
-    "capex": 676000000,
+    "net_income": 2844000000,
+    "eps_diluted": 1.91,
+    "ocf": 2618000000,
+    "capex": 609000000,
     "dna": 750000000,
     "shares": 855351589,
-    "equity": 15220000000,
-    "fcf": 2105000000,
+    "equity": 15557000000,
+    "fcf": 2009000000,
     "ebitda": null,
-    "total_debt": 7893000000,
-    "cash_and_st_inv": 6903000000,
-    "gross_margin": 0.4307,
-    "net_margin": 0.0674,
-    "fcf_margin": 0.0459
+    "total_debt": 6863000000,
+    "cash_and_st_inv": 5623000000,
+    "gross_margin": 0.432,
+    "net_margin": 0.0639,
+    "fcf_margin": 0.0452
    }
   },
   "filings": [
+   {
+    "date": "2026-12-30",
+    "form": "10-Q",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm"
+   },
    {
     "date": "2026-12-17",
     "form": "8-K",
@@ -3112,12 +3033,6 @@
     "form": "8-K",
     "desc": "změna ve vedení, Reg FD",
     "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000068/nke-20260615.htm"
-   },
-   {
-    "date": "2026-04-01",
-    "form": "10-Q",
-    "desc": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000037/nke-20260228.htm"
    }
   ],
   "insiders": {
@@ -3169,7 +3084,7 @@
   }
  },
  "IREN": {
-  "updated": "2026-12-22T21:03:13+00:00",
+  "updated": "2026-12-31T21:33:45+00:00",
   "cik": "0001878848",
   "fundamentals": {
    "ticker": "IREN",
@@ -3322,7 +3237,7 @@
   }
  },
  "HPE": {
-  "updated": "2026-12-22T21:02:58+00:00",
+  "updated": "2026-12-31T21:33:33+00:00",
   "cik": "0001645590",
   "fundamentals": {
    "ticker": "HPE",
@@ -3469,11 +3384,23 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 20,
+   "sells": 21,
    "buy_usd": 0,
-   "sell_usd": 28688300.0,
-   "sells_10b5_1": 20,
+   "sell_usd": 29797600.0,
+   "sells_10b5_1": 21,
    "tx": [
+    {
+     "date": "2026-12-23",
+     "owner": "Karros Kirt P",
+     "title": "SVP, Treasurer, Corp Dev",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 22185.0,
+     "price": 50.0,
+     "after": 0.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000158488326000018/form4.xml"
+    },
     {
      "date": "2026-12-17",
      "owner": "rahim rami",
@@ -3718,7 +3645,7 @@
   }
  },
  "DELL": {
-  "updated": "2026-12-22T21:02:53+00:00",
+  "updated": "2026-12-31T21:33:28+00:00",
   "cik": "0001571996",
   "fundamentals": {
    "ticker": "DELL",
@@ -3866,11 +3793,23 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 145,
+   "sells": 146,
    "buy_usd": 0,
-   "sell_usd": 146974000.0,
-   "sells_10b5_1": 2,
+   "sell_usd": 147659000.0,
+   "sells_10b5_1": 3,
    "tx": [
+    {
+     "date": "2026-12-22",
+     "owner": "Radakovich Lynn Vojvodich",
+     "title": "Director",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 2022.0,
+     "price": 338.64,
+     "after": 25686.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1571996/000166220526000028/wk-form4_1798059986.xml"
+    },
     {
      "date": "2026-12-11",
      "owner": "Sharp Richard Troy",
@@ -4338,24 +4277,12 @@
      "after": 85274.0,
      "plan": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1571996/000119312526421731/ownership.xml"
-    },
-    {
-     "date": "2026-10-09",
-     "owner": "SL SPV-2, L.P.",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 5124.0,
-     "price": 575.42,
-     "after": 80150.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1571996/000119312526421731/ownership.xml"
     }
    ]
   }
  },
  "TSM": {
-  "updated": "2026-12-22T21:02:39+00:00",
+  "updated": "2026-12-31T21:33:15+00:00",
   "cik": "0001046179",
   "fundamentals": {
    "ticker": "TSM",
@@ -4390,6 +4317,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-23",
+    "form": "6-K",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000884/tsm-monthend6kx20261223.htm"
+   },
    {
     "date": "2026-12-17",
     "form": "6-K",
@@ -4473,12 +4406,6 @@
     "form": "6-K",
     "desc": "",
     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000658/tsm-revenue20260910.htm"
-   },
-   {
-    "date": "2026-09-01",
-    "form": "6-K",
-    "desc": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000552/tsm-dividendadjustmentx202.htm"
    }
   ],
   "insiders": {
@@ -4486,10 +4413,46 @@
    "filings_checked": 25,
    "buys": 26,
    "sells": 0,
-   "buy_usd": 96582.8,
+   "buy_usd": 321843.0,
    "sell_usd": 0,
    "sells_10b5_1": 0,
    "tx": [
+    {
+     "date": "2026-12-23",
+     "owner": "Yuan Lipen",
+     "title": "VP",
+     "code": "P",
+     "kind": "nákup",
+     "shares": 1000.0,
+     "price": 64.46,
+     "after": 10000.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000886/wk-form4_1798455682.xml"
+    },
+    {
+     "date": "2026-12-22",
+     "owner": "Yuan Lipen",
+     "title": "VP",
+     "code": "P",
+     "kind": "nákup",
+     "shares": 1000.0,
+     "price": 62.85,
+     "after": 9000.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000883/wk-form4_1798023635.xml"
+    },
+    {
+     "date": "2026-12-21",
+     "owner": "Hsu Kuo-Chin",
+     "title": "VP",
+     "code": "P",
+     "kind": "nákup",
+     "shares": 300.0,
+     "price": 359.0,
+     "after": 2288.0,
+     "plan": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000882/wk-form4_1798023628.xml"
+    },
     {
      "date": "2026-12-07",
      "owner": "Yuan Lipen",
@@ -4765,48 +4728,12 @@
      "after": 6876.0,
      "plan": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000831/wk-form4_1796816008.xml"
-    },
-    {
-     "date": "2026-12-07",
-     "owner": "Chang Tzonz-Sheng",
-     "title": "SVP",
-     "code": "P",
-     "kind": "nákup",
-     "shares": 55.0,
-     "price": 70.14,
-     "after": 162.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000824/wk-form4_1796815865.xml"
-    },
-    {
-     "date": "2026-12-07",
-     "owner": "Chen Chih-Ho",
-     "title": "Controller",
-     "code": "P",
-     "kind": "nákup",
-     "shares": 33.0,
-     "price": 70.14,
-     "after": 299.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000823/wk-form4_1796815858.xml"
-    },
-    {
-     "date": "2026-12-07",
-     "owner": "Chuang Juiping",
-     "title": "VP",
-     "code": "P",
-     "kind": "nákup",
-     "shares": 51.0,
-     "price": 70.14,
-     "after": 149.0,
-     "plan": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000822/wk-form4_1796815852.xml"
     }
    ]
   }
  },
  "SPOT": {
-  "updated": "2026-12-22T21:03:58+00:00",
+  "updated": "2026-12-31T21:34:26+00:00",
   "cik": "0001639920",
   "fundamentals": {
    "ticker": "SPOT",
@@ -5424,7 +5351,7 @@
   }
  },
  "NVO": {
-  "updated": "2026-12-22T21:04:27+00:00",
+  "updated": "2026-12-31T21:34:48+00:00",
   "cik": "0000353278",
   "fundamentals": {
    "ticker": "NVO",
@@ -5457,6 +5384,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-23",
+    "form": "6-K",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326008244/f6k_122326.htm"
+   },
    {
     "date": "2026-12-18",
     "form": "6-K",
@@ -5540,12 +5473,6 @@
     "form": "6-K",
     "desc": "",
     "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326006585/f6k_101226.htm"
-   },
-   {
-    "date": "2026-10-06",
-    "form": "6-K",
-    "desc": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326006440/f6k_100526.htm"
    }
   ],
   "insiders": {
@@ -5560,7 +5487,7 @@
   }
  },
  "GOOG": {
-  "updated": "2026-12-22T21:03:25+00:00",
+  "updated": "2026-12-31T21:33:58+00:00",
   "cik": "0001652044",
   "fundamentals": {
    "ticker": "GOOG",
@@ -5615,6 +5542,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-29",
+    "form": "8-K",
+    "desc": "kyberincident",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+   },
    {
     "date": "2026-11-24",
     "form": "8-K",
@@ -5698,22 +5631,16 @@
     "form": "10-Q",
     "desc": "",
     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000048/goog-20260331.htm"
-   },
-   {
-    "date": "2026-04-29",
-    "form": "8-K",
-    "desc": "výsledky hospodaření",
-    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/goog-20260429.htm"
    }
   ],
   "insiders": {
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 3,
+   "sells": 1,
    "buy_usd": 0,
-   "sell_usd": 137205.0,
-   "sells_10b5_1": 2,
+   "sell_usd": 23916.9,
+   "sells_10b5_1": 0,
    "tx": [
     {
      "date": "2026-12-01",
@@ -5726,36 +5653,12 @@
      "after": 19075.0,
      "plan": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526485640/ownership.xml"
-    },
-    {
-     "date": "2026-11-12",
-     "owner": "Hennessy John L.",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 300.0,
-     "price": 300.0,
-     "after": 2919.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526463983/ownership.xml"
-    },
-    {
-     "date": "2026-10-29",
-     "owner": "ARNOLD FRANCES",
-     "title": "Director",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 82.0,
-     "price": 284.0,
-     "after": 19157.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526442116/ownership.xml"
     }
    ]
   }
  },
  "DIS": {
-  "updated": "2026-12-22T21:04:18+00:00",
+  "updated": "2026-12-31T21:34:42+00:00",
   "cik": "0001744489",
   "fundamentals": {
    "ticker": "DIS",
@@ -6053,7 +5956,7 @@
   }
  },
  "META": {
-  "updated": "2026-12-22T21:03:30+00:00",
+  "updated": "2026-12-31T21:34:04+00:00",
   "cik": "0001326801",
   "fundamentals": {
    "ticker": "META",
@@ -6199,11 +6102,131 @@
    "days": 120,
    "filings_checked": 25,
    "buys": 0,
-   "sells": 54,
+   "sells": 55,
    "buy_usd": 0,
-   "sell_usd": 32701100.0,
-   "sells_10b5_1": 45,
+   "sell_usd": 21803700.0,
+   "sells_10b5_1": 54,
    "tx": [
+    {
+     "date": "2026-12-28",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 837.0,
+     "price": 725.77,
+     "after": 5831.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326020033/ownership.xml"
+    },
+    {
+     "date": "2026-12-28",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 82.0,
+     "price": 725.77,
+     "after": 4850.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326020033/ownership.xml"
+    },
+    {
+     "date": "2026-12-28",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 57.0,
+     "price": 725.77,
+     "after": 377.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326020033/ownership.xml"
+    },
+    {
+     "date": "2026-12-28",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 82.0,
+     "price": 725.77,
+     "after": 4850.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326020033/ownership.xml"
+    },
+    {
+     "date": "2026-12-28",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 408.0,
+     "price": 725.77,
+     "after": 71725.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326020033/ownership.xml"
+    },
+    {
+     "date": "2026-12-21",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 837.0,
+     "price": 725.0,
+     "after": 6668.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/ownership.xml"
+    },
+    {
+     "date": "2026-12-21",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 82.0,
+     "price": 725.0,
+     "after": 4932.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/ownership.xml"
+    },
+    {
+     "date": "2026-12-21",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 57.0,
+     "price": 725.0,
+     "after": 434.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/ownership.xml"
+    },
+    {
+     "date": "2026-12-21",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 82.0,
+     "price": 725.0,
+     "after": 4932.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/ownership.xml"
+    },
+    {
+     "date": "2026-12-21",
+     "owner": "Olivan Javier",
+     "title": "Chief Operating Officer",
+     "code": "S",
+     "kind": "prodej",
+     "shares": 408.0,
+     "price": 725.0,
+     "after": 72133.0,
+     "plan": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/ownership.xml"
+    },
     {
      "date": "2026-12-14",
      "owner": "Olivan Javier",
@@ -6563,132 +6586,12 @@
      "after": 15346.0,
      "plan": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017701/ownership.xml"
-    },
-    {
-     "date": "2026-11-16",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 939.0,
-     "price": 640.39,
-     "after": 10853.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017696/ownership.xml"
-    },
-    {
-     "date": "2026-11-16",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 82.0,
-     "price": 640.39,
-     "after": 5342.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017696/ownership.xml"
-    },
-    {
-     "date": "2026-11-16",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 57.0,
-     "price": 640.39,
-     "after": 719.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017696/ownership.xml"
-    },
-    {
-     "date": "2026-11-16",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 82.0,
-     "price": 640.39,
-     "after": 5342.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017696/ownership.xml"
-    },
-    {
-     "date": "2026-11-16",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 408.0,
-     "price": 640.39,
-     "after": 74173.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017696/ownership.xml"
-    },
-    {
-     "date": "2026-11-09",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 946.0,
-     "price": 631.03,
-     "after": 3148.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017398/ownership.xml"
-    },
-    {
-     "date": "2026-11-09",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 82.0,
-     "price": 631.03,
-     "after": 5424.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017398/ownership.xml"
-    },
-    {
-     "date": "2026-11-09",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 57.0,
-     "price": 631.03,
-     "after": 776.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017398/ownership.xml"
-    },
-    {
-     "date": "2026-11-09",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 82.0,
-     "price": 631.03,
-     "after": 5424.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017398/ownership.xml"
-    },
-    {
-     "date": "2026-11-09",
-     "owner": "Olivan Javier",
-     "title": "Chief Operating Officer",
-     "code": "S",
-     "kind": "prodej",
-     "shares": 408.0,
-     "price": 631.03,
-     "after": 74581.0,
-     "plan": true,
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017398/ownership.xml"
     }
    ]
   }
  },
  "SMCI": {
-  "updated": "2026-12-22T21:02:46+00:00",
+  "updated": "2026-12-31T21:33:22+00:00",
   "cik": "0001375365",
   "fundamentals": {
    "ticker": "SMCI",
@@ -6741,6 +6644,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-23",
+    "form": "DEF 14A",
+    "desc": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000029/smci-20261223.htm"
+   },
    {
     "date": "2026-11-06",
     "form": "10-Q",
@@ -6824,12 +6733,6 @@
     "form": "10-Q",
     "desc": "",
     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000014/smci-20260331.htm"
-   },
-   {
-    "date": "2026-05-05",
-    "form": "8-K",
-    "desc": "výsledky hospodaření",
-    "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000013/smci-20260505.htm"
    }
   ],
   "insiders": {
@@ -6881,7 +6784,7 @@
   }
  },
  "TSLA": {
-  "updated": "2026-12-22T21:03:37+00:00",
+  "updated": "2026-12-31T21:34:09+00:00",
   "cik": "0001318605",
   "fundamentals": {
    "ticker": "TSLA",
@@ -7084,7 +6987,7 @@
   }
  },
  "AMD": {
-  "updated": "2026-12-22T21:02:34+00:00",
+  "updated": "2026-12-31T21:33:11+00:00",
   "cik": "0000002488",
   "fundamentals": {
    "ticker": "AMD",
@@ -7229,12 +7132,12 @@
   ],
   "insiders": {
    "days": 120,
-   "filings_checked": 21,
+   "filings_checked": 19,
    "buys": 0,
-   "sells": 104,
+   "sells": 83,
    "buy_usd": 0,
-   "sell_usd": 150636000.0,
-   "sells_10b5_1": 102,
+   "sell_usd": 135586000.0,
+   "sells_10b5_1": 81,
    "tx": [
     {
      "date": "2026-12-15",
@@ -7720,7 +7623,7 @@
   }
  },
  "INTC": {
-  "updated": "2026-12-22T21:02:46+00:00",
+  "updated": "2026-12-31T21:33:21+00:00",
   "cik": "0000050863",
   "fundamentals": {
    "ticker": "INTC",
@@ -7774,6 +7677,12 @@
    }
   },
   "filings": [
+   {
+    "date": "2026-12-31",
+    "form": "8-K",
+    "desc": "změna ve vedení",
+    "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/intc-20261224.htm"
+   },
    {
     "date": "2026-10-30",
     "form": "10-Q",
@@ -7857,12 +7766,6 @@
     "form": "8-K",
     "desc": "Reg FD, jiné události",
     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000044/intc-20260227.htm"
-   },
-   {
-    "date": "2026-01-23",
-    "form": "8-K",
-    "desc": "jiné události",
-    "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000031/intc-20260123.htm"
    }
   ],
   "insiders": {

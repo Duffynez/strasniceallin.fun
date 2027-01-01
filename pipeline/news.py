@@ -7,7 +7,7 @@ pro pražské tituly navíc české RSS (Patria, E15 – robots.txt RSS nezakazu
 Archiv: data/news_archive/<SYM>.json, max 90 dní. Stejný příběh z více médií (podobnost titulků)
 se slučuje do jedné položky; `outlets` = seznam médií, která o něm psala.
 Skóre důležitosti (bez ML): váha zdroje + počet médií + klíčová slova (výsledky, dividenda,
-akvizice, žaloba, CEO…) − clickbait / tržní souhrny. Používá ho x_newsbtc (Detail, Přehled) a x_weekly.
+akvizice, žaloba, CEO…) − clickbait / tržní souhrny. Používá ho x_newsbtc (Detail, Přehled).
 
 Rozsah a rozpočet (71+ tickerů): indexy, kurzy, futures a pákové produkty zprávy nemají (scope.wants_news);
 za běh se stahuje nejvýš MAX_FETCH tickerů (nejstarší archiv napřed) a TIME_CAP sekund, ostatní

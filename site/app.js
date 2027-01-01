@@ -155,12 +155,12 @@ async function route() {
 // Každé rozšíření je samostatný soubor v site/ext/, registruje se přes window.INV.
 // Seznam aktivních je v EXT; pro test lze přidat ?ext=jmeno,jmeno2 do URL.
 // Načítají se v tomto pořadí (async=false) – glossary_a/_b musí běžet před glossary/terms/tooltip.
-const EXT = ['search', 'live', 'notes', 'lookthrough', 'dividends', 'risk', 'weekly',
+const EXT = ['search', 'live', 'notes', 'lookthrough', 'dividends', 'risk',
   'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes',
   'cols_perf', 'cols_fund', 'cols_events', 'variants',
   'glossary_a', 'glossary_b', 'glossary', 'indices', 'cols_custom', 'terms', 'tooltip'];
 // Pořadí odkazů v menu (INV.addView vkládá podle něj); neznámé stránky jdou před Učebnici.
-const NAV_ORDER = { '': 0, indexy: 10, kalendar: 20, makro: 30, dividendy: 40, tyden: 50, ucebnice: 90, nastaveni: 100 };
+const NAV_ORDER = { '': 0, indexy: 10, kalendar: 20, makro: 30, ucebnice: 90, nastaveni: 100 };
 // ---------- registr sloupců tabulky na Přehledu (INV.addColumn) ----------
 const COLGROUPS = ['Základ', 'Výkonnost', 'Riziko a technika', 'Ocenění', 'Fundamenty', 'Dividendy', 'Události a zprávy', 'Analytici', 'ETF', 'Ostatní'];
 const COLTYPES = ['pct', 'pct_plain', 'num', 'px', 'czk', 'big', 'date', 'days', 'text', 'html'];
@@ -170,7 +170,7 @@ function colsSorted() { return [...COLMAP.values()].sort((a, b) => a.order - b.o
 const INV = window.INV = {
   tickerSections: [], portfolioSections: [], chartHooks: [], listHooks: [], macroSections: [], initHooks: [],
   /** Nová stránka #/key, volitelně odkaz v menu. fn(app, arg).
-   *  Pozice v menu: pos (číslo) nebo NAV_ORDER[key], jinak 60 (za Týden, před Učebnici a ⚙). */
+   *  Pozice v menu: pos (číslo) nebo NAV_ORDER[key], jinak 60 (za Makro, před Učebnici a ⚙). */
   addView(key, label, fn, nav = true, pos) {
     routes[key] = fn;
     if (nav && label && !document.querySelector(`#nav a[data-r="${key}"]`)) {

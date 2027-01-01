@@ -199,7 +199,7 @@
     s: 'Fond nevyplácí dividendy – automaticky je reinvestuje a roste tak jeho cena.',
     l: 'U akumulačního fondu nic nepřichází na účet, takže se z dividend v ČR neplatí daň a nemusíš je vykazovat. Zdaníš až případný zisk při prodeji (a po 3 letech držení může být osvobozený – ověř si aktuální pravidla).',
     ex: 'CSPX je akumulační: dividendy firem z S&amp;P 500 (~1,3 % ročně) si fond nechá a nakoupí za ně další akcie.',
-    w: 'V kalendáři dividend akumulační fondy neuvidíš – nevyplácejí nic.',
+    w: 'V kalendáři u akumulačních fondů dividendy neuvidíš – nevyplácejí nic.',
     see: ['etf-acc-dist', 'etf-distribucni'] });
   T({ id: 'etf-distribucni', cat: E, term: 'Distribuční fond (Dist)', al: ['distribuční', 'Distribuční', 'Dist', 'distribuční ETF', 'ETF dist.', 'Dist.'],
     s: 'Fond pravidelně vyplácí dividendy podílníkům, obvykle čtvrtletně nebo pololetně.',
@@ -293,7 +293,7 @@
     s: 'Den, kdy firma dividendu skutečně pošle. Na účet u brokera dorazí obvykle v ten den nebo o pár dní později.',
     l: 'Mezi ex-date a výplatou bývá několik dní až týdnů. Nárok už máš, jen čekáš na peníze. Na webu se nepotvrzené dny výplaty označují vlnovkou „~“.',
     ex: 'Apple: ex-date 12. 5., výplata 15. 5. ČEZ: ex-date v červnu, výplata až v srpnu.',
-    see: ['div-ex-date', 'div-kalendar-prijmu'] });
+    see: ['div-ex-date'] });
   T({ id: 'div-vynos', cat: D, term: 'Dividendový výnos', al: ['Výnos 12M', 'Div. výnos', 'dividendový výnos', 'Výnos div.'],
     s: 'Kolik % z ceny akcie dostaneš za rok na dividendách. Počítá se z výplat za posledních 12 měsíců.',
     l: 'Dividendový výnos = roční dividenda ÷ cena akcie. Výnos 12M bere skutečně vyplacené dividendy za poslední rok. Když cena akcie spadne, výnos „vyskočí“, i když se dividenda nezměnila.',
@@ -341,15 +341,15 @@
     see: ['div-srazkova-dan'] });
   T({ id: 'div-dan-cr', cat: D, term: 'Daň z dividend v ČR', al: ['Čistě po dani v ČR', 'doplatek daně', 'doplatek 15 %'],
     s: 'Dividendy ze zahraničí se v ČR daní 15 %. Co už strhla cizí země, se obvykle započítá, zbytek doplácíš.',
-    l: 'Když zahraniční země strhne méně než 15 % (Británie, Irsko 0 %), musíš rozdíl doplatit v daňovém přiznání. Proto web ukazuje částku „čistě po dani v ČR“ s doplatkem 15 % u UK/IE. Akumulační fondy nic nevyplácejí, takže tu daň nevzniká.',
+    l: 'Když zahraniční země strhne méně než 15 % (Británie, Irsko 0 %), musíš rozdíl doplatit v daňovém přiznání. Akumulační fondy nic nevyplácejí, takže tu daň nevzniká.',
     ex: 'Britská dividenda 1 000 Kč: srážka 0 Kč, v ČR doplatíš 150 Kč → čistě 850 Kč.',
     w: 'Orientačně, nejde o daňové poradenství. Konkrétní povinnost záleží na tvé situaci.',
     see: ['div-srazkova-dan', 'etf-akumulacni'] });
   T({ id: 'div-hrube-ciste', cat: D, term: 'Hrubě a čistě', al: ['Hrubě', 'Čistě', 'hrubě', 'čistě po srážce', 'Čistě po srážce'],
     s: 'Hrubě = dividenda před daněmi. Čistě = co ti skutečně zůstane po srážkové (a případně české) dani.',
-    l: 'Firmy oznamují dividendu vždy hrubě. Na účet ti přijde méně, protože země firmy strhne svou daň. V grafu kalendáře je tmavá část čistý příjem, světlá část daň.',
+    l: 'Firmy oznamují dividendu vždy hrubě. Na účet ti přijde méně, protože země firmy strhne svou daň.',
     ex: 'Hrubě 1 000 Kč, srážka 15 % → čistě 850 Kč.',
-    see: ['div-srazkova-dan', 'div-kalendar-prijmu'] });
+    see: ['div-srazkova-dan'] });
   T({ id: 'div-jistota', cat: D, term: 'Jistota odhadu dividendy', al: ['Jistota', 'Jistota odhadu', 'potvrzeno', 'vyhlášeno'],
     s: '„potvrzeno“ = termín firma oznámila, „odhad“ = dopočítáno z loňska, „vyhlášeno“ = ex-date proběhla, čeká se na výplatu.',
     l: 'Firmy dividendy oznamují postupně, často jen pár týdnů předem. Do té doby web termín odhaduje podle loňska. Jakmile termín vyhlásí kalendář Yahoo nebo firma, změní se štítek na „potvrzeno“.',
@@ -376,12 +376,6 @@
     l: 'Představenstvo zveřejní návrh dividendy obvykle s ročními výsledky. Valná hromada (zpravidla na jaře/v létě) o ní hlasuje. Do schválení se částka může změnit.',
     ex: 'Komerční banka navrhne 82 Kč na akcii při ceně 900 Kč → výnos návrhu ≈ 9,1 %.',
     see: ['cal-valna-hromada', 'div-rozhodny-den'] });
-  T({ id: 'div-kalendar-prijmu', cat: D, term: 'Kalendář dividendových příjmů', al: ['Kalendář příjmů', 'Očekávaný příjem 12M', 'kalendář dividend'],
-    s: 'Graf, kolik korun ti v jednotlivých měsících pravděpodobně přijde na dividendách podle tvého portfolia.',
-    l: 'Web vezme tvoje kusy z portfolia (jen v prohlížeči), očekávané výplaty a dnešní kurz ČNB. Sloupce ukazují měsíc výplaty; tmavá část je čistý příjem, světlá srážková daň.',
-    ex: '100 akcií KO × 0,51 USD × 23 Kč/USD ≈ 1 170 Kč hrubě v dubnu, po 15% srážce ~1 000 Kč.',
-    w: 'Je to odhad – kurz, částky i termíny se mohou změnit.',
-    see: ['div-hrube-ciste', 'div-den-vyplaty'] });
 
   // =====================================================================
   // FUNDAMENTY A OCENĚNÍ (SEC / Yahoo)
@@ -559,17 +553,12 @@
     s: 'Číslo, které zprávy řadí podle toho, kolik médií o nich píše, jestli obsahují důležitá slova a jak důvěryhodný je zdroj.',
     l: 'Skóre se počítá bez AI: více médií se stejným příběhem, klíčová slova (výsledky, dividenda, akvizice, žaloba, vedení) a váha zdroje. Skóre 4 a víc je zvýrazněné.',
     ex: 'Zpráva o akvizici, o které píše 12 médií včetně Reuters, má skóre 5,2; drobný článek jednoho blogu 1,1.',
-    see: ['news-pozornost', 'news-tyden'] });
+    see: ['news-pozornost'] });
   T({ id: 'news-pozornost', cat: U, term: 'Neobvyklá pozornost 🔥', al: ['Neobvyklá pozornost', 'neobvyklá pozornost', '🔥'],
     s: 'Ikona 🔥: o akcii za 48 h píše mnohem víc médií než obvykle a zároveň se cena pohnula výrazně víc než běžně.',
     l: 'Obě podmínky musí platit současně: neobvykle mnoho zmínek v médiích a pohyb ceny několikanásobně větší než běžná denní volatilita. Tak se odfiltruje šum.',
     ex: 'Běžně 3 zmínky za 48 h, teď 20; cena −8 % při běžném pohybu ±2 % → 🔥.',
     see: ['news-skore', 'alert-move-sigma'] });
-  T({ id: 'news-tyden', cat: U, term: 'Týdenní souhrn', al: ['Týdenní souhrn', 'Nejlepší za týden', 'Nejhorší za týden', 'Příští týden'],
-    s: 'Sobotní přehled týdne: nejlepší a nejhorší tickery, kurzy, alerty, insider nákupy, zprávy a co přijde příští týden.',
-    l: 'Souhrn se tvoří v sobotu dopoledne a posílá se do mobilu přes ntfy. Na stránce Týden je archiv starších týdnů. Hodnota tvého portfolia se sem nikdy neukládá.',
-    ex: '50. týden 2026: nejlepší NVDA +8 %, nejhorší KO −3 %, příští týden výsledky MSFT.',
-    see: ['alert-ntfy', 'news-skore'] });
 
   // =====================================================================
   // ALERTY (config/alerts.yml)
@@ -585,7 +574,7 @@
     ex: 'Alert na pokles 10 % zazvoní v pondělí; v úterý a středu i přes další pokles nic nepřijde.',
     see: ['alert-alert'] });
   T({ id: 'alert-ntfy', cat: U, term: 'ntfy (notifikace do mobilu)', al: ['ntfy', 'NTFY_TOPIC'],
-    s: 'Bezplatná aplikace, přes kterou ti chodí alerty a týdenní souhrn jako notifikace do telefonu.',
+    s: 'Bezplatná aplikace, přes kterou ti chodí alerty jako notifikace do telefonu.',
     l: 'V aplikaci ntfy (Android/iOS) si odebíráš „téma“ s dlouhým náhodným jménem. Jméno funguje jako heslo – kdo ho zná, vidí tvé zprávy.',
     ex: 'Téma „jana-x8k2p9q…“ přidáš v aplikaci a alerty začnou chodit.',
     see: ['alert-alert'] });
