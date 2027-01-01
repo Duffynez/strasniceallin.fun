@@ -156,7 +156,7 @@
       const vs = variantsOf(tr.dataset.s).filter(v => v.leverage != null);
       if (!vs.length) return;
       const levs = [...new Set(vs.map(v => v.leverage))].sort((a, b) => (a < 0) - (b < 0) || Math.abs(a) - Math.abs(b));
-      const tip = 'Pákové varianty: ' + vs.map(v => `${v.symbol} ${levTxt(v.leverage)}`).join(', ') + ' – detail na stránce firmy';
+      const tip = 'Pákové varianty: ' + vs.map(v => `${v.symbol} ${levTxt(v.leverage)}`).join(', ') + ' – detail na stránce podkladu';
       tr.querySelector('.sym')?.insertAdjacentHTML('afterend',
         `<span class="x-var-badge${levs.every(l => l < 0) ? ' short' : ''}" title="${esc(tip)}">${levs.map(badgeTxt).join(' · ')}</span>`);
     });
@@ -291,7 +291,7 @@
     const ur = rowOf(u.sym), short = u.lev != null && u.lev < 0;
     const what = u.kind === 'tracks' ? `Pákový produkt ${levTxt(u.lev)}${short ? ' (short)' : ''} na ${esc(u.sym)}` : `Páková varianta ${levTxt(u.lev)}${short ? ' (short)' : ''} na ${esc(u.sym)}`;
     const html = `<div class="banner x-var-banner">${what}${ur && ur.name ? ` <span class="muted">(${esc(ur.name)})</span>` : ''} →
-      <a href="#/t/${encodeURIComponent(u.sym)}">${u.kind === 'tracks' ? 'detail podkladu' : 'detail firmy'}</a>
+      <a href="#/t/${encodeURIComponent(u.sym)}">${u.kind === 'tracks' || (ur && ur.type === 'ETF') ? 'detail podkladu' : 'detail firmy'}</a>
       <span class="small muted">· denně rebalancovaná páka – za delší dobu se výnos liší od ${levTxt(u.lev)} výnosu podkladu</span></div>`;
     return { html, mount: box => {
       const h = document.querySelector('.detail-head');

@@ -17,9 +17,11 @@
 #    jinak „Ostatní“), isin, note, target_weight (cílová váha v %),
 #    buy_below / sell_above (cenový cíl v měně kotace → upozornění na mobil),
 #    alert_pct_from_target (upozornit už při přiblížení na X %, výchozí 3),
-#    variant_of: <SYMBOL> + leverage: 3  = páková/násobená varianta firmy – nezobrazí se jako
-#      řádek Přehledu, ale na detailu firmy v sekci „Pákové varianty“ (záporná páka = short),
-#    tracks: <SYMBOL> + leverage  = pákový produkt na index/ETF – zůstává řádkem a ukáže se i na detailu podkladu,
+#    variant_of: <SYMBOL> + leverage: 3  = páková/násobená varianta firmy nebo ETF – nezobrazí se jako
+#      řádek Přehledu, ale na detailu podkladu v sekci „Pákové varianty“ (záporná páka = short),
+#    tracks: <SYMBOL> + leverage  = pákový produkt na index, jehož podklad se nedá koupit – zůstává řádkem,
+#    Každý pákový produkt má mít variant_of na titul, který se dá koupit na Xetře, v Londýně nebo na NYSE (viz burzy.yml).
+#      Bez něj ho web sám zařadí do skupiny „Násobené bez podkladového titulu“ na konci Přehledu.
 #    leverage bez variant_of/tracks + underlying_name = pákový produkt, jehož podklad ve watchlistu není (např. LABD −3× S&P Biotech),
 #    lookthrough (u ETF zdroj složení: ishares:<id> | vanguard:<id> | xtrackers | amundi | off; justetf jen výslovně – šedá zóna podmínek justETF).
 #  POZOR: repo je veřejné – vše v tomto souboru je vidět. Soukromé poznámky piš na webu (jen v prohlížeči).
@@ -73,11 +75,15 @@ tickers:
     group: "Polovodiče a AI"
     variant_of: INTC
     leverage: 2
+  - symbol: AMAT
+    name: "Applied Materials"
+    group: "Polovodiče a AI"
+    isin: US0382221051
   - symbol: AMA
     name: "Defiance 2× Long AMAT"
     group: "Polovodiče a AI"
+    variant_of: AMAT
     leverage: 2
-    underlying_name: Applied Materials (AMAT)
   - symbol: SMCI
     name: Super Micro Computer
     group: "Polovodiče a AI"
@@ -108,17 +114,6 @@ tickers:
     name: iShares Semiconductor ETF
     group: "Polovodiče a AI"
     isin: US4642875235
-  - symbol: SOXL
-    name: "Direxion 3× Semiconductor Bull"
-    group: "Polovodiče a AI"
-    tracks: "^ICESEMI"            # NYSE (ICE) Semiconductor Index – stejný index sleduje i SOXX
-    leverage: 3
-  - symbol: SOXL.L
-    name: "Leverage Shares 4× Long Semiconductors (USD)"
-    group: "Polovodiče a AI"
-    isin: XS2779861082
-    tracks: "^ICESEMI"            # pozor: 4×, ne 3× (NYSE Semiconductor Leverage 4x)
-    leverage: 4
 
   # === Velké technologie – největší technologické firmy USA a technologické ETF ===
   - symbol: AAPL
@@ -165,21 +160,30 @@ tickers:
   - symbol: IBM
     name: IBM
     group: "Velké technologie"
+  - symbol: MAGZ.L
+    name: "HANetf Defiance Mag7 (USD)"
+    group: "Velké technologie"
+    isin: IE000NFL4BX4
+    note: "Stejných 7 firem se stejnou vahou jako MAG7.L, ale jiný index (Indxx místo Solactive)"
   - symbol: MAG7.L
     name: "Leverage Shares 5× Long Magnificent 7 (USD)"
     group: "Velké technologie"
     isin: XS2779861249
+    variant_of: MAGZ.L
     leverage: 5
-    underlying_name: Solactive Magnificent 7
   - symbol: QDVE.DE
     name: "iShares S&P 500 IT Sector"
     group: "Velké technologie"
     isin: IE00B3WJKG14
+  - symbol: XLK
+    name: "Technology Select Sector SPDR"
+    group: "Velké technologie"
+    isin: US81369Y8030
   - symbol: TECL
     name: "Direxion 3× Technology Bull"
     group: "Velké technologie"
+    variant_of: XLK
     leverage: 3
-    underlying_name: Technology Select Sector Index
 
   # === Internet, média a nové trendy – streaming, sdílená ekonomika, vesmír, kvantové počítače, bitcoinové firmy ===
   - symbol: NFLX
@@ -194,12 +198,16 @@ tickers:
   - symbol: SPOT
     name: Spotify
     group: "Internet, média a nové trendy"
+  - symbol: UBER
+    name: "Uber"
+    group: "Internet, média a nové trendy"
+    isin: US90353T1007
   - symbol: UBR3.L
     name: "Leverage Shares 3× Uber (USD)"
     group: "Internet, média a nové trendy"
     isin: XS2337092550
+    variant_of: UBER
     leverage: 3
-    underlying_name: Uber (UBER)
   - symbol: RKLB
     name: Rocket Lab
     group: "Internet, média a nové trendy"
@@ -212,17 +220,15 @@ tickers:
   - symbol: QTUP
     name: Defiance Pure Quantum ETF
     group: "Internet, média a nové trendy"
-  - symbol: QPUX
-    name: "Defiance 2× Long Pure Quantum"
+  - symbol: MSTR
+    name: "Strategy (MicroStrategy)"
     group: "Internet, média a nové trendy"
-    isin: US88636W1302
-    leverage: 2
-    underlying_name: "koš kvantových firem (Defiance Pure Quantum)"
+    isin: US5949724083
   - symbol: MSTX
     name: "Defiance 2× Long MSTR"
     group: "Internet, média a nové trendy"
+    variant_of: MSTR
     leverage: 2
-    underlying_name: Strategy (MSTR)
 
   # === Obrana, průmysl a energie – evropská zbrojovka, průmysl a energetika ===
   - symbol: RHM.DE
@@ -265,22 +271,37 @@ tickers:
   - symbol: NVO
     name: Novo Nordisk (ADR)
     group: "Spotřebitelé a zdraví"
+  - symbol: XBI
+    name: "SPDR S&P Biotech ETF"
+    group: "Spotřebitelé a zdraví"
+    isin: US78464A8707
   - symbol: LABU
     name: "Direxion 3× S&P Biotech Bull"
     group: "Spotřebitelé a zdraví"
+    variant_of: XBI
     leverage: 3
-    underlying_name: "S&P Biotechnology Select Industry"
   - symbol: LABD
     name: "Direxion 3× S&P Biotech Bear"
     group: "Spotřebitelé a zdraví"
+    variant_of: XBI
     leverage: -3
-    underlying_name: "S&P Biotechnology Select Industry"
 
   # === Indexové ETF a futures – fondy na celý trh (S&P 500, Nasdaq-100) – nejjednodušší dlouhodobá investice ===
   - symbol: SPY
     name: "SPDR S&P 500 ETF"
     group: "Indexové ETF a futures"
     isin: US78462F1030
+  - symbol: UPRO
+    name: "ProShares UltraPro S&P 500 (3×)"
+    group: "Indexové ETF a futures"
+    variant_of: SPY
+    leverage: 3
+  - symbol: SP5Y.L
+    name: "Leverage Shares 5× Long S&P 500 (USD)"
+    group: "Indexové ETF a futures"
+    isin: XS2399364582
+    variant_of: SPY
+    leverage: 5
   - symbol: SXR8.DE
     name: "iShares Core S&P 500 (Acc)"
     group: "Indexové ETF a futures"
@@ -289,38 +310,37 @@ tickers:
     name: Invesco QQQ (Nasdaq-100)
     group: "Indexové ETF a futures"
     isin: US46090E1038
+  - symbol: CNDX.L
+    name: "iShares Nasdaq 100 (Acc, USD)"
+    group: "Indexové ETF a futures"
+    isin: IE00B53SZB19
+  - symbol: TQQQ
+    name: "ProShares UltraPro QQQ (3×)"
+    group: "Indexové ETF a futures"
+    variant_of: CNDX.L
+    leverage: 3
+  - symbol: CIND.L
+    name: "iShares Dow Jones Industrial Average (Acc, USD)"
+    group: "Indexové ETF a futures"
+    isin: IE00B53L4350
+  - symbol: UDOW
+    name: "ProShares UltraPro Dow30 (3× Dow)"
+    group: "Indexové ETF a futures"
+    isin: US74347X8231
+    variant_of: CIND.L
+    leverage: 3
+  - symbol: VGK
+    name: "Vanguard FTSE Europe ETF"
+    group: "Indexové ETF a futures"
+    isin: US9220428745
+  - symbol: EURL
+    name: "Direxion 3× FTSE Europe Bull"
+    group: "Indexové ETF a futures"
+    variant_of: VGK
+    leverage: 3
   - symbol: "ES=F"
     name: "S&P 500 E-mini futures"
     group: "Indexové ETF a futures"
-
-  # === Pákové indexové ETF – násobí denní pohyb indexu (2×–5×) – jen na krátkodobé sázky, dlouhodobě ztrácí ===
-  - symbol: UPRO
-    name: "ProShares UltraPro S&P 500 (3×)"
-    group: "Pákové indexové ETF"
-    tracks: SPY
-    leverage: 3
-  - symbol: SP5Y.L
-    name: "Leverage Shares 5× Long S&P 500 (USD)"
-    group: "Pákové indexové ETF"
-    isin: XS2399364582
-    tracks: SPY
-    leverage: 5
-  - symbol: TQQQ
-    name: "ProShares UltraPro QQQ (3×)"
-    group: "Pákové indexové ETF"
-    tracks: QQQ
-    leverage: 3
-  - symbol: UDOW
-    name: "ProShares UltraPro Dow30 (3× Dow)"
-    group: "Pákové indexové ETF"
-    isin: US74347X8231
-    leverage: 3
-    underlying_name: Dow Jones Industrial Average
-  - symbol: EURL
-    name: "Direxion 3× FTSE Europe Bull"
-    group: "Pákové indexové ETF"
-    leverage: 3
-    underlying_name: FTSE Developed Europe All Cap
 
   # === Měny a krypto – kurzy měn a bitcoin ===
   - symbol: "EURCZK=X"
@@ -335,6 +355,26 @@ tickers:
   - symbol: BTC-USD
     name: Bitcoin
     group: "Měny a krypto"
+
+  # === Násobené bez podkladového titulu – podklad se nedá koupit na Xetře, v Londýně ani na NYSE ===
+  #     Skupina zůstává na Přehledu poslední. Jakmile podklad přibude, přesuň produkt k němu přes variant_of.
+  - symbol: SOXL
+    name: "Direxion 3× Semiconductor Bull"
+    group: "Násobené bez podkladového titulu"
+    tracks: "^ICESEMI"            # NYSE (ICE) Semiconductor Index – stejný index sleduje i SOXX
+    leverage: 3
+  - symbol: SOXL.L
+    name: "Leverage Shares 4× Long Semiconductors (USD)"
+    group: "Násobené bez podkladového titulu"
+    isin: XS2779861082
+    tracks: "^ICESEMI"            # pozor: 4×, ne 3× (NYSE Semiconductor Leverage 4x)
+    leverage: 4
+  - symbol: QPUX
+    name: "Defiance 2× Long Pure Quantum"
+    group: "Násobené bez podkladového titulu"
+    isin: US88636W1302
+    leverage: 2
+    underlying_name: "koš kvantových firem (Defiance Pure Quantum)"
 
   # === Indexy – čisté indexy (symbol začíná ^): nedají se koupit přímo, jen přes ETF/futures. ===
   #     Na webu mají vlastní záložku „Indexy“, na Přehledu se neukazují.
