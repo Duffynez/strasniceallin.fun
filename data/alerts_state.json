@@ -184,7 +184,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:SOXX:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:TECL:20": {
@@ -372,7 +372,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:ES=F::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-30"
  },
  "sma200_cross:^GSPC::below": {
@@ -380,11 +380,11 @@
   "fired": "2026-12-29"
  },
  "sma200_cross:SPY::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-29"
  },
  "sma200_cross:SXR8.DE::above": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:QDVE.DE::below": {
@@ -392,7 +392,7 @@
   "fired": "2026-12-22"
  },
  "sma200_cross:SOXX::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:TECL::below": {
@@ -404,7 +404,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:QQQ::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:TQQQ::below": {
@@ -700,7 +700,7 @@
   "fired": "2026-12-18"
  },
  "sma200_cross:QDVE.DE::above": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-23"
  },
  "sma200_cross:^VIX::below": {
@@ -792,7 +792,7 @@
   "fired": "2026-12-29"
  },
  "new_high_52w:SXR8.DE:": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-30"
  },
  "drawdown:AMAT:20": {
@@ -828,11 +828,11 @@
   "fired": "2027-01-01"
  },
  "sma200_cross:CNDX.L::below": {
-  "active": true,
+  "active": false,
   "fired": "2027-01-01"
  },
  "sma200_cross:CIND.L::below": {
-  "active": true,
+  "active": false,
   "fired": "2027-01-01"
  },
  "sma200_cross:VGK::below": {
