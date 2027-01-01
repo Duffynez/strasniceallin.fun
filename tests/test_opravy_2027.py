@@ -140,3 +140,21 @@ def test_top_stories_no_repeat():
     from pipeline import news
     xs = [{"title": "A b", "url": u, "published": "2026-12-31", "score": 3} for u in ("x", "x", "y")]
     assert len(news.top_stories(xs, "2026-12-01")) == 1
+
+
+def test_fix_jumps_unadjusted_split_and_bad_day():
+    und = pd.Series([100, 101, 102, 101, 103.0], index=pd.bdate_range("2026-08-10", periods=5))
+    x = _px([1900, 1920, 9.7, 9.5, 9.9])
+    x["split"] = [0, 0, 200.0, 0, 0]                                             # Yahoo split ohlásil, ceny nepřepočítal
+    y = prices.fix_jumps(x, und, 2)
+    assert y["close"].iloc[0] == 9.5 and y["close"].iloc[2] == 9.7 and prices.fix_jumps(y, und, 2) is y
+    z = prices.fix_jumps(_px([23.0, 23.5, 0.068, 24.0, 24.5]), und, -3)          # jeden den s chybnou cenou
+    assert list(z["close"]) == [23.0, 23.5, 24.0, 24.5]
+
+
+def test_fix_pence_keeps_consolidation():
+    old, new = [0.17] * 40, [24.0] * 15
+    x = _px(old + new)
+    assert prices.fix_pence(x)["close"].iloc[-1] == 24.0                         # sloučení: platí nová cena
+    g = prices.fix_pence(_px([24.0] * 40 + [0.24] * 3))
+    assert abs(g["close"].iloc[-1] - 24.0) < 1e-9                                # pár dní ve špatné jednotce se opraví

@@ -81,6 +81,13 @@
   const levTxt = l => (isNum(l) ? (l < 0 ? '−×' : '×') + Math.abs(l) : '×?');
   const badgeTxt = l => (l < 0 ? '−' : '') + Math.abs(l) + '×';
 
+  /** „2× · 3× · −3×“; od pěti násobků výš jen rozsahy „2–5× · −2 až −5×“, ať odznak neroztáhne řádek */
+  const badgeList = levs => {
+    if (levs.length < 5) return levs.map(badgeTxt).join(' · ');
+    const rng = (l, neg) => (l.length < 2 ? l.map(badgeTxt).join('') : neg ? `${badgeTxt(l[0]).slice(0, -1)} až ${badgeTxt(l.at(-1))}` : `${l[0]}–${l.at(-1)}×`);
+    return [rng(levs.filter(l => l > 0)), rng(levs.filter(l => l < 0), true)].filter(Boolean).join(' · ');
+  };
+
   // metriky podkladu: summary/detail doplněné o čísla z x_variants.json
   const baseM = (sym, m) => {
     const o = Object.assign({}, m || {}), xu = X && X[sym] && X[sym].underlying;
@@ -153,7 +160,7 @@
       const levs = [...new Set(vs.map(v => v.leverage))].sort((a, b) => (a < 0) - (b < 0) || Math.abs(a) - Math.abs(b));
       const tip = 'Pákové varianty: ' + vs.map(v => `${v.symbol} ${levTxt(v.leverage)}`).join(', ') + ' – detail na stránce podkladu';
       tr.querySelector('.sym')?.insertAdjacentHTML('afterend',
-        `<span class="x-var-badge${levs.every(l => l < 0) ? ' short' : ''}" title="${esc(tip)}">${levs.map(badgeTxt).join(' · ')}</span>`);
+        `<span class="x-var-badge${levs.every(l => l < 0) ? ' short' : ''}" title="${esc(tip)}">${badgeList(levs)}</span>`);
     });
     paint();
     new MutationObserver(paint).observe(tbl, { childList: true });
@@ -173,7 +180,7 @@
       return t.length > 1 ? { t, v } : null;
     } catch { return null; }
   }
-  const COLORS = ['#f59e0b', '#8b5cf6', '#ef4444', '#10b981', '#ec4899', '#14b8a6', '#a3a3a3'];
+  const COLORS = ['#f59e0b', '#8b5cf6', '#ef4444', '#10b981', '#ec4899', '#14b8a6', '#a3a3a3', '#84cc16', '#d946ef', '#92400e', '#0ea5e9'];
 
   function mountChart(box, base, list) {
     const el = box.querySelector('.x-var-chart'), leg = box.querySelector('.x-var-legend'), tb = box.querySelector('.x-var-tb');

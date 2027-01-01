@@ -80,12 +80,15 @@ def _download(symbols: list[str], period: str) -> dict[str, pd.DataFrame]:
 
 def _split(raw: pd.DataFrame, symbols: list[str]) -> dict[str, pd.DataFrame]:
     out = {}
+    meta = read_json(META, {}) or {}
     for s in symbols:
         try:
             sub = raw[s] if isinstance(raw.columns, pd.MultiIndex) else raw
             df = _normalize(sub.dropna(how="all"))
             if s.upper().endswith(".L"):
-                df = fix_pence_dividends(fix_pence(df))
+                if (meta.get(s) or {}).get("currency") in (None, "GBp", "GBP"):   # řady v USD a EUR pence nemají
+                    df = fix_pence(df)
+                df = fix_pence_dividends(df)
             if len(df):
                 out[s] = df
         except KeyError:
@@ -98,7 +101,8 @@ def fix_pence(df: pd.DataFrame) -> pd.DataFrame:
 
     Najde denní skoky blízké 100× / 0,01× a přepočítá dotčené úseky na jednotku VĚTŠINY řádků
     (jednotka posledního dne může být sama chybná). Skutečný pád o 98 % za den je u ETP prakticky
-    jen ukončení produktu, proto je hranice ±0,35 řádu kolem 100×.
+    jen ukončení produktu, proto je hranice ±0,35 řádu kolem 100×. Když nová úroveň trvá už dva týdny, není to
+    chyba, ale sloučení akcií (až 200:1) nebo nový produkt: aktuální ceny se nechají a opravuje se jen starší úsek.
     """
     if df is None or len(df) < 2:
         return df
@@ -108,6 +112,9 @@ def fix_pence(df: pd.DataFrame) -> pd.DataFrame:
     if not step.any():
         return df
     cum = pd.Series(step, index=df.index).cumsum()
+    k = int(np.flatnonzero(step)[-1])
+    if len(df) - k >= 10 and cum.iloc[-1] != cum.mode().iloc[0]:
+        return pd.concat([fix_pence(df.iloc[:k]), df.iloc[k:]])
     cum = cum - cum.mode().iloc[0]
     if not (cum != 0).any():
         return df
@@ -207,9 +214,31 @@ def fix_jumps(df: pd.DataFrame, und: pd.Series | None, lev: float) -> pd.DataFra
 
     Skok, který nejde vysvětlit pákou × pohybem podkladu, se bere jako sloučení N:1 (nebo split 1:N) a starší
     ceny se přepočítají celým N. Skok víc než 200× = jiný (předchozí) produkt pod stejným tickerem → starší
-    historie se zahodí. Skok, který nesedí na žádné celé N, zůstane beze změny."""
+    historie se zahodí. Skok, který nesedí na žádné celé N, zůstane beze změny.
+    Předtím se opraví split, který Yahoo ohlásí, ale starší ceny nepřepočítá, a vyřadí den s chybnou cenou
+    (skok tam a hned zpět, který podklad neudělal)."""
     c = df["close"].astype(float)
     r = c / c.shift()
+
+    def expected(a: int, b: int) -> float:
+        """Kolikrát se měla cena změnit mezi řádky a → b podle podkladu."""
+        if und is None:
+            return 1.0
+        u0, u1 = und[und.index <= df.index[a]], und[und.index <= df.index[b]]
+        return 1 + lev * float(u1.iloc[-1] / u0.iloc[-1] - 1) if len(u0) and len(u1) else 1.0
+
+    near = lambda x, tol: 1 / (1 + tol) < x < 1 + tol
+    for i in np.flatnonzero((r > 1.9) | (r < 0.5)):
+        n = float(df["split"].iloc[i] or 0)
+        if n > 0 and n != 1 and near(float(r.iloc[i]) * n / max(expected(i - 1, i), 0.01), 0.25):
+            df = df.copy()
+            cols = ["open", "high", "low", "close", "adj_close", "dividend"]
+            df[cols] = df[cols].astype(float)
+            df.iloc[:i, [df.columns.get_loc(x) for x in cols]] /= n
+            return fix_jumps(df, und, lev)
+        if i + 1 < len(df) and not near(float(r.iloc[i]) / max(expected(i - 1, i), 0.01), 0.7) and \
+                not near(float(r.iloc[i + 1]), 0.9) and near(float(r.iloc[i] * r.iloc[i + 1]) / max(expected(i - 1, i + 1), 0.01), 0.25):
+            return fix_jumps(df.drop(df.index[i]), und, lev)
     for d in df.index[((r > 2.5) | (r < 0.4)) & df["split"].fillna(0).isin([0, 1])]:
         i = df.index.get_loc(d)
         exp = 1.0

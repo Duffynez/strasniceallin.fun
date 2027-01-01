@@ -18,7 +18,7 @@ import time
 import pandas as pd
 
 from . import alerts, events, fx, macro, metrics, news, prices, scope, sec
-from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config, load_listings, is_index, ORPHAN_GROUP
+from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config, load_leveraged, load_listings, product_symbols, is_index, ORPHAN_GROUP
 
 SEC_CACHE = DATA / "sec_cache.json"
 SEC_V = 3     # zvýšit při změně výpočtu v sec.py -> výkazy se stáhnou znovu
@@ -135,8 +135,9 @@ def place_orphans(tick: list[dict], listings: dict[str, dict]) -> list[dict]:
     """Pákové produkty, jejichž podklad se nedá koupit na Xetře, v Londýně ani na NYSE, přeřadí i s podkladem do
     ORPHAN_GROUP a tu dá na konec seznamu; varianty zůstávají u podkladu. Produkt bez podkladu ve watchlistu
     tam jde sám. Podklad zatím chybějící v burzy.yml se bere jako koupitelný. Je-li podkladem index
-    (^… nebo `index_name`), nikam se nepřesouvá: index se nekupuje, kupují se produkty na něj."""
-    indexes = {t["symbol"] for t in tick if is_index(t["symbol"]) or t.get("index_name")}
+    (^… nebo `index_name`), měna nebo kryptoměna, nikam se nepřesouvá: kupují se produkty na něj."""
+    indexes = {t["symbol"] for t in tick if is_index(t["symbol"]) or t.get("index_name")
+               or scope.sym_kind(t["symbol"]) in ("fx", "crypto")}
     have = {t["symbol"] for t in tick}
     move = set()
     for t in tick:
@@ -150,6 +151,27 @@ def place_orphans(tick: list[dict], listings: dict[str, dict]) -> list[dict]:
         if t["symbol"] in move or t.get("variant_of") in move:
             t["group"] = ORPHAN_GROUP
     return sorted(tick, key=lambda t: t["group"] == ORPHAN_GROUP)
+
+
+def build_leveraged(rows: list[dict], cat: dict[str, list[dict]] | None = None) -> dict:
+    """site/data/x_paky.json: podklad → všechny násobené produkty z config/paky.yml; `symbol` mají ty, které web sleduje.
+    Sledované produkty mimo paky.yml (jen Nasdaq) se připojí s prázdným `items`."""
+    cat = load_leveraged() if cat is None else cat
+    lev = {r["symbol"]: r for r in rows if r.get("variant_of") and r.get("leverage") not in (None, 1, 1.0)}
+    out, seen = {}, set()
+    for r in rows:
+        if r.get("variant_of"):
+            continue
+        ps = []
+        for p in cat.get(r["symbol"], []):
+            s = next((s for s in product_symbols(p) if lev.get(s, {}).get("variant_of") == r["symbol"]), None)
+            seen.add(s)
+            ps.append({**p, "symbol": s})
+        ps += [{"lev": v["leverage"], "name": v["name"], "isin": v.get("isin"), "note": None, "items": [], "symbol": s}
+               for s, v in lev.items() if v["variant_of"] == r["symbol"] and s not in seen]
+        ps.sort(key=lambda p: (p["lev"] < 0, abs(p["lev"])))
+        out[r["symbol"]] = ps
+    return {"underlyings": out}
 
 
 VARIANT_KEYS = ("price", "chg_1d", "ret_1m", "ret_ytd", "ret_1y", "vol_1y", "mdd", "dd_from_ath", "last_date")
@@ -443,6 +465,8 @@ def main(argv=None) -> int:
     except Exception as e:
         log(f"varianty: {e}")
         sources["variants"] = {"ok": False, "err": str(e)}
+
+    write_json(OUT / "x_paky.json", build_leveraged(rows))      # úplný seznam násobených produktů (stránka „Násobené“)
 
     # benchmark mimo watchlist: jen graf pro porovnání
     if bench_sym and bench_sym not in syms and prices.load(bench_sym) is not None:
