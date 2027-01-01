@@ -23,7 +23,6 @@ permissions:
   contents: write      # commit dat (historie cen, stav alertů)
   pages: write
   id-token: write
-  issues: write        # alerty jako Issue (volitelné)
 
 concurrency:
   group: update
@@ -56,7 +55,6 @@ jobs:
       - name: Stáhnout data a vygenerovat stránku
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # "jmeno-dashboard tvuj@email.cz" (SEC to vyžaduje)
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}           # nepovinné – push notifikace
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}           # nepovinné – další záložní zdroj cen
           SITE_URL: ${{ vars.SITE_URL }}                        # nepovinné
