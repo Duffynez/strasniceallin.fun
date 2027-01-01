@@ -25,17 +25,10 @@
 
   add('ulozeno-v-prohlizeci', 'Uloženo v prohlížeči', 'Základy', ['jen v tomto prohlížeči', 'Tento prohlížeč', 'localStorage', 'soukromé'],
     'Data uložená jen v tvém prohlížeči na tomto zařízení. Nikam se neposílají.',
-    P('Soukromé poznámky, cenové hladiny a nastavení sloupců se ukládají do paměti prohlížeče (localStorage). Na jiném počítači nebo v jiném prohlížeči je neuvidíš.',
-      EX('Napíšeš si poznámku k NVDA na notebooku – na mobilu ji nenajdeš, dokud ji tam neimportuješ.'),
-      POZOR('Vymazání dat prohlížeče poznámky smaže. Občas si udělej export.')),
-    ['sifrovani']);
-
-  add('sifrovani', 'Šifrování', 'Základy', ['šifrovaně', 'Export šifrovaně', 'AES-GCM', 'šifrovaný'],
-    'Zamknutí souboru heslem. Bez hesla ho nikdo nepřečte.',
-    P('Export poznámek můžeš zašifrovat heslem (AES-GCM). Soubor pak můžeš bezpečně uložit třeba do cloudu.',
-      EX('Exportuješ poznámky s heslem „moje-dlouhe-heslo-2026“ – kdo soubor najde, uvidí jen nesmyslné znaky.'),
-      POZOR('Heslo nejde obnovit. Když ho zapomeneš, data jsou ztracená.')),
-    ['ulozeno-v-prohlizeci']);
+    P('Nastavení sloupců a zvolená období se ukládají do paměti prohlížeče (localStorage). Na jiném počítači nebo v jiném prohlížeči je neuvidíš.',
+      EX('Vybereš si sloupce Přehledu na notebooku – na mobilu zůstanou výchozí.'),
+      POZOR('Vymazání dat prohlížeče nastavení smaže.')),
+    []);
 
   add('udalosti', 'Události', 'Události a zprávy', ['Události', 'Událost'],
     'Sloupec s nejbližšími důležitými termíny: výsledky 📊, ex-dividenda 💰, nákupy insiderů 👤, varování ⚠.',
@@ -273,7 +266,7 @@
     'P/E počítané z odhadu zisku na příští rok, ne z minulého.',
     P('Forward P/E = cena / očekávaný zisk na akcii za příští fiskální rok (průměr odhadů analytiků).',
       EX('Cena 100 USD, letošní zisk 4 USD (P/E 25), odhad na příští rok 5 USD → Fwd P/E = 20.'),
-      POZOR('Odhady se často mýlí, hlavně u cyklických firem.')),
+      POZOR('Odhady se často mýlí, hlavně u cyklických firem. Když analytici čekají ztrátu, Forward P/E neexistuje. Mají ho jen akcie, ne ETF, indexy nebo krypto.')),
     ['pe', 'eps']);
 
   add('peg', 'PEG', 'Ocenění', ['PEG'],

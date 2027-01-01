@@ -125,3 +125,13 @@ def test_run_without_inputs(tmp_path):
     rows = [row()]
     r = X.run({"out": tmp_path, "rows": rows})
     assert r["ok"] and r["tickers"] == 0 and "c" not in rows[0]
+
+
+def test_forward_pe_sec_companies():
+    sec = {"fundamentals": {"metrics": SEC_M}}
+    # Yahoo forward P/E má přednost před cena / EPS z konsenzu (ten bývá u ADR v jiné měně – NVO v DKK)
+    c = X.columns(row(), sec, None, {"fwd": {"pe": 11.4, "fin_ccy": "DKK"}, "cons": CONS}, FX)
+    assert c["f_pe_fwd"] == 11.4 and "f_pe_fwd_st" not in c
+    assert "f_pe_fwd" not in X.columns(row(), sec, None, {"fwd": {"fin_ccy": "DKK"}, "cons": CONS}, FX)
+    c = X.columns(row(), sec, None, {"fwd": {"state": "loss"}, "cons": CONS}, FX)
+    assert c["f_pe_fwd_st"] == "loss" and "f_pe_fwd" not in c

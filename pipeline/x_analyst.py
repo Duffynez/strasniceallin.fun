@@ -159,6 +159,27 @@ def fetch_raw(sym: str) -> dict:
 
 
 # ---------------- zpracování (bez sítě) ----------------
+def forward_pe(raw: dict, price: float | None) -> dict:
+    """Forward P/E z Yahoo (cena / odhad EPS na příští fiskální rok), přepočtené na dnešní cenu.
+
+    Odhad EPS se bere zpětně z Yahoo P/E a ceny ve stejném okamžiku, takže je vždy v měně kotace
+    (forwardEps i eps_trend bývají u ADR a londýnských titulů v jiné měně).
+    → {"pe": x} | {"state": "loss"} (čeká se ztráta) | {"state": "high"} (> 300) | {} (zdroj ho nemá)
+    """
+    i = raw.get("info") or {}
+    f, eps = _num(i.get("forwardPE")), _num(i.get("forwardEps"))
+    if (f is not None and f < 0) or (eps is not None and eps < 0):
+        return {"state": "loss"}
+    if not f:
+        return {}
+    then, now = _num(i.get("currentPrice")) or _num(i.get("regularMarketPrice")), _num(price)
+    if then and now and 0.5 < now / then < 2:     # větší skok = nejspíš split → Yahoo hodnota beze změny
+        f *= now / then
+    if f > 300:
+        return {"state": "high"}
+    return {"pe": f} if f >= 0.5 else {}
+
+
 def fundamentals(raw: dict, price: float | None, trade_ccy: str | None, fx_now: dict) -> dict | None:
     """Ukazatele s kontrolou věrohodnosti. price = poslední cena z našich dat (měna kotace)."""
     i = raw.get("info") or {}
@@ -222,7 +243,7 @@ def fundamentals(raw: dict, price: float | None, trade_ccy: str | None, fx_now: 
     if mcap is not None and mcap <= 0:
         mcap = None
 
-    out = {"pe": pe, "pe_fwd": _rng(i.get("forwardPE"), 0.5, 300), "loss": loss or None, "pb": pb,
+    out = {"pe": pe, "pe_fwd": forward_pe(raw, price).get("pe"), "loss": loss or None, "pb": pb,
            "div_yield": dy, "roe": roe, "roe_src": roe_src, "payout": payout,
            "mcap": mcap, "mcap_ccy": mcap_ccy, "fin_ccy": fin,
            "asof": _epoch_date(i.get("mostRecentQuarter")) or _epoch_date(i.get("lastFiscalYearEnd")),
@@ -421,6 +442,11 @@ def run(ctx) -> dict:
                 if not r.get("pe") and f.get("pe"):
                     r["pe"] = f["pe"]          # sloupec P/E v přehledu i pro akcie bez SEC
         if raw:
+            # forward P/E pro všechny akcie (i ty s fundamenty ze SEC – ty odhady nemají)
+            fwd = forward_pe(raw, price)
+            fin = (raw.get("info") or {}).get("financialCurrency")
+            if fwd or fin:
+                x["fwd"] = {**fwd, **({"fin_ccy": fin} if fin else {})}
             cons = consensus(raw, price)
             if cons:
                 x["cons"] = cons

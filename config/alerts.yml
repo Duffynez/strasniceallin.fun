@@ -47,7 +47,7 @@ rules:
   # konkrétní tickery
   # price_below / price_above fungují dál a jsou totéž co buy_below / sell_above ve watchlistu
   # (stejný klíč → stejný cíl na obou místech se ohlásí jen jednou). Nové cíle raději piš
-  # do watchlist.yml k tickeru – uvidíš je pak i v grafu. Volitelně přidej near_pct: 3.
+  # do watchlist.yml k tickeru. Volitelně přidej near_pct: 3.
   - {type: price_below, symbol: NVDA, value: 120}
   - {type: price_above, symbol: BTC-USD, value: 150000}   # 12/2026 je BTC ~47 000 USD – cíl je daleko, uprav si ho
   - {type: drawdown, symbol: SPY, pct: 10}       # „nakupovací příležitost“ – S&P 500 (benchmark) 10 % pod maximem

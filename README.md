@@ -22,9 +22,9 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 
 ### Co web umí
 
-- **Přehled**: tabulka s filtrem skupin, pole **➕ Přidat ticker** (napíšeš název/ISIN/ticker, dohledá se sám), živé krypto, 📝 u tickerů s poznámkou, zvýraznění blízko cenového cíle, banner při zavřené burze nebo zasedání centrální banky.
+- **Přehled**: tabulka s filtrem skupin, pole **➕ Přidat ticker** (napíšeš název/ISIN/ticker, dohledá se sám), živé krypto, banner při zavřené burze nebo zasedání centrální banky.
 - **Kde koupit**: u každého titulu burza (Xetra, Londýn, NYSE) a ticker, pod kterým se tam obchoduje. Údaje jsou v `config/burzy.yml` a doplňují se ručně, i u nově přidaných tickerů.
-- **Detail**: graf, metriky, fundamenty, insideři, zprávy + složení ETF, dividendy s odhadem, soukromá poznámka a cenové hladiny (čára v grafu), veřejné cíle.
+- **Detail**: graf, metriky, fundamenty vč. forward P/E (Yahoo), insideři, zprávy + složení ETF, dividendy s odhadem.
 - **Portfolio a daně** se zatím vedou mimo web – stránka ukazuje jen sledované tickery, nic o tvých pozicích.
 - **Makro**: teploměr rizika + panel; **Kalendář**: události tickerů + trh.
 
@@ -50,7 +50,6 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 |---|---|
 | přidat/odebrat ticker | Přehled → **➕ Přidat ticker…** → napíšu cokoli („nvidia“, „cez“, ISIN) → otevře se předvyplněný formulář → *Submit*. Workflow symbol dohledá (preferuje EUR řadu ETF na Xetře, Prahu `.PR`, domácí US burzu), doplní název/skupinu/ISIN, přidá a přegeneruje stránku; když je víc možností, napíše je do issue a já odpovím číslem. **Nebo** napíšu volný text rovnou do `config/watchlist.yml` – dohledá se při dalším běhu |
 | cenový cíl s upozorněním | `buy_below: 120` / `sell_above: 200` u tickeru ve `watchlist.yml` (veřejné) |
-| soukromá poznámka | detail tickeru → *Moje poznámka* (jen v prohlížeči, export i šifrovaně) |
 | skupiny, cílové váhy, benchmark, makro panel | `config/watchlist.yml` |
 | upozornění | `config/alerts.yml` (pohyb ±X %, propad od maxima, 52T max, SMA200, výsledky/ex-div za N dní, insider nákup, cenové hranice) |
 | data hned | Actions → Aktualizace dat → Run workflow |

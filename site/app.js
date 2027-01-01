@@ -155,7 +155,7 @@ async function route() {
 // Každé rozšíření je samostatný soubor v site/ext/, registruje se přes window.INV.
 // Seznam aktivních je v EXT; pro test lze přidat ?ext=jmeno,jmeno2 do URL.
 // Načítají se v tomto pořadí (async=false) – glossary_a/_b musí běžet před glossary/terms/tooltip.
-const EXT = ['search', 'live', 'notes', 'lookthrough', 'dividends', 'risk',
+const EXT = ['search', 'live', 'lookthrough', 'dividends', 'risk',
   'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes',
   'cols_perf', 'cols_fund', 'cols_events', 'variants',
   'glossary_a', 'glossary_b', 'glossary', 'indices', 'cols_custom', 'terms', 'tooltip'];
@@ -244,7 +244,7 @@ async function init() {
   $('#gen').textContent = `Aktualizováno ${new Date(S.generated_at).toLocaleString('cs-CZ')} (${ago(S.generated_at)}).`;
   document.body.classList.toggle('blur', localStorage.getItem(LS.blur) === '1');
   $('#blur').onclick = () => { const b = document.body.classList.toggle('blur'); localStorage.setItem(LS.blur, b ? '1' : '0'); };
-  Object.assign(INV.util, { $, esc, safe, fmt, fmtPx, pct, cls, pctTd, czk, big, ago, dcz, spark, getJSON, repo, route, fxAt, xirr, addYears, addDays, download, computePortfolio, splitAdjust, loadTx, staleBanner, LS, encryptText, decryptBlob, isIndex, periodPicker, rangeFrom, isoDate });
+  Object.assign(INV.util, { $, esc, safe, fmt, fmtPx, pct, cls, pctTd, czk, big, ago, dcz, spark, getJSON, fwdPe, repo, route, fxAt, xirr, addYears, addDays, download, computePortfolio, splitAdjust, loadTx, staleBanner, LS, encryptText, decryptBlob, isIndex, periodPicker, rangeFrom, isoDate });
   await loadExt();
   for (const f of INV.initHooks) { try { await f(S); } catch (e) { console.error(e); } }
   window.addEventListener('hashchange', route);
@@ -530,6 +530,17 @@ INV.columnsSelfTest = () => {
 
 // =============== DETAIL TICKERU ===============
 let chart = null;
+/** Forward P/E tickeru jako text do detailu. Stejné číslo jako sloupec „Fwd P/E“ na Přehledu (summary.json → c.f_pe_fwd). */
+function fwdPe(d) {
+  const c = S.tickers.find(t => t.symbol === d.symbol)?.c || {};
+  if (c.f_pe_fwd != null) return fmt(c.f_pe_fwd, 1);
+  const why = c.f_pe_fwd_st === 'loss' ? ['čeká se ztráta', 'Analytici čekají na příští fiskální rok ztrátu, P/E pak nedává smysl.']
+    : c.f_pe_fwd_st === 'high' ? ['přes 300', 'Očekávaný zisk je skoro nulový, přesné číslo nic neříká.']
+    : d.type === 'EQUITY' ? ['bez odhadu', 'Yahoo u tohoto titulu odhad zisku nemá.']
+    : d.type === 'ETF' ? ['u ETF není', 'Forward P/E se počítá z odhadu zisku jedné firmy, u fondů ho zdroj nemá.']
+    : ['není', 'Forward P/E mají jen akcie.'];
+  return `<span class="muted" title="${esc(why[1])}">${why[0]}</span>`;
+}
 async function viewTicker(app, sym) {
   const d = await getJSON(`data/t/${safe(sym)}.json`);
   const m = d.m, f = d.fundamentals?.m, ins = d.insiders, ev = d.events_full || {};
@@ -557,15 +568,16 @@ async function viewTicker(app, sym) {
         ['Od maxima', `${pct(m.dd_from_ath, 1, false)} <span class="muted small">(max ${dcz(m.ath_date)})</span>`],
         ['52T min / max', `${fmtPx(m.lo_52w)} / ${fmtPx(m.hi_52w)}`], [`Beta vs ${esc(S.benchmark)}`, fmt(m.beta_3y, 2)], ['Korelace 3R', fmt(m.corr_3y, 2)],
         ['Dividenda 12M', m.div_ttm ? `${fmt(m.div_ttm, 2)} (${pct(m.div_yield_ttm, 2, false)})` : null],
+        f ? [] : ['Forward P/E', `<span id="fwdpe-alt">${fwdPe(d)}</span>`],   // bez bloku Fundamenty
       ])}
       <p class="small muted">Technické: SMA200 ${fmtPx(m.sma200)} (${m.above_sma200 ? 'cena NAD' : 'cena POD'}),
         RSI14 ${fmt(m.rsi14, 0)}${m.last_cross ? `, poslední ${m.last_cross.type === 'golden' ? 'golden' : 'death'} cross ${dcz(m.last_cross.date)}` : ''}. Pro dlouhodobé investování spíš šum.</p>
       ${f ? `<h2>Fundamenty <span class="small muted">TTM · SEC EDGAR · ${esc(d.fundamentals.last_10x || '')}</span></h2>${kv([
         ['Tržní kapitalizace', big(f.market_cap)], ['Tržby', big(f.revenue)], ['Čistý zisk', big(f.net_income)], ['Free cash flow', big(f.fcf)],
-        ['P/E', fmt(f.pe, 1)], ['P/S', fmt(f.ps, 1)], ['P/B', fmt(f.pb, 1)], ['EV/EBITDA', fmt(f.ev_ebitda, 1)], ['FCF yield', pct(f.fcf_yield, 1, false)],
+        ['P/E', fmt(f.pe, 1)], ['Forward P/E', fwdPe(d)], ['P/S', fmt(f.ps, 1)], ['P/B', fmt(f.pb, 1)], ['EV/EBITDA', fmt(f.ev_ebitda, 1)], ['FCF yield', pct(f.fcf_yield, 1, false)],
         ['Hrubá marže', pct(f.gross_margin, 1, false)], ['Provozní marže', pct(f.operating_margin, 1, false)], ['Čistá marže', pct(f.net_margin, 1, false)],
         ['EPS (zředěný)', fmt(f.eps_diluted, 2)], ['Dluh', big(f.total_debt)], ['Hotovost + inv.', big(f.cash_and_st_inv)],
-      ])}<p class="small muted">Vypočteno z XBRL výkazů 10-K/10-Q (GAAP). Jednorázové položky mohou P/E zkreslit.</p>` : ''}
+      ])}<p class="small muted">Vypočteno z XBRL výkazů 10-K/10-Q (GAAP). Jednorázové položky mohou P/E zkreslit. Forward P/E: odhad analytiků na příští fiskální rok (Yahoo Finance).</p>` : ''}
       ${d.profile?.summary || d.profile?.category ? `<h2>Profil</h2>${kv([['Sektor', esc(d.sector)], ['Odvětví', esc(d.profile.industry)], ['Země', esc(d.profile.country)], ['Kategorie', esc(d.profile.category)], ['Emitent', esc(d.profile.fund_family)], ['TER', d.profile.ter ? fmt(d.profile.ter, 2) + ' %' : null], ['Velikost fondu', big(d.profile.fund_aum)], ['ISIN', esc(d.isin)]])}
         ${d.profile.summary ? `<details><summary>Popis</summary><p class="small">${esc(d.profile.summary)}</p></details>` : ''}${d.profile.website ? `<p class="small"><a href="${esc(d.profile.website)}" rel="noopener">${esc(d.profile.website)}</a></p>` : ''}` : ''}
       </div>
@@ -678,7 +690,7 @@ async function drawChart(d, getRange = () => ({ key: '1R' })) {
 
 // =============== POMOCNÉ FUNKCE (dřív stránka Portfolio) ===============
 // Stránka Portfolio/Daně je z webu odebraná. Funkce níže zůstávají v INV.util, protože je volají rozšíření
-// (dividends, etfprofile, notes – šifrování poznámek, realret/perf/tax/cols_portfolio už nejsou v EXT).
+// (dividends, etfprofile; realret/perf/tax/cols_portfolio už nejsou v EXT).
 
 async function fxAt(cur, date) {
   if (!cur || cur === 'CZK') return 1;

@@ -2,7 +2,7 @@
  * Data: data/x_analyst.json (pipeline/x_analyst.py, zdroj Yahoo Finance). Loga jsou stažená při buildu
  * do data/logos/ – prohlížeč nic nenačítá od třetích stran. Jen informace, ne doporučení. */
 (() => {
-  const { esc, fmt, fmtPx, pct, cls, big, dcz, getJSON } = INV.util;
+  const { esc, fmt, fmtPx, pct, cls, big, dcz, getJSON, fwdPe } = INV.util;
   const css = `<style>
     .x-analyst-logo{width:20px;height:20px;border-radius:4px;object-fit:contain;vertical-align:-4px;margin-right:6px;background:#fff}
     .detail-head .x-analyst-logo{width:32px;height:32px;vertical-align:-6px;margin-right:10px}
@@ -39,7 +39,7 @@
     const cur = esc(f.mcap_ccy || d.currency || '');
     const rows = [
       ['P/B', fmt(f.pb, 2), f.bank], ['ROE', f.roe != null ? `<span title="${esc(f.roe_src || '')}">${pct(f.roe, 1, false)}${f.roe_src && !f.roe_src.startsWith('Yahoo') ? '*' : ''}</span>` : null, f.bank],
-      ['P/E', f.pe ? fmt(f.pe, 1) : f.loss ? 'ztráta' : null], ['P/E forward', f.pe_fwd ? fmt(f.pe_fwd, 1) : null],
+      ['P/E', f.pe ? fmt(f.pe, 1) : f.loss ? 'ztráta' : null], ['Forward P/E', fwdPe(d)],
       ['Div. výnos', f.div_yield != null ? pct(f.div_yield, 2, false) : null], ['Výplatní poměr', f.payout ? pct(f.payout, 0, false) : null],
       ['Tržní kapitalizace', f.mcap ? `${big(f.mcap)} ${cur}` : null],
     ];
@@ -92,6 +92,7 @@
           const wrap = document.createElement('div'); wrap.className = 'x-analyst'; wrap.appendChild(fb);
           const prof = [...col.querySelectorAll('h2')].find(h => h.textContent.trim().startsWith('Profil'));
           col.insertBefore(wrap, prof || null);
+          document.getElementById('fwdpe-alt')?.closest('.kv > div')?.remove();   // Forward P/E už je ve Fundamentech
         }
         if (!el.querySelector('.x-analyst')?.textContent.trim()) el.remove();
       }

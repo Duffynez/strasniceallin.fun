@@ -154,3 +154,14 @@ def test_alerts(monkeypatch):
     ctx = {"alerts": {}}
     A._alerts(ctx, res)
     assert ctx["alerts"] == {}
+
+
+def test_forward_pe():
+    i = lambda **k: {"info": {"currentPrice": 100.0, **k}}
+    assert A.forward_pe(i(forwardPE=20.0, forwardEps=5.0), 110.0) == {"pe": pytest.approx(22.0)}   # dnešní cena
+    assert A.forward_pe(i(forwardPE=20.0), 10.0) == {"pe": 20.0}                 # split 10:1 → beze změny
+    assert A.forward_pe(i(forwardPE=-35.0, forwardEps=-1.6), 100.0) == {"state": "loss"}
+    assert A.forward_pe(i(forwardPE=757.0, forwardEps=0.07), 100.0) == {"state": "high"}
+    assert A.forward_pe(i(), 100.0) == {} and A.forward_pe({}, 100.0) == {}
+    # GBp kotace, EPS v GBP: poměr z Yahoo P/E, ne z EPS
+    assert A.forward_pe({"info": {"currentPrice": 2163.0, "forwardPE": 22.6753, "forwardEps": 0.9539}}, 2163.0)["pe"] == pytest.approx(22.6753)
