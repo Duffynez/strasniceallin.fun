@@ -1,5 +1,5 @@
 // Service worker: kostra stránky cache-first, data network-first (offline = poslední známá data).
-const V = 'shell-v17';  // při změně app.js / ext/*.js zvedni verzi
+const V = 'shell-v18';  // při změně app.js / ext/*.js zvedni verzi
 const SHELL = ['./', 'index.html', 'app.js', 'style.css', 'vendor/lightweight-charts.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png',
   ...['search', 'live', 'lookthrough', 'dividends', 'risk',
     'secwarn', 'fundhist', 'czcorp', 'czmacro', 'etfprofile', 'heatmap', 'analyst', 'gold', 'newsbtc', 'quotes', 'cols_perf', 'cols_fund', 'cols_events', 'variants', 'glossary_a', 'glossary_b', 'glossary', 'cols_custom', 'tooltip', 'terms'].map(n => `ext/${n}.js`)];

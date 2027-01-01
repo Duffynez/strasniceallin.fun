@@ -181,7 +181,10 @@
 
   const base = { 'Dividendy': 600, 'Události a zprávy': 700, 'ETF': 800, 'Ostatní': 900 };
   const seen = {};
+  // sloupce, pro které teď žádný titul nemá údaj (české návrhy dividend, cenové cíle), se nenabízejí; s daty se vrátí samy
+  const onlyWithData = new Set(['cz_dps', 'cz_dps_yld', 'o_buy', 'o_buy_d', 'o_sell', 'o_sell_d']);
   for (const col of cols) {
+    if (onlyWithData.has(col.key) && !(INV.S?.tickers || []).some(t => safe(col.get)(t) != null)) continue;
     const order = base[col.group] + (seen[col.group] = (seen[col.group] || 0) + 1);
     const def = { ...col, get: safe(col.get), def: false, order, mobile: false };
     if (col.html) def.html = safeH(col.html);
