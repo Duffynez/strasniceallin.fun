@@ -4912,6 +4912,41 @@
    "v": 2,
    "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated September 7, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: September 7, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Pi",
    "checked": "2027-01-01"
+  },
+  "0001679788-26-000101": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001679788-26-000080": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001193125-26-299667": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001679788-26-000035": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001193125-26-212148": {
+   "ceo": false,
+   "cfo": true,
+   "checked": "2027-01-01"
+  },
+  "0001193125-26-004727": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001193125-25-314935": {
+   "ceo": false,
+   "cfo": true,
+   "checked": "2027-01-01"
   }
  }
 }

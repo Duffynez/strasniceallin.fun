@@ -11629,7 +11629,7 @@
   }
  },
  "XOM": {
-  "updated": "2000-01-01T00:00:00+00:00",
+  "updated": "2027-01-01T20:46:36+00:00",
   "cik": "0002115436",
   "v": 3,
   "fundamentals": {
@@ -11644,27 +11644,39 @@
    "fiscal_year_end": "1231",
    "last_10x": "10-Q 2026-11-02",
    "src": {
+    "revenue": "Revenues | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "net_income": "NetIncomeLoss | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "eps_diluted": "EarningsPerShareDiluted | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "ocf": "NetCashProvidedByUsedInOperatingActivities | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "capex": "PaymentsToAcquirePropertyPlantAndEquipment | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "dna": "DepreciationDepletionAndAmortization | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "dividends_paid": "PaymentsOfDividendsCommonStock | FY + YTD(272d) - YTD_prev | do 2026-09-30",
+    "dps": "CommonStockDividendsPerShareCashPaid | FY + YTD(272d) - YTD_prev | do 2026-09-30",
     "cash": "CashAndCashEquivalentsAtCarryingValue | instant | do 2026-09-30",
+    "st_investments": "ZAHOZENO (zastarale) MarketableSecuritiesCurrent do 2011-06-30",
     "debt_lt": "LongTermDebtAndCapitalLeaseObligations | instant | do 2026-09-30",
     "debt_current": "DebtCurrent | instant | do 2026-09-30",
+    "commercial_paper": "ZAHOZENO (zastarale) CommercialPaper do 2025-12-31",
     "equity": "StockholdersEquity | instant | do 2026-09-30",
     "shares": "dei cover (1 tridy) | k 2026-09-30"
    },
    "metrics": {
-    "revenue": null,
+    "revenue": 396627000000,
     "gross_profit": null,
     "operating_income": null,
-    "net_income": null,
-    "eps_diluted": null,
-    "ocf": null,
-    "capex": null,
-    "dna": null,
+    "net_income": 40622000000,
+    "eps_diluted": 9.72,
+    "ocf": 70589000000,
+    "capex": 27625000000,
+    "dna": 29978000000,
     "shares": 4079222444,
     "equity": 265789000000,
-    "fcf": null,
+    "fcf": 42964000000,
     "ebitda": null,
     "total_debt": 34250000000,
-    "cash_and_st_inv": 12153000000
+    "cash_and_st_inv": 12153000000,
+    "net_margin": 0.1024,
+    "fcf_margin": 0.1083
    }
   },
   "filings": [
