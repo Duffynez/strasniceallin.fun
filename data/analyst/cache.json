@@ -4828,5 +4828,1518 @@
    "file": "MSTR.png",
    "src": "FMP"
   }
+ },
+ "AVGO": {
+  "raw": {
+   "info": {
+    "currentPrice": 386.85,
+    "regularMarketPrice": 386.85,
+    "currency": "USD",
+    "financialCurrency": "USD",
+    "marketCap": 1850681327616,
+    "sharesOutstanding": 4783976303,
+    "trailingPE": 41.5521,
+    "forwardPE": 12.5664,
+    "trailingEps": 9.31,
+    "forwardEps": 30.7844,
+    "priceToBook": 16.4526,
+    "bookValue": 23.513,
+    "dividendRate": 2.88,
+    "dividendYield": 0.74,
+    "trailingAnnualDividendRate": 2.67,
+    "trailingAnnualDividendYield": 0.00678199,
+    "payoutRatio": 0.2793,
+    "returnOnEquity": 0.46925,
+    "returnOnAssets": 0.18409,
+    "industry": "Semiconductors",
+    "sector": "Technology",
+    "numberOfAnalystOpinions": 46,
+    "recommendationMean": 1.3,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 504.284,
+    "targetMedianPrice": 490.0,
+    "targetHighPrice": 690.0,
+    "targetLowPrice": 350.0,
+    "mostRecentQuarter": 1793491200,
+    "lastFiscalYearEnd": 1793491200,
+    "quoteType": "EQUITY",
+    "website": "https://www.broadcom.com"
+   },
+   "targets": {
+    "current": 386.85,
+    "high": 690.0,
+    "low": 350.0,
+    "mean": 504.284,
+    "median": 490.0
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 9.0,
+     "buy": 38.0,
+     "hold": 3.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 8.0,
+     "buy": 39.0,
+     "hold": 3.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 8.0,
+     "buy": 40.0,
+     "hold": 2.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": 4.26172,
+     "7daysAgo": 4.26137,
+     "30daysAgo": 4.08779,
+     "60daysAgo": 4.08779,
+     "90daysAgo": 4.07938,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 4.62402,
+     "7daysAgo": 4.62332,
+     "30daysAgo": 4.4735,
+     "60daysAgo": 4.47971,
+     "90daysAgo": 4.46513,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": 19.748,
+     "7daysAgo": 19.7517,
+     "30daysAgo": 19.3958,
+     "60daysAgo": 19.3958,
+     "90daysAgo": 19.3649,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 30.7844,
+     "7daysAgo": 30.8086,
+     "30daysAgo": 30.1845,
+     "60daysAgo": 30.361,
+     "90daysAgo": 30.273,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 1.0,
+     "upLast30days": 1.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 0.0,
+     "upLast30days": 0.0,
+     "downLast30days": 2.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 1.0,
+     "upLast30days": 1.0,
+     "downLast30days": 3.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 1.0,
+     "upLast30days": 2.0,
+     "downLast30days": 3.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:12+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:14+00:00",
+   "file": "AVGO.png",
+   "src": "FMP"
+  }
+ },
+ "ASML": {
+  "raw": {
+   "info": {
+    "currentPrice": 1354.29,
+    "regularMarketPrice": 1354.29,
+    "currency": "USD",
+    "financialCurrency": "EUR",
+    "marketCap": 521967403008,
+    "sharesOutstanding": 385417742,
+    "trailingPE": 33.3241,
+    "forwardPE": 21.1393,
+    "trailingEps": 40.64,
+    "forwardEps": 64.065,
+    "priceToBook": 1162.86,
+    "bookValue": 1.16462,
+    "dividendRate": 9.31,
+    "dividendYield": 0.69,
+    "trailingAnnualDividendRate": 7.5,
+    "trailingAnnualDividendYield": 0.00548378,
+    "payoutRatio": 0.2226,
+    "returnOnEquity": 0.65636,
+    "returnOnAssets": 0.18277,
+    "industry": "Semiconductor Equipment & Materials",
+    "sector": "Technology",
+    "numberOfAnalystOpinions": 17,
+    "recommendationMean": 1.36585,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 1939.33,
+    "targetMedianPrice": 1992.31,
+    "targetHighPrice": 2773.63,
+    "targetLowPrice": 816.334,
+    "mostRecentQuarter": 1790467200,
+    "lastFiscalYearEnd": 1767139200,
+    "quoteType": "EQUITY",
+    "website": "https://www.asml.com"
+   },
+   "targets": {
+    "current": 1354.29,
+    "high": 2773.63,
+    "low": 816.334,
+    "mean": 1939.33,
+    "median": 1992.31
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 7.0,
+     "buy": 31.0,
+     "hold": 2.0,
+     "sell": 1.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 7.0,
+     "buy": 31.0,
+     "hold": 2.0,
+     "sell": 1.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 7.0,
+     "buy": 31.0,
+     "hold": 2.0,
+     "sell": 1.0,
+     "strongSell": 0.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": 15.3884,
+     "7daysAgo": 15.3884,
+     "30daysAgo": 15.3884,
+     "60daysAgo": 15.3884,
+     "90daysAgo": 13.1423,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 12.9382,
+     "7daysAgo": 12.9382,
+     "30daysAgo": 12.9382,
+     "60daysAgo": 12.9382,
+     "90daysAgo": 12.0861,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": 41.4584,
+     "7daysAgo": 41.4584,
+     "30daysAgo": 41.3806,
+     "60daysAgo": 41.1854,
+     "90daysAgo": 38.3247,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 57.0268,
+     "7daysAgo": 57.1042,
+     "30daysAgo": 56.9449,
+     "60daysAgo": 56.4401,
+     "90daysAgo": 51.7222,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 7.0,
+     "upLast30days": 7.0,
+     "downLast30days": 0.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 6.0,
+     "upLast30days": 6.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 0.0,
+     "upLast30days": 1.0,
+     "downLast30days": 2.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 2.0,
+     "upLast30days": 4.0,
+     "downLast30days": 0.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:12+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:14+00:00",
+   "file": "ASML.png",
+   "src": "FMP"
+  }
+ },
+ "MU": {
+  "raw": {
+   "info": {
+    "currentPrice": 680.03,
+    "regularMarketPrice": 680.03,
+    "currency": "USD",
+    "financialCurrency": "USD",
+    "marketCap": 768879427584,
+    "sharesOutstanding": 1130655076,
+    "trailingPE": 6.13413,
+    "forwardPE": 3.26889,
+    "trailingEps": 110.86,
+    "forwardEps": 208.031,
+    "priceToBook": 4.19027,
+    "bookValue": 162.288,
+    "dividendRate": 0.6,
+    "dividendYield": 0.09,
+    "trailingAnnualDividendRate": 0.6,
+    "trailingAnnualDividendYield": 0.000859328,
+    "payoutRatio": 0.0051,
+    "returnOnEquity": 1.04476,
+    "returnOnAssets": 0.51945,
+    "industry": "Semiconductors",
+    "sector": "Technology",
+    "numberOfAnalystOpinions": 45,
+    "recommendationMean": 1.4375,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 1249.31,
+    "targetMedianPrice": 1150.0,
+    "targetHighPrice": 2000.0,
+    "targetLowPrice": 361.0,
+    "mostRecentQuarter": 1796256000,
+    "lastFiscalYearEnd": 1788393600,
+    "quoteType": "EQUITY",
+    "website": "https://www.micron.com"
+   },
+   "targets": {
+    "current": 680.03,
+    "high": 2000.0,
+    "low": 361.0,
+    "mean": 1249.31,
+    "median": 1150.0
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 9.0,
+     "buy": 33.0,
+     "hold": 6.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 8.0,
+     "buy": 36.0,
+     "hold": 5.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 9.0,
+     "buy": 36.0,
+     "hold": 3.0,
+     "sell": 0.0,
+     "strongSell": 1.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": 43.5917,
+     "7daysAgo": 43.5917,
+     "30daysAgo": 42.0244,
+     "60daysAgo": 42.2498,
+     "90daysAgo": 42.1351,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 47.0316,
+     "7daysAgo": 47.0316,
+     "30daysAgo": 45.5013,
+     "60daysAgo": 46.0005,
+     "90daysAgo": 45.8437,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": 180.216,
+     "7daysAgo": 180.216,
+     "30daysAgo": 174.836,
+     "60daysAgo": 175.41,
+     "90daysAgo": 175.232,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 208.031,
+     "7daysAgo": 205.741,
+     "30daysAgo": 203.994,
+     "60daysAgo": 207.76,
+     "90daysAgo": 205.544,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 0.0,
+     "upLast30days": 1.0,
+     "downLast30days": 3.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 0.0,
+     "upLast30days": 1.0,
+     "downLast30days": 3.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 0.0,
+     "upLast30days": 1.0,
+     "downLast30days": 4.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 0.0,
+     "upLast30days": 1.0,
+     "downLast30days": 4.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:12+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:14+00:00",
+   "file": "MU.png",
+   "src": "FMP"
+  }
+ },
+ "PLTR": {
+  "raw": {
+   "info": {
+    "currentPrice": 210.54,
+    "regularMarketPrice": 210.54,
+    "currency": "USD",
+    "financialCurrency": "USD",
+    "marketCap": 507295596544,
+    "sharesOutstanding": 2306705341,
+    "trailingPE": 138.513,
+    "forwardPE": 82.0451,
+    "trailingEps": 1.52,
+    "forwardEps": 2.56615,
+    "priceToBook": 45.1706,
+    "bookValue": 4.661,
+    "dividendYield": 0.0,
+    "trailingAnnualDividendRate": 0.0,
+    "trailingAnnualDividendYield": 0.0,
+    "payoutRatio": 0.0,
+    "returnOnEquity": 0.40907,
+    "returnOnAssets": 0.19314,
+    "industry": "Software - Infrastructure",
+    "sector": "Technology",
+    "numberOfAnalystOpinions": 33,
+    "recommendationMean": 1.73684,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 224.845,
+    "targetMedianPrice": 235.0,
+    "targetHighPrice": 274.0,
+    "targetLowPrice": 80.0,
+    "mostRecentQuarter": 1790726400,
+    "lastFiscalYearEnd": 1767139200,
+    "quoteType": "EQUITY",
+    "website": "https://www.palantir.com"
+   },
+   "targets": {
+    "current": 210.54,
+    "high": 274.0,
+    "low": 80.0,
+    "mean": 224.845,
+    "median": 235.0
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 4.0,
+     "buy": 24.0,
+     "hold": 7.0,
+     "sell": 1.0,
+     "strongSell": 2.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 3.0,
+     "buy": 23.0,
+     "hold": 8.0,
+     "sell": 1.0,
+     "strongSell": 1.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 3.0,
+     "buy": 19.0,
+     "hold": 9.0,
+     "sell": 1.0,
+     "strongSell": 1.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": 0.52291,
+     "7daysAgo": 0.52291,
+     "30daysAgo": 0.52037,
+     "60daysAgo": 0.45953,
+     "90daysAgo": 0.46381,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 0.52133,
+     "7daysAgo": 0.52133,
+     "30daysAgo": 0.52089,
+     "60daysAgo": 0.47667,
+     "90daysAgo": 0.47367,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": 1.70671,
+     "7daysAgo": 1.70671,
+     "30daysAgo": 1.70498,
+     "60daysAgo": 1.61448,
+     "90daysAgo": 1.62012,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 2.5674,
+     "7daysAgo": 2.5674,
+     "30daysAgo": 2.54935,
+     "60daysAgo": 2.3503,
+     "90daysAgo": 2.34416,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 19.0,
+     "upLast30days": 17.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 12.0,
+     "upLast30days": 11.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 1.0,
+     "upLast30days": 25.0,
+     "downLast30days": 0.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 1.0,
+     "upLast30days": 26.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:12+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:15+00:00",
+   "file": "PLTR.png",
+   "src": "FMP"
+  }
+ },
+ "AMZN": {
+  "raw": {
+   "info": {
+    "currentPrice": 270.02,
+    "regularMarketPrice": 270.02,
+    "currency": "USD",
+    "financialCurrency": "USD",
+    "marketCap": 2919763279872,
+    "sharesOutstanding": 10813138306,
+    "trailingPE": 21.811,
+    "forwardPE": 24.7014,
+    "trailingEps": 12.38,
+    "forwardEps": 10.9314,
+    "priceToBook": 4.75747,
+    "bookValue": 56.757,
+    "dividendYield": 0.0,
+    "trailingAnnualDividendRate": 0.0,
+    "trailingAnnualDividendYield": 0.0,
+    "payoutRatio": 0.0,
+    "returnOnEquity": 0.27416,
+    "returnOnAssets": 0.06618,
+    "industry": "Internet Retail",
+    "sector": "Consumer Cyclical",
+    "numberOfAnalystOpinions": 61,
+    "recommendationMean": 1.31746,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 327.204,
+    "targetMedianPrice": 330.0,
+    "targetHighPrice": 405.0,
+    "targetLowPrice": 230.0,
+    "mostRecentQuarter": 1790726400,
+    "lastFiscalYearEnd": 1767139200,
+    "quoteType": "EQUITY",
+    "website": "https://www.amazon.com"
+   },
+   "targets": {
+    "current": 270.02,
+    "high": 405.0,
+    "low": 230.0,
+    "mean": 327.204,
+    "median": 330.0
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 14.0,
+     "buy": 46.0,
+     "hold": 3.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 14.0,
+     "buy": 45.0,
+     "hold": 3.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 16.0,
+     "buy": 43.0,
+     "hold": 2.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": 2.39295,
+     "7daysAgo": 2.39362,
+     "30daysAgo": 2.39514,
+     "60daysAgo": 2.41087,
+     "90daysAgo": 2.43431,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 2.30073,
+     "7daysAgo": 2.3004,
+     "30daysAgo": 2.30108,
+     "60daysAgo": 2.29306,
+     "90daysAgo": 2.35766,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": 12.7981,
+     "7daysAgo": 12.7986,
+     "30daysAgo": 12.7986,
+     "60daysAgo": 12.8171,
+     "90daysAgo": 12.9036,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 10.699,
+     "7daysAgo": 10.6962,
+     "30daysAgo": 10.6704,
+     "60daysAgo": 10.6588,
+     "90daysAgo": 10.5312,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 1.0,
+     "upLast30days": 1.0,
+     "downLast30days": 4.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 1.0,
+     "upLast30days": 6.0,
+     "downLast30days": 5.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 1.0,
+     "upLast30days": 2.0,
+     "downLast30days": 3.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 1.0,
+     "upLast30days": 4.0,
+     "downLast30days": 2.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:12+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:15+00:00",
+   "file": "AMZN.png",
+   "src": "FMP"
+  }
+ },
+ "COIN": {
+  "raw": {
+   "info": {
+    "currentPrice": 94.46,
+    "regularMarketPrice": 94.46,
+    "currency": "USD",
+    "financialCurrency": "USD",
+    "marketCap": 25009553408,
+    "sharesOutstanding": 223729527,
+    "forwardPE": 41.5112,
+    "trailingEps": -2.77,
+    "forwardEps": 2.27553,
+    "priceToBook": 1.79401,
+    "bookValue": 52.653,
+    "dividendYield": 0.0,
+    "trailingAnnualDividendRate": 0.0,
+    "trailingAnnualDividendYield": 0.0,
+    "payoutRatio": 0.0,
+    "returnOnEquity": -0.04683,
+    "returnOnAssets": 0.00014,
+    "industry": "Financial Data & Stock Exchanges",
+    "sector": "Financial Services",
+    "numberOfAnalystOpinions": 35,
+    "recommendationMean": 1.84615,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 165.59,
+    "targetMedianPrice": 151.0,
+    "targetHighPrice": 280.0,
+    "targetLowPrice": 85.0,
+    "mostRecentQuarter": 1790726400,
+    "lastFiscalYearEnd": 1767139200,
+    "quoteType": "EQUITY",
+    "website": "https://www.coinbase.com"
+   },
+   "targets": {
+    "current": 94.46,
+    "high": 280.0,
+    "low": 85.0,
+    "mean": 165.59,
+    "median": 151.0
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 4.0,
+     "buy": 22.0,
+     "hold": 11.0,
+     "sell": 1.0,
+     "strongSell": 1.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 5.0,
+     "buy": 22.0,
+     "hold": 9.0,
+     "sell": 2.0,
+     "strongSell": 1.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 4.0,
+     "buy": 19.0,
+     "hold": 13.0,
+     "sell": 1.0,
+     "strongSell": 1.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": -0.08323,
+     "7daysAgo": -0.10704,
+     "30daysAgo": -0.07532,
+     "60daysAgo": -0.09712,
+     "90daysAgo": 0.10239,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 0.26414,
+     "7daysAgo": 0.2355,
+     "30daysAgo": 0.31328,
+     "60daysAgo": 0.35505,
+     "90daysAgo": 0.55374,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": -0.26711,
+     "7daysAgo": -0.28929,
+     "30daysAgo": -0.27335,
+     "60daysAgo": -0.35878,
+     "90daysAgo": -1.94429,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 2.27553,
+     "7daysAgo": 2.2341,
+     "30daysAgo": 2.53572,
+     "60daysAgo": 2.78251,
+     "90daysAgo": 3.00136,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 1.0,
+     "upLast30days": 1.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 0.0,
+     "upLast30days": 0.0,
+     "downLast30days": 2.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 1.0,
+     "upLast30days": 1.0,
+     "downLast30days": 2.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 1.0,
+     "upLast30days": 2.0,
+     "downLast30days": 3.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:13+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:15+00:00",
+   "file": "COIN.png",
+   "src": "FMP"
+  }
+ },
+ "XOM": {
+  "raw": {
+   "info": {
+    "currentPrice": 163.73,
+    "regularMarketPrice": 163.73,
+    "currency": "USD",
+    "financialCurrency": "USD",
+    "marketCap": 667891073024,
+    "sharesOutstanding": 4079222444,
+    "trailingPE": 16.8446,
+    "forwardPE": 13.4464,
+    "trailingEps": 9.72,
+    "forwardEps": 12.1765,
+    "priceToBook": 2.51285,
+    "bookValue": 65.157,
+    "dividendRate": 4.28,
+    "dividendYield": 2.61,
+    "trailingAnnualDividendRate": 4.12,
+    "trailingAnnualDividendYield": 0.025462,
+    "payoutRatio": 0.4239,
+    "returnOnEquity": 0.15528,
+    "returnOnAssets": 0.06753,
+    "industry": "Oil & Gas Integrated",
+    "sector": "Energy",
+    "numberOfAnalystOpinions": 23,
+    "recommendationMean": 2.33333,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 183.391,
+    "targetMedianPrice": 182.0,
+    "targetHighPrice": 213.0,
+    "targetLowPrice": 162.0,
+    "mostRecentQuarter": 1790726400,
+    "lastFiscalYearEnd": 1767139200,
+    "quoteType": "EQUITY",
+    "website": "https://corporate.exxonmobil.com"
+   },
+   "targets": {
+    "current": 163.73,
+    "high": 213.0,
+    "low": 162.0,
+    "mean": 183.391,
+    "median": 182.0
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 4.0,
+     "buy": 7.0,
+     "hold": 16.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 3.0,
+     "buy": 6.0,
+     "hold": 17.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 3.0,
+     "buy": 6.0,
+     "hold": 17.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": 3.93242,
+     "7daysAgo": 3.96464,
+     "30daysAgo": 4.09346,
+     "60daysAgo": 3.88846,
+     "90daysAgo": 3.2454,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 3.41525,
+     "7daysAgo": 3.42713,
+     "30daysAgo": 3.46335,
+     "60daysAgo": 3.36316,
+     "90daysAgo": 2.89346,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": 13.4579,
+     "7daysAgo": 13.4928,
+     "30daysAgo": 13.6799,
+     "60daysAgo": 13.2659,
+     "90daysAgo": 12.1848,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 12.1765,
+     "7daysAgo": 12.1821,
+     "30daysAgo": 12.3473,
+     "60daysAgo": 12.0133,
+     "90daysAgo": 11.1651,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 0.0,
+     "upLast30days": 5.0,
+     "downLast30days": 2.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 2.0,
+     "upLast30days": 7.0,
+     "downLast30days": 4.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 1.0,
+     "upLast30days": 6.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 2.0,
+     "upLast30days": 9.0,
+     "downLast30days": 5.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:13+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:16+00:00",
+   "file": "XOM.png",
+   "src": "FMP"
+  }
+ },
+ "LLY": {
+  "raw": {
+   "info": {
+    "currentPrice": 1326.73,
+    "regularMarketPrice": 1326.73,
+    "currency": "USD",
+    "financialCurrency": "USD",
+    "marketCap": 1181778182144,
+    "sharesOutstanding": 890745031,
+    "trailingPE": 43.0617,
+    "forwardPE": 26.0707,
+    "trailingEps": 30.81,
+    "forwardEps": 50.8896,
+    "priceToBook": 29.3609,
+    "bookValue": 45.187,
+    "dividendRate": 7.96,
+    "dividendYield": 0.6,
+    "trailingAnnualDividendRate": 6.69,
+    "trailingAnnualDividendYield": 0.00499533,
+    "payoutRatio": 0.2171,
+    "returnOnEquity": 0.86024,
+    "returnOnAssets": 0.21062,
+    "industry": "Drug Manufacturers - General",
+    "sector": "Healthcare",
+    "numberOfAnalystOpinions": 30,
+    "recommendationMean": 1.625,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 1531.43,
+    "targetMedianPrice": 1600.0,
+    "targetHighPrice": 1795.0,
+    "targetLowPrice": 960.0,
+    "mostRecentQuarter": 1790726400,
+    "lastFiscalYearEnd": 1767139200,
+    "quoteType": "EQUITY",
+    "website": "https://www.lilly.com"
+   },
+   "targets": {
+    "current": 1326.73,
+    "high": 1795.0,
+    "low": 960.0,
+    "mean": 1531.43,
+    "median": 1600.0
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 5.0,
+     "buy": 21.0,
+     "hold": 4.0,
+     "sell": 1.0,
+     "strongSell": 1.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 5.0,
+     "buy": 20.0,
+     "hold": 4.0,
+     "sell": 1.0,
+     "strongSell": 1.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 6.0,
+     "buy": 20.0,
+     "hold": 3.0,
+     "sell": 1.0,
+     "strongSell": 1.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": 11.2617,
+     "7daysAgo": 11.2532,
+     "30daysAgo": 11.2624,
+     "60daysAgo": 10.1688,
+     "90daysAgo": 10.0625,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 11.0822,
+     "7daysAgo": 10.94,
+     "30daysAgo": 10.9367,
+     "60daysAgo": 10.0867,
+     "90daysAgo": 9.955,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": 35.6315,
+     "7daysAgo": 35.6229,
+     "30daysAgo": 35.482,
+     "60daysAgo": 34.1974,
+     "90daysAgo": 36.9322,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 50.8896,
+     "7daysAgo": 51.1055,
+     "30daysAgo": 51.0776,
+     "60daysAgo": 47.3878,
+     "90daysAgo": 47.5095,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 0.0,
+     "upLast30days": 2.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 2.0,
+     "upLast30days": 2.0,
+     "downLast30days": 0.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 0.0,
+     "upLast30days": 5.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 1.0,
+     "upLast30days": 5.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:13+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:16+00:00",
+   "file": "LLY.png",
+   "src": "FMP"
+  }
+ },
+ "RACE": {
+  "raw": {
+   "info": {
+    "currentPrice": 408.39,
+    "regularMarketPrice": 408.39,
+    "currency": "USD",
+    "financialCurrency": "EUR",
+    "marketCap": 71464165376,
+    "sharesOutstanding": 174989983,
+    "trailingPE": 36.8916,
+    "forwardPE": 33.1185,
+    "trailingEps": 11.07,
+    "forwardEps": 12.3312,
+    "priceToBook": 16.3044,
+    "bookValue": 25.0478,
+    "dividendRate": 4.23,
+    "dividendYield": 1.03,
+    "trailingAnnualDividendRate": 3.615,
+    "trailingAnnualDividendYield": 0.00878259,
+    "payoutRatio": 0.3793,
+    "returnOnEquity": 0.43836,
+    "returnOnAssets": 0.13955,
+    "industry": "Auto Manufacturers",
+    "sector": "Consumer Cyclical",
+    "numberOfAnalystOpinions": 12,
+    "recommendationKey": "none",
+    "targetMeanPrice": 444.473,
+    "targetMedianPrice": 444.559,
+    "targetHighPrice": 490.662,
+    "targetLowPrice": 392.164,
+    "mostRecentQuarter": 1790726400,
+    "lastFiscalYearEnd": 1767139200,
+    "quoteType": "EQUITY",
+    "website": "https://www.ferrari.com"
+   },
+   "targets": {
+    "current": 408.39,
+    "high": 490.662,
+    "low": 392.164,
+    "mean": 444.473,
+    "median": 444.559
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 3.0,
+     "buy": 7.0,
+     "hold": 2.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 4.0,
+     "buy": 7.0,
+     "hold": 1.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 4.0,
+     "buy": 7.0,
+     "hold": 1.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": 2.48902,
+     "7daysAgo": 2.49323,
+     "30daysAgo": 2.48852,
+     "60daysAgo": 2.51874,
+     "90daysAgo": 2.51874,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 2.72,
+     "7daysAgo": 2.8,
+     "30daysAgo": 2.8,
+     "60daysAgo": 2.8,
+     "90daysAgo": 2.8,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": 9.92959,
+     "7daysAgo": 9.92486,
+     "30daysAgo": 9.92138,
+     "60daysAgo": 9.85067,
+     "90daysAgo": 9.90035,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 10.9765,
+     "7daysAgo": 10.9926,
+     "30daysAgo": 11.0236,
+     "60daysAgo": 11.0506,
+     "90daysAgo": 10.9863,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 0.0,
+     "upLast30days": 1.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 0.0,
+     "upLast30days": 0.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 1.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 0.0,
+     "upLast30days": 8.0,
+     "downLast30days": 0.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 0.0,
+     "upLast30days": 4.0,
+     "downLast30days": 4.0,
+     "downLast7Days": 2.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:13+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:16+00:00",
+   "file": "RACE.png",
+   "src": "FMP"
+  }
+ },
+ "BRK-B": {
+  "raw": {
+   "info": {
+    "currentPrice": 587.01,
+    "regularMarketPrice": 587.01,
+    "currency": "USD",
+    "financialCurrency": "USD",
+    "marketCap": 1247114035200,
+    "sharesOutstanding": 1403805594,
+    "trailingPE": 16.4291,
+    "forwardPE": 25.7273,
+    "trailingEps": 35.73,
+    "forwardEps": 22.8166,
+    "priceToBook": 0.00109432,
+    "bookValue": 536413.0,
+    "dividendYield": 0.0,
+    "trailingAnnualDividendRate": 0.0,
+    "trailingAnnualDividendYield": 0.0,
+    "payoutRatio": 0.0,
+    "returnOnEquity": 0.10574,
+    "returnOnAssets": 0.05197,
+    "industry": "Insurance - Diversified",
+    "sector": "Financial Services",
+    "numberOfAnalystOpinions": 3,
+    "recommendationKey": "none",
+    "targetMeanPrice": 564.667,
+    "targetMedianPrice": 556.0,
+    "targetHighPrice": 628.0,
+    "targetLowPrice": 510.0,
+    "mostRecentQuarter": 1790726400,
+    "lastFiscalYearEnd": 1767139200,
+    "quoteType": "EQUITY",
+    "website": "https://www.berkshirehathaway.com"
+   },
+   "targets": {
+    "current": 587.01,
+    "high": 628.0,
+    "low": 510.0,
+    "mean": 564.667,
+    "median": 556.0
+   },
+   "rec": [
+    {
+     "index": 0.0,
+     "period": "0m",
+     "strongBuy": 0.0,
+     "buy": 1.0,
+     "hold": 2.0,
+     "sell": 0.0,
+     "strongSell": 1.0
+    },
+    {
+     "index": 1.0,
+     "period": "-1m",
+     "strongBuy": 0.0,
+     "buy": 1.0,
+     "hold": 2.0,
+     "sell": 0.0,
+     "strongSell": 1.0
+    },
+    {
+     "index": 2.0,
+     "period": "-2m",
+     "strongBuy": 0.0,
+     "buy": 2.0,
+     "hold": 2.0,
+     "sell": 0.0,
+     "strongSell": 0.0
+    }
+   ],
+   "eps_trend": {
+    "0q": {
+     "current": 5.43874,
+     "7daysAgo": 5.12358,
+     "30daysAgo": 5.15144,
+     "60daysAgo": 5.15144,
+     "90daysAgo": 5.15144,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "current": 5.46,
+     "7daysAgo": 5.27,
+     "30daysAgo": 5.33648,
+     "60daysAgo": 5.33648,
+     "90daysAgo": 5.33648,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "current": 22.7256,
+     "7daysAgo": 23.1469,
+     "30daysAgo": 22.4164,
+     "60daysAgo": 22.253,
+     "90daysAgo": 22.253,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "current": 22.8166,
+     "7daysAgo": 22.47,
+     "30daysAgo": 22.2159,
+     "60daysAgo": 22.1925,
+     "90daysAgo": 22.1925,
+     "currency": null,
+     "methodology": null
+    }
+   },
+   "eps_rev": {
+    "0q": {
+     "upLast7days": 2.0,
+     "upLast30days": 2.0,
+     "downLast30days": 0.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1q": {
+     "upLast7days": 1.0,
+     "upLast30days": 1.0,
+     "downLast30days": 0.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "0y": {
+     "upLast7days": 1.0,
+     "upLast30days": 2.0,
+     "downLast30days": 1.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    },
+    "+1y": {
+     "upLast7days": 2.0,
+     "upLast30days": 2.0,
+     "downLast30days": 0.0,
+     "downLast7Days": 0.0,
+     "currency": null,
+     "methodology": null
+    }
+   }
+  },
+  "updated": "2027-01-01T20:33:13+00:00",
+  "logo": {
+   "updated": "2027-01-01T20:33:17+00:00",
+   "file": "BRK-B.png",
+   "src": "FMP"
+  }
  }
 }

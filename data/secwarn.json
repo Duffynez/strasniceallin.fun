@@ -3328,6 +3328,838 @@
      ]
     }
    ]
+  },
+  "AVGO": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0001730168",
+   "v": 2,
+   "rows": [
+    {
+     "form": "8-K",
+     "date": "2026-12-09",
+     "acc": "0001730168-26-000089",
+     "doc": "avgo-20261209.htm",
+     "items": [
+      "2.02",
+      "8.01",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-09-02",
+     "acc": "0001730168-26-000076",
+     "doc": "avgo-20260902.htm",
+     "items": [
+      "2.02",
+      "8.01",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-06-03",
+     "acc": "0001730168-26-000051",
+     "doc": "avgo-20260603.htm",
+     "items": [
+      "2.02",
+      "8.01",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-04-02",
+     "acc": "0001193125-26-140574",
+     "doc": "d109450d8k.htm",
+     "items": [
+      "5.02"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-03-04",
+     "acc": "0001730168-26-000011",
+     "doc": "avgo-20260304.htm",
+     "items": [
+      "2.02",
+      "8.01",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-03-02",
+     "acc": "0001193125-26-085656",
+     "doc": "d305325d8k.htm",
+     "items": [
+      "5.02"
+     ]
+    },
+    {
+     "form": "424B5",
+     "date": "2026-01-06",
+     "acc": "0001193125-26-003525",
+     "doc": "d917883d424b5.htm",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2025-12-11",
+     "acc": "0001730168-25-000116",
+     "doc": "avgo-20251211.htm",
+     "items": [
+      "2.02",
+      "8.01",
+      "9.01"
+     ]
+    }
+   ]
+  },
+  "ASML": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0000937966",
+   "v": 2,
+   "rows": [
+    {
+     "form": "6-K",
+     "date": "2026-10-14",
+     "acc": "0001628280-26-065813",
+     "doc": "form6-kquarterlyfilings.htm",
+     "items": []
+    }
+   ]
+  },
+  "MU": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0000723125",
+   "v": 2,
+   "rows": [
+    {
+     "form": "8-K",
+     "date": "2026-12-17",
+     "acc": "0000723125-26-000042",
+     "doc": "mu-20261217.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-11-05",
+     "acc": "0001104659-26-123389",
+     "doc": "tm2629062d1_8k.htm",
+     "items": [
+      "5.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-09-30",
+     "acc": "0000723125-26-000018",
+     "doc": "mu-20260930.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-08-26",
+     "acc": "0001104659-26-101067",
+     "doc": "tm2624017d1_8k.htm",
+     "items": [
+      "5.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-06-24",
+     "acc": "0000723125-26-000013",
+     "doc": "mu-20260624.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-06-09",
+     "acc": "0001104659-26-071845",
+     "doc": "tm2617112d1_8k.htm",
+     "items": [
+      "5.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-03-18",
+     "acc": "0000723125-26-000004",
+     "doc": "mu-20260318.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2025-12-17",
+     "acc": "0000723125-25-000044",
+     "doc": "mu-20251217.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    }
+   ]
+  },
+  "PLTR": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0001321655",
+   "v": 2,
+   "rows": [
+    {
+     "form": "8-K",
+     "date": "2026-11-02",
+     "acc": "0001321655-26-000045",
+     "doc": "pltr-20261102.htm",
+     "items": [
+      "2.02",
+      "7.01",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-08-03",
+     "acc": "0001321655-26-000039",
+     "doc": "pltr-20260803.htm",
+     "items": [
+      "2.02",
+      "7.01",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-05-04",
+     "acc": "0001321655-26-000026",
+     "doc": "pltr-20260504.htm",
+     "items": [
+      "2.02",
+      "7.01",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-02-02",
+     "acc": "0001321655-26-000004",
+     "doc": "pltr-20260202.htm",
+     "items": [
+      "2.02",
+      "7.01",
+      "9.01"
+     ]
+    }
+   ]
+  },
+  "AMZN": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0001018724",
+   "v": 2,
+   "rows": [
+    {
+     "form": "8-K",
+     "date": "2026-10-29",
+     "acc": "0001018724-26-000038",
+     "doc": "amzn-20261029.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "424B5",
+     "date": "2026-09-11",
+     "acc": "0001104659-26-107122",
+     "doc": "tm2624614-3_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2026-09-09",
+     "acc": "0001018724-26-000036",
+     "doc": "amzn-20260908.htm",
+     "items": [
+      "5.02"
+     ]
+    },
+    {
+     "form": "424B5",
+     "date": "2026-09-09",
+     "acc": "0001104659-26-106115",
+     "doc": "tm2624614-1_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2026-07-30",
+     "acc": "0001018724-26-000024",
+     "doc": "amzn-20260730.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "424B5",
+     "date": "2026-07-08",
+     "acc": "0001104659-26-081786",
+     "doc": "tm2619352-2_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "424B5",
+     "date": "2026-07-07",
+     "acc": "0001104659-26-080950",
+     "doc": "tm2619352-1_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "424B5",
+     "date": "2026-06-10",
+     "acc": "0001104659-26-072332",
+     "doc": "tm2613616-2_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2026-06-10",
+     "acc": "0001104659-26-072140",
+     "doc": "tm2613616d4_8k.htm",
+     "items": [
+      "1.01",
+      "2.03",
+      "9.01"
+     ]
+    },
+    {
+     "form": "424B5",
+     "date": "2026-06-08",
+     "acc": "0001104659-26-071190",
+     "doc": "tm2613616-1_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2026-04-29",
+     "acc": "0001018724-26-000012",
+     "doc": "amzn-20260429.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "424B5",
+     "date": "2026-03-13",
+     "acc": "0001104659-26-027669",
+     "doc": "tm266670-6_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "424B5",
+     "date": "2026-03-12",
+     "acc": "0001104659-26-027125",
+     "doc": "tm266670-4_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "424B5",
+     "date": "2026-03-11",
+     "acc": "0001104659-26-026082",
+     "doc": "tm266670-2_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "424B5",
+     "date": "2026-03-10",
+     "acc": "0001104659-26-025560",
+     "doc": "tm266670-3_424b5.htm",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2026-02-27",
+     "acc": "0001104659-26-021050",
+     "doc": "tm267374d1_8k.htm",
+     "items": [
+      "1.01",
+      "7.01",
+      "8.01",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-02-05",
+     "acc": "0001018724-26-000002",
+     "doc": "amzn-20260205.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    }
+   ]
+  },
+  "COIN": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0001679788",
+   "v": 2,
+   "rows": [
+    {
+     "form": "8-K",
+     "date": "2026-11-30",
+     "acc": "0001679788-26-000125",
+     "doc": "coin-20261130.htm",
+     "items": [
+      "5.02"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-10-29",
+     "acc": "0001679788-26-000121",
+     "doc": "coin-20261029.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-10-02",
+     "acc": "0001679788-26-000113",
+     "doc": "coin-20260929.htm",
+     "items": [
+      "5.02"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-09-02",
+     "acc": "0001679788-26-000101",
+     "doc": "coin-20260901.htm",
+     "items": [
+      "5.02"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-07-30",
+     "acc": "0001679788-26-000087",
+     "doc": "coin-20260730.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-07-23",
+     "acc": "0001679788-26-000080",
+     "doc": "coin-20260722.htm",
+     "items": [
+      "5.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-07-09",
+     "acc": "0001193125-26-299667",
+     "doc": "d74758d8k.htm",
+     "items": [
+      "5.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-05-07",
+     "acc": "0001679788-26-000053",
+     "doc": "coin-20260507.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-05-05",
+     "acc": "0001679788-26-000049",
+     "doc": "coin-20260505.htm",
+     "items": [
+      "2.05"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-04-10",
+     "acc": "0001679788-26-000035",
+     "doc": "coin-20260407.htm",
+     "items": [
+      "5.02"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-02-12",
+     "acc": "0001679788-26-000011",
+     "doc": "coin-20260212.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    }
+   ]
+  },
+  "XOM": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0002115436",
+   "v": 2,
+   "rows": [
+    {
+     "form": "8-K",
+     "date": "2026-10-30",
+     "acc": "0002115436-26-000018",
+     "doc": "xom-20261030.htm",
+     "items": [
+      "2.02",
+      "7.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-07-31",
+     "acc": "0002115436-26-000006",
+     "doc": "xom-20260731.htm",
+     "items": [
+      "2.02",
+      "7.01"
+     ]
+    }
+   ]
+  },
+  "LLY": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0000059478",
+   "v": 2,
+   "rows": [
+    {
+     "form": "8-K",
+     "date": "2026-10-29",
+     "acc": "0000059478-26-000104",
+     "doc": "lly-20261029.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "SCHEDULE 13D",
+     "date": "2026-10-16",
+     "acc": "0000059478-26-000095",
+     "doc": "xslSCHEDULE_13D_X02/primary_doc.xml",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2026-08-05",
+     "acc": "0000059478-26-000077",
+     "doc": "lly-20260805.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "SCHEDULE 13D",
+     "date": "2026-07-30",
+     "acc": "0000059478-26-000072",
+     "doc": "xslSCHEDULE_13D_X02/primary_doc.xml",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2026-04-30",
+     "acc": "0000059478-26-000043",
+     "doc": "lly-20260430.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-02-04",
+     "acc": "0000059478-26-000008",
+     "doc": "lly-20260204.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "SCHEDULE 13D",
+     "date": "2026-01-15",
+     "acc": "0001193125-26-013469",
+     "doc": "xslSCHEDULE_13D_X01/primary_doc.xml",
+     "items": []
+    }
+   ]
+  },
+  "RACE": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0001648416",
+   "v": 2,
+   "rows": [
+    {
+     "form": "6-K",
+     "date": "2026-12-17",
+     "acc": "0001648416-26-000153",
+     "doc": "fnvbb171226prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-12-09",
+     "acc": "0001648416-26-000151",
+     "doc": "fnvbb91226prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-11-30",
+     "acc": "0001648416-26-000149",
+     "doc": "fnvbb301126prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-11-23",
+     "acc": "0001648416-26-000147",
+     "doc": "fnvbb231126prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-11-16",
+     "acc": "0001648416-26-000145",
+     "doc": "fnvbb161126prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-11-09",
+     "acc": "0001648416-26-000143",
+     "doc": "fnvbb091126prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-11-03",
+     "acc": "0001628280-26-069195",
+     "doc": "a6-kferrarinvthirdquartere.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-11-03",
+     "acc": "0001648416-26-000141",
+     "doc": "coverfnvq32026resultspress.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-11-02",
+     "acc": "0001648416-26-000138",
+     "doc": "fnvbb21126prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-10-26",
+     "acc": "0001648416-26-000136",
+     "doc": "fnvbb261026prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-10-19",
+     "acc": "0001648416-26-000134",
+     "doc": "fnvbb191026prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-10-16",
+     "acc": "0001648416-26-000132",
+     "doc": "fnvq32026resultstimeprcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-10-13",
+     "acc": "0001648416-26-000129",
+     "doc": "fnvbb121026prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-10-05",
+     "acc": "0001648416-26-000126",
+     "doc": "fnvbb051026prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-09-28",
+     "acc": "0001648416-26-000123",
+     "doc": "fnvbb280926prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-09-21",
+     "acc": "0001648416-26-000121",
+     "doc": "fnvbb210926prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-09-17",
+     "acc": "0001648416-26-000118",
+     "doc": "fnvrakutenset2026engprcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-09-15",
+     "acc": "0001648416-26-000115",
+     "doc": "fnvbb140926prcov.htm",
+     "items": []
+    },
+    {
+     "form": "6-K",
+     "date": "2026-09-08",
+     "acc": "0001648416-26-000113",
+     "doc": "fnvbb070926prcov.htm",
+     "items": []
+    }
+   ]
+  },
+  "BRK-B": {
+   "updated": "2027-01-01T20:32:48+00:00",
+   "cik": "0001067983",
+   "v": 2,
+   "rows": [
+    {
+     "form": "424B5",
+     "date": "2026-11-17",
+     "acc": "0001193125-26-465047",
+     "doc": "d86634d424b5.htm",
+     "items": []
+    },
+    {
+     "form": "424B5",
+     "date": "2026-11-09",
+     "acc": "0001193125-26-452592",
+     "doc": "d86634d424b5.htm",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2026-11-09",
+     "acc": "0001193125-26-452530",
+     "doc": "brka-20261107.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-08-11",
+     "acc": "0001193125-26-344495",
+     "doc": "d159922d8k.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2026-05-07",
+     "acc": "0001193125-26-212148",
+     "doc": "d74313d8k.htm",
+     "items": [
+      "2.02",
+      "5.02",
+      "5.03",
+      "5.07",
+      "9.01"
+     ]
+    },
+    {
+     "form": "424B5",
+     "date": "2026-04-14",
+     "acc": "0001193125-26-154274",
+     "doc": "d81172d424b5.htm",
+     "items": []
+    },
+    {
+     "form": "424B5",
+     "date": "2026-04-02",
+     "acc": "0001193125-26-138654",
+     "doc": "d81172d424b5.htm",
+     "items": []
+    },
+    {
+     "form": "8-K",
+     "date": "2026-03-02",
+     "acc": "0001193125-26-085801",
+     "doc": "d117283d8k.htm",
+     "items": [
+      "2.02",
+      "9.01"
+     ]
+    },
+    {
+     "form": "8-K/A",
+     "date": "2026-01-06",
+     "acc": "0001193125-26-004727",
+     "doc": "d32284d8ka.htm",
+     "items": [
+      "5.02"
+     ]
+    },
+    {
+     "form": "8-K",
+     "date": "2025-12-11",
+     "acc": "0001193125-25-314935",
+     "doc": "d10933d8k.htm",
+     "items": [
+      "5.02",
+      "9.01"
+     ]
+    }
+   ]
   }
  },
  "docs": {
@@ -3939,6 +4771,146 @@
   "0001140361-26-035575": {
    "v": 2,
    "head": "On September 3, 2026, Spotify Technology S.A. (the “Company”) announced the resignation of Heidi O’Neill from the Company’s Board of Directors (the “Board”), effective as of September 3, 2026. Ms. O’Neill’s decision to resign from the Board is not due to any disagreement with the Company. “Heidi has been part of Spotify's story since before we were a public company. For nearly nine years, she brou",
+   "checked": "2027-01-01"
+  },
+  "0001193125-26-140574": {
+   "ceo": true,
+   "cfo": true,
+   "checked": "2027-01-01"
+  },
+  "0001193125-26-085656": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001104659-26-123389": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001104659-26-101067": {
+   "ceo": true,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001104659-26-071845": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001018724-26-000036": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001679788-26-000125": {
+   "ceo": false,
+   "cfo": true,
+   "checked": "2027-01-01"
+  },
+  "0001679788-26-000113": {
+   "ceo": false,
+   "cfo": false,
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000153": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated December 17, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: December 17, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Pi",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000151": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated December 9, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: December 9, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Picc",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000149": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated November 30, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: November 30, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Pi",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000147": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated November 23, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: November 23, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Pi",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000145": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated November 16, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: November 16, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Pi",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000143": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated November 9, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: November 9, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Picc",
+   "checked": "2027-01-01"
+  },
+  "0001628280-26-069195": {
+   "v": 2,
+   "head": "¨ The following exhibit is furnished herewith: Exhibit 99.1 Ferrari N.V. Interim Report at and for the three and nine months ended September 30, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: November 3, 2026 FERRARI N.V. By: /s/ Antonio P",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000141": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated November 3, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: November 3, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Picc",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000138": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated November 2, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: November 2, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Picc",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000136": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated October 26, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: October 26, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Picc",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000134": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated October 19, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: October 19, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Picc",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000132": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated October 16, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: October 16, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Picc",
+   "checked": "2027-01-01"
+  },
+  "0001628280-26-065813": {
+   "v": 2,
+   "head": "IN THE REGISTRATION STATEMENT ON FORM S-8 (FILE NO. 333-203390), THE REGISTRATION STATEMENT ON FORM S-8 (FILE NO. 333-219442), THE REGISTRATION STATEMENT ON FORM S-8 (FILE NO. 333-227464) AND THE REGISTRATION STATEMENT ON FORM S-8 (FILE NO. 333-291580) OF ASML HOLDING N.V. AND IN THE OUTSTANDING PROSPECTUSES CONTAINED IN SUCH REGISTRATION STATEMENTS. Exhibits 99.1 “ASML reports €11.7 billion total",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000129": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated October 12, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: October 12, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Picc",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000126": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated October 5, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: October 5, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Picca ",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000123": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated September 28, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: September 28, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio ",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000121": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated September 21, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: September 21, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio ",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000118": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated September 17, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: September 17, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio ",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000115": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated September 14, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: September 14, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio ",
+   "checked": "2027-01-01"
+  },
+  "0001648416-26-000113": {
+   "v": 2,
+   "head": "o The following exhibit is furnished herewith: Exhibit 99.1 Press release issued by Ferrari N.V. dated September 7, 2026. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Date: September 7, 2026 FERRARI N.V. By: /s/ Antonio Picca Piccon Name: Antonio Pi",
    "checked": "2027-01-01"
   }
  }

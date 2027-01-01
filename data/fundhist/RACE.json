@@ -1,0 +1,43 @@
+{
+ "name": "Ferrari N.V.",
+ "years": [],
+ "fy_end": [],
+ "s": {
+  "revenue": [],
+  "net_income": [],
+  "eps": [],
+  "fcf": [],
+  "dps": [],
+  "div_paid": [],
+  "buyback": [],
+  "shares_dil": []
+ },
+ "dps_est": false,
+ "ttm": {
+  "div_paid": null,
+  "buyback": null,
+  "issuance": null
+ },
+ "ttm_end": null,
+ "shares": [
+  [
+   "2017-12-31",
+   188953874
+  ],
+  [
+   "2018-12-31",
+   187920656
+  ],
+  [
+   "2019-12-31",
+   185283323
+  ],
+  [
+   "2020-12-31",
+   184747890
+  ]
+ ],
+ "updated": "2027-01-01",
+ "cik": "0001648416",
+ "v": 2
+}

@@ -1,0 +1,26 @@
+{
+ "name": "ExxonMobil Holdings Corporation",
+ "years": [],
+ "fy_end": [],
+ "s": {
+  "revenue": [],
+  "net_income": [],
+  "eps": [],
+  "fcf": [],
+  "dps": [],
+  "div_paid": [],
+  "buyback": [],
+  "shares_dil": []
+ },
+ "dps_est": false,
+ "ttm": {
+  "div_paid": null,
+  "buyback": null,
+  "issuance": null
+ },
+ "ttm_end": "2026-09-30",
+ "shares": [],
+ "updated": "2027-01-01",
+ "cik": "0002115436",
+ "v": 2
+}

@@ -842,5 +842,73 @@
  "eps_revision:MSTR:+1y:up": {
   "active": true,
   "fired": "2027-01-01"
+ },
+ "drawdown:ASML:20": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "drawdown:MU:20": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "drawdown:COIN:20": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "drawdown:RACE:20": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:AVGO::above": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:ASML::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:MU::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:PLTR::above": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:AMZN::above": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:COIN::below": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:XOM::above": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:LLY::above": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:RACE::above": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "sma200_cross:BRK-B::above": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "dividend_change:AVGO:raise:2026-12-21": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "eps_revision:ASML:+1y:up": {
+  "active": true,
+  "fired": "2027-01-01"
+ },
+ "eps_revision:COIN:+1y:down": {
+  "active": true,
+  "fired": "2027-01-01"
  }
 }

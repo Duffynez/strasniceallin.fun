@@ -959,7 +959,7 @@ tickers:
     isin: IE00BF03XH11
     variant_of: AMZN
     leverage: 2
-  - symbol: AMZ3.L
+  - symbol: "AMZ3.L"
     name: "Leverage Shares 3× Long Amazon (USD)"
     group: "Velké technologie"
     isin: IE00BK5BZQ82
@@ -1057,7 +1057,7 @@ tickers:
     isin: XS3570713134
     variant_of: COIN
     leverage: 3
-  - symbol: CO3S.L
+  - symbol: "CO3S.L"
     name: "Leverage Shares 3× Short Coinbase (USD)"
     group: "Internet, média a nové trendy"
     isin: XS3107206156
