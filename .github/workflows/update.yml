@@ -37,6 +37,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}     # běh čekající ve frontě musí navázat na data předchozího běhu
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -76,7 +78,7 @@ jobs:
               git rebase --abort 2>/dev/null || true
               [ "$wait" -gt 0 ] && { echo "push selhal, další pokus za $wait s"; sleep "$wait"; }
             done
-            [ "$ok" = 1 ] || echo "::warning::Commit dat se nepodařilo pushnout (GitHub neodpovídá). Stránka se nasadí, data se uloží v příštím běhu."
+            [ "$ok" = 1 ] || echo "::warning::Commit dat se nepodařilo pushnout (GitHub neodpovídá nebo konflikt). Stránka se nasadí, data se uloží v příštím běhu."
           fi
 
       - uses: actions/configure-pages@v6

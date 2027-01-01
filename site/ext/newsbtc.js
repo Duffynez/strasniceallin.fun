@@ -36,8 +36,8 @@
       ${n.hot ? `<div class="banner">🔥 ${esc(hotTitle(n))}</div>` : ''}
       <ul class="news">${n.top.map(x => `<li><span class="x-nb-sc ${x.score >= 4 ? 'hi' : ''}" title="skóre důležitosti">${fmt(x.score, 1)}</span>
         <a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a>${x.kw?.length ? `<span class="x-nb-kw">${esc(x.kw.join(', '))}</span>` : ''}<br>
-        <span class="pill-time">${esc(x.source || '')}${x.n_src > 1 ? ` · <span title="${esc((x.outlets || []).join(', '))}">píše o tom ${x.n_src} médií</span>` : ''} · ${dcz(x.published)}</span></li>`).join('')}</ul>
-      <p class="small muted">Skóre bez AI: počet médií se stejným příběhem, klíčová slova (výsledky, dividenda, akvizice, žaloba, vedení…) a váha zdroje. Archiv ${n.n30} zpráv za 30 dní (Google News, Yahoo, u pražských titulů Patria a E15).</p></div>`;
+        <span class="pill-time">${esc(x.source || '')}${x.n_src > 1 ? ` · <span title="${esc((x.outlets || []).join(', '))}">píše o tom ${x.n_src} ${x.n_src < 5 ? 'média' : 'médií'}</span>` : ''} · ${dcz(x.published)}</span></li>`).join('')}</ul>
+      <p class="small muted">Skóre bez AI: počet médií se stejným příběhem, klíčová slova (výsledky, dividenda, akvizice, žaloba, vedení…) a váha zdroje. Archiv ${n.n30} ${n.n30 === 1 ? 'zprávy' : 'zpráv'} za 30 dní (Google News, Yahoo, u pražských titulů Patria a E15).</p></div>`;
     return { html, mount(el) {   // jeden blok zpráv: důležité nahoře, zbytek rozbalovací
       const old = document.getElementById('d-news'); if (!old) return;
       const ul = old.querySelector('ul.news'), seen = new Set([...el.querySelectorAll('ul.news a')].map(a => a.href));

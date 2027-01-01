@@ -44,7 +44,7 @@ FOMC = {"url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     ("2027-01-26", "2027-01-27"), ("2027-03-16", "2027-03-17"), ("2027-04-27", "2027-04-28"),
     ("2027-06-08", "2027-06-09"), ("2027-07-27", "2027-07-28"), ("2027-09-14", "2027-09-15"),
     ("2027-10-26", "2027-10-27"), ("2027-11-16", "2027-11-17"), ("2028-01-25", "2028-01-26")]}
-# ECB: 2. den měnověpolitického zasedání (rozhodnutí 14:15 SEČ, tisková konference 14:45)
+# ECB: 2. den měnověpolitického zasedání (rozhodnutí 14:15, tisková konference 14:45)
 ECB = {"url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html", "dates": [
     "2026-12-17", "2027-02-04", "2027-03-18", "2027-04-29", "2027-06-10", "2027-07-22", "2027-09-09",
     "2027-10-28", "2027-12-16", "2028-02-03", "2028-03-23", "2028-05-04", "2028-06-08", "2028-07-20",
@@ -263,7 +263,7 @@ def build_events(today: date, live: dict | None = None, horizon: int = HORIZON_D
                    "time_utc": _utc(d2, "14:00", "America/New_York"), "url": FOMC["url"]})
     for d in _merge(ECB["dates"], live.get("ecb")):
         ev.append({"date": d, "kind": "cb", "bank": "ECB", "title": "ECB – rozhodnutí o sazbách",
-                   "note": "rozhodnutí 14:15 SEČ, tisková konference 14:45", "time_utc": _utc(d, "14:15", "Europe/Berlin"),
+                   "note": "rozhodnutí 14:15, tisková konference 14:45", "time_utc": _utc(d, "14:15", "Europe/Berlin"),
                    "url": ECB["url"]})
     for d in CNB["dates"]:
         ev.append({"date": d, "kind": "cb", "bank": "ČNB", "title": "ČNB – měnověpolitické jednání bankovní rady",

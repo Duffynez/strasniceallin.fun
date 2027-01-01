@@ -10,7 +10,7 @@
     const chg = v => `<span class="${U.cls(v)}">${U.pct(v, 1)}</span>`;
     const html = `<div class="cards x-gold">
       <div class="card"><div class="k">Zlato (Kč / trojská unce)</div><div class="v">${U.fmt(G.czk_oz, 0)} Kč</div>
-        <div class="small">${chg(G.chg_1d)} · 1R ${chg(G.chg_1y)} · YTD ${chg(G.chg_ytd)}</div>${U.spark(G.spark, 140, 30)}
+        <div class="small">${chg(G.chg_1d)} · 1R ${chg(G.chg_1y)} · ${U.ytdLabel(G.date)} ${chg(G.chg_ytd)}</div>${U.spark(G.spark, 140, 30)}
         <div class="small muted">${U.dcz(G.date)}</div></div>
       <div class="card"><div class="k">Zlato (Kč / gram)</div><div class="v">${U.fmt(G.czk_g, 0)} Kč</div>
         <div class="small muted">1 oz = ${U.fmt(G.oz_g, 4)} g</div>
@@ -33,7 +33,8 @@
         onChange: async r => {
           const my = ++seq, last = all[all.length - 1][0];
           const from = r.key === 'custom' ? r.from : r.key === 'Max' ? null : U.isoDate ? U.isoDate(U.rangeFrom(r, last)) : r.from;
-          const pts = C.series('GC=F', from, r.to || null);
+          const base = from ? all.filter(x => x[0] <= from).pop()?.[0] || from : null;   // základ = poslední cena k začátku období
+          const pts = C.series('GC=F', base, r.to || null);
           if (pts.length < 2) { res.innerHTML = '<span class="muted">V tomto období nejsou data.</span>'; return; }
           const [d0, p0] = pts[0], [d1, p1] = pts[pts.length - 1];
           const [f0, f1] = await Promise.all([U.fxAt('USD', d0), U.fxAt('USD', d1)]);

@@ -56,6 +56,9 @@ MIN_CHANGE = 0.10  # menší změna počtu akcií q/q = „beze změny“
 
 
 # ---------------- pomocné ----------------
+CACHE_V = 2     # zvýšit při změně extract() -> řady se stáhnou znovu
+
+
 def _d(s: str) -> date:
     return date.fromisoformat(s[:10])
 
@@ -111,7 +114,7 @@ def annual(us_gaap: dict, tags: list[str]) -> dict[int, dict]:
 
 
 def ttm(us_gaap: dict, tags: list[str], ref: date | None):
-    """TTM přes sec.ttm_flow; tag s nejčerstvějším obdobím. Starší než ref o >120 dní → 0 (firma přestala)."""
+    """TTM přes sec.ttm_flow; tag s nejčerstvějším obdobím. Starší než ref o >120 dní → None, o >540 dní → 0 (firma přestala)."""
     best = None
     for tag in tags:
         facts = _units(us_gaap, tag)
@@ -121,7 +124,8 @@ def ttm(us_gaap: dict, tags: list[str], ref: date | None):
     if best is None:
         return None
     if ref and (ref - best[1]).days > 120:
-        return 0.0
+        # přes rok a půl bez údaje = firma přestala; kratší mezera = nejspíš jen změnila štítek výkazu -> nevíme
+        return 0.0 if (ref - best[1]).days > 540 or not best[0] else None
     return best[0]
 
 
@@ -141,9 +145,10 @@ def share_history(facts: dict, splits: list, n: int = 44) -> list[list]:
         v = a["val"][a["end"]]
         if v > 0:
             pts[a["end"]] = v * split_factor(splits, a["end"])
-    if len(pts) >= 4:
-        return [[d, round(v)] for d, v in sorted(pts.items())][-n:]
     an = annual(facts.get("us-gaap", {}), SERIES["shares_dil"][0])
+    last_an = max((f["end"] for f in an.values()), default="")
+    if len(pts) >= 4 and (not last_an or (_d(last_an) - _d(max(pts))).days < 200):   # řada z titulní strany může roky končit (Nike 2015)
+        return [[d, round(v)] for d, v in sorted(pts.items())][-n:]
     return [[f["end"], round(f["val"] * split_factor(splits, f["filed"]))] for _, f in sorted(an.items())][-n:]
 
 
@@ -193,7 +198,7 @@ def extract(facts: dict, splits: list | None = None) -> dict:
             "shares": share_history(facts.get("facts", {}), splits)}
 
 
-def enrich(c: dict, price: float | None, shares_now: float | None) -> dict:
+def enrich(c: dict, price: float | None, shares_now: float | None, div_yield: float | None = None) -> dict:
     """Doplní CAGR, shareholder yield (k aktuální ceně) a změnu počtu akcií."""
     s = c["s"]
     out = {k: c[k] for k in ("name", "years", "fy_end", "s", "dps_est", "ttm_end", "shares")}
@@ -215,6 +220,8 @@ def enrich(c: dict, price: float | None, shares_now: float | None) -> dict:
     t = c.get("ttm") or {}
     mcap = price * shares_now if price and shares_now else None
     div, bb, iss = t.get("div_paid"), t.get("buyback"), t.get("issuance")
+    if div is None and mcap and div_yield:      # výkaz dividendy neuvádí jednoznačně -> podle skutečných výplat
+        div = div_yield * mcap
     net_bb = (bb or 0) - (iss or 0) if bb is not None or iss is not None else None
     y = {"div": div, "buyback": bb, "issuance": iss, "net_buyback": net_bb, "mcap": mcap}
     if mcap:
@@ -410,11 +417,11 @@ def run(ctx: dict) -> dict:
             continue
         p = cache_dir / f"{safe_name(sym)}.json"
         c = cached.get(sym)
-        stale = not c or (_d(today) - _d(c.get("updated", "2000-01-01"))).days >= REFRESH_DAYS
+        stale = not c or c.get("v") != CACHE_V or (_d(today) - _d(c.get("updated", "2000-01-01"))).days >= REFRESH_DAYS
         if stale and not ctx.get("fast") and budget.take():
             try:
                 facts = sec.get_json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{sc['cik']}.json")
-                c = {**extract(facts, _splits(sym)), "updated": today, "cik": sc["cik"]}
+                c = {**extract(facts, _splits(sym)), "updated": today, "cik": sc["cik"], "v": CACHE_V}
                 write_json(p, c, compact=False)
                 fetched += 1
             except Exception as e:
@@ -425,7 +432,7 @@ def run(ctx: dict) -> dict:
         m = rows[sym].get("m") or {}
         fm = ((sc.get("fundamentals") or {}).get("metrics") or {})
         try:
-            out[sym] = enrich(c, m.get("price"), fm.get("shares"))
+            out[sym] = enrich(c, m.get("price"), fm.get("shares"), m.get("div_yield_ttm"))
             out[sym]["cik"] = sc["cik"]
         except Exception as e:
             errs.append(f"{sym} enrich: {e}")

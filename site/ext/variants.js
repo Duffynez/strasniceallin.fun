@@ -24,12 +24,7 @@
     const start = (r, last) => {
       if (!r || r.key === 'Max') return null;
       if (r.key === 'custom') return r.from || null;
-      const d = new Date((last || iso(new Date())).slice(0, 10) + 'T00:00:00Z');
-      if (r.key === 'YTD') return `${d.getUTCFullYear() - 1}-12-31`;
-      const m = /^(\d+)([MR])$/.exec(r.key || '');
-      if (!m) return r.from || null;
-      if (m[2] === 'R') d.setUTCFullYear(d.getUTCFullYear() - +m[1]); else d.setUTCMonth(d.getUTCMonth() - +m[1]);
-      return iso(d);
+      return U().presetFrom(r.key, (last || iso(new Date())).slice(0, 10)) || r.from || null;
     };
     const end = r => (r && r.key === 'custom' && r.to) || null;
     const dcz = x => (U().dcz ? U().dcz(x) : x);
@@ -265,7 +260,7 @@
     }).join('');
     const html = `<section class="x-var-sec"><h2>${title} <span class="small muted">${count} ${count === 1 ? 'produkt' : count < 5 ? 'produkty' : 'produktů'} · srovnání s ${esc(isIdx ? d.index_name || d.name : sym)}</span></h2>
       <div class="scroll"><table class="grid small">
-        <tr><th>Ticker</th><th>Páka</th>${isIdx ? '<th>Kde koupit</th>' : ''}<th>Cena</th><th>1D</th><th>1M</th><th>YTD</th><th>1R</th><th title="Výnos za 1 rok v korunách (kurz ČNB) – jediné číslo, podle kterého jde porovnat fond v eurech s fondem v dolarech">1R v Kč</th>
+        <tr><th>Ticker</th><th>Páka</th>${isIdx ? '<th>Kde koupit</th>' : ''}<th>Cena</th><th>1D</th><th>1M</th><th>${esc(U().ytdLabel())}</th><th>1R</th><th title="Výnos za 1 rok v korunách (kurz ČNB) – jediné číslo, podle kterého jde porovnat fond v eurech s fondem v dolarech">1R v Kč</th>
           <th class="hide-m" title="páka × výnos podkladu za 1 rok">Naivně 1R</th><th title="skutečný výnos 1R minus naivní páka × podklad (záporné = varianta zaostala)">Rozdíl (decay)</th>
           <th class="x-var-pth" title="Výnos za období zvolené u grafu níže (najeď myší na číslo: naivní páka × podklad a rozdíl)">Období</th></tr>
         <tr class="base"><td class="sym">${esc(sym)}<div class="nm">${esc(d.name || '')}</div></td><td>${isIdx ? (d.index_name ? 'bez páky' : 'index') : lev(1)}</td>${isIdx ? (d.index_name ? where(sym) : '<td class="muted small">přímo nejde</td>') : ''}

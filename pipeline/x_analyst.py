@@ -218,6 +218,8 @@ def fundamentals(raw: dict, price: float | None, trade_ccy: str | None, fx_now: 
     # dividendový výnos: roční dividenda / cena; záloha trailing yield (podíl) a dividendYield (yfinance ≥0.2.5 v %)
     dy = None
     rate = _num(i.get("dividendRate")) or _num(i.get("trailingAnnualDividendRate"))
+    if rate is not None and trade in ("GBp", "GBX"):
+        rate *= 100                       # dividenda je v librách, cena v pencích
     if rate is not None and price:
         dy = _rng(rate / price, 0, 0.25)
     if dy is None:

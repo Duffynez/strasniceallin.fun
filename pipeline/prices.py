@@ -21,6 +21,7 @@ from .util import DATA, log, read_json, safe_name, write_json, now_iso
 PRICES = DATA / "prices"
 META = DATA / "meta.json"
 BACKFILL = "backfill.json"           # vedle složky prices: {symbol: kdy se stahovala celá historie}
+REFRESH_DAYS, REFRESH_MAX = 45, 25   # celou historii občas znovu: Yahoo některé dividendy a dny doplní až později
 META_V = 2                         # zvýšit, když přibude pole z Yahoo info -> jednorázová obnova
 COLS = ["open", "high", "low", "close", "adj_close", "volume", "dividend", "split"]
 
@@ -84,7 +85,7 @@ def _split(raw: pd.DataFrame, symbols: list[str]) -> dict[str, pd.DataFrame]:
             sub = raw[s] if isinstance(raw.columns, pd.MultiIndex) else raw
             df = _normalize(sub.dropna(how="all"))
             if s.upper().endswith(".L"):
-                df = fix_pence(df)
+                df = fix_pence_dividends(fix_pence(df))
             if len(df):
                 out[s] = df
         except KeyError:
@@ -118,6 +119,41 @@ def fix_pence(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def fix_pence_dividends(df: pd.DataFrame) -> pd.DataFrame:
+    """Londýnské akcie v pencích: Yahoo u nich odečítá dividendu v librách, tj. 100× menší, a výnos „vč. dividend“
+    je pak skoro bez dividend. Když to u většiny výplat platí, spočítá se adj_close znovu z ceny a dividend."""
+    if df is None or len(df) < 2 or "dividend" not in df:
+        return df
+    c, a = df["close"].to_numpy(float), df["adj_close"].to_numpy(float)
+    dv = df["dividend"].fillna(0).to_numpy(float)
+    at = [i for i in range(1, len(df)) if dv[i] > 0 and c[i - 1] > 0 and 0.002 < dv[i] / c[i - 1] < 0.5]
+    bad = [i for i in at if 1 - (a[i - 1] / c[i - 1]) / (a[i] / c[i]) < 0.1 * dv[i] / c[i - 1]]
+    if not at or len(bad) * 2 <= len(at):
+        return df
+    f = np.ones(len(df))
+    for i in at:
+        f[:i] *= 1 - dv[i] / c[i - 1]
+    df = df.copy()
+    df["adj_close"] = c * f
+    return df
+
+
+def keep_older(new: pd.DataFrame, old: pd.DataFrame | None) -> pd.DataFrame:
+    """Zdroj vrátil nápadně kratší historii, než už máme (index PX: Yahoo dává jediný den) -> starší dny ponechat.
+    Ceny se na novou řadu napojí poměrem ze společného dne, aby seděly i po splitu."""
+    if old is None or not len(old) or not len(new) or len(new) >= 0.9 * len(old) or new.index[0] <= old.index[0]:
+        return new
+    head = old[old.index < new.index[0]].copy()
+    both = new.index.intersection(old.index)
+    if len(both):
+        d = both[0]
+        for cols, k in ((["open", "high", "low", "close", "dividend"], "close"), (["adj_close"], "adj_close")):
+            r = float(new.at[d, k]) / float(old.at[d, k])
+            if abs(r - 1) > 1e-4:
+                head[cols] = head[cols].astype(float) * r
+    return pd.concat([head, new]).sort_index()
+
+
 # Typ a měna podle tvaru symbolu – jen když Yahoo meta chybí (bez sítě, nový ticker, výpadek).
 def guess_type(symbol: str) -> str | None:
     s = (symbol or "").upper()
@@ -147,6 +183,8 @@ def with_guesses(meta: dict, symbols: list[str]) -> dict:
         qt = m.get("quote_type") or guess_type(s)
         if qt:
             m["quote_type"] = str(qt).upper()
+        if m.get("quote_type") == "EQUITY" and "UCITS ETF" in f"{m.get('name')} {m.get('short_name')}":
+            m["quote_type"] = "ETF"            # Yahoo některé londýnské fondy vede jako akcie (MAGZ.L)
     return out
 
 
@@ -228,12 +266,19 @@ def update(symbols: list[str], years: int = 10, use_fallback: bool = True) -> di
     from . import fallback
     PRICES.mkdir(parents=True, exist_ok=True)
     have = {s: load(s) for s in symbols}
+    for s, df in have.items():
+        if s.upper().endswith(".L") and (new := fix_pence_dividends(df)) is not df:
+            have[s] = new
+            _save(s, new)
     full = [s for s, df in have.items() if df is None]
     incr = [s for s, df in have.items() if df is not None]
     # kratší historie, než chceme (např. kdysi stažená jen pro makro panel) -> jednou zkusit celou
     tried = read_json(PRICES.parent / BACKFILL, {}) or {}
     want = pd.Timestamp.now().normalize() - pd.DateOffset(years=years) + pd.Timedelta(days=30)
     short = [s for s in incr if years > 2 and have[s].index[0] > want and s not in tried]
+    old_lim = (pd.Timestamp.now() - pd.Timedelta(days=REFRESH_DAYS)).strftime("%Y-%m-%d")
+    due = sorted((s for s in incr if years > 2 and (tried.get(s) or "") < old_lim), key=lambda s: tried.get(s) or "")
+    short += [s for s in due if s not in short][:REFRESH_MAX]
     status: dict[str, dict] = {}
     fbm = fallback.fb_meta()
 
@@ -248,8 +293,8 @@ def update(symbols: list[str], years: int = 10, use_fallback: bool = True) -> di
         fbd = set((fbm.get(s) or {}).get("dates", []))
         yidx = old.index[~old.index.strftime("%Y-%m-%d").isin(fbd)]   # řádky opravdu z Yahoo
         overlap = new.index[new.index.isin(yidx)]
-        events = ((new["split"].fillna(0) > 0) & (new["split"] != 1)).any() or \
-                 (new.loc[new.index.difference(yidx), "dividend"].fillna(0) > 0).any()
+        add = new.loc[new.index.difference(yidx)]      # jen nové dny; split už jednou zpracovaný znovu nestahovat
+        events = ((add["split"].fillna(0) > 0) & (add["split"] != 1)).any() or (add["dividend"].fillna(0) > 0).any()
         # Yahoo zpětně upravil ceny (split/dividenda) -> celá historie znovu
         drift = False
         if len(overlap):
@@ -275,6 +320,7 @@ def update(symbols: list[str], years: int = 10, use_fallback: bool = True) -> di
                 status[s] = {"ok": have[s] is not None, "src": "yahoo",
                              "warn": ["zdroj nevrátil data" + (" – ponechána stará" if have[s] is not None else "")]}
                 continue
+            df = keep_older(df, have[s])
             fallback.clear_dates(fbm, s, df.index)
             tried[s] = now_iso()[:10]
             left = set((fbm.get(s) or {}).get("dates", []))

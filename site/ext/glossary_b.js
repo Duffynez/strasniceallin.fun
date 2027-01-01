@@ -1,5 +1,5 @@
 /* Učebnice – pojmy část B (agent gloss_b): indexy, ETF a fondy, dividendy, fundamenty z SEC/Yahoo,
- * analytici, SEC podání, kalendář, makro, alerty, měny a krypto.
+ * analytici, SEC podání, kalendář, makro, měny a krypto.
  * Kontrakt: window.INV_GLOSSARY.push({id, term, aliases, short, long, cat, see}).
  * Načítá se před glossary.js / terms.js / tooltip.js. Jen vysvětlení pojmů, žádná investiční doporučení. */
 (() => {
@@ -179,10 +179,10 @@
     see: ['etf-maly-fond', 'etf-ter'] });
   T({ id: 'etf-maly-fond', cat: E, term: 'Malý fond', al: ['⚠ malý fond', 'malý fond'],
     s: 'Fond s majetkem pod 100 mil. EUR. Má vyšší riziko, že ho správce zruší nebo sloučí s jiným.',
-    l: 'Správce na malém fondu málo vydělává, proto takové fondy časem ruší. Upozornění na webu vzniká, když velikost fondu klesne pod 100 milionů EUR (hranici jde změnit v alertech, pravidlo etf_profile).',
+    l: 'Správce na malém fondu málo vydělává, proto takové fondy časem ruší. Web u fondu ukáže značku „malý fond“, když má pod 100 milionů EUR.',
     ex: 'Oborové ETF na vodíkové firmy s 60 mil. EUR: správce ho může s měsíční výpovědí zavřít a vyplatit podílníky.',
     w: 'Zrušení fondu znamená nucený prodej v nevhodnou chvíli a možné zdanění zisku.',
-    see: ['etf-aum', 'alert-etf-profile'] });
+    see: ['etf-aum'] });
   T({ id: 'etf-acc-dist', cat: E, term: 'Akumulační vs. distribuční', al: ['Acc/Dist', 'Acc vs. Dist', 'akumulační vs. distribuční', 'Akumulační', 'Acc', 'Distribuční', 'Dist', 'Dist.', 'ETF dist.'],
     s: 'Akumulační fond dividendy sám znovu investuje, distribuční ti je vyplácí na účet.',
     l: 'Stejný fond často existuje ve dvou verzích. Akumulační (Acc) dividendy nevyplácí – zvýší se tím cena podílu. Distribuční (Dist) je posílá podílníkům, třeba čtvrtletně. Pro dlouhodobé spoření se v ČR častěji volí akumulační (nic se nedaní, dokud neprodáš, a po 3 letech držení může být zisk osvobozený – ověř si aktuální pravidla).',
@@ -250,7 +250,7 @@
     l: 'Dlouhá řada let bez snížení ukazuje stabilní a ukázněnou firmu. Firmy, které dividendu zvyšují 25+ let, se v USA nazývají „dividendoví aristokraté“.',
     ex: 'Coca-Cola zvyšuje dividendu přes 60 let v řadě – i během krizí v letech 2008 a 2020.',
     w: 'Minulost nic nezaručuje: i firma s dlouhou řadou může dividendu jednou snížit.',
-    see: ['alert-dividend-change'] });
+    see: [] });
   T({ id: 'div-srazkova-dan', cat: D, term: 'Srážková daň', al: ['Srážková daň', 'Srážka', 'Srážk. daň', 'srážka u zdroje', 'Čistě po srážce u zdroje', 'srážková daň'],
     s: 'Daň, kterou z dividendy strhne už země firmy, než peníze dorazí k tobě. Např. USA 15 % (s formulářem W-8BEN).',
     l: 'Každá země má svou sazbu. USA strhnou 15 %, pokud máš u brokera vyplněný W-8BEN, jinak 30 %. Česko strhává 15 %, Británie a Irsko 0 %. V ČR pak dividendy daníš sazbou 15 % a zahraniční srážku si můžeš (do výše české daně) započíst.',
@@ -282,7 +282,7 @@
     s: 'Firma nevyplatila dividendu v obvyklém termínu – možná ji pozastavila nebo zrušila.',
     l: 'Firmy dividendu pozastavují hlavně v těžkých časech, aby šetřily peníze. Otazník znamená, že jde o odhad webu podle chybějící výplaty, ne o potvrzenou zprávu.',
     ex: 'V roce 2020 řada bank a aerolinek dividendy dočasně zastavila.',
-    see: ['alert-dividend-change'] });
+    see: [] });
   T({ id: 'div-vyplatni-pomer', cat: D, term: 'Výplatní poměr (payout ratio)', al: ['Výplatní poměr', 'payout ratio', 'payout'],
     s: 'Kolik % zisku firma vyplatí na dividendách. Nad 100 % platí víc, než vydělá.',
     l: 'Výplatní poměr = dividendy ÷ zisk. Kolem 30–60 % je u běžných firem udržitelné. U utilit a REITů bývá vyšší. Dlouhodobě nad 100 % je varování – firma platí z rezerv nebo dluhu.',
@@ -331,7 +331,7 @@
     l: 'Každý analytik zveřejní svou cílovou cenu. Průměr se porovnává s dnešní cenou – rozdíl v % je „potenciál“. Na proužku je modře průměrný cíl a černě dnešní cena.',
     ex: 'Cena 100 USD, průměrný cíl 115 USD → potenciál +15 %. Rozpětí 80–140 USD ukazuje, jak moc se analytici neshodnou.',
     w: 'Cílové ceny bývají v průměru systematicky optimistické a často se jen přizpůsobují ceně.',
-    see: ['an-konsenzus', 'alert-targets'] });
+    see: ['an-konsenzus'] });
   T({ id: 'an-doporuceni', cat: U, term: 'Doporučení analytiků', al: ['Koupit/Držet/Prodat', 'Doporučení'],
     s: 'Kolik analytiků dává akcii hodnocení koupit, držet a prodat. Nejde o doporučení pro tebe.',
     l: 'Hodnocení „koupit“ výrazně převažuje u většiny firem – „prodat“ analytici dávají nerady. Užitečnější než samotný poměr je, jak se mění v čase (web ukazuje i stav před 3 měsíci).',
@@ -340,8 +340,8 @@
   T({ id: 'an-revize-eps', cat: U, term: 'Revize odhadů zisku', al: ['revize odhadů', 'revize odhadů zisku', 'Odhad EPS (za 90 dní)', 'Revize EPS'],
     s: 'Jak analytici za posledních 90 dní změnili odhad zisku na akcii. Šipka nahoru = zvýšili, dolů = snížili.',
     l: 'Směr revizí bývá užitečnější než samotná cílová cena. Když analytici odhady zvyšují, firmě se daří lépe, než čekali. Web ukazuje i počet analytiků, kteří za 30 dní odhad zvýšili či snížili.',
-    ex: 'Před 90 dny odhad 4,00 USD, dnes 4,40 USD → ↑ +10 %. Při změně o ±10 % se spustí alert eps_revision.',
-    see: ['an-konsenzus', 'alert-eps-revision'] });
+    ex: 'Před 90 dny odhad 4,00 USD, dnes 4,40 USD → ↑ +10 %.',
+    see: ['an-konsenzus'] });
 
   // =====================================================================
   // SEC PODÁNÍ A VAROVNÉ SIGNÁLY
@@ -401,7 +401,7 @@
     l: 'Na detailu akcie je seznam za 12 měsíců, v Přehledu malá ⚠ u tickeru, pokud se něco objevilo za posledních 30 dní. 🚨 označuje nejvážnější typy. Najetím myši uvidíš vysvětlení.',
     ex: 'U akcie svítí ⚠ – na detailu zjistíš, že jde o 8-K 5.02 (odchod CFO).',
     w: 'Je to jen upozornění, ne verdikt. Vždy si přečti samotné podání.',
-    see: ['sec-8k', 'sec-nt', 'alert-sec-warning'] });
+    see: ['sec-8k', 'sec-nt'] });
 
   // =====================================================================
   // KALENDÁŘ A UDÁLOSTI
@@ -411,7 +411,7 @@
     l: 'Stát si od občanů půjčuje přes Dluhopisy Republiky (prodej přes portál Peníze státu / dluhopisy.gov.cz). Existují verze s pevným úrokem, s úrokem podle inflace (Protiinflační) nebo s úrokem rostoucím s časem. Kupovat se dají jen v určitých obdobích.',
     ex: 'Upisování od 1. 3. do 31. 3., emise 15. 4. Pevný úrok 4 % → z 100 000 Kč dostaneš 4 000 Kč ročně před zdaněním.',
     w: 'Před splatností jde dluhopis obvykle prodat jen zpět státu s ohledem na podmínky emise. Přečti si emisní podmínky.',
-    see: ['alert-bond-window'] });
+    see: [] });
   T({ id: 'cal-fomc', cat: 'Makro', term: 'FOMC (zasedání Fedu)', al: ['FOMC', 'FOMC – rozhodnutí o sazbách Fedu'],
     s: 'Výbor americké centrální banky (Fed), který 8× ročně rozhoduje o úrokových sazbách v USA.',
     l: 'FOMC (Federal Open Market Committee) mění sazbu, za kterou si banky půjčují. Rozhodnutí se zveřejní ve 20:00 našeho času a trhy na ně často silně reagují – víc ale na výhled než na samotnou změnu, kterou trh obvykle čeká.',
@@ -456,7 +456,7 @@
     s: 'Oficiální zprávy, které firma z pražské burzy zveřejňuje: dividendy, výsledky, vnitřní informace, změny akcionářů.',
     l: 'Emitent = firma, která vydala akcie. Burzovní firmy musí zveřejňovat informace, které mohou ovlivnit cenu. Web je třídí do kategorií a důležité zvýrazní; dluhopisová oznámení skrývá.',
     ex: 'Kategorie „vnitřní informace“ + titulek „Změna výhledu na rok 2026“ = důležité oznámení.',
-    see: ['cal-vnitrni-informace', 'alert-cz-announcement'] });
+    see: ['cal-vnitrni-informace'] });
   T({ id: 'cal-vnitrni-informace', cat: U, term: 'Vnitřní informace', al: ['vnitřní informace', 'Vnitřní informace', 'inside information'],
     s: 'Nezveřejněná informace, která by mohla výrazně pohnout cenou akcie. Firma ji musí co nejdřív zveřejnit.',
     l: 'Podle evropského nařízení MAR musí firma vnitřní informace (např. nečekaný zisk, ztrátu, akvizici) bez odkladu oznámit všem najednou. Obchodovat na jejich základě před zveřejněním je trestné.',
@@ -476,98 +476,7 @@
     s: 'Ikona 🔥: o akcii za 48 h píše mnohem víc médií než obvykle a zároveň se cena pohnula výrazně víc než běžně.',
     l: 'Obě podmínky musí platit současně: neobvykle mnoho zmínek v médiích a pohyb ceny několikanásobně větší než běžná denní volatilita. Tak se odfiltruje šum.',
     ex: 'Běžně 3 zmínky za 48 h, teď 20; cena −8 % při běžném pohybu ±2 % → 🔥.',
-    see: ['news-skore', 'alert-move-sigma'] });
-
-  // =====================================================================
-  // ALERTY (config/alerts.yml)
-  // =====================================================================
-  T({ id: 'alert-cooldown', cat: U, term: 'Cooldown alertu', al: ['cooldown', 'cooldown_days'],
-    s: 'Kolik dní po zazvonění alert mlčí, i kdyby podmínka platila dál. Nastaveno na 3 dny.',
-    l: 'Cooldown brání tomu, aby ti stejné upozornění chodilo opakovaně. Po jeho uplynutí alert zazvoní znovu jen tehdy, když podmínka přestane a znovu začne platit.',
-    ex: 'Alert na pokles 10 % zazvoní v pondělí; v úterý a středu i přes další pokles nic nepřijde.',
-    see: [] });
-  T({ id: 'alert-ntfy', cat: U, term: 'ntfy (notifikace do mobilu)', al: ['ntfy', 'NTFY_TOPIC'],
-    s: 'Bezplatná aplikace, přes kterou ti chodí alerty jako notifikace do telefonu.',
-    l: 'V aplikaci ntfy (Android/iOS) si odebíráš „téma“ s dlouhým náhodným jménem. Jméno funguje jako heslo – kdo ho zná, vidí tvé zprávy.',
-    ex: 'Téma „jana-x8k2p9q…“ přidáš v aplikaci a alerty začnou chodit.',
-    see: [] });
-  T({ id: 'alert-move-sigma', cat: U, term: 'Alert: neobvyklý pohyb (move_sigma)', al: ['move_sigma', 'neobvyklý pohyb'],
-    s: 'Zazvoní, když se cena za den pohne o víc než 2,5× svůj obvyklý denní pohyb (a zároveň aspoň o 3 %).',
-    l: 'Každá akcie kolísá jinak – u Coca-Coly je 3 % velký pohyb, u bitcoinu běžný. Proto se pohyb porovná s typickou denní volatilitou za 60 dní (sigma). Pravidlo tak hlásí jen opravdu neobvyklé dny.',
-    ex: 'Akcie běžně ±1,2 % denně; dnes −4 % → 3,3× víc než obvykle a ≥ 3 % → alert.',
-    see: ['alert-move', 'news-pozornost'] });
-  T({ id: 'alert-move', cat: U, term: 'Alert: velký denní pohyb (move)', al: ['denní pohyb o ±10 %'],
-    s: 'Pojistka: zazvoní při denním pohybu o ±10 % a víc, bez ohledu na obvyklou kolísavost.',
-    l: 'Doplňuje move_sigma u velmi kolísavých titulů, kde by 10 % nebylo „neobvyklé“, ale přesto to chceš vědět.',
-    ex: 'Bitcoin spadne za den o 11 % → alert.',
-    see: ['alert-move-sigma'] });
-  T({ id: 'alert-drawdown', cat: U, term: 'Alert: propad od maxima (drawdown)', al: ['pravidlo drawdown'],
-    s: 'Zazvoní, když cena spadne o nastavené % pod své historické maximum (výchozí 20 %, u SPY 10 %).',
-    l: 'Drawdown je pokles od nejvyššího bodu. Alert ti řekne, že investice je „ve slevě“ proti svému vrcholu – což může být příležitost i varování.',
-    ex: 'Maximum 200 USD, dnes 158 USD → propad 21 % → alert.',
-    see: [] });
-  T({ id: 'alert-sma200-cross', cat: U, term: 'Alert: křížení 200denního průměru', al: ['sma200_cross', 'protla 200denní průměr'],
-    s: 'Zazvoní, když cena protne svůj průměr za posledních 200 obchodních dní – shora dolů nebo zdola nahoru.',
-    l: '200denní klouzavý průměr sleduje dlouhodobý trend. Cena nad ním = trend spíš roste, pod ním = spíš klesá. Křížení je jeden z nejznámějších technických signálů.',
-    ex: 'Průměr 200 dní je 150 USD; cena klesne ze 152 na 148 USD → alert „protla SMA200 dolů“.',
-    w: 'Signál často „cuká“ tam a zpět, když se cena drží těsně u průměru.',
-    see: [] });
-  T({ id: 'alert-insider-buy', cat: U, term: 'Alert: insider nákup', al: ['insider_buy'],
-    s: 'Zazvoní, když člen vedení nebo velký akcionář americké firmy koupí akcie na trhu (hlášení Form 4).',
-    l: 'Sledují se jen nákupy za vlastní peníze na trhu, ne odměny ani plánované obchody.',
-    ex: 'Ředitel koupí akcie za 500 000 USD → alert.',
-    see: ['form-4'] });
-  T({ id: 'alert-targets', cat: U, term: 'Alert: cenové cíle', al: ['targets', 'price_below', 'price_above', 'near_pct', 'Kupní cíl', 'Od kup. cíle', 'Prodejní cíl', 'Cenové cíle'],
-    s: 'Tvoje vlastní cenové hranice z watchlistu: „kup pod“ a „prodej nad“. Alert zazvoní i při přiblížení na 3 %.',
-    l: 'Cíle zapíšeš k tickeru do watchlist.yml (buy_below / sell_above). price_below / price_above v alerts.yml znamenají totéž. near_pct určuje, jak blízko cíle tě to upozorní předem.',
-    ex: 'Kupní cíl NVDA 120 USD, near_pct 3 → alert už při ceně 123,60 USD a znovu při 120 USD.',
-    w: 'Cíle jsou tvoje rozhodnutí, web je jen hlídá. Pokud je repozitář veřejný, vidí je ve watchlistu každý.',
-    see: ['an-cilova-cena'] });
-  T({ id: 'alert-risk-zone', cat: U, term: 'Alert: zóna rizika', al: ['risk_zone'],
-    s: 'Zazvoní, když teploměr rizika na webu přejde do zóny „stres“.',
-    l: 'Teploměr rizika kombinuje několik tržních ukazatelů (např. VIX a úvěrové spready). Zóna stres znamená, že trh je nervózní.',
-    ex: 'VIX vyskočí na 32 a HY spread se rozšíří → teploměr ukáže stres → alert.',
-    see: ['idx-vix', 'hy-spread'] });
-  T({ id: 'alert-dividend-change', cat: U, term: 'Alert: změna dividendy', al: ['dividend_change'],
-    s: 'Zazvoní, když firma dividendu zvýší, sníží, vyplatí mimořádnou nebo obvyklou výplatu vynechá.',
-    l: 'Změna o méně než 1 % se ignoruje. Vynechání se hlásí až po 21denní toleranci, protože výplaty se někdy o pár dní posunou.',
-    ex: 'Firma zvýší čtvrtletní dividendu z 0,48 na 0,51 USD (+6 %) → alert.',
-    see: ['div-bez-snizeni', 'div-pozastaveno', 'div-mimoradna'] });
-  T({ id: 'alert-sec-warning', cat: U, term: 'Alert: varovné podání SEC', al: ['sec_warning'],
-    s: 'Zazvoní, když americká firma z watchlistu podá varovné hlášení (pozdní zpráva, oprava výkazů, změna auditora…).',
-    l: 'Hlídá podání za posledních 7 dní. Seznam typů najdeš u pojmu Varovné signály SEC.',
-    ex: 'Firma podá NT 10-Q → alert.',
-    see: ['sec-varovne-signaly'] });
-  T({ id: 'alert-eps-revision', cat: U, term: 'Alert: revize odhadu EPS', al: ['eps_revision'],
-    s: 'Zazvoní, když analytici za 90 dní změní odhad zisku na akcii o ±10 % a víc.',
-    l: 'Velká revize odhadů naznačuje, že se firmě daří výrazně lépe nebo hůř, než se čekalo.',
-    ex: 'Odhad EPS klesne z 3,00 na 2,60 USD (−13 %) → alert.',
-    see: ['an-revize-eps'] });
-  T({ id: 'alert-fund-13f', cat: U, term: 'Alert: pohyb známého fondu (13F)', al: ['fund_13f'],
-    s: 'Zazvoní, když sledovaný velký fond nově koupí nebo úplně prodá akcii z tvého watchlistu.',
-    l: 'Vychází z hlášení 13F, takže informace je až 45 dní po konci čtvrtletí stará.',
-    ex: 'Berkshire Hathaway ve 13F nově drží akcii z watchlistu → alert „nová pozice“.',
-    see: ['f13'] });
-  T({ id: 'alert-cz-announcement', cat: U, term: 'Alert: oznámení české firmy', al: ['cz_announcement'],
-    s: 'Zazvoní při důležitém oznámení pražské firmy z watchlistu: dividenda, výsledky, vnitřní informace, akcionáři.',
-    l: 'Hlídá oznámení emitentů s tickerem .PR. Dluhopisová a rutinní oznámení se ignorují.',
-    ex: 'Komerční banka zveřejní návrh dividendy → alert.',
-    see: ['cal-oznameni-emitenta'] });
-  T({ id: 'alert-etf-profile', cat: U, term: 'Alert: změna profilu ETF', al: ['etf_profile'],
-    s: 'Zazvoní, když se změní TER fondu nebo velikost fondu klesne pod 100 mil. EUR.',
-    l: 'Hlídá dvě věci: náklady fondu (TER) a riziko zrušení malého fondu.',
-    ex: 'Správce sníží TER z 0,22 % na 0,19 % → alert (dobrá zpráva).',
-    see: ['etf-ter', 'etf-maly-fond'] });
-  T({ id: 'alert-bond-window', cat: U, term: 'Alert: upisování Dluhopisů Republiky', al: ['bond_window'],
-    s: 'Upozorní 3 dny před začátkem a 3 dny před koncem upisovacího období Dluhopisů Republiky.',
-    l: 'Dluhopisy Republiky se dají koupit jen v určitých obdobích – alert pomůže nezmeškat je.',
-    ex: 'Upisování začíná 1. 3. → alert 26. 2.',
-    see: ['cal-dluhopisy-republiky'] });
-  T({ id: 'alert-btc-extreme', cat: U, term: 'Alert: extrém bitcoinu', al: ['btc_extreme'],
-    s: 'Zazvoní, když MVRV klesne pod 1 nebo stoupne nad 3,5, nebo Fear & Greed spadne na 10 či vyskočí na 90.',
-    l: 'Tyto hodnoty se v historii bitcoinu objevovaly kolem velkých den a vrcholů. Nejsou to ale spolehlivé signály k nákupu nebo prodeji.',
-    ex: 'Fear &amp; Greed = 8 (extrémní strach) → alert.',
-    see: ['btc-mvrv', 'btc-fear-greed'] });
+    see: ['news-skore'] });
 
   // =====================================================================
   // MAKRO
@@ -669,7 +578,7 @@
     l: 'MVRV = tržní kapitalizace ÷ realizovaná kapitalizace. Pod 1 = průměrný držitel je ve ztrátě (historicky blízko den). Nad 3,5 = průměrný držitel má velký zisk (historicky blízko vrcholů). Web ukazuje i to, jak často byla hodnota nižší od roku 2010.',
     ex: 'MVRV 0,9 → bitcoin je o 10 % pod průměrnou pořizovací cenou všech coinů („pod průměrnou on-chain pořizovací cenou“).',
     w: 'Ukazatel z minulých cyklů nemusí fungovat stejně v budoucnu. Není to signál k nákupu ani prodeji.',
-    see: ['btc-realizovana-kap', 'btc-onchain', 'alert-btc-extreme'] });
+    see: ['btc-realizovana-kap', 'btc-onchain'] });
   T({ id: 'btc-realizovana-kap', cat: K, term: 'Realizovaná kapitalizace', al: ['realizovaná kapitalizace', 'realized cap', 'realizovaná'],
     s: 'Hodnota všech bitcoinů počítaná za cenu, za kterou se každý z nich naposledy pohnul v síti. Odhad „pořizovací ceny“ trhu.',
     l: 'Tržní kapitalizace = všechny coiny × dnešní cena. Realizovaná bere u každého coinu cenu z jeho posledního přesunu. Je stabilnější a ukazuje, kolik do bitcoinu lidé skutečně „vložili“.',
@@ -685,7 +594,7 @@
     l: 'Počítá se z volatility, objemů, sociálních sítí, vyhledávání a dominance bitcoinu (alternative.me). Extrémní strach často bývá při propadech, chamtivost při euforii.',
     ex: 'Hodnota 12 = extrémní strach (BTC spadl o 25 % za měsíc); 85 = extrémní chamtivost (nové maximum).',
     w: 'Nálada může v extrému vydržet týdny. Je to popis, ne předpověď.',
-    see: ['btc-mvrv', 'idx-vix', 'alert-btc-extreme'] });
+    see: ['btc-mvrv', 'idx-vix'] });
   T({ id: 'btc-halving', cat: K, term: 'Halving', al: ['Halving', 'halving'],
     s: 'Každých 210 000 bloků (asi 4 roky) se odměna těžařům za blok sníží na polovinu. Nových bitcoinů přibývá pomaleji.',
     l: 'Halving je zabudovaný v pravidlech bitcoinu a zajišťuje, že jich nikdy nebude víc než 21 milionů. Poslední halving byl v dubnu 2024 (odměna z 6,25 na 3,125 BTC), další se čeká kolem roku 2028.',

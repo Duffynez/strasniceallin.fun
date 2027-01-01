@@ -18,7 +18,8 @@
   .x-czmacro-bar b{position:absolute;top:-3px;width:3px;height:14px;background:var(--fg);border-radius:1px;transform:translateX(-50%)}
   .x-czmacro-odds td{padding:2px 8px 2px 0;white-space:nowrap}
   .x-czmacro .x-czmacro-oc{grid-column:span 2}
-  @media (max-width:420px){.x-czmacro .x-czmacro-oc{grid-column:auto}}
+  @media (max-width:760px){.x-czmacro .x-czmacro-oc{grid-column:1/-1}}
+  .x-czmacro .card{min-width:0} .x-czmacro .card svg.spark{max-width:100%}
   .x-czmacro-pb{display:inline-block;height:8px;background:var(--acc);border-radius:2px;vertical-align:middle;opacity:.7}`;
   document.head.appendChild(css);
 

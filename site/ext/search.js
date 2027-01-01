@@ -51,7 +51,7 @@
     const box = document.createElement('div');
     box.className = 'x-search';
     box.innerHTML = css + `<input type="search" id="x-search-q" autocomplete="off" spellcheck="false"
-      placeholder="➕ Přidat ticker… nebo hledat (název, ticker, ISIN)" aria-label="Přidat nebo najít ticker">
+      placeholder="➕ Přidat ticker… nebo hledat (název, ticker)" aria-label="Přidat nebo najít ticker">
       <ul hidden></ul><div class="x-search-help small"></div>`;
     anchor.before(box);
     const inp = box.querySelector('input'), ul = box.querySelector('ul'), help = box.querySelector('.x-search-help');

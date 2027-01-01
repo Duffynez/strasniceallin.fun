@@ -49,10 +49,10 @@
     { key: 'cagr_10y', order: 75, label: '10R p.a.', title: 'Průměrný roční výnos (CAGR) za 10 let, vč. dividend (jen při dost dlouhé historii)', type: 'pct', digits: 1, get: t => num(m(t).cagr_10y) },
     { key: 'ret_1m_czk', order: 61, label: '1M v Kč', title: 'Výnos za 1 měsíc přepočtený do Kč (vč. vlivu kurzu, ČNB)', type: 'pct', digits: 1, get: t => num(c(t).ret_1m_czk) },
     { key: 'ret_3m_czk', order: 62, label: '3M v Kč', title: 'Výnos za 3 měsíce přepočtený do Kč (vč. vlivu kurzu, ČNB)', type: 'pct', digits: 1, get: t => num(c(t).ret_3m_czk) },
-    { key: 'ret_ytd_czk', order: 63, label: 'YTD v Kč', title: 'Výnos od začátku roku přepočtený do Kč (vč. vlivu kurzu, ČNB)', type: 'pct', digits: 1, get: t => num(m(t).ret_ytd_czk) },
+    { key: 'ret_ytd_czk', order: 63, get label() { return `${U.ytdLabel()} v Kč`; }, title: 'Výnos od začátku roku (na začátku ledna ještě za celý minulý rok) přepočtený do Kč (vč. vlivu kurzu, ČNB)', type: 'pct', digits: 1, get: t => num(m(t).ret_ytd_czk) },
     { key: 'ret_5y_czk', order: 64, label: '5R v Kč', title: 'Celkový výnos za 5 let přepočtený do Kč (vč. vlivu kurzu, ČNB)', type: 'pct', digits: 0, get: t => num(c(t).ret_5y_czk) },
     {
-      key: 'rel_ytd', order: 66, label: 'YTD vs. bench.', title: `Výnos od začátku roku minus výnos benchmarku ${bench} za stejné období (procentní body; každý ve své měně)`,
+      key: 'rel_ytd', order: 66, get label() { return `${U.ytdLabel()} vs. bench.`; }, title: `Výnos od začátku roku minus výnos benchmarku ${bench} za stejné období (procentní body; každý ve své měně)`,
       type: 'pct', digits: 1, get: t => num(c(t).rel_ytd),
       html: t => { const v = num(c(t).rel_ytd); return `<span class="${cl(v)}">${v == null ? '–' : sgn(v * 100, 1) + ' p.b.'}</span>`; }
     },
