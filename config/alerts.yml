@@ -1,5 +1,5 @@
 # =====================================================================
-#  ALERTY – vyhodnocují se po každé aktualizaci dat (GitHub Actions).
+#  ALERTY – vyhodnocují se po každé aktualizaci dat (GitHub Actions). NIC SE NIKAM NEPOSÍLÁ.
 #  Alert zazvoní jen při PŘECHODU (podmínka začala platit) a pak má cooldown,
 #  takže tě nebude spamovat každý den tím samým.
 #
@@ -12,7 +12,7 @@
 # =====================================================================
 
 notify:
-  ntfy: true
+  ntfy: false                # majitelka nechce žádné posílání (1. 1. 2027) – události jsou jen na webu
   github_issue: false
   cooldown_days: 3
 

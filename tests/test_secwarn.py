@@ -114,6 +114,7 @@ def test_run_offline_and_network(tmp_path, monkeypatch):
     monkeypatch.setattr(X.sec, "submissions", lambda cik: calls.append(cik) or sub())
     monkeypatch.setattr(X.sec, "_get", lambda url: (FX / "8k_502_ceo.htm").read_bytes())
     monkeypatch.setattr(X, "_today", lambda: TODAY)
+    monkeypatch.setattr(X.x_eucorp, "_get", lambda url: b"<rss/>")
     import pipeline.alerts as A
     monkeypatch.setattr(A, "load_rules", lambda: [{"type": "sec_warning"}, {"type": "earnings_result"}])
     (tmp_path / "out").mkdir()

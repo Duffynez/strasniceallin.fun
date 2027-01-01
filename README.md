@@ -9,6 +9,7 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 | Kurzy CZK (oficiální, i pro daně) | ČNB | denně |
 | Fundamenty US firem (TTM tržby, zisk, FCF, P/E, EV/EBITDA, marže) | SEC EDGAR XBRL | denně (cache 20 h) |
 | Insider nákupy/prodeje (Form 4), filingy 8-K/10-Q/10-K | SEC EDGAR | denně |
+| Důležité události firem (8-K, 6-K, registry AMF a AFM, oznámení Rheinmetall, zastavení obchodů, zprávy z více médií) | SEC, info-financiere.gouv.fr, AFM, rheinmetall.com, Nasdaq Trader, archiv zpráv | při běhu, nejvýš 1× za 6–20 h |
 | Termíny výsledků, dividend, odhady EPS a překvapení | Yahoo | 1× za 3 dny |
 | Titulky zpráv | Google News RSS (EN + CS pro Prahu), Yahoo RSS | při každém běhu |
 | Makro (S&P, DAX, PX, VIX, zlato, US 10Y, Fed, HY spread) | Yahoo + FRED | 3× denně |
@@ -40,7 +41,6 @@ Zdarma, bez serveru, bez reklam, bez API klíčů (všechny zdroje jsou keyless)
 2. **Settings → Pages → Source: GitHub Actions.**
 3. **Settings → Secrets and variables → Actions → New repository secret:**
    - `SEC_USER_AGENT` = např. `tickery-dashboard tvuj@email.cz` (SEC vyžaduje kontakt v User-Agent; bez něj funguje fallback, ale je slušnost ho dát).
-   - `NTFY_TOPIC` *(nepovinné)* = dlouhé náhodné jméno, např. `tickery-8f3a1c9e2b7d`. V mobilu nainstaluj appku **ntfy** a to téma odebírej → push notifikace z alertů. Kdo zná jméno, čte zprávy – ber ho jako heslo.
    - `EODHD_API_KEY` *(nepovinné)* = další záložní zdroj cen (free 20 dotazů/den). Bez něj vše funguje.
 4. **Actions → Aktualizace dat → Run workflow.** Za ~2 min je stránka na `https://<uživatel>.github.io/tickery/`.
 5. Na mobilu otevři stránku → *Přidat na plochu* (funguje jako appka, offline ukáže poslední data).
