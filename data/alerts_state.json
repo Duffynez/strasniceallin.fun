@@ -76,7 +76,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:QPUX:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:^ICESEMI:20": {
@@ -88,7 +88,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:SOXL:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:MSTX:20": {
@@ -116,7 +116,7 @@
   "fired": "2026-12-14"
  },
  "drawdown:SOXL.L:20": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "drawdown:UBR3.L:20": {
@@ -228,7 +228,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:QPUX::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:^ICESEMI::below": {
@@ -240,7 +240,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:SOXL::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:MSTX::below": {
@@ -280,7 +280,7 @@
   "fired": "2026-12-14"
  },
  "sma200_cross:SOXL.L::below": {
-  "active": true,
+  "active": false,
   "fired": "2026-12-14"
  },
  "sma200_cross:UBR3.L::below": {
