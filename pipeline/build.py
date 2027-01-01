@@ -21,7 +21,7 @@ from . import alerts, events, fx, macro, metrics, news, prices, scope, sec
 from .util import DATA, OUT, log, now_iso, read_json, safe_name, write_json, load_config, load_listings, is_index, ORPHAN_GROUP
 
 SEC_CACHE = DATA / "sec_cache.json"
-SEC_V = 2     # zvýšit při změně výpočtu v sec.py -> výkazy se stáhnou znovu
+SEC_V = 3     # zvýšit při změně výpočtu v sec.py -> výkazy se stáhnou znovu
 
 # Rozšíření: moduly pipeline/x_<jmeno>.py. Každý může mít
 #   run(ctx)  -> dict|None   po výpočtu řádků, před alerty (smí doplnit pole do ctx["rows"],
@@ -261,16 +261,23 @@ def run_sec(symbols: list[str], meta: dict, max_age_h: float = 20) -> dict:
             if not cik:
                 continue
             sub = sec.submissions(cik)
+            keep: list[str] = []
             entry = {"updated": now_iso(), "cik": cik, "v": SEC_V}
             try:
                 entry["fundamentals"] = sec.fundamentals(s, None, sub)
             except Exception as e:
                 log(f"SEC fundamenty {s}: {e}")
+                keep.append("fundamentals")
             entry["filings"] = sec.filings(cik, sub)
             try:
                 entry["insiders"] = sec.insiders(cik, sub)
             except Exception as e:
                 log(f"SEC insideři {s}: {e}")
+                keep.append("insiders")
+            for k in keep:                       # částečný výpadek: poslední dobrá data zůstanou a zkusí se to hned příště
+                entry["updated"] = "2000-01-01T00:00:00+00:00"
+                if (c or {}).get(k):
+                    entry[k] = c[k]
             cache[s] = entry
         except Exception as e:
             log(f"SEC {s}: {e}")
@@ -408,7 +415,7 @@ def main(argv=None) -> int:
             row["warn"] = [*row["warn"], "neznámá měna kotace – bez přepočtu do CZK"]
         rows.append(row)
         detail = {"profile": {k: mt.get(k) for k in ("summary", "industry", "country", "website",
-                                                             "fund_family", "category", "ter", "fund_aum")},
+                                                             "fund_family", "category", "ter", "fund_aum", "fin_ccy")},
                   "ohlcv": metrics.ohlcv_compact(df),
                   "dividends": [[str(d.date()), float(v)] for d, v in divs.items()][-40:],
                   "splits": [[str(d.date()), float(v)] for d, v in splits.items()],
@@ -468,7 +475,7 @@ def main(argv=None) -> int:
     gr = os.environ.get("GITHUB_REPOSITORY", "")
     site_url = os.environ.get("SITE_URL") or (
         f"https://{gr.split('/')[0].lower()}.github.io/{gr.split('/')[1]}/" if "/" in gr else None)
-    ctx = {"cfg": cfg, "settings": st, "tickers": tick, "rows": rows, "meta": meta, "fxdf": fxdf,
+    ctx = {"cfg": cfg, "ytd_year": ytd_year, "settings": st, "tickers": tick, "rows": rows, "meta": meta, "fxdf": fxdf,
            "fx_now": fx_now, "sources": sources, "fast": args.fast, "out": OUT, "data": DATA,
            "site_url": site_url, "benchmark": bench_sym, "events": ev_cache, "sec": sec_cache,
            "macro": mac, "extra": {}, "now": stamp,

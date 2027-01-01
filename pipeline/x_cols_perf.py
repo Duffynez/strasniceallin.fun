@@ -68,7 +68,7 @@ def streak(close: pd.Series) -> int:
 
 
 def compute(df: pd.DataFrame, czk_rate: pd.Series | None = None, bench_adj: pd.Series | None = None,
-            volume_is_value: bool = False) -> dict:
+            volume_is_value: bool = False, ytd_year: int | None = None) -> dict:
     """Metriky z OHLCV tabulky (index = datum, sloupce close, adj_close, volume).
 
     czk_rate: kurz CZK za jednotku měny zarovnaný na df.index (None = bez Kč metrik).
@@ -95,9 +95,13 @@ def compute(df: pd.DataFrame, czk_rate: pd.Series | None = None, bench_adj: pd.S
     if bench_adj is not None and len(bench_adj.dropna()):
         b = bench_adj.dropna().sort_index()
         b = b[b.index <= last]
-        ytd0 = pd.Timestamp(year=last.year, month=1, day=1) - pd.Timedelta(days=1)
-        for k, start in (("ytd", ytd0), ("1y", last - pd.DateOffset(years=1))):
-            a, bb = ret_since(adj, start), ret_since(b, start) if len(b) else None
+        y = ytd_year or last.year              # stejný rok jako sloupec YTD (build.align_ytd)
+        ytd0, end = pd.Timestamp(y - 1, 12, 31), pd.Timestamp(y, 12, 31)
+        for k, start, to in (("ytd", ytd0, end), ("1y", last - pd.DateOffset(years=1), last)):
+            if last < start:
+                continue
+            x, bx = adj[adj.index <= to], b[b.index <= to]
+            a, bb = ret_since(x, start) if len(x) else None, ret_since(bx, start) if len(bx) else None
             c[f"rel_{k}"] = a - bb if a is not None and bb is not None else None
 
     # --- riziko za 1 rok ---
@@ -166,7 +170,8 @@ def run(ctx) -> dict:
                 except Exception as e:
                     log(f"cols_perf CZK {s}: {e}")
             qt = (row.get("type") or mt.get("quote_type") or "").upper()
-            c = compute(df, rate, None if s == bench_sym else bench, volume_is_value=qt == "CRYPTOCURRENCY")
+            c = compute(df, rate, None if s == bench_sym else bench, volume_is_value=qt == "CRYPTOCURRENCY",
+                        ytd_year=ctx.get("ytd_year"))
             row.setdefault("c", {}).update(c)
             n += 1
         except Exception as e:  # jeden ticker nikdy neshodí ostatní

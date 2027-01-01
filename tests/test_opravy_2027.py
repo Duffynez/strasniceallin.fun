@@ -96,3 +96,47 @@ def test_ytd_one_year():
         r["m"]["last_date"] = "2027-01-04"
     rows.append({"symbol": "C", "type": "EQUITY", "m": {"last_date": "2026-12-31", "ret_ytd": .2}})
     assert build.align_ytd(rows, fx, load=lambda s: btc) == 2027 and rows[3]["m"]["ret_ytd"] is None
+
+
+def test_pence_dividends():
+    df = _px([2000.0] * 4)
+    df.iloc[2, df.columns.get_loc("dividend")] = 20.0          # 20 p, Yahoo odečetlo jen 0,20
+    df.iloc[:2, df.columns.get_loc("adj_close")] = 1999.8
+    out = prices.fix_pence_dividends(df)
+    assert abs(out["adj_close"].iloc[0] - 1980) < 1e-6 and out["adj_close"].iloc[-1] == 2000
+    assert prices.fix_pence_dividends(out) is out              # správná řada se nemění
+
+
+def test_keep_older():
+    old, new = _px([10.0] * 9), _px([5.0], start="2026-08-20")
+    out = prices.keep_older(new, old)
+    assert len(out) == 9 and out["close"].iloc[0] == 5.0        # starší dny zůstaly a sedí na novou řadu
+    assert prices.keep_older(old, new) is old
+
+
+def test_form4_other_issuer():
+    from pipeline import sec
+    xml = b"""<o><issuer><issuerCik>0000000099</issuerCik></issuer><nonDerivativeTable><nonDerivativeTransaction>
+      <transactionCoding><transactionCode>S</transactionCode></transactionCoding></nonDerivativeTransaction></nonDerivativeTable></o>"""
+    assert sec.parse_form4(xml, "1543151") == [] and len(sec.parse_form4(xml, "99")) == 1
+
+
+def test_sec_outage_keeps_old(monkeypatch, tmp_path):
+    from pipeline import sec
+    monkeypatch.setattr(build, "SEC_CACHE", tmp_path / "s.json")
+    build.write_json(tmp_path / "s.json", {"NVDA": {"updated": "2026-12-01T00:00:00+00:00", "fundamentals": {"a": 1}, "insiders": {"b": 2}}})
+    monkeypatch.setattr(sec, "ticker_to_cik", lambda s: "1")
+    monkeypatch.setattr(sec, "submissions", lambda c: {})
+    monkeypatch.setattr(sec, "filings", lambda c, s: [])
+    monkeypatch.setattr(sec, "insiders", lambda c, s: {"b": 3})
+    def down(*a):
+        raise OSError("503")
+    monkeypatch.setattr(sec, "fundamentals", down)
+    c = build.run_sec(["NVDA"], {"NVDA": {"quote_type": "EQUITY"}})["NVDA"]
+    assert c["fundamentals"] == {"a": 1} and c["insiders"] == {"b": 3} and c["updated"] < "2026"
+
+
+def test_top_stories_no_repeat():
+    from pipeline import news
+    xs = [{"title": "A b", "url": u, "published": "2026-12-31", "score": 3} for u in ("x", "x", "y")]
+    assert len(news.top_stories(xs, "2026-12-01")) == 1

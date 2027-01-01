@@ -142,7 +142,7 @@ ol.colvis li button.off { opacity: .35 }
 }
 .lst { font-size: 12px; line-height: 1.35; white-space: nowrap }
 .lst-d { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; margin: 4px 0 8px }
-th[data-k="listings"] { text-align: left }
+table.grid th[data-k="listings"] { text-align: left }
 
 /* tabulka, která se vejde na šířku: bez posuvníku, záhlaví drží nahoře pod hlavičkou webu */
 .scroll.fit { overflow: visible }
@@ -163,3 +163,4 @@ th[data-k="listings"] { text-align: left }
   #tbl td, #tbl th { padding: 7px 4px } #tbl td:first-child { white-space: normal; max-width: 150px } #tbl .nm { max-width: 140px }
   #tbl .sym { overflow-wrap: anywhere } #tbl td.num { font-size: 13px }
 }
+.two > div { min-width: 0 }

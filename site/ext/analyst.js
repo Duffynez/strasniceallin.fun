@@ -7,11 +7,11 @@
     .x-analyst-logo{width:20px;height:20px;border-radius:4px;object-fit:contain;vertical-align:-4px;margin-right:6px;background:#fff}
     .detail-head .x-analyst-logo{width:32px;height:32px;vertical-align:-6px;margin-right:10px}
     .x-analyst .hl span:last-child{font-weight:650}
-    .x-analyst .rng{position:relative;height:8px;background:var(--line);border-radius:4px;margin:18px 4px 22px;max-width:420px}
+    .x-analyst .rng{position:relative;height:8px;background:var(--line);border-radius:4px;margin:18px 4px 36px;max-width:420px}
     .x-analyst .rng i{position:absolute;top:-4px;width:2px;height:16px;background:var(--fg)}
     .x-analyst .rng i.mean{background:var(--acc)}
     .x-analyst .rng b{position:absolute;font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;transform:translateX(-50%)}
-    .x-analyst .rng b.t{top:-17px} .x-analyst .rng b.u{top:12px}
+    .x-analyst .rng b.t{top:-17px} .x-analyst .rng b.u{top:12px} .x-analyst .rng b.p{top:25px}
     .x-analyst .rec{display:flex;height:10px;border-radius:5px;overflow:hidden;max-width:420px;margin:6px 0}
     .x-analyst .rec i{display:block}
   </style>`;
@@ -68,8 +68,8 @@
         = <b class="${cls(t.upside)}">${pct(t.upside, 1)}</b> od ceny ${fmtPx(price)}${t.low != null && t.high != null ? ` <span class="muted">(rozpětí ${fmtPx(t.low)} – ${fmtPx(t.high)})</span>` : ''}</p>
         ${t.low != null && t.high != null ? `<div class="rng" title="rozpětí cílových cen; modře průměr, černě dnešní cena">
           <b class="u" style="left:0;transform:none">${fmtPx(t.low)}</b><b class="u" style="left:100%;transform:translateX(-100%)">${fmtPx(t.high)}</b>
-          <i class="mean" style="left:${pos(t.mean)}"></i><b class="t" style="left:${pos(t.mean)}">cíl</b>
-          <i style="left:${pos(price)}"></i><b class="u" style="left:${pos(price)}">cena</b></div>` : ''}`;
+          <i class="mean" style="left:${pos(t.mean)}"></i><b class="t" style="left:clamp(8px, ${pos(t.mean)}, calc(100% - 8px))">cíl</b>
+          <i style="left:${pos(price)}"></i><b class="p" style="left:clamp(14px, ${pos(price)}, calc(100% - 14px))">cena</b></div>` : ''}`;
     }
     if (r) {
       const p = v => (v / r.n * 100).toFixed(1) + '%';

@@ -13,12 +13,7 @@
     const start = (r, last) => {
       if (!r || r.key === 'Max') return null;
       if (r.key === 'custom') return r.from || null;
-      const d = new Date((last || iso(new Date())).slice(0, 10) + 'T00:00:00Z');
-      if (r.key === 'YTD') return `${d.getUTCFullYear() - 1}-12-31`;
-      const m = /^(\d+)([MR])$/.exec(r.key || '');
-      if (!m) return r.from || null;
-      if (m[2] === 'R') d.setUTCFullYear(d.getUTCFullYear() - +m[1]); else d.setUTCMonth(d.getUTCMonth() - +m[1]);
-      return iso(d);
+      return U().presetFrom(r.key, (last || iso(new Date())).slice(0, 10)) || r.from || null;
     };
     const end = r => (r && r.key === 'custom' && r.to) || null;
     const dcz = x => (U().dcz ? U().dcz(x) : x);
@@ -74,10 +69,11 @@
     };
     const val = (r, k) => k === 'per' ? perRet(r) : mode === 'czk' ? r.czk?.[k] ?? null : r[k];
     const KS = () => H && range ? ['d1', 'm1', 'ytd', 'per'] : ['d1', 'm1', 'ytd'];
+    const yl = U().ytdLabel(D.rows.map(r => r.date || '').sort()[D.rows.length >> 1]);
     const table = (grp, title) => {
       const rows = D.rows.filter(r => r.group === grp);
       if (!rows.length) return '';
-      return `<h3>${title}</h3><table><thead><tr><th></th><th>1D</th><th>1M</th><th>YTD</th>${H && range ? `<th title="výnos za období zvolené nahoře">${esc(PER.label(range))}</th>` : ''}</tr></thead><tbody>
+      return `<h3>${title}</h3><table><thead><tr><th></th><th>1D</th><th>1M</th><th>${esc(yl)}</th>${H && range ? `<th title="výnos za období zvolené nahoře">${esc(PER.label(range))}</th>` : ''}</tr></thead><tbody>
         ${rows.map(r => `<tr><td title="${esc(r.symbol)} · ${esc(r.ccy)} · ${dcz(r.date)}">${esc(r.label)}${mode === 'loc' && r.ccy !== 'EUR' ? ` <span class="small muted">${esc(r.ccy)}</span>` : ''}</td>
           ${KS().map(k => { const v = val(r, k); return `<td class="hm" style="${bg(v, k)}">${pct(v, 1)}</td>`; }).join('')}</tr>`).join('')}
         </tbody></table>`;
@@ -86,7 +82,7 @@
     const body = () => `<div class="two"><div>${table('sector', 'Sektory (MSCI World, Xtrackers/iShares UCITS ETF)')}</div><div>${table('region', 'Regiony')}</div></div>
       <p class="small muted">Celkový výnos UCITS ETF z Xetry (včetně reinvestovaných dividend), stav k ${dcz(D.generated)}. Zdroj: ${esc(D.src || 'Yahoo Finance')}. Jen přehled trhu, ne doporučení.</p>`;
     return {
-      html: `<div class="x-heatmap"><details open><summary><b>Sektory a regiony</b> <span class="small muted">1D / 1M / YTD${H ? ' / vlastní období' : ''}</span></summary>
+      html: `<div class="x-heatmap"><details open><summary><b>Sektory a regiony</b> <span class="small muted">1D / 1M / ${esc(yl)}${H ? ' / vlastní období' : ''}</span></summary>
         <div class="hm-tabs small"><span class="hm-mode">${tabs()}</span>${H ? ' <span class="muted">· Období:</span> <span class="hm-per"></span>' : ''}</div>
         <div class="hm-body">${body()}</div></details></div>`,
       mount(el) {

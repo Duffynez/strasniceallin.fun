@@ -35,7 +35,7 @@
   /** Index posledního bodu s cenou na datu ≤ to (nebo −1). */
   function lastAt(v, to) { for (let i = lowerBound(idx, to + '~') - 1; i >= 0; i--) if (v[i] != null) return i; return -1; }
 
-  /** Výnos sym za období: cena k poslednímu dni ≤ to / cena k prvnímu dni ≥ from − 1.
+  /** Výnos sym za období: cena k poslednímu dni ≤ to / cena k poslednímu dni ≤ from (jinak k prvnímu dalšímu) − 1.
    *  from/to: 'YYYY-MM-DD' | Date | null (null = začátek / konec dat). null, když data chybí
    *  nebo historie začíná víc než 14 dní po `from`. Před load() vrací null. */
   function ret(sym, from, to) {
@@ -43,7 +43,8 @@
     const v = data.s[sym]; if (!v || !idx.length) return null;
     const f = toIso(from) || idx[0], t = toIso(to) || idx[idx.length - 1];
     if (f > t) return null;
-    const i = firstAt(v, f), j = lastAt(v, t);
+    let i = toIso(from) ? lastAt(v, f) : -1; if (i < 0) i = firstAt(v, f);   // základ = poslední cena k začátku období
+    const j = lastAt(v, t);
     if (i < 0 || j < 0 || j <= i) return null;
     if (toIso(from) && (new Date(idx[i]) - new Date(f)) / DAY > 14) return null;
     return v[j] / v[i] - 1;
@@ -118,10 +119,13 @@
   // s výchozím obdobím 1R by jen opakoval sloupec „1R“ → zapnutý je, jen když si člověk vybral jiné období
   let chosen = false;
   try {
+    // dřív se výchozí období (1R, pak 3R) uložilo samo bez volby člověka → jednou ho zapomenout
+    const first = !localStorage.getItem('inv.cols.v3');
+    if (first && ['1R', '3R'].includes(JSON.parse(localStorage.getItem(PKEY))?.key)) localStorage.removeItem(PKEY);
     const k = JSON.parse(localStorage.getItem(PKEY))?.key; chosen = !!k && k !== '1R';
     const cols = JSON.parse(localStorage.getItem('inv.cols'));
-    if (!localStorage.getItem('inv.cols.v2') && Array.isArray(cols) && !chosen) localStorage.setItem('inv.cols', JSON.stringify(cols.filter(c => c !== 'ret_custom')));
-    localStorage.setItem('inv.cols.v2', '1');
+    if (first && Array.isArray(cols) && !chosen) localStorage.setItem('inv.cols', JSON.stringify(cols.filter(c => c !== 'ret_custom')));
+    localStorage.removeItem('inv.cols.v2'); localStorage.setItem('inv.cols.v3', '1');
   } catch { }
   const col = {
     key: 'ret_custom', group: 'Výkonnost', type: 'pct', digits: 1, def: chosen, order: 55, mobile: false,

@@ -279,6 +279,13 @@ def top_stories(items: list[dict], since: str, n: int = 5, min_score: float = 0.
     """Nejdůležitější příběhy od data `since` (ISO), řazeno podle skóre, pak podle data."""
     xs = [c for c in items if (c.get("published") or "") >= since and c.get("score", 0) >= min_score]
     xs.sort(key=lambda c: (c.get("score", 0), c.get("published") or ""), reverse=True)
+    seen, uniq = set(), []                       # stejný článek jen jednou (podle adresy i titulku)
+    for c in xs:
+        ks = {("u", c.get("url")), ("t", re.sub(r"\W+", " ", c.get("title") or "").strip().lower())}
+        if not ks & seen:
+            uniq.append(c)
+        seen |= ks
+    xs = uniq
     return [{k: c.get(k) for k in ("title", "url", "source", "published", "score", "n_src", "outlets")}
             | {"kw": keywords(c["title"])} for c in xs[:n]]
 

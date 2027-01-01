@@ -9,12 +9,7 @@
     const start = (r, last) => {
       if (!r || r.key === 'Max') return null;
       if (r.key === 'custom') return r.from || null;
-      const d = new Date((last || iso(new Date())).slice(0, 10) + 'T00:00:00Z');
-      if (r.key === 'YTD') return `${d.getUTCFullYear() - 1}-12-31`;
-      const m = /^(\d+)([MR])$/.exec(r.key || '');
-      if (!m) return r.from || null;
-      if (m[2] === 'R') d.setUTCFullYear(d.getUTCFullYear() - +m[1]); else d.setUTCMonth(d.getUTCMonth() - +m[1]);
-      return iso(d);
+      return U().presetFrom(r.key, (last || iso(new Date())).slice(0, 10)) || r.from || null;
     };
     const end = r => (r && r.key === 'custom' && r.to) || null;
     const dcz = x => (U().dcz ? U().dcz(x) : x);

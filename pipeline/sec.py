@@ -269,7 +269,9 @@ def fundamentals(ticker: str, price: float | None = None, sub: dict | None = Non
         v[key] = r[0]
         out["src"][key] = f"{r[3]} | {r[2]} | do {r[1]}"
     so = shares_outstanding(facts["facts"])
-    if so:
+    if so and ref and (ref - so[1]).days > 120:      # Nike: poslední údaj na titulní straně je z roku 2015
+        out["src"]["shares"] = f"ZAHOZENO (zastarale) {so[2]} k {so[1]}"
+    elif so:
         v["shares"] = so[0]
         out["src"]["shares"] = f"{so[2]} | k {so[1]}"
     # žádný použitelný štítek = nevíme (None), ne nula; doplní se z Yahoo (build.fill_from_meta)
@@ -342,8 +344,11 @@ def _t(el, path):
     return x.text.strip() if x is not None and x.text else None
 
 
-def parse_form4(xml: bytes) -> list[dict]:
+def parse_form4(xml: bytes, cik: str | None = None) -> list[dict]:
     root = ET.fromstring(xml)
+    issuer = _t(root, "issuer/issuerCik")
+    if cik and issuer and int(issuer) != int(cik):      # firma sama hlásí obchod s akciemi JINÉ firmy (Uber jako velký akcionář)
+        return []
     owner = _t(root, "reportingOwner/reportingOwnerId/rptOwnerName")
     rel = root.find("reportingOwner/reportingOwnerRelationship")
     title = _t(rel, "officerTitle") or ("Director" if _t(rel, "isDirector") in ("1", "true") else "") \
@@ -377,7 +382,7 @@ def insiders(cik: str, sub: dict, days: int = 120, max_filings: int = 25) -> dic
         doc = r["primaryDocument"][i].split("/")[-1]
         url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc}/{doc}"
         try:
-            for tx in parse_form4(_get(url)):
+            for tx in parse_form4(_get(url), cik):
                 if tx["code"] in ("P", "S"):
                     tx["url"] = url
                     rows.append(tx)
