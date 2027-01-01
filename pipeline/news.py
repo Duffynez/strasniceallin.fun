@@ -45,6 +45,9 @@ CZ_FEEDS = {"Patria": "https://www.patria.cz/rss.xml", "E15": "https://www.e15.c
 ALIASES = {"CEZ.PR": ["cez"], "KOMB.PR": ["komercni banka", "komercni banky", "komercni bance", "kb"],
            "MONET.PR": ["moneta"], "ERBAG.PR": ["erste"], "TABAK.PR": ["philip morris cr"]}
 
+# dotaz pro Google News, když název z watchlistu nikdo v článcích doslova nepíše
+QUERIES = {"CSG.AS": '"Czechoslovak Group" OR "CSG" (Strnad OR defence OR munice OR shares)'}
+
 _last = 0.0
 _cz_cache: list[dict] | None = None
 _google_off = False          # Google odpověděl 429/503 → v tomto běhu už ho nevoláme
@@ -381,7 +384,7 @@ def fetch(symbol: str, name: str | None, n: int = 8, days: int = 10, archive: bo
     is_us = "." not in symbol and "-" not in symbol and not symbol.startswith("^")
     items = []
     # Google News: firma + ticker (u ETF stačí název)
-    q = f'"{name}"' if name else base
+    q = QUERIES.get(symbol) or (f'"{name}"' if name else base)
     if is_us:
         q = f'{base} stock' if not name else f'"{name}" OR "{base} stock"'
     items += _rss(f"https://news.google.com/rss/search?q={up.quote_plus(q + f' when:{days}d')}"

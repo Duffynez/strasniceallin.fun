@@ -18,7 +18,7 @@ import html as _html
 import re
 from datetime import date, datetime, timedelta, timezone
 
-from . import scope, sec
+from . import scope, sec, x_eucorp
 from .util import log, now_iso, read_json, write_json
 
 SRC = "SEC EDGAR (data.sec.gov)"
@@ -37,7 +37,37 @@ ITEMS = {
     "2.06": ("Významný odpis / snížení hodnoty aktiv", 2),
     "1.05": ("Kybernetický incident", 2),
     "5.02": ("Změna CEO/CFO", 2),
+    "3.01": ("Hrozí vyřazení z burzy", 3),
+    "2.04": ("Věřitelé můžou chtít dluh splatit předčasně", 3),
+    "2.05": ("Propouštění nebo zavírání provozů", 1),
+    "3.02": ("Prodej nových akcií mimo burzu", 1),
+    "1.01": ("Nová velká smlouva", 0),
+    "1.02": ("Konec velké smlouvy", 1),
+    "2.01": ("Dokončený nákup nebo prodej firmy", 0),
 }
+# proč na tom záleží – jedna věta pro člověka, web ji ukazuje pod událostí
+WHY = {
+    "4.02": "Na dříve zveřejněná čísla se nedá spolehnout a firma je bude opravovat. Patří k nejvážnějším varováním.",
+    "1.03": "Akcionáři při úpadku často přijdou o většinu peněz.",
+    "4.01": "Někdy je to rutina, jindy spor o účetnictví. Stojí za přečtení.",
+    "2.06": "Firma přiznává, že část jejího majetku má menší cenu, než vykazovala.",
+    "1.05": "Útok může zastavit provoz, stát peníze nebo vést k žalobám.",
+    "5.02": "Nový šéf často mění strategii, náhlý odchod bývá varování. Poznáno automaticky z textu, může se splést.",
+    "3.01": "Firma neplní pravidla burzy. Když to nenapraví, akcie se bude prodávat hůř a levněji.",
+    "2.04": "Firma porušila podmínky úvěru nebo nastala jiná událost, která zrychlí splácení. Může jí chybět hotovost.",
+    "2.05": "Jednorázově to stojí peníze, později to může snížit náklady. Často to ukazuje na slabší poptávku.",
+    "3.02": "Nové akcie zmenší podíl těch dosavadních.",
+    "1.01": "Může jít o zakázku, spojení firem i nový úvěr. Podrobnosti jsou v oznámení.",
+    "1.02": "Firma může přijít o část tržeb nebo o domluvený obchod.",
+    "2.01": "Mění velikost firmy, její dluh i to, na čem vydělává.",
+    "13D": "Investor má přes 5 % akcií a může chtít firmu ovlivňovat nebo převzít.",
+    "424B5": "Firma si připravila prodej nových akcií nebo dluhopisů. Nové akcie zmenší podíl těch dosavadních.",
+}
+WHY_NT = "Firma nestihla výkaz včas a žádá o odklad. Často to souvisí s problémy v účetnictví."
+OFFER_FORMS = {"424B5"}      # prospekt k prodeji cenných papírů (MSTR, IREN…); v jednom měsíci stačí jednou
+K6_DAYS = 120                # 6-K (Novo Nordisk, TSMC, Spotify) jsou jich desítky ročně → jen 4 měsíce
+MAX_K6 = 15                  # max. stažených 6-K za běh
+ROWS_V = 2                   # změna výběru řádků → cache se stáhne znovu
 NT_FORMS = {"NT 10-K": "Pozdní podání výroční zprávy (NT 10-K)",
             "NT 10-Q": "Pozdní podání čtvrtletní zprávy (NT 10-Q)",
             "NT 20-F": "Pozdní podání výroční zprávy (NT 20-F)",
@@ -70,13 +100,14 @@ def relevant_rows(sub: dict, today: date | None = None, keep_days: int = KEEP_DA
     col = lambda k: (r.get(k) or [None] * n) + [None] * max(0, n - len(r.get(k) or []))
     dates, accs, docs, items = col("filingDate"), col("accessionNumber"), col("primaryDocument"), col("items")
     cutoff = ((today or _today()) - timedelta(days=keep_days)).isoformat()
+    k6cut = ((today or _today()) - timedelta(days=K6_DAYS)).isoformat()
     out = []
     for i, form in enumerate(forms):
         d = dates[i] or ""
         if not d or d < cutoff or not accs[i]:
             continue
         its = _items(items[i])
-        if form in NT_FORMS or form in D13_FORMS or (form in EIGHT_K and (set(its) & (set(ITEMS) | {"2.02"}))):
+        if form in NT_FORMS or form in D13_FORMS or form in OFFER_FORMS or (form == "6-K" and d >= k6cut) or (form in EIGHT_K and (set(its) & (set(ITEMS) | {"2.02"}))):
             out.append({"form": form, "date": d, "acc": accs[i], "doc": docs[i] or None, "items": its})
     return out
 
@@ -122,16 +153,27 @@ def classify(row: dict, cik: str | int, docs: dict) -> list[dict]:
     url = url_of(cik, row["acc"], row["doc"])
     base = {"date": row["date"], "form": row["form"], "acc": row["acc"], "url": url}
     if row["form"] in NT_FORMS:
-        return [{**base, "code": row["form"], "label": NT_FORMS[row["form"]], "sev": 3}]
+        return [{**base, "code": row["form"], "label": NT_FORMS[row["form"]], "sev": 3, "why": WHY_NT}]
+    if row["form"] in OFFER_FORMS:
+        return [{**base, "code": "424B5", "label": "Příprava prodeje nových akcií nebo dluhopisů", "sev": 0,
+                 "info": True, "why": WHY["424B5"]}]
+    if row["form"] == "6-K":
+        head = (docs.get(row["acc"]) or {}).get("head")
+        code = x_eucorp.topic(head) if head else None
+        if not code:
+            return []                        # rutina, nebo text ještě nemáme
+        return [{**x_eucorp.event(code, row["date"], url, "", "", row["acc"], "6-K"), "src": None}]
     if row["form"] in D13_FORMS:
-        return [{**base, "code": "13D", "sev": 1,
+        return [{**base, "code": "13D", "sev": 1, "why": WHY["13D"],
                  "label": "Nový podíl nad 5 % s aktivním záměrem (Schedule 13D)"}]
     out = []
     for it in row["items"]:
         if it not in ITEMS:
             continue
         label, sev = ITEMS[it]
-        w = {**base, "code": it, "label": label, "sev": sev}
+        w = {**base, "code": it, "label": label, "sev": sev, "why": WHY[it]}
+        if sev == 0:
+            w["info"] = True
         if it == "5.02":
             chk = docs.get(row["acc"])
             if not chk:                      # text jsme (zatím) neověřili
@@ -220,6 +262,8 @@ def _us_symbols(ctx: dict) -> dict[str, str | None]:
 
 def _fresh(entry: dict | None, now: datetime) -> bool:
     try:
+        if entry.get("v") != ROWS_V:
+            return False
         return (now - datetime.fromisoformat(entry["updated"])).total_seconds() < MAX_AGE_H * 3600
     except Exception:
         return False
@@ -244,7 +288,7 @@ def refresh(ctx: dict, cache: dict, now: datetime, today: date) -> list[str]:
             if not cik:
                 continue
             sub = sec.submissions(cik)
-            subs[s] = {"updated": now.replace(microsecond=0).isoformat(), "cik": cik,
+            subs[s] = {"updated": now.replace(microsecond=0).isoformat(), "cik": cik, "v": ROWS_V,
                        "rows": relevant_rows(sub, today)}
         except Exception as e:
             errs.append(f"{s}: {e}")
@@ -260,7 +304,58 @@ def refresh(ctx: dict, cache: dict, now: datetime, today: date) -> list[str]:
                 docs[r["acc"]] = {**ceo_cfo_change(txt), "checked": today.isoformat()}
             except Exception as ex:
                 errs.append(f"{s} 8-K {r['acc']}: {ex}")
+    k6 = sorted(((r["date"], s, e["cik"], r) for s, e in subs.items() for r in e.get("rows", [])
+                 if r["form"] == "6-K" and r["acc"] not in docs), key=lambda x: x[0], reverse=True)
+    for _, s, cik, r in k6[:MAX_K6]:
+        if not budget.left():
+            break
+        try:
+            docs[r["acc"]] = {"head": k6_head(cik, r), "checked": today.isoformat()}
+        except Exception as ex:
+            errs.append(f"{s} 6-K {r['acc']}: {ex}")
     return errs
+
+
+_K6_COVER = re.compile(r"form\s*40-?\s*F\b|rule\s*12g3-2\(b\)|82-\s*_+|incorporat\w+ by reference", re.I)
+
+
+def k6_title(text: str) -> str:
+    """Začátek vlastního oznámení: text za úvodní stránkou formuláře 6-K (ta je u všech stejná)."""
+    cover = [m.end() for m in _K6_COVER.finditer(text[:5000])]
+    return text[cover[-1] if cover else 0:].strip(" _.☒☐[]()xX:;-")[:400]
+
+
+def k6_head(cik: str, row: dict) -> str:
+    """Oznámení bývá v příloze 99.x, hlavní dokument je pak jen obálka."""
+    main = html_text(sec._get(url_of(cik, row["acc"], row["doc"])))
+    base = url_of(cik, row["acc"], "index.json")
+    names = [x.get("name") or "" for x in (sec.get_json(base).get("directory") or {}).get("item") or []]
+    ex = sorted(n for n in names if re.search(r"ex[-_]?\w{0,4}99|99[-_.]?1", n, re.I) and n.lower().endswith((".htm", ".html")))
+    if ex:
+        return html_text(sec._get(url_of(cik, row["acc"], ex[0])))[:400]
+    return k6_title(main)
+
+
+def dedupe_offers(ws: list[dict]) -> list[dict]:
+    """Prospektů 424B5 bývá několik k jednomu prodeji → nejvýš jeden za měsíc (seřazeno od nejnovějších)."""
+    out, seen = [], set()
+    for w in ws:
+        if w["code"] == "424B5":
+            if w["date"][:7] in seen:
+                continue
+            seen.add(w["date"][:7])
+        out.append(w)
+    return out
+
+
+def merge_events(tickers: dict, events: dict[str, list[dict]], today: date) -> None:
+    """Události z x_eucorp přidá k firmám ze SEC; firmě bez SEC založí záznam ve stejném tvaru."""
+    cut = (today - timedelta(days=BADGE_DAYS)).isoformat()
+    for s, evs in events.items():
+        t = tickers.setdefault(s, {"cik": None, "updated": None, "warnings": [], "recent": 0, "max_sev": 0, "earnings_8k": []})
+        t["warnings"] = sorted(t["warnings"] + evs, key=lambda w: (w["date"], w["sev"]), reverse=True)
+        t["recent"] = sum(1 for w in t["warnings"] if w["date"] >= cut and w["sev"] > 0)
+        t["max_sev"] = max((w["sev"] for w in t["warnings"] if w["date"] >= cut), default=0)
 
 
 def build(ctx: dict, cache: dict, today: date) -> dict:
@@ -278,6 +373,7 @@ def build(ctx: dict, cache: dict, today: date) -> dict:
             if r["date"] >= show_cut:
                 ws += classify(r, e["cik"], docs)
         ws.sort(key=lambda w: (w["date"], w["sev"]), reverse=True)
+        ws = dedupe_offers(ws)
         out[s] = {"cik": e["cik"], "updated": e.get("updated"), "warnings": ws,
                   "recent": sum(1 for w in ws if w["date"] >= badge_cut and w["sev"] > 0),
                   "max_sev": max((w["sev"] for w in ws if w["date"] >= badge_cut), default=0),
@@ -336,6 +432,13 @@ def run(ctx: dict) -> dict:
         write_json(path, cache, compact=False)
     tickers = build(ctx, cache, today)
     try:
+        evs, e2 = x_eucorp.collect(ctx, now, today, set(_us_symbols(ctx)))
+        merge_events(tickers, evs, today)
+        errs_eu = e2
+    except Exception as e:          # doplňkové zdroje nesmí shodit varování ze SEC
+        log(f"eucorp: {e}")
+        errs_eu = [str(e)]
+    try:
         from .alerts import load_rules
         rules = load_rules()
     except Exception as e:
@@ -350,4 +453,4 @@ def run(ctx: dict) -> dict:
         log(f"secwarn: {e}")
     n = sum(t["recent"] for t in tickers.values())
     return {"ok": not errs or len(errs) < max(1, len(tickers)), "src": SRC, "tickers": len(tickers),
-            "recent": n, "alerts": len(act), **({"err": "; ".join(errs[:3])} if errs else {})}
+            "recent": n, "alerts": len(act), **({"eu_err": "; ".join(errs_eu)[:300]} if errs_eu else {}), **({"err": "; ".join(errs[:3])} if errs else {})}
